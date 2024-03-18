@@ -1,8 +1,8 @@
 <component name="libraryTable">
-  <library name="Gradle: org.openjfx:javafx-graphics:win:21.0.2" type="java-imported" external-system-id="GRADLE">
+  <library name="Gradle: org.openjfx:javafx-graphics:mac-aarch64:21.0.2" type="java-imported" external-system-id="GRADLE">
     <properties groupId="org.openjfx" artifactId="javafx-graphics" version="21.0.2" />
     <CLASSES>
-      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.openjfx/javafx-graphics/21.0.2/e5d2f774d53e2ad0aa13057c82b3ff09f515e200/javafx-graphics-21.0.2-win.jar!/" />
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.openjfx/javafx-graphics/21.0.2/2c47a02ea46c45ee9f751badd528f91b498e3982/javafx-graphics-21.0.2-mac-aarch64.jar!/" />
     </CLASSES>
     <JAVADOC />
     <SOURCES>
