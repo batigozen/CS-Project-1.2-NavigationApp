@@ -11,7 +11,7 @@ javafx {
 }
 
 
-group 'net.group6.Phase1'
+group 'net.group6.transitor'
 version '1.0-SNAPSHOT'
 
 repositories {
