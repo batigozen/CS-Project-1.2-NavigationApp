@@ -11,9 +11,9 @@
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
-      <module name="Phase1" target="17" />
       <module name="Phase1.main" target="17" />
       <module name="Phase1.test" target="17" />
+      <module name="transitor" target="17" />
     </bytecodeTargetLevel>
   </component>
 </project>
