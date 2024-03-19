@@ -7,7 +7,7 @@ plugins {
 
 javafx {
     version = "21.0.2"
-    modules = [ 'javafx.controls' ]
+    modules = [ 'javafx.controls', 'javafx.fxml' ]
 }
 
 
@@ -35,3 +35,4 @@ shadowJar {
     destinationDirectory = file('build/libs')
 }
 
+mainClassName = 'net.group6.transitor.Main'
