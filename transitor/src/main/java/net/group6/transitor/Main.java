@@ -16,7 +16,7 @@ public class Main extends Application {
     @Override
 
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("gui.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("frontend.fxml"));
         Pane root = fxmlLoader.load();
         Scene scene = new Scene(root, 1360, 800);
         // stage.getIcons().add(new Image(getClass().getResourceAsStream("logo.png")));
