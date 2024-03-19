@@ -22,5 +22,40 @@ public class PostCode {
     }
 
     // Generate all getters and setters
+    public String getPostalCode() {
+        return postalCode;
+    }
 
+    public void setPostalCode(String postalCode) {
+        this.postalCode = postalCode;
+    }
+
+    public int getPostalCodeNumber() {
+        return postalCodeNumber;
+    }
+
+    public void setPostalCodeNumber(int postalCodeNumber) {
+        this.postalCodeNumber = postalCodeNumber;
+    }
+
+    public double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(double longitude) {
+        this.longitude = longitude;
+    }
+
+    public double getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(double latitude) {
+        this.latitude = latitude;
+    }
+
+    public String toString() {
+        return "Postal Code: " + postalCode + ", Postal Code Number: " + postalCodeNumber + ", Longitude: " + longitude
+                + ", Latitude: " + latitude;
+    }
 }
