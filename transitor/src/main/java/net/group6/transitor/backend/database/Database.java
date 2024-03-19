@@ -1,4 +1,4 @@
-package net.group6.transitor.backend;
+package net.group6.transitor.backend.database;
 
 import java.io.BufferedReader;
 import java.io.FileReader;

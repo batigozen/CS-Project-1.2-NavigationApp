@@ -2,6 +2,8 @@ package net.group6.transitor.backend;
 
 public class DistanceCalculator { // Class to calculate distance between two points
 
+    // TODO Add unit test
+    // TODO Add reference to Haversine formula
     /**
      * Method to calculate distance between two coordinates
      * 
