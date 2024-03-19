@@ -13,7 +13,7 @@
 <?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.text.Font?>
 
-<Pane fx:id="RootPane" maxHeight="800.0" maxWidth="1360.0" minHeight="800.0" minWidth="1360.0" prefHeight="800.0" prefWidth="1360.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="net.group6.Phase1.gui.Controller">
+<Pane fx:id="RootPane" maxHeight="800.0" maxWidth="1360.0" minHeight="800.0" minWidth="1360.0" prefHeight="800.0" prefWidth="1360.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="net.group6.transitor.gui.Controller">
    <children>
       <Pane fx:id="UIPane" prefHeight="800.0" prefWidth="1360.0" style="-fx-background-radius: 5px; -fx-border-color: rgb(75,75,75); -fx-border-radius: 5px; -fx-border-width: 0.5px;">
          <children>
