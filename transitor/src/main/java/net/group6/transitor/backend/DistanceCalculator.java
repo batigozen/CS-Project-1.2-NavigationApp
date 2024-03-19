@@ -30,21 +30,40 @@ public class DistanceCalculator { // Class to calculate distance between two poi
         return (dist); // Return distance
     }
 
+    /**
+     * Method to calculate walking time
+     * 
+     * @param distance
+     * @return
+     */
     public static String calcWalkingTime(double distance) {
-        double walkingTime = distance / WALKING_SPEED; //hours
+        double walkingTime = distance / WALKING_SPEED; // hours
         int hours = (int) walkingTime;
         int minutes = (int) ((walkingTime - hours) * 60);
         return formatTime(hours, minutes);
     }
-    
+
+    /**
+     * Method to calculate cycling time
+     * 
+     * @param distance
+     * @return
+     */
     public static String calcCyclingTime(double distance) {
-        double cyclingTime = distance / CYCLING_SPEED; //hours
+        double cyclingTime = distance / CYCLING_SPEED; // hours
         int hours = (int) cyclingTime;
         int minutes = (int) ((cyclingTime - hours) * 60);
         return formatTime(hours, minutes);
     }
 
-    private static String formatTime(int hours, int minutes) { // makes the same format as google maps: x hr y min
+    /**
+     * Method to format time (makes the same format as google maps: x hr y min)
+     * 
+     * @param hours
+     * @param minutes
+     * @return
+     */
+    private static String formatTime(int hours, int minutes) {
         if (hours > 0 && minutes > 0) {
             return hours + "hr " + minutes + " min";
         } else if (hours > 0) {
@@ -52,6 +71,5 @@ public class DistanceCalculator { // Class to calculate distance between two poi
         } else {
             return minutes + " min";
         }
-    }    
-    
+    }
 }
