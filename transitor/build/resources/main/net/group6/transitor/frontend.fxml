@@ -1,12 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Rectangle2D?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Line?>
@@ -15,16 +12,9 @@
 
 <Pane fx:id="RootPane" maxHeight="800.0" maxWidth="1360.0" minHeight="800.0" minWidth="1360.0" prefHeight="800.0" prefWidth="1360.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="net.group6.transitor.frontend.Controller">
    <children>
-      <Pane fx:id="UIPane" prefHeight="800.0" prefWidth="1360.0" style="-fx-background-radius: 5px; -fx-border-color: rgb(75,75,75); -fx-border-radius: 5px; -fx-border-width: 0.5px;">
+      <Pane prefHeight="800.0" prefWidth="1360.0" style="-fx-background-radius: 5px; -fx-border-color: rgb(75,75,75); -fx-border-radius: 5px; -fx-border-width: 0.5px;">
          <children>
-            <ImageView fitHeight="1056.0" fitWidth="1360.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@placeholdermap.png" />
-               </image>
-               <viewport>
-                  <Rectangle2D />
-               </viewport>
-            </ImageView>
+            <Pane fx:id="UIPane" prefHeight="800.0" prefWidth="1360.0" />
             <Pane fx:id="RoutesPane" layoutX="1030.0" prefHeight="799.0" prefWidth="330.0" style="-fx-background-color: #eceaeccc;" visible="false">
                <children>
                   <Pane layoutX="10.0" layoutY="200.0" prefHeight="60.0" prefWidth="310.0" style="-fx-background-color: white; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #d1d1d1; -fx-border-radius: 10px;">

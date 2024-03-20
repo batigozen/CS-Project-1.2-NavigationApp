@@ -1,19 +1,25 @@
 package net.group6.transitor.frontend;
 
+
+import java.io.IOException;
+import java.io.InputStream;
 import java.net.URL;
+import java.util.Map;
 import java.util.ResourceBundle;
+
+
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.PerspectiveCamera;
-import javafx.scene.SceneAntialiasing;
-import javafx.scene.SubScene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
-import javafx.scene.paint.Color;
-import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+
+
+
 
 public class Controller implements Initializable {
     // Global Variables
@@ -39,14 +45,23 @@ public class Controller implements Initializable {
     private TextField ToTextField;
 
     @FXML
+    private Pane UIPane;
+
+    @FXML
     private Pane RoutesPane;
 
     // Initialisation
     // ========================================================================================================================
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        MapView map = new MapView("map3.jpg");
+        //map.toBack();
+        UIPane.getChildren().add(map);
+
+
 
     }
+
 
     // UI Handlers
     // ============================================================================================================================
