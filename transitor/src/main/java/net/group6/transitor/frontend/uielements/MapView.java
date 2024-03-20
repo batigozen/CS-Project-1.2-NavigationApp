@@ -1,4 +1,4 @@
-package net.group6.transitor.frontend;
+package net.group6.transitor.frontend.uielements;
 
 import java.io.InputStream;
 
@@ -13,8 +13,11 @@ import javafx.scene.image.ImageView;
 
 public class MapView extends Group {
     private ImageView mapView;
-    private static final int MIN_PIXELS = 500;
+    private double width;
+    private double height;
+    private final int MIN_PIXELS = 500;
     private int imgId;
+
     public MapView(String path){
         super();
         mapView = new ImageView();
@@ -34,8 +37,8 @@ public class MapView extends Group {
     }
 
     private void setEvents(Image map){
-        double width = map.getWidth();
-        double height = map.getHeight();
+        this.width = map.getWidth();
+        this.height = map.getHeight();
 
         reset(mapView, width/1.4, height/1.4);
         ObjectProperty<Point2D> mouseDown = new SimpleObjectProperty<>();
@@ -128,5 +131,13 @@ public class MapView extends Group {
         return new Point2D(
                 viewport.getMinX() + xProportion * viewport.getWidth(), 
                 viewport.getMinY() + yProportion * viewport.getHeight());
+    }
+
+    public double getWidth(){
+        return width;
+    }
+
+    public double getHeight(){
+        return height;
     }
 }
