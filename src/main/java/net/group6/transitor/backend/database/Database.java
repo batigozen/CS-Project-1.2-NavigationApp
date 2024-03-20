@@ -28,7 +28,6 @@ public class Database {
      * @return Returns the linked hash map that has the all zipcodes properties
      *         inside
      */
-
     public PostalCodeMap loadHashMap() {
         // Load csv
         String[][] data = openAndReadCSV(constantPath);

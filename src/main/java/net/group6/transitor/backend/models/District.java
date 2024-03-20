@@ -15,23 +15,11 @@ public class District {
         return districtNumber;
     }
 
-    public void setDistrictNumber(String districtNumber) {
-        this.districtNumber = districtNumber;
-    }
-
     public String getDistrictName() {
         return districtName;
     }
 
-    public void setDistrictName(String districtName) {
-        this.districtName = districtName;
-    }
-
     public int[] getPostalCodes() {
         return postalCodes;
-    }
-
-    public void setPostalCodes(int[] postalCodes) {
-        this.postalCodes = postalCodes;
     }
 }
