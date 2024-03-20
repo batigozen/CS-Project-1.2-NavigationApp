@@ -4,6 +4,8 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 
 import net.group6.transitor.backend.models.Coordinate;
@@ -13,6 +15,12 @@ import net.group6.transitor.backend.models.PostalCodeMap;
 public class Database {
 
     private final String constantPath = "datasets/MassZipLatLon/export_dataframe.csv-Table 1.csv";
+    private PostalCodeMap coordinates;
+
+    public Database(){
+        this.coordinates = loadHashMap();
+        new PointValues(coordinates);
+    }
 
     /**
      * Create a new linked hash map that contains every information of each zip code
@@ -27,6 +35,7 @@ public class Database {
 
         // Parse
         PostalCodeMap hashMap = new PostalCodeMap();
+
 
         for (int i = 0; i < data.length; i++) {
             // Definitions
@@ -92,6 +101,10 @@ public class Database {
 
     private String seperatePostal(String zip) {
         return zip.substring(4); // Take after the Index 4 (Strings)
+    }
+
+    public PostalCodeMap getPostalCodeMap(){
+        return coordinates;
     }
 
     // Write to CSV file
