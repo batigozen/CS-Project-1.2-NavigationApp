@@ -1,42 +1,70 @@
-import java.util.HashMap;
-import java.util.Map;
+package net.group6.transitor.backend.database;
 
-import net.group6.transitor.backend.models.Coordinate;
+import java.util.HashMap;
+import java.util.List;
+
 import net.group6.transitor.backend.models.PostCode;
-import net.group6.transitor.backend.models.PostalCodeMap;
 import net.group6.transitor.frontend.uielements.MapView;
 
 public class PointValues {
 
-    private static HashMap<PostalCodeMap, Pair<Integer, Integer>> pointMap = new HashMap<>();
+    private static HashMap<PostCode, Point> pointMap = new HashMap<>();
+
+    /*
+     * Usage: 
+     * PointValues#getPoint(PostCode)#getX
+     * PointValues#getPoint(PostCode)#getY
+     * 
+     */
 
 
-    public PointValues(PostalCodeMap map){
+    public PointValues(List<PostCode> codes){
 
-        double minLat = Double.valueOf(data[0][1]);
-        double minLong = Double.valueOf(data[0][2]);
+        double minLong = codes.get(0).getCoordinate().getLongitude();
+        double minLat = codes.get(0).getCoordinate().getLatitude();
 
-        double maxLat = Double.valueOf(data[data.length - 1][1]);
-        double maxLong = Double.valueOf(data[data.length - 1][2]);
+        double maxLong = codes.get(codes.size() - 1).getCoordinate().getLongitude();
+        double maxLat = codes.get(codes.size() - 1).getCoordinate().getLatitude();
 
-        double pictureWidth = MapView.WIDTH;
-        double pictureHeight = MapView.HEIGHT;
+        double pictureWidth = MapView.width;
+        double pictureHeight = MapView.height;
         
         //these calculate how much each pixel represents in terms of latitude and longitude
         double perPixelWidth = (maxLat - minLat) / pictureWidth;
         double perPixelHeight = (maxLong - minLong) / pictureHeight;
         
-        postalCodeMap.values().forEach(postalCode -> {
-            int approximateX = Math.ceil(postalCode.getCoordinate().getLatitude() - minLat) / perPixelWidth;
-            int approximateY = Math.ceil(postalCode.getCoordinate().getLongitude() - minLong) / perPixelHeight;
+        codes.forEach(postalCode -> {
+            int approximateX = (int) (Math.ceil(postalCode.getCoordinate().getLongitude() - minLat) / perPixelWidth);
+            int approximateY = (int) (Math.ceil(postalCode.getCoordinate().getLatitude() - minLong) / perPixelHeight);
 
-            pointMap.put(postalCode, new Pair<approximateX, approximateY>());
+            pointMap.put(postalCode, Point.of(approximateX, approximateY));
         });
-
     }
 
-    public static Pair<Integer, Integer> getXY(PostCode postalCode) {
+    public static Point getPoint(PostCode postalCode) {
         return pointMap.get(postalCode);
     }
 
+}
+
+class Point {
+
+    private final int x, y;
+
+    public Point(int x, int y){
+        this.x = x;
+        this.y = y;
+    }
+
+    public int getX(){
+        return x;
+    }
+
+    public int getY(){
+        return y;
+    }
+
+    public static Point of(int x, int y){
+        return new Point(x, y);
+    }
 }

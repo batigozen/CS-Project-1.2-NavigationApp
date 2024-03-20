@@ -4,8 +4,6 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 
 import net.group6.transitor.backend.models.Coordinate;
@@ -18,8 +16,7 @@ public class Database {
     private PostalCodeMap coordinates;
 
     public Database(){
-        this.coordinates = loadHashMap();
-        new PointValues(coordinates);
+        this.coordinates = load();
     }
 
     /**
@@ -29,13 +26,15 @@ public class Database {
      *         inside
      */
 
-    public PostalCodeMap loadHashMap() {
+    public PostalCodeMap load() {
         // Load csv
         String[][] data = openAndReadCSV(constantPath);
 
         // Parse
         PostalCodeMap hashMap = new PostalCodeMap();
 
+        // We use this object to be able to initialize the point values more easily
+        List<PostCode> tempPostCodes = new ArrayList<>();
 
         for (int i = 0; i < data.length; i++) {
             // Definitions
@@ -45,9 +44,15 @@ public class Database {
             int postalCodeNumber = seperatePostalNumber(zip);
             String postalCode = seperatePostal(zip);
 
-            // Put into the LinkedHashMap
-            hashMap.put(data[i][0], new PostCode(postalCode, postalCodeNumber, new Coordinate(longitude, latitude)));
+            PostCode postCode = new PostCode(postalCode, postalCodeNumber, new Coordinate(longitude, latitude));
+
+            // Put into the LinkedHashMap and the temp list
+            hashMap.put(data[i][0], postCode);
+            tempPostCodes.add(postCode);
         }
+
+        new PointValues(tempPostCodes); // intializing the point values based on the list
+
         return hashMap;
 
     }
