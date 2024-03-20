@@ -27,6 +27,7 @@ public class Main extends Application {
     }
 
     public static void main(String[] args) {
+        // TODO Load graph from Database
         launch();
     }
 }

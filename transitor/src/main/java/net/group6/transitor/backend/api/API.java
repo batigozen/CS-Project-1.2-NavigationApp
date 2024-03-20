@@ -12,6 +12,11 @@ import java.net.URL;
 public class API {
     private static final String API_URL = "https://api.example.com";
 
+    public PostCode getPostCode(String postCode) throws IOException, URISyntaxException {
+        String response = sendGetRequest("/postcode/" + postCode);
+        return new PostCode(response);
+    }
+
     public static String sendGetRequest(String endpoint) throws IOException, URISyntaxException {
 
         URI uri = new URI(API_URL + endpoint);
