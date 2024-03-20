@@ -1,13 +1,10 @@
 package net.group6.transitor.frontend;
 
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
 import java.util.Map;
 import java.util.ResourceBundle;
-
-
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -18,8 +15,10 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.image.Image;
 
-
-
+import net.group6.transitor.frontend.uielements.MapView;
+import net.group6.transitor.frontend.uielements.RouteCard;
+import net.group6.transitor.frontend.handlers.StyleHandler;
+import net.group6.transitor.frontend.handlers.RouteColor;
 
 public class Controller implements Initializable {
     // Global Variables
@@ -55,13 +54,10 @@ public class Controller implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         MapView map = new MapView("map3.jpg");
-        //map.toBack();
+        // map.toBack();
         UIPane.getChildren().add(map);
 
-
-
     }
-
 
     // UI Handlers
     // ============================================================================================================================

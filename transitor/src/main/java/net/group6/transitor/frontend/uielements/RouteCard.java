@@ -1,4 +1,4 @@
-package net.group6.transitor.frontend;
+package net.group6.transitor.frontend.uielements;
 
 import javafx.scene.Group;
 import javafx.scene.Node;

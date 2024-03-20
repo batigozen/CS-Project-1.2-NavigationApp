@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.PostalCodeMap;
 
@@ -36,7 +37,7 @@ public class Database {
             String postalCode = seperatePostal(zip);
 
             // Put into the LinkedHashMap
-            hashMap.put(data[i][0], new PostCode(postalCodeNumber, postalCode, latitude, longitude));
+            hashMap.put(data[i][0], new PostCode(postalCode, postalCodeNumber, new Coordinate(longitude, latitude)));
         }
         return hashMap;
 

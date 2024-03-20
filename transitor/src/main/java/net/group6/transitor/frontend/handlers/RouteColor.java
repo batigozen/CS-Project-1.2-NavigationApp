@@ -1,4 +1,4 @@
-package net.group6.transitor.frontend;
+package net.group6.transitor.frontend.handlers;
 
 public class RouteColor {
     public static String RED = "#dc261e";

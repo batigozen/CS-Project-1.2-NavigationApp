@@ -10,18 +10,19 @@ public class CoordinateTranslator {
     private double endLongitude;
     private double endLatitude;
 
-    public CoordinateTranslator(MapView map, double startLongitude, double startLatitude, double endLongitude, double endLatitude){
+    public CoordinateTranslator(MapView map, double startLongitude, double startLatitude, double endLongitude,
+            double endLatitude) {
         this.startLongitude = startLongitude;
         this.startLatitude = startLatitude;
         this.endLongitude = endLongitude;
         this.endLatitude = endLatitude;
     }
 
-    public double getXPosition(){
-        
+    public double getXPosition() {
+        return 0;
     }
 
-    public double getYPosition(){
-        
+    public double getYPosition() {
+        return 0;
     }
 }
