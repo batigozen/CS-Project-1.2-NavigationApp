@@ -15,7 +15,7 @@ import net.group6.transitor.backend.models.Coordinate;
 public class DistanceCalculator {
 
     public static final double WALKING_SPEED = 5.1;
-    public static final double CYCLING_SPEED = 26.8;
+    public static final double CYCLING_SPEED = 22; // TODO ???
 
     // TODO Add unit test
     /**

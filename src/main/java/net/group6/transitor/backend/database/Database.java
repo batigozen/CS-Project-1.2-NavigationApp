@@ -54,7 +54,6 @@ public class Database {
         new PointValues(tempPostCodes); // intializing the point values based on the list
 
         return hashMap;
-
     }
 
     /**
@@ -108,18 +107,7 @@ public class Database {
         return zip.substring(4); // Take after the Index 4 (Strings)
     }
 
-    public PostalCodeMap getPostalCodeMap(){
+    public PostalCodeMap getPostalCodeMap() {
         return coordinates;
     }
-
-    // Write to CSV file
-
-    // Read from API (Phase 1)
-
-    // Read from database (Phase 2)
-
-    // Write into database (Phase 2)
-
-    // Load HashMap
-
 }

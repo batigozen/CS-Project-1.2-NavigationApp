@@ -18,14 +18,14 @@ public class Mapviewold extends Group {
     private final int MIN_PIXELS = 500;
     private int imgId;
 
-    public Mapviewold(String path){
+    public Mapviewold(String path) {
         super();
         mapView = new ImageView();
         setMap(path);
         this.getChildren().add(mapView);
     }
 
-    private void setMap(String path){
+    private void setMap(String path) {
         InputStream file = getClass().getResourceAsStream(path);
         Image map = new Image(file);
         imgId = 0;
@@ -33,18 +33,18 @@ public class Mapviewold extends Group {
         mapView.setImage(map);
         mapView.setPreserveRatio(true);
         mapView.setFitWidth(1360);
-        setEvents(map);    
+        setEvents(map);
     }
 
-    private void setEvents(Image map){
+    private void setEvents(Image map) {
         this.width = map.getWidth();
         this.height = map.getHeight();
 
-        reset(mapView, width/1.4, height/1.4);
+        reset(mapView, width / 1.4, height / 1.4);
         ObjectProperty<Point2D> mouseDown = new SimpleObjectProperty<>();
 
         this.setOnMousePressed(e -> {
-            
+
             Point2D mousePress = mapViewToImage(mapView, new Point2D(e.getX(), e.getY()));
             mouseDown.set(mousePress);
         });
@@ -61,11 +61,11 @@ public class Mapviewold extends Group {
 
             double scale = outOfBoundsCheck(Math.pow(1.01, delta),
 
-                // don't scale so we're zoomed in to fewer than MIN_PIXELS in any direction:
-                Math.min(MIN_PIXELS / viewport.getWidth(), MIN_PIXELS / viewport.getHeight()),
+                    // don't scale so we're zoomed in to fewer than MIN_PIXELS in any direction:
+                    Math.min(MIN_PIXELS / viewport.getWidth(), MIN_PIXELS / viewport.getHeight()),
 
-                // don't scale so that we're bigger than image dimensions:
-                Math.max(width / viewport.getWidth(), height / viewport.getHeight())
+                    // don't scale so that we're bigger than image dimensions:
+                    Math.max(width / viewport.getWidth(), height / viewport.getHeight())
 
             );
 
@@ -74,16 +74,16 @@ public class Mapviewold extends Group {
             double newWidth = viewport.getWidth() * scale;
             double newHeight = viewport.getHeight() * scale;
 
-            double newMinX = outOfBoundsCheck(mouse.getX() - (mouse.getX() - viewport.getMinX()) * scale, 
+            double newMinX = outOfBoundsCheck(mouse.getX() - (mouse.getX() - viewport.getMinX()) * scale,
                     0, width - newWidth);
-            double newMinY = outOfBoundsCheck(mouse.getY() - (mouse.getY() - viewport.getMinY()) * scale, 
+            double newMinY = outOfBoundsCheck(mouse.getY() - (mouse.getY() - viewport.getMinY()) * scale,
                     0, height - newHeight);
 
             mapView.setViewport(new Rectangle2D(newMinX, newMinY, newWidth, newHeight));
         });
 
-            mapView.setOnMouseClicked(e -> {
-                if (e.getClickCount() == 2) {
+        mapView.setOnMouseClicked(e -> {
+            if (e.getClickCount() == 2) {
                 reset(mapView, width, height);
             }
         });
@@ -96,18 +96,18 @@ public class Mapviewold extends Group {
     private void shift(ImageView mapView, Point2D delta) {
         Rectangle2D viewport = mapView.getViewport();
 
-        double width = mapView.getImage().getWidth() ;
-        double height = mapView.getImage().getHeight() ;
+        double width = mapView.getImage().getWidth();
+        double height = mapView.getImage().getHeight();
 
         double maxX = width - viewport.getWidth();
         double maxY = height - viewport.getHeight();
-        
+
         double minX = outOfBoundsCheck(viewport.getMinX() - delta.getX(), 0, maxX);
         double minY = outOfBoundsCheck(viewport.getMinY() - delta.getY(), 0, maxY);
 
         // for (Node node : this.getChildren()) {
-        //     node.setLayoutX(node.getLayoutX()+delta.getX());
-        //     node.setLayoutY(node.getLayoutY()+delta.getY());
+        // node.setLayoutX(node.getLayoutX()+delta.getX());
+        // node.setLayoutY(node.getLayoutY()+delta.getY());
         // }
 
         mapView.setViewport(new Rectangle2D(minX, minY, viewport.getWidth(), viewport.getHeight()));
@@ -129,15 +129,15 @@ public class Mapviewold extends Group {
 
         Rectangle2D viewport = mapView.getViewport();
         return new Point2D(
-                viewport.getMinX() + xProportion * viewport.getWidth(), 
+                viewport.getMinX() + xProportion * viewport.getWidth(),
                 viewport.getMinY() + yProportion * viewport.getHeight());
     }
 
-    public double getWidth(){
+    public double getWidth() {
         return width;
     }
 
-    public double getHeight(){
+    public double getHeight() {
         return height;
     }
 }
