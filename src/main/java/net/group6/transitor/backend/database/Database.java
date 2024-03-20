@@ -4,8 +4,6 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 
 import net.group6.transitor.backend.models.Coordinate;
@@ -17,7 +15,7 @@ public class Database {
     private final String constantPath = "datasets/MassZipLatLon/export_dataframe.csv-Table 1.csv";
     private PostalCodeMap coordinates;
 
-    public Database(){
+    public Database() {
         this.coordinates = loadHashMap();
         new PointValues(coordinates);
     }
@@ -35,7 +33,6 @@ public class Database {
         // Parse
         PostalCodeMap hashMap = new PostalCodeMap();
 
-
         for (int i = 0; i < data.length; i++) {
             // Definitions
             String zip = data[i][0];
@@ -48,7 +45,6 @@ public class Database {
             hashMap.put(data[i][0], new PostCode(postalCode, postalCodeNumber, new Coordinate(longitude, latitude)));
         }
         return hashMap;
-
     }
 
     /**
@@ -102,18 +98,7 @@ public class Database {
         return zip.substring(4); // Take after the Index 4 (Strings)
     }
 
-    public PostalCodeMap getPostalCodeMap(){
+    public PostalCodeMap getPostalCodeMap() {
         return coordinates;
     }
-
-    // Write to CSV file
-
-    // Read from API (Phase 1)
-
-    // Read from database (Phase 2)
-
-    // Write into database (Phase 2)
-
-    // Load HashMap
-
 }
