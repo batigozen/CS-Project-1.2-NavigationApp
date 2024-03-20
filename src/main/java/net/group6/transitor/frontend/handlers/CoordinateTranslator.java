@@ -1,28 +1,42 @@
 package net.group6.transitor.frontend.handlers;
 
+import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.frontend.uielements.MapView;
 
 public class CoordinateTranslator {
     private double mapWidth;
     private double mapHeight;
-    private double startLongitude;
-    private double startLatitude;
-    private double endLongitude;
-    private double endLatitude;
 
-    public CoordinateTranslator(MapView map, double startLongitude, double startLatitude, double endLongitude,
-            double endLatitude) {
-        this.startLongitude = startLongitude;
-        this.startLatitude = startLatitude;
-        this.endLongitude = endLongitude;
-        this.endLatitude = endLatitude;
+    private static final double START_LONGITUDE = 5.6272;
+    private static final double END_LONGITUDE = 5.7838;
+    private static final double START_LATITUDE = 50.8883;
+    private static final double END_LATITUDE = 50.8062;
+
+    private double latConstant;
+    private double longConstant;
+
+
+
+    public CoordinateTranslator(MapView map) {
+        this.mapWidth = map.getRealWidth();
+        this.mapHeight = map.getRealHeight();
+
+        double longDistance = END_LONGITUDE - START_LONGITUDE;
+        this.longConstant = longDistance/mapWidth;
+
+        double latDistance = END_LATITUDE - START_LATITUDE;
+        this.latConstant = latDistance/mapHeight;
+        System.out.println(map.getRealHeight());
+        System.out.println(latConstant);
     }
 
-    // public double getXPosition(){
-        
-    // }
+    public double getXPosition(Coordinate coordiante){
+        System.out.println(coordiante.getLongitude()-START_LONGITUDE);
+        System.out.println( (coordiante.getLongitude()-START_LONGITUDE)/longConstant);
+        return (coordiante.getLongitude()-START_LONGITUDE)/longConstant;
+    }
 
-    // public double getYPosition(){
-
-    // }
+    public double getYPosition(Coordinate coordiante){
+        return (coordiante.getLatitude()-START_LATITUDE)/latConstant;
+    }
 }

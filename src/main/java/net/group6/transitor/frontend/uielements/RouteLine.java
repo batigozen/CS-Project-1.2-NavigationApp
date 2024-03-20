@@ -1,29 +1,40 @@
 package net.group6.transitor.frontend.uielements;
 
-import java.awt.Color;
-
 import javafx.scene.Group;
-import javafx.scene.paint.Paint;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.StrokeLineCap;
+import net.group6.transitor.backend.models.Coordinate;
+import net.group6.transitor.backend.models.Route;
+import net.group6.transitor.frontend.handlers.CoordinateTranslator;
 import net.group6.transitor.frontend.handlers.RouteColor;
 
 public class RouteLine extends Group {
-    public RouteLine() {
+    private Route route;
+    private MapView map;
+    private CoordinateTranslator trans;
+
+    public RouteLine(Route route, MapView map){
         super();
+        this.route = route;
+        this.map = map;
+        this.trans = new CoordinateTranslator(map);
         createRoute();
     }
 
     private void createRoute(){
 
-        Circle startDot = createDot(520, 550);
+        Coordinate start = route.getFirst();
+        Circle startDot = createDot(trans.getXPosition(start), trans.getYPosition(start));
 
-        // //foreach
-        Line line = createLine(520, 550, 700, 400);
-        this.getChildren().add(line);
-
-        Circle endDot = createDot(700, 400);
+        for (Coordinate coordinate : route) {
+            Line line = createLine(trans.getXPosition(start), trans.getYPosition(start), trans.getXPosition(coordinate), trans.getYPosition(coordinate));
+            this.getChildren().add(line);
+            start = coordinate;
+        }
+        
+        Coordinate end = route.getLast();
+        Circle endDot = createDot(trans.getXPosition(end), trans.getYPosition(end));
         this.getChildren().addAll(startDot,endDot);
     }
 
