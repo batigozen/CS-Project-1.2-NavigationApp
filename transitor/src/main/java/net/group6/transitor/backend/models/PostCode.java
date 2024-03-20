@@ -14,7 +14,7 @@ public class PostCode {
      * @param longitude
      * @param latitude
      */
-    public PostCode(String postalCode, int postalCodeNumber, double longitude, double latitude) {
+    public PostCode(int postalCodeNumber, String postalCode, double longitude, double latitude) {
         this.postalCode = postalCode;
         this.postalCodeNumber = postalCodeNumber;
         this.longitude = longitude;
@@ -55,7 +55,7 @@ public class PostCode {
     }
 
     public String toString() {
-        return "Postal Code: " + postalCode + ", Postal Code Number: " + postalCodeNumber + ", Longitude: " + longitude
+        return postalCode + ", Postal Code Number: " + "Postal Code: " + postalCodeNumber + ", Longitude: " + longitude
                 + ", Latitude: " + latitude;
     }
 }
