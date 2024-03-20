@@ -12,16 +12,10 @@ import java.net.URL;
 public class API {
     private static final String API_URL = "https://api.example.com";
 
-<<<<<<< HEAD:transitor/src/main/java/net/group6/transitor/backend/api/API.java
-    // public PostCode getPostCode(String postCode) throws IOException, URISyntaxException {
-    //     String response = sendGetRequest("/postcode/" + postCode);
-    //     return new PostCode(response);
-=======
     // public PostCode getPostCode(String postCode) throws IOException,
     // URISyntaxException {
     // String response = sendGetRequest("/postcode/" + postCode);
     // return new PostCode(response);
->>>>>>> 618d4057a2b95248f793cef958930eac66718109:src/main/java/net/group6/transitor/backend/api/API.java
     // }
 
     public static String sendGetRequest(String endpoint) throws IOException, URISyntaxException {

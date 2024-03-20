@@ -18,7 +18,6 @@ public class CoordinateTranslator {
         this.endLatitude = endLatitude;
     }
 
-<<<<<<< HEAD:transitor/src/main/java/net/group6/transitor/frontend/handlers/CoordinateTranslator.java
     // public double getXPosition(){
         
     // }
@@ -26,13 +25,4 @@ public class CoordinateTranslator {
     // public double getYPosition(){
 
     // }
-=======
-    public double getXPosition() {
-        return 0;
-    }
-
-    public double getYPosition() {
-        return 0;
-    }
->>>>>>> 618d4057a2b95248f793cef958930eac66718109:src/main/java/net/group6/transitor/frontend/handlers/CoordinateTranslator.java
 }

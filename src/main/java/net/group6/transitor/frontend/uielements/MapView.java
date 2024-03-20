@@ -32,7 +32,6 @@ public class MapView extends Group {
     private void setMap(String path){
         InputStream file = getClass().getResourceAsStream(path);
         Image map = new Image(file);
-        
 
         mapView.setImage(map);
         mapView.setPreserveRatio(true);
@@ -40,7 +39,6 @@ public class MapView extends Group {
 
         this.setScaleX(1.5);
         this.setScaleY(1.5);
-
 
         setEvents(map);
     }
@@ -65,7 +63,7 @@ public class MapView extends Group {
             double realHeight = mapView.getFitWidth() / aspectRatio;
             double deltaHeight = (realHeight - height)/2;
 
-            // Ensure the image cannot move out of the frame
+            // Ensure the map cannot move out of the frame
             scaledWidth = realWidth*this.getScaleX();
             scaledHeight = realHeight*this.getScaleY();
 
@@ -100,32 +98,32 @@ public class MapView extends Group {
             this.setScaleX(scaleFactor);
             this.setScaleY(scaleFactor);
 
+
+            // Ensure the map cannot move out of the frame
             double aspectRatio = map.getWidth() / map.getHeight();
             double realWidth = mapView.getFitWidth();
             double realHeight = mapView.getFitWidth() / aspectRatio;
-            double deltaHeight = realHeight - height;
+            double deltaHeight = (realHeight - height)/2;
 
             scaledWidth = realWidth*this.getScaleX();
             scaledHeight = realHeight*this.getScaleY();
 
-            double minX = ((scaledWidth - width)/2)-mapView.getTranslateX();
-            double maxX = ((scaledWidth - width)/2)+mapView.getTranslateX();
-            double minY = ((scaledHeight - height)/2)-deltaHeight-mapView.getTranslateY();
-            double maxY = ((scaledHeight - height)/2)+deltaHeight+mapView.getTranslateY();
+            double minX = ((scaledWidth - width)/2)-this.getTranslateX();
+            double maxX = ((scaledWidth - width)/2)+this.getTranslateX();
+            double minY = ((scaledHeight - height)/2)-deltaHeight-this.getTranslateY();
+            double maxY = ((scaledHeight - height)/2)+deltaHeight+this.getTranslateY();
 
-            System.out.println(minX);
+            if (minX < 0) {
+                this.setTranslateX(this.getTranslateX()+minX);
+            } else if (maxX < 0){
+                this.setTranslateX(this.getTranslateX()-maxX);
+            }
 
-            // if (minX < 0) {
-            //     this.setTranslateX(originalTranslateX+minX);
-            // } else if (maxX < 0){
-            //     this.setTranslateX(originalTranslateX-maxX);
-            // }
-
-            // if (minY < 0) {
-            //     this.setTranslateY(originalTranslateY-minY);
-            // } else if (maxY < 0){
-            //     this.setTranslateY(originalTranslateY+maxY);
-            // }
+            if (minY < 0) {
+                this.setTranslateY(this.getTranslateY()+minY);
+            } else if (maxY < 0){
+                this.setTranslateY(this.getTranslateY()-maxY);
+            }
 
 
             // Adjust mouse movement delta to the zoom ratio
