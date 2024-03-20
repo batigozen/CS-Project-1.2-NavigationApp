@@ -25,10 +25,6 @@ public class PostalCodeMap extends LinkedHashMap<String, PostCode> {
         this.remove(postalCode);
     }
 
-    public int getNumberOfPostCodes() {
-        return this.size();
-    }
-
     public boolean isEmpty() {
         return this.size() == 0;
     }

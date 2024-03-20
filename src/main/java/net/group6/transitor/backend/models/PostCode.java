@@ -17,6 +17,10 @@ public class PostCode {
         this.postalCodeNumber = postalCodeNumber;
         this.coordinate = coordinate;
     }
+    
+    public PostCode() {
+        
+    }
 
     // Generate all getters and setters
     public String getPostalCode() {

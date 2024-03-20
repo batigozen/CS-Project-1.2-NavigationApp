@@ -8,8 +8,8 @@ import javafx.scene.image.ImageView;
 
 public class MapView extends Group {
     private ImageView mapView;
-    private double width = 1360;
-    private double height = 800;
+    public static double width = 1360;
+    public static double height = 800;
     private double scaledWidth;
     private double scaledHeight;
 

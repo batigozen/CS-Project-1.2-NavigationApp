@@ -13,6 +13,11 @@ import net.group6.transitor.backend.models.PostalCodeMap;
 public class Database {
 
     private final String constantPath = "datasets/MassZipLatLon/export_dataframe.csv-Table 1.csv";
+    private PostalCodeMap coordinates;
+
+    public Database(){
+        this.coordinates = load();
+    }
 
     /**
      * Create a new linked hash map that contains every information of each zip code
@@ -21,12 +26,15 @@ public class Database {
      *         inside
      */
 
-    public PostalCodeMap loadHashMap() {
+    public PostalCodeMap load() {
         // Load csv
         String[][] data = openAndReadCSV(constantPath);
 
         // Parse
         PostalCodeMap hashMap = new PostalCodeMap();
+
+        // We use this object to be able to initialize the point values more easily
+        List<PostCode> tempPostCodes = new ArrayList<>();
 
         for (int i = 0; i < data.length; i++) {
             // Definitions
@@ -36,11 +44,16 @@ public class Database {
             int postalCodeNumber = seperatePostalNumber(zip);
             String postalCode = seperatePostal(zip);
 
-            // Put into the LinkedHashMap
-            hashMap.put(data[i][0], new PostCode(postalCode, postalCodeNumber, new Coordinate(longitude, latitude)));
-        }
-        return hashMap;
+            PostCode postCode = new PostCode(postalCode, postalCodeNumber, new Coordinate(longitude, latitude));
 
+            // Put into the LinkedHashMap and the temp list
+            hashMap.put(data[i][0], postCode);
+            tempPostCodes.add(postCode);
+        }
+
+        new PointValues(tempPostCodes); // intializing the point values based on the list
+
+        return hashMap;
     }
 
     /**
@@ -94,14 +107,7 @@ public class Database {
         return zip.substring(4); // Take after the Index 4 (Strings)
     }
 
-    // Write to CSV file
-
-    // Read from API (Phase 1)
-
-    // Read from database (Phase 2)
-
-    // Write into database (Phase 2)
-
-    // Load HashMap
-
+    public PostalCodeMap getPostalCodeMap() {
+        return coordinates;
+    }
 }

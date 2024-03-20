@@ -12,4 +12,20 @@ public class Neighbourhood {
         this.start = start;
         this.end = end;
     }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public PostCode getStart() {
+        return start;
+    }
+
+    public PostCode getEnd() {
+        return end;
+    }
 }
