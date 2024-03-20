@@ -17,11 +17,11 @@ public class CoordinateTranslator {
         this.endLatitude = endLatitude;
     }
 
-    public double getXPosition(){
+    // public double getXPosition(){
         
-    }
+    // }
 
-    public double getYPosition(){
-        
-    }
+    // public double getYPosition(){
+
+    // }
 }

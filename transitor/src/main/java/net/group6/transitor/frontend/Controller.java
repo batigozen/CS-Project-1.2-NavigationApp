@@ -16,6 +16,11 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
+import javafx.scene.shape.Circle;
+import net.group6.transitor.frontend.handlers.RouteColor;
+import net.group6.transitor.frontend.handlers.StyleHandler;
+import net.group6.transitor.frontend.uielements.MapView;
+import net.group6.transitor.frontend.uielements.RouteCard;
 import javafx.scene.image.Image;
 
 
@@ -58,7 +63,11 @@ public class Controller implements Initializable {
         //map.toBack();
         UIPane.getChildren().add(map);
 
-
+        Circle card = new Circle(20);
+        card.setFill(javafx.scene.paint.Color.RED);
+        card.setLayoutY(600);
+        card.setLayoutX(300);
+        map.getChildren().add(card);
 
     }
 

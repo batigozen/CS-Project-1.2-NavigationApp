@@ -1,4 +1,4 @@
-package net.group6.transitor.frontend;
+package net.group6.transitor.frontend.handlers;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
