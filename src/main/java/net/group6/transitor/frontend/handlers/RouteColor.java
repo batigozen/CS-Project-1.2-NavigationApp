@@ -9,15 +9,15 @@ public class RouteColor {
     public static String GREEN = "02732a";
     public static String BROWN = "894e24";
     public static String PINK = "d89aae";
-    public static String GREY = "d89aae";
-    public static String VIOLET = "d89aae";
+    public static String GREY = "858f97";
+    public static String VIOLET = "731256";
     public static String BLACK = "000000";
     public static String LIGHTBLUE = "01a0e3";
-    public static String BLUISHGREEN = "01a0e3";
-    public static String ORANGE = "76d0bc";
+    public static String BLUEISHGREEN = "76d0bc";
+    public static String ORANGE = "ff6600";
     public static String GREENISHBLUE = "00999a";
     public static String LIMEGREEN = "66c907";
-    public static String PURPLE = "5f3f95";
+    public static String PURPLE = "62419a";
 
     public static String[] allColors= {
         RED,
@@ -30,7 +30,7 @@ public class RouteColor {
         VIOLET,
         BLACK,
         LIGHTBLUE,
-        BLUISHGREEN,
+        BLUEISHGREEN,
         ORANGE,
         GREENISHBLUE,
         LIMEGREEN,

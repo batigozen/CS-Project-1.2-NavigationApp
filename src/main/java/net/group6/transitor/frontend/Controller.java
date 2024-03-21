@@ -43,6 +43,9 @@ public class Controller implements Initializable {
     private Button GoButton;
 
     @FXML
+    private Button ClearButton;
+
+    @FXML
     private TextField FromTextField;
 
     @FXML
@@ -107,6 +110,12 @@ public class Controller implements Initializable {
         bikeSelected = false;
         // StyleHandler.ChangeButtonSelection(WalkButton, walkSelected);
         updateButtondStyle();
+    }
+
+    @FXML
+    private void ClearButtonClick(){
+        RoutesPane.setVisible(false);
+        routeList.clear();
     }
 
     private void updateButtondStyle() {
