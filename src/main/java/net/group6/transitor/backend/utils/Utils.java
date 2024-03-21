@@ -20,4 +20,14 @@ public class Utils {
     public static String getPostalCodeLetters(String postcode) {
         return new String(postcode.substring(4));
     }
+
+    /**
+     * Validate the postal code (4 numbers and 2 letters)
+     * 
+     * @param postcode Postcode as a string
+     * @return Return true if the postal code is valid
+     */
+    public static boolean validatePostalCode(String postcode) {
+        return postcode.matches("^[0-9]{4}[a-zA-Z]{2}$");
+    }
 }

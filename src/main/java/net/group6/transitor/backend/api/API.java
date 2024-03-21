@@ -11,6 +11,7 @@ import java.net.URL;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.utils.Utils;
@@ -38,11 +39,12 @@ public class API {
      * Get the coordinates of a postcode
      * 
      * @param postcode The postcode to get the coordinates for
-     * @return The coordinates of the postcode
+     * @return The PostCode object with the requested information
      * @throws IOException
      * @throws URISyntaxException
      */
-    public static PostCode getPostCode(String postcode) throws IOException, URISyntaxException {
+    public static PostCode getPostCode(String postcode)
+            throws IOException, URISyntaxException, RateLimitExcededException {
         String response = sendPostRequest("/get_coordinates", postcode);
         return parseResponse(response);
     }
@@ -55,11 +57,12 @@ public class API {
      * @throws IOException
      * @throws URISyntaxException
      */
-    private static String sendGetRequest(String endpoint) throws IOException, URISyntaxException {
+    private static String sendGetRequest(String endpoint)
+            throws IOException, URISyntaxException, RateLimitExcededException {
 
         // Rate Limiting
         if (!rateLimiter.allowRequest()) {
-            throw new IOException("Rate limit exceeded");
+            throw new RateLimitExcededException("Rate limit exceeded");
         }
 
         URI uri = new URI(API_URL + encodeEndpoint(endpoint));
@@ -93,11 +96,12 @@ public class API {
      * @throws IOException
      * @throws URISyntaxException
      */
-    private static String sendPostRequest(String endpoint, String postcode) throws IOException, URISyntaxException {
+    private static String sendPostRequest(String endpoint, String postcode)
+            throws IOException, URISyntaxException, RateLimitExcededException {
 
         // Rate Limiting
         if (!rateLimiter.allowRequest()) {
-            throw new IOException("Rate limit exceeded");
+            throw new RateLimitExcededException("Rate limit exceeded");
         }
 
         URI uri = new URI(API_URL + encodeEndpoint(endpoint));
@@ -125,6 +129,8 @@ public class API {
             }
             reader.close();
             return response.toString();
+        } else if (responseCode == 429) {
+            throw new RateLimitExcededException("Rate limit exceeded");
         } else {
             throw new IOException("POST request failed with response code: " + responseCode);
         }
@@ -134,7 +140,7 @@ public class API {
      * Parse the response from the API
      * 
      * @param postCodeInfo The response from the API
-     * @return The coordinates of the postcode
+     * @return PostCode object with the retrieved information
      */
     private static PostCode parseResponse(String response) {
         response = cleanString(response);
@@ -190,7 +196,7 @@ public class API {
         try {
             PostCode postcode = getPostCode("6211LX");
             System.out.println(postcode);
-        } catch (IOException | URISyntaxException e) {
+        } catch (IOException | URISyntaxException | RateLimitExcededException e) {
             e.printStackTrace();
         }
     }

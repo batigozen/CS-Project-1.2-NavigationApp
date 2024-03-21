@@ -9,7 +9,9 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 /**
- * JavaFX GUI
+ * Main
+ * 
+ * The Main class is the entry point of the application
  */
 public class Main extends Application {
     @Override
@@ -28,7 +30,6 @@ public class Main extends Application {
     }
 
     public static void main(String[] args) {
-        // TODO Load graph from Database
         launch();
     }
 }
