@@ -26,7 +26,6 @@ public class Database {
      * @return Returns the linked hash map that has the all zipcodes properties
      *         inside
      */
-
     public PostalCodeMap load() {
         // Load csv
         String[][] data = openAndReadCSV(constantPath);
@@ -43,7 +42,7 @@ public class Database {
             double latitude = Double.valueOf(data[i][1]);
             double longitude = Double.valueOf(data[i][2]);
             int postalCodeNumber = Utils.getPostalCodeNumber(zip);
-            String postalCode = seperatePostal(zip);
+            String postalCode = Utils.getPostalCodeLetters(zip);
 
             PostCode postCode = new PostCode(postalCode, postalCodeNumber, new Coordinate(longitude, latitude));
 
@@ -86,16 +85,6 @@ public class Database {
         String[][] dataArray = data.toArray(new String[0][]); // ArrayList to Array
 
         return dataArray;
-    }
-
-    /**
-     * 
-     * @param zip Zip code as a string
-     * @return Return the Postal
-     */
-
-    private String seperatePostal(String zip) {
-        return zip.substring(4); // Take after the Index 4 (Strings)
     }
 
     public PostalCodeMap getPostalCodeMap() {
