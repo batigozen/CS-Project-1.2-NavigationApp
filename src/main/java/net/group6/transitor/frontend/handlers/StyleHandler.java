@@ -2,19 +2,20 @@ package net.group6.transitor.frontend.handlers;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.Pane;
 
 /**
  * StyleHandler
  * 
- * StyleHandler manages the CSS style changes of some static UI elements, like the buttons and the textfields
+ * StyleHandler manages the CSS style changes of some static UI elements, like
+ * the buttons and the textfields
  */
 public class StyleHandler {
 
     /**
      * Method for changing the color of the route type selection buttons
+     * 
      * @param button Button node
-     * @param state Desired state as boolean
+     * @param state  Desired state as boolean
      */
     public static void ChangeButtonSelection(Button button, boolean state) { // Function to handle the route option
                                                                              // buttons' style
@@ -33,8 +34,9 @@ public class StyleHandler {
 
     /**
      * Method for displaying a textfield error by changing it's color
+     * 
      * @param textField Textfield node
-     * @param state Desired state as a boolean
+     * @param state     Desired state as a boolean
      */
     public static void DiplayTextFieldError(TextField textField, boolean state) { // Function to handle the textfield
                                                                                   // error display
