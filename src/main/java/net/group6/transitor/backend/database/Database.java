@@ -42,7 +42,7 @@ public class Database {
             String zip = data[i][0];
             double latitude = Double.valueOf(data[i][1]);
             double longitude = Double.valueOf(data[i][2]);
-            int postalCodeNumber = Utils.seperatePostalNumber(zip);
+            int postalCodeNumber = Utils.getPostalCodeNumber(zip);
             String postalCode = seperatePostal(zip);
 
             PostCode postCode = new PostCode(postalCode, postalCodeNumber, new Coordinate(longitude, latitude));
