@@ -19,6 +19,17 @@ import net.group6.transitor.frontend.handlers.RouteList;
 import net.group6.transitor.frontend.handlers.StyleHandler;
 import net.group6.transitor.frontend.uielements.MapView;
 
+/**
+ * Controller
+ * 
+ * Controller is the main controller for the frontend of the application
+ * 
+ * @attribute bikeSelected Boolean to check if the bike button is selected
+ * @attribute walkSelected Boolean to check if the walk button is selected
+ * @attribute database The database object
+ * @attribute map The map object
+ * @attribute routeList The route list object
+ */
 public class Controller implements Initializable {
     // Global Variables
     // ========================================================================================================================
@@ -59,6 +70,13 @@ public class Controller implements Initializable {
 
     // Initialisation
     // ========================================================================================================================
+    
+    /**
+     * Initialize the controller
+     * 
+     * @param location The location of the controller
+     * @param resources The resources of the controller
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         // Initialize Map
@@ -68,34 +86,17 @@ public class Controller implements Initializable {
 
         // Initialize Database
         database = new Database();
-
-        // // TODO Remove this test:
-        // Coordinate coord1 = new Coordinate(5.6984060398564, 50.8489078372576);
-        // Coordinate coord3 = new Coordinate(5.7342847853829, 50.8391149701999);
-        // Coordinate coord2 = new Coordinate(5.712782122112466, 50.85117161280495);
-
-        // Coordinate coord4 = new Coordinate(5.6886702460439, 50.8639579030092);
-        // Coordinate coord6 = new Coordinate(5.6497485021983, 50.8378171995227);
-
-        // Route route = new Route(10.2, 10, "bike", "routed");
-        // route.setId(2);
-        // route.add(coord1);
-        // route.add(coord2);
-        // route.add(coord3);
-
-        // Route route2 = new Route(7.2, 12, "walk", "aerial");
-
-        // route2.setId(1);
-        // route2.add(coord4);
-        // route2.add(coord6);
-
-        // routeList.add(route);
-        // routeList.add(route2);
     }
 
     // UI Handlers
     // ============================================================================================================================
     // Buttons
+
+    /**
+     * Handle the bike button click
+     * 
+     * @param event The event of the button click
+     */
     @FXML
     private void BikeButtonClick(ActionEvent event) {
         // bikeSelected = !bikeSelected;
@@ -104,6 +105,11 @@ public class Controller implements Initializable {
         updateButtondStyle();
     }
 
+    /**
+     * Handle the walk button click
+     * 
+     * @param event The event of the button click
+     */
     @FXML
     private void WalkButtonClick(ActionEvent event) {
         // walkSelected = !walkSelected;
@@ -112,6 +118,9 @@ public class Controller implements Initializable {
         updateButtondStyle();
     }
 
+    /**
+     * Handle the clear button click
+     */
     @FXML
     private void ClearButtonClick(){
         RoutesPane.setVisible(false);
@@ -125,11 +134,19 @@ public class Controller implements Initializable {
         routeList.clear();
     }
 
+    /**
+     * Update the button style
+     */
     private void updateButtondStyle() {
         StyleHandler.ChangeButtonSelection(BikeButton, bikeSelected);
         StyleHandler.ChangeButtonSelection(WalkButton, !bikeSelected);
     }
 
+    /**
+     * Handle the go button click and start routing process
+     * 
+     * @param event The event of the button click
+     */
     @FXML
     private void GoButtonClick(ActionEvent event) {
         //WarningSymbol.setVisible(false);
@@ -150,12 +167,19 @@ public class Controller implements Initializable {
     }
 
     // TextFields
+
+    /**
+     * Handle the from textfield change
+     */
     @FXML
     private void TextFieldFromChanged() {
 
         StyleHandler.DiplayTextFieldError(FromTextField, false);
     }
 
+    /**
+     * Handle the to textfield change
+     */
     @FXML
     private void TextFieldToChanged() {
 
@@ -163,6 +187,13 @@ public class Controller implements Initializable {
     }
 
     // Utility functions
+
+    /**
+     * Handle the retrieval of postalcode information with error handling and displaying
+     * 
+     * @param field The textfield to retrieve the postalcode from
+     * @return The postalcode object
+     */
     private PostCode handlePostcodeRetrieval(TextField field) {
         String fromString = field.getText();
         PostCode postcode = null;
