@@ -1,33 +1,35 @@
 # Transitor
-Feel free to explore each module to understand its purpose and functionality.
 
-## Description
-A brief paragraph explaining the purpose of your project, what it does, and why it exists. This should give visitors a clear understanding of the project's value.
+This JavaFX application calculates and renders the distance between two postal codes in Maastricht.
+
+## Overview
+
+Transitor is a JavaFX application designed to calculate the distance between two postal codes in Maastricht and render it on a map interface. It provides a user-friendly interface for users to input the codes and visualize the distance between them, while being able to switch between transportation types (biking, walking).
+
+![alt text](https://cdn.discordapp.com/attachments/741289368341315602/1220480620631949442/WhatsApp_Image_2024-03-21_at_19.12.45.jpeg?ex=660f1827&is=65fca327&hm=4407f49f8d8df474297b41e1f79cc126dc1393e89358c4df4d2600599b52b717&)
 
 ## Features
-List the features of your project. What can it do? What makes it stand out?
 
-## Visuals
-Include screenshots or gifs to show your project in action. This is particularly important for a GUI application like one made with JavaFX, as it gives a visual understanding of the application.
-
-## Installation
-Provide step-by-step instructions on how to get a development environment running. Include any prerequisites, libraries needed, and how to clone the repo. For JavaFX projects, specify any specific SDK versions or configuration details.
+- Input two postal codes to calculate the distance between them.
+- Visualize the calculated distance on a map interface.
+- User-friendly JavaFX GUI for easy interaction.
+- Create a route between multiple postal codes and render them at the same time.
 
 ## Usage
-Explain how to use your project after installing it. Include examples of how to run the application, any command-line arguments it accepts, or how to use its features. This section can include code blocks for clarity.
 
-## Code Examples
-Offer some code snippets or examples of how certain core functionalities can be implemented or extended. This is especially useful for other developers looking to understand or contribute to your project.
-
-## Configuration
-Detail any configuration options that users have. If your JavaFX project has different modes or optional parameters, describe them here.
-
-## Contributing
-If you're open to contributions, explain how others can contribute to your project. Outline the process for submitting pull requests, reporting bugs, or requesting features.
+- Clone or download the repository to your local machine.
+- Compile the project by executing the Gradle task `application/run`.
+- Follow the on-screen instructions to input two postal codes and view the distance on the map.
 
 ## Credits
-Acknowledge contributors, sources of inspiration, or any third-party resources or libraries used in the project.
 
-## License
-Specify the license under which your project is released. This informs users about how they can use your project and what restrictions apply.
+This project was developed by Group 6, consisting of the following members:
+
+- Ahmed Mukhtar 
+- Alexandru-Ionuț Cioc
+- Anton Haarmann
+- Bati Gozen
+- Botond Istvan Moksony
+- David Henry Francis Wicker
+- Vilmos Udvari
 
