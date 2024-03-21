@@ -7,33 +7,36 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Font;
+import net.group6.transitor.backend.models.Route;
+import net.group6.transitor.frontend.handlers.RouteColor;
 
 public class RouteCard extends Pane {
-    public RouteCard(String type, String color, String distType, double minutes, double km) {
+    public RouteCard(Route route) {
         super();
 
         setCardStyle();
+        String color = RouteColor.getColorByID(route.getId());
 
         Node circle = createCircle(color);
 
-        if (type.equals("bike")) {
+        if (route.getType().equals("bike")) {
             Node bikeIcon = createBikeIcon();
             this.getChildren().add(bikeIcon);
-        } else if (type.equals("walk")) {
+        } else if (route.getType().equals("walk")) {
             Node walkIcon = createWalkIcon();
             this.getChildren().add(walkIcon);
         }
 
-        if (distType.equals("aerial")) {
+        if (route.getDistType().equals("aerial")) {
             Label label = createDistanceTypeLabel("Aerial Distance");
             this.getChildren().add(label);
-        } else if (distType.equals("routed")) {
+        } else if (route.getDistType().equals("routed")) {
             Label label = createDistanceTypeLabel("Routed Distance");
             this.getChildren().add(label);
         }
 
-        Label minLabel = createMinutesLabel(minutes);
-        Label kmLabel = createKMLabel(km);
+        Label minLabel = createMinutesLabel(route.getDuration());
+        Label kmLabel = createKMLabel(route.getDistance());
 
         this.getChildren().addAll(circle, minLabel, kmLabel);
 

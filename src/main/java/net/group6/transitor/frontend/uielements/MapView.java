@@ -8,6 +8,7 @@ import javafx.scene.image.ImageView;
 
 public class MapView extends Group {
     private ImageView mapView;
+    private Image map;
     public static double width = 1360;
     public static double height = 800;
     private double scaledWidth;
@@ -35,7 +36,7 @@ public class MapView extends Group {
 
     private void setMap(String path){
         InputStream file = getClass().getResourceAsStream(path);
-        Image map = new Image(file);
+        map = new Image(file);
 
         mapView.setImage(map);
         mapView.setPreserveRatio(true);
@@ -44,15 +45,8 @@ public class MapView extends Group {
         this.setScaleX(1.5);
         this.setScaleY(1.5);
 
-        calculateConstants(map);
+        calculateConstants();
         setEvents(map);
-    }
-
-    private void calculateConstants(Image map){
-        double aspectRatio = map.getWidth() / map.getHeight();
-        realWidth = mapView.getFitWidth();
-        realHeight = mapView.getFitWidth() / aspectRatio;
-        deltaHeight = (realHeight - height)/2;
     }
 
     private void setEvents(Image map){
@@ -71,13 +65,7 @@ public class MapView extends Group {
             double newTranslateY = originalTranslateY + offsetY;
 
             // Ensure the map cannot move out of the frame
-            double aspectRatio = map.getWidth() / map.getHeight();
-            realWidth = mapView.getFitWidth();
-            realHeight = mapView.getFitWidth() / aspectRatio;
-            deltaHeight = (realHeight - height)/2;
-
-            scaledWidth = realWidth*this.getScaleX();
-            scaledHeight = realHeight*this.getScaleY();
+            calculateScaled();
 
             double minX = ((scaledWidth - width)/2)-newTranslateX;
             double maxX = ((scaledWidth - width)/2)+newTranslateX;
@@ -112,14 +100,8 @@ public class MapView extends Group {
 
 
             // Ensure the map cannot move out of the frame
-            double aspectRatio = map.getWidth() / map.getHeight();
-            realWidth = mapView.getFitWidth();
-            realHeight = mapView.getFitWidth() / aspectRatio;
-            deltaHeight = (realHeight - height)/2;
-
-            scaledWidth = realWidth*this.getScaleX();
-            scaledHeight = realHeight*this.getScaleY();
-
+            calculateScaled();
+            
             double minX = ((scaledWidth - width)/2)-this.getTranslateX();
             double maxX = ((scaledWidth - width)/2)+this.getTranslateX();
             double minY = ((scaledHeight - height)/2)-deltaHeight-this.getTranslateY();
@@ -145,6 +127,18 @@ public class MapView extends Group {
 
             event.consume();
         });
+    }
+
+    private void calculateConstants(){
+        double aspectRatio = map.getWidth() / map.getHeight();
+        realWidth = mapView.getFitWidth();
+        realHeight = mapView.getFitWidth() / aspectRatio;
+        deltaHeight = (realHeight - height)/2;
+    }
+
+    private void calculateScaled(){
+        scaledWidth = realWidth*this.getScaleX();
+        scaledHeight = realHeight*this.getScaleY();
     }
 
     public double getRealWidth(){

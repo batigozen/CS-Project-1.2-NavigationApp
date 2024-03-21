@@ -19,10 +19,10 @@ public class CoordinateTranslator {
     private double mapWidth;
     private double mapHeight;
 
-    private static final double START_LONGITUDE = 5.6272;
-    private static final double END_LONGITUDE = 5.7838;
-    private static final double START_LATITUDE = 50.8883;
-    private static final double END_LATITUDE = 50.8062;
+    private static final double START_LONGITUDE = 5.5426;
+    private static final double END_LONGITUDE = 5.8475;
+    private static final double START_LATITUDE = 50.9333;
+    private static final double END_LATITUDE = 50.7682;
 
     private double latConstant;
     private double longConstant;
