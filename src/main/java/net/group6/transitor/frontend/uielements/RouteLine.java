@@ -49,6 +49,7 @@ public class RouteLine extends Group {
                     trans.getYPosition(coordinate));
             this.getChildren().add(line);
             start = coordinate;
+            System.out.println(trans.getXPosition(start));
         }
 
         Coordinate end = route.getLast();

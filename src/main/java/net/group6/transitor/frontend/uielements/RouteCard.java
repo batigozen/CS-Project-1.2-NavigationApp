@@ -72,6 +72,9 @@ public class RouteCard extends Pane {
     }
 
     private Label createKMLabel(double km) {
+        km = km*100;
+        km = Math.round(km);
+        km = km/100;
         Label label = new Label();
         label.setTextFill(Color.BLACK);
         label.setFont(new Font("Frutiger", 18.0));

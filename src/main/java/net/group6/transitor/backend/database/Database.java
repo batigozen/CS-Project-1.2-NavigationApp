@@ -51,12 +51,13 @@ public class Database {
 
         // Start from index 1 to skip headers row
         for (int i = 1; i < data.length; i++) {
-            String[] temp = data[1];
+            String[] temp = data[i];
             // Definitions
             String zip = temp[0];
             double latitude = Double.valueOf(temp[1].replace(',', '.'));
             double longitude = Double.valueOf(temp[2].replace(',', '.'));
             int postalCodeNumber = Utils.getPostalCodeNumber(zip);
+            System.out.println(zip);
 
             PostCode postCode = new PostCode(zip, postalCodeNumber, new Coordinate(longitude, latitude));
 
