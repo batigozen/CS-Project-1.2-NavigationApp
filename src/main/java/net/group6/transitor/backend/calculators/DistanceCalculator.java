@@ -48,7 +48,7 @@ public abstract class DistanceCalculator {
     /**
      * Method to convert time from seconds to hours and minutes
      * 
-     * @param time
+     * @param time Time in seconds
      * @return time in hours and minutes (String format: x hr y min)
      */
     public static String convertTimeSeconds(double time) {

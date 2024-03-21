@@ -22,7 +22,7 @@ class DatabaseTest {
     void testLoad() {
         PostalCodeMap postalCodeMap = database.load();
         assertNotNull(postalCodeMap);
-        assertEquals(3, postalCodeMap.size()); // Update the expected size based on your dataset
+        assertEquals(2780, postalCodeMap.size()); // Update the expected size based on your dataset
     }
 
     @Test
@@ -37,13 +37,13 @@ class DatabaseTest {
         PostalCodeMap postalCodeMap = database.getPostalCodeMap();
         assertNotNull(postalCodeMap);
 
-        PostCode postCode = postalCodeMap.get("12345"); // Replace "12345" with an actual zip code from your dataset
+        PostCode postCode = postalCodeMap.get("6211GK"); // Replace "12345" with an actual zip code from your dataset
         assertNotNull(postCode);
 
         Coordinate coordinate = postCode.getCoordinate();
         assertNotNull(coordinate);
 
-        assertEquals(52.379189, coordinate.getLatitude(), 0.0001);
-        assertEquals(4.899431, coordinate.getLongitude(), 0.0001);
+        assertEquals(50.8488986875, coordinate.getLatitude(), 0.000000001);
+        assertEquals(5.6934082375, coordinate.getLongitude(), 0.000000001);
     }
 }

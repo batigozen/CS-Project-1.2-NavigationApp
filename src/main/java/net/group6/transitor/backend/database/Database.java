@@ -57,12 +57,11 @@ public class Database {
             double latitude = Double.valueOf(temp[1].replace(',', '.'));
             double longitude = Double.valueOf(temp[2].replace(',', '.'));
             int postalCodeNumber = Utils.getPostalCodeNumber(zip);
-            String postalCode = Utils.getPostalCodeLetters(zip);
 
-            PostCode postCode = new PostCode(postalCode, postalCodeNumber, new Coordinate(longitude, latitude));
+            PostCode postCode = new PostCode(zip, postalCodeNumber, new Coordinate(longitude, latitude));
 
             // Put into the LinkedHashMap and the temp list
-            hashMap.put(data[i][0], postCode);
+            hashMap.addPostCode(postCode);
         }
 
         return hashMap;

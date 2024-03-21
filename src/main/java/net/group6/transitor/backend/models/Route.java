@@ -89,6 +89,7 @@ public class Route extends LinkedList<Coordinate> {
             default:
                 throw new IllegalArgumentException("Invalid type");
         }
+        System.out.println("Route created: " + this);
     }
 
     public String getType() {
