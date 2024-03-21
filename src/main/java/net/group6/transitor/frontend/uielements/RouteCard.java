@@ -36,7 +36,7 @@ public class RouteCard extends Pane {
             this.getChildren().add(label);
         }
 
-        Label minLabel = createMinutesLabel(route.getFormattedDuration());
+        Label minLabel = createMinutesLabel(route.getDuration());
         Label kmLabel = createKMLabel(route.getDistance());
 
         this.getChildren().addAll(circle, minLabel, kmLabel);
