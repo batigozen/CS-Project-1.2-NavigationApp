@@ -11,6 +11,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.Route;
+import net.group6.transitor.frontend.handlers.CoordinateTranslator;
 import net.group6.transitor.frontend.handlers.RouteColor;
 import net.group6.transitor.frontend.handlers.StyleHandler;
 import net.group6.transitor.frontend.uielements.MapView;
@@ -54,16 +55,17 @@ public class Controller implements Initializable {
         // map.toBack();
         UIPane.getChildren().add(map);
 
-        Coordinate coord1 = new Coordinate( 5.68984481307892,50.84329622913405);
-        Coordinate coord2 = new Coordinate( 5.696351733656708,50.85665114460541);
-        Coordinate coord3 = new Coordinate( 5.712782122112466,50.85117161280495);
-        Route route = new Route(10.2,10,"bike");
+        // TODO Remove this test:
+        Coordinate coord1 = new Coordinate(5.68984481307892, 50.84329622913405);
+        Coordinate coord2 = new Coordinate(5.696351733656708, 50.85665114460541);
+        Coordinate coord3 = new Coordinate(5.712782122112466, 50.85117161280495);
+        Route route = new Route(10.2, 10, "bike");
         route.add(coord1);
         route.add(coord2);
         route.add(coord3);
 
-        RouteLine card = new RouteLine(route,map);
-         map.getChildren().add(card);
+        RouteLine routeLine = new RouteLine(route, new CoordinateTranslator(map));
+        map.getChildren().add(routeLine);
 
     }
 

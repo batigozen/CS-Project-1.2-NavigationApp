@@ -18,17 +18,36 @@ import java.nio.charset.StandardCharsets;
 import java.net.URLEncoder;
 
 /**
- * API class
- * For test purposes: https://postal-code-api-phi.vercel.app/
+ * API
+ * 
+ * The API class is used to communicate with the backend API
+ * 
+ * @attribute API_URL The URL of the API
  */
 public class API {
     private static final String API_URL = "https://computerscience.dacs.unimaas.nl";
 
+    /**
+     * Get the coordinates of a postcode
+     * 
+     * @param postcode The postcode to get the coordinates for
+     * @return The coordinates of the postcode
+     * @throws IOException
+     * @throws URISyntaxException
+     */
     public static PostCode getPostCode(String postcode) throws IOException, URISyntaxException {
         String response = sendPostRequest("/get_coordinates", postcode);
         return parseResponse(response);
     }
 
+    /**
+     * Send a GET request to the API
+     * 
+     * @param endpoint The endpoint to send the request to
+     * @return Response
+     * @throws IOException
+     * @throws URISyntaxException
+     */
     private static String sendGetRequest(String endpoint) throws IOException, URISyntaxException {
 
         URI uri = new URI(API_URL + endpoint);
@@ -52,6 +71,15 @@ public class API {
         }
     }
 
+    /**
+     * Send a POST request to the API
+     * 
+     * @param endpoint The endpoint to send the request to
+     * @param postcode The postcode to send with the request
+     * @return Response
+     * @throws IOException
+     * @throws URISyntaxException
+     */
     private static String sendPostRequest(String endpoint, String postcode) throws IOException, URISyntaxException {
         // endpoint = encodeEndpoint(endpoint);
         System.out.println(endpoint);
@@ -59,7 +87,7 @@ public class API {
         URL url = uri.toURL();
         System.out.println(url.toString());
 
-        String requestBody = "{\"postcode\": \"" + postcode + "\"}";
+        String requestBody = "{\"postcode  \": \"" + postcode + "\"}";
 
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
         connection.setRequestMethod("POST");
@@ -86,6 +114,12 @@ public class API {
         }
     }
 
+    /**
+     * Parse the response from the API
+     * 
+     * @param postCodeInfo The response from the API
+     * @return The coordinates of the postcode
+     */
     private static PostCode parseResponse(String postCodeInfo) {
         postCodeInfo = cleanString(postCodeInfo);
         System.out.println(postCodeInfo);
@@ -100,12 +134,24 @@ public class API {
                 Double.parseDouble(longitude)));
     }
 
+    /**
+     * Clean the string from the API response
+     * 
+     * @param jsonString The string to clean
+     * @return The cleaned string
+     */
     public static String cleanString(String jsonString) {
         String cleanString = jsonString.replaceAll("[\\s\"]", "");
         cleanString = cleanString.substring(1, cleanString.length() - 1);
         return cleanString;
     }
 
+    /**
+     * Get the numeric part of a postcode
+     * 
+     * @param postcode The postcode to get the number from
+     * @return The numeric part of the postcode
+     */
     public static int getPostcodeNumber(String postcode) {
         StringBuilder numericPartBuilder = new StringBuilder();
         for (char c : postcode.toCharArray()) {
@@ -132,6 +178,11 @@ public class API {
         return encodedEndpoint;
     }
 
+    /**
+     * Test the API
+     * 
+     * @param args The arguments
+     */
     public static void main(String[] args) {
         try {
             PostCode postcode = getPostCode("6211LX");

@@ -9,35 +9,62 @@ import net.group6.transitor.backend.models.Route;
 import net.group6.transitor.frontend.handlers.CoordinateTranslator;
 import net.group6.transitor.frontend.handlers.RouteColor;
 
+/**
+ * Display a route line on the map
+ * 
+ * @attribute route The route to display
+ * @attribute trans The coordinate translator
+ * 
+ * @see Route
+ * @see CoordinateTranslator
+ * @see Group
+ */
 public class RouteLine extends Group {
     private Route route;
-    private MapView map;
     private CoordinateTranslator trans;
 
-    public RouteLine(Route route, MapView map){
+    /**
+     * Create a new RouteLine instance
+     * 
+     * @param route The route to display
+     * @param trans The coordinate translator
+     */
+    public RouteLine(Route route, CoordinateTranslator trans) {
         super();
         this.route = route;
-        this.map = map;
-        this.trans = new CoordinateTranslator(map);
+        this.trans = trans;
         createRoute();
     }
 
-    private void createRoute(){
+    /**
+     * Draw out the full route on the map
+     */
+    private void createRoute() {
 
         Coordinate start = route.getFirst();
         Circle startDot = createDot(trans.getXPosition(start), trans.getYPosition(start));
 
         for (Coordinate coordinate : route) {
-            Line line = createLine(trans.getXPosition(start), trans.getYPosition(start), trans.getXPosition(coordinate), trans.getYPosition(coordinate));
+            Line line = createLine(trans.getXPosition(start), trans.getYPosition(start), trans.getXPosition(coordinate),
+                    trans.getYPosition(coordinate));
             this.getChildren().add(line);
             start = coordinate;
         }
-        
+
         Coordinate end = route.getLast();
         Circle endDot = createDot(trans.getXPosition(end), trans.getYPosition(end));
-        this.getChildren().addAll(startDot,endDot);
+        this.getChildren().addAll(startDot, endDot);
     }
 
+    /**
+     * Create a line between two points
+     * 
+     * @param startX The x position of the start point
+     * @param startY The y position of the start point
+     * @param endX   The x position of the end point
+     * @param endY   The y position of the end point
+     * @return The line
+     */
     private Line createLine(double startX, double startY, double endX, double endY) {
         Line line = new Line(startX, startY, endX, endY);
         line.setStrokeWidth(8);
@@ -46,6 +73,13 @@ public class RouteLine extends Group {
         return line;
     }
 
+    /**
+     * Create a dot at a given position
+     * 
+     * @param posX The x position of the dot
+     * @param posY The y position of the dot
+     * @return The dot
+     */
     private Circle createDot(double posX, double posY) {
         Circle circle = new Circle(10);
         circle.setFill(javafx.scene.paint.Color.WHITE);
@@ -56,5 +90,4 @@ public class RouteLine extends Group {
         return circle;
     }
 
-    
 }

@@ -2,6 +2,17 @@ package net.group6.transitor.backend.models;
 
 import java.util.LinkedList;
 
+/**
+ * Route
+ * 
+ * A route is a list of coordinates that represent a path on the map
+ * 
+ * @attribute type The type of the route
+ * @attribute duration The duration of the route
+ * @attribute distance The distance of the route
+ * 
+ * @see Coordinate
+ */
 public class Route extends LinkedList<Coordinate> {
     private static final long serialVersionUID = 1L;
     private String type;
@@ -9,7 +20,106 @@ public class Route extends LinkedList<Coordinate> {
     private double distance;
     private static int id = 0;
 
-    public Route() {
+    /**
+     * Create a new Route instance
+     * 
+     * @param duration The duration of the route
+     * @param distance The distance of the route
+     * @param type     The type of the route
+     */
+    public Route(double duration, double distance, String type) {
         super();
+        this.duration = duration;
+        this.distance = distance;
+        this.type = type;
+        id++;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public double getDuration() {
+        return duration;
+    }
+
+    public double getDistance() {
+        return distance;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public void setDuration(double duration) {
+        this.duration = duration;
+    }
+
+    public void setDistance(double distance) {
+        this.distance = distance;
+    }
+
+    public void setId(int id) {
+        Route.id = id;
+    }
+
+    public void addCoordinate(Coordinate coord) {
+        this.add(coord);
+    }
+
+    public void removeCoordinate(Coordinate coord) {
+        this.remove(coord);
+    }
+
+    public void clearRoute() {
+        this.clear();
+    }
+
+    public void setRoute(Route route) {
+        this.clear();
+        this.addAll(route);
+    }
+
+    public String toString() {
+        return "Route [type=" + type + ", duration=" + duration + ", distance=" + distance + "]";
+    }
+
+    public boolean equals(Route route) {
+        return this.type.equals(route.getType()) && this.duration == route.getDuration()
+                && this.distance == route.getDistance();
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        Route other = (Route) obj;
+        if (distance != other.distance) {
+            return false;
+        }
+        if (Double.doubleToLongBits(duration) != Double.doubleToLongBits(other.duration)) {
+            return false;
+        }
+        if (id != other.id) {
+            return false;
+        }
+        if (type == null) {
+            if (other.type != null) {
+                return false;
+            }
+        } else if (!type.equals(other.type)) {
+            return false;
+        }
+        return true;
     }
 }
