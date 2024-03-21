@@ -54,9 +54,9 @@ public class API {
      * @throws URISyntaxException
      */
     private static String sendGetRequest(String endpoint) throws IOException, URISyntaxException {
-
-        URI uri = new URI(API_URL + endpoint);
+        URI uri = new URI(API_URL + encodeEndpoint(endpoint));
         URL url = uri.toURL();
+
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
         connection.setRequestMethod("GET");
 
