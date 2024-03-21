@@ -14,6 +14,20 @@ import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.PostalCodeMap;
 import net.group6.transitor.backend.utils.Utils;
 
+/**
+ * Database
+ * 
+ * A class that builds and contains database of the postal codes
+ * 
+ * @attribute constantPath The path to the file that contains the postal codes
+ * @attribute coordinates The postal code map that contains all the postal codes
+ * 
+ * @method retrievePostalCode Retrieve the postal code from the database
+ * @method load Create a new linked hash map that contains every information of
+ *         each zip code
+ * @method insertPostCode Insert a new zip code to the database
+ * @method openAndReadCSV Take the zip code file and turn it into an array
+ */
 public class Database {
 
     private final String constantPath = "datasets/MassZipLatLon/export_dataframe.csv-Table 1.csv";

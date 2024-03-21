@@ -1,5 +1,14 @@
 package net.group6.transitor.backend.utils;
 
+/**
+ * Utils
+ * 
+ * A class that contains the utility functions
+ * 
+ * @method getPostalCodeNumber Return the number of the postal code
+ * @method getPostalCodeLetters Return the letters of the postal code
+ * @method validatePostalCode Validate the postal code (4 numbers and 2 letters)
+ */
 public class Utils {
     /**
      * Return the number of the postal code

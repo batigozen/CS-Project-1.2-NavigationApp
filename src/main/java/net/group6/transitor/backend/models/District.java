@@ -1,5 +1,14 @@
 package net.group6.transitor.backend.models;
 
+/**
+ * District
+ * 
+ * A class that contains the information of a district (unused)
+ * 
+ * @attribute districtNumber The number of the district
+ * @attribute districtName The name of the district
+ * @attribute postalCodes The postal codes that are in the district
+ */
 public class District {
     private String districtNumber;
     private String districtName;

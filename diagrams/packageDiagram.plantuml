@@ -1,4 +1,4 @@
-@startuml
+@startuml PackageDiagram
 
 package "net.group6.transitor" {
   package backend {
