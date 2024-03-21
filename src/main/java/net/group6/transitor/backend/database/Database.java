@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import net.group6.transitor.backend.models.Coordinate;
@@ -29,6 +30,7 @@ public class Database {
     public PostalCodeMap load() {
         // Load csv
         String[][] data = openAndReadCSV(constantPath);
+        System.out.println(Arrays.deepToString(data));
 
         // Parse
         PostalCodeMap hashMap = new PostalCodeMap();
@@ -38,20 +40,23 @@ public class Database {
 
         for (int i = 0; i < data.length; i++) {
             // Definitions
+            System.out.println(data[i]);
+            System.out.println(data[i][0] + " Type: " + data[i][0].getClass());
+            System.out.println(data[i][1] + " Type: " + data[i][1].getClass());
+            System.out.println(data[i][2] + " Type: " + data[i][2].getClass());
             String zip = data[i][0];
-            double latitude = Double.valueOf(data[i][1]);
-            double longitude = Double.valueOf(data[i][2]);
-            int postalCodeNumber = Utils.getPostalCodeNumber(zip);
-            String postalCode = Utils.getPostalCodeLetters(zip);
+            // double latitude = Double.valueOf(data[i][1]);
+            // double longitude = Double.valueOf(data[i][2]);
+            // int postalCodeNumber = Utils.getPostalCodeNumber(zip);
+            // String postalCode = Utils.getPostalCodeLetters(zip);
 
-            PostCode postCode = new PostCode(postalCode, postalCodeNumber, new Coordinate(longitude, latitude));
+            // PostCode postCode = new PostCode(postalCode, postalCodeNumber, new
+            // Coordinate(longitude, latitude));
 
-            // Put into the LinkedHashMap and the temp list
-            hashMap.put(data[i][0], postCode);
-            tempPostCodes.add(postCode);
+            // // Put into the LinkedHashMap and the temp list
+            // hashMap.put(data[i][0], postCode);
+            // tempPostCodes.add(postCode);
         }
-
-        new PointValues(tempPostCodes); // intializing the point values based on the list
 
         return hashMap;
     }
