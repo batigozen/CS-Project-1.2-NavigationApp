@@ -34,7 +34,7 @@ public class Controller implements Initializable {
     // Global Variables
     // ========================================================================================================================
     private boolean bikeSelected = true;
-    private boolean walkSelected = false;
+    // private boolean walkSelected = false;
     private Database database;
     MapView map;
     RouteList routeList;
@@ -70,11 +70,11 @@ public class Controller implements Initializable {
 
     // Initialisation
     // ========================================================================================================================
-    
+
     /**
      * Initialize the controller
      * 
-     * @param location The location of the controller
+     * @param location  The location of the controller
      * @param resources The resources of the controller
      */
     @Override
@@ -122,7 +122,7 @@ public class Controller implements Initializable {
      * Handle the clear button click
      */
     @FXML
-    private void ClearButtonClick(){
+    private void ClearButtonClick() {
         RoutesPane.setVisible(false);
         FromTextField.setText("");
         ToTextField.setText("");
@@ -149,7 +149,7 @@ public class Controller implements Initializable {
      */
     @FXML
     private void GoButtonClick(ActionEvent event) {
-        //WarningSymbol.setVisible(false);
+        // WarningSymbol.setVisible(false);
         boolean error = false;
 
         // Retrieve postalcode information
@@ -189,7 +189,8 @@ public class Controller implements Initializable {
     // Utility functions
 
     /**
-     * Handle the retrieval of postalcode information with error handling and displaying
+     * Handle the retrieval of postalcode information with error handling and
+     * displaying
      * 
      * @param field The textfield to retrieve the postalcode from
      * @return The postalcode object
@@ -202,7 +203,7 @@ public class Controller implements Initializable {
         } catch (RateLimitExcededException e) {
             // Show error if ratelimit reached
             WarningSymbol.setVisible(true);
-        } catch (Exception e){
+        } catch (Exception e) {
             // Show error if postalcodes are not found
             StyleHandler.DiplayTextFieldError(field, true);
             System.out.println(e.getMessage());
