@@ -25,10 +25,11 @@ import java.net.URLEncoder;
  * @attribute API_URL The URL of the API
  */
 public class API {
+    public static final RateLimiter rateLimiter = new RateLimiter(100, 10);
+
     /*
      * TODO The URL of the API. This is currently hard-coded, will need to be moved
-     * to a
-     * config file in the future
+     * to a config file in the future
      */
     private static final String API_URL = "https://computerscience.dacs.unimaas.nl";
 
@@ -86,6 +87,12 @@ public class API {
      * @throws URISyntaxException
      */
     private static String sendPostRequest(String endpoint, String postcode) throws IOException, URISyntaxException {
+
+        // Rate Limiting
+        if (!rateLimiter.allowRequest(1)) {
+            throw new IOException("Rate limit exceeded");
+        }
+
         URI uri = new URI(API_URL + encodeEndpoint(endpoint));
         URL url = uri.toURL();
 

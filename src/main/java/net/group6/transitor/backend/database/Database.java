@@ -15,7 +15,7 @@ public class Database {
     private final String constantPath = "datasets/MassZipLatLon/export_dataframe.csv-Table 1.csv";
     private PostalCodeMap coordinates;
 
-    public Database(){
+    public Database() {
         this.coordinates = load();
     }
 
