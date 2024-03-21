@@ -94,30 +94,41 @@ public class Controller implements Initializable {
     // Buttons
     @FXML
     private void BikeButtonClick(ActionEvent event) {
-        bikeSelected = !bikeSelected;
-        StyleHandler.ChangeButtonSelection(BikeButton, bikeSelected);
+        //bikeSelected = !bikeSelected;
+        bikeSelected = true;
+        //StyleHandler.ChangeButtonSelection(BikeButton, bikeSelected);
+        updateButtondStyle();
     }
 
     @FXML
     private void WalkButtonClick(ActionEvent event) {
-        walkSelected = !walkSelected;
-        StyleHandler.ChangeButtonSelection(WalkButton, walkSelected);
+        //walkSelected = !walkSelected;
+        bikeSelected = false;
+        //StyleHandler.ChangeButtonSelection(WalkButton, walkSelected);
+        updateButtondStyle();
+    }
+
+    private void updateButtondStyle(){
+        StyleHandler.ChangeButtonSelection(BikeButton, bikeSelected);
+        StyleHandler.ChangeButtonSelection(WalkButton, !bikeSelected);
     }
 
     @FXML
     private void GoButtonClick(ActionEvent event) {
         RoutesPane.setVisible(true);
+        
+        String from = FromTextField.getText();
+        String to = ToTextField.getText();
 
-        // RouteCard card = new RouteCard("bike", RouteColor.RED, "aerial", 30, 12.5);
-        // card.setLayoutY(200);
-        // card.setLayoutX(10);
-        // RoutesPane.getChildren().add(card);
+        StyleHandler.DiplayTextFiledError(FromTextField, true);
+
+        
     }
 
     // TextFields
     @FXML
     private void TextFieldChanged(ActionEvent event) {
-
+        
     }
 
 }
