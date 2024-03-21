@@ -55,6 +55,12 @@ public class API {
      * @throws URISyntaxException
      */
     private static String sendGetRequest(String endpoint) throws IOException, URISyntaxException {
+
+        // Rate Limiting
+        if (!rateLimiter.allowRequest(1)) {
+            throw new IOException("Rate limit exceeded");
+        }
+
         URI uri = new URI(API_URL + encodeEndpoint(endpoint));
         URL url = uri.toURL();
 
