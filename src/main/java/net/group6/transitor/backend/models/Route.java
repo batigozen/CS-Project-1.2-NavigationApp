@@ -6,6 +6,8 @@ import java.util.LinkedList;
  * Route
  * 
  * A route is a list of coordinates that represent a path on the map
+ * The route object also retains the information about the type, duration and
+ * distance of the route
  * 
  * @attribute type The type of the route
  * @attribute duration The duration of the route

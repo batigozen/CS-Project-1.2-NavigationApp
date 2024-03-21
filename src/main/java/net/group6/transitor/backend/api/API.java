@@ -13,6 +13,7 @@ import java.util.regex.Pattern;
 
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.PostCode;
+import net.group6.transitor.backend.utils.Utils;
 
 import java.nio.charset.StandardCharsets;
 import java.net.URLEncoder;
@@ -145,8 +146,9 @@ public class API {
                 response.indexOf("postcode") - 1);
         String postalCode = response.substring(response.indexOf("postcode") + 9);
 
-        return new PostCode(postalCode, getPostcodeNumber(postalCode), new Coordinate(Double.parseDouble(latitude),
-                Double.parseDouble(longitude)));
+        return new PostCode(postalCode, Utils.getPostalCodeNumber(postalCode),
+                new Coordinate(Double.parseDouble(latitude),
+                        Double.parseDouble(longitude)));
     }
 
     /**
@@ -159,26 +161,6 @@ public class API {
         String cleanString = jsonString.replaceAll("[\\s\"]", "");
         cleanString = cleanString.substring(1, cleanString.length() - 1);
         return cleanString;
-    }
-
-    /**
-     * Get the numeric part of a postcode
-     * 
-     * @param postcode The postcode to get the number from
-     * @return The numeric part of the postcode
-     */
-    public static int getPostcodeNumber(String postcode) {
-        StringBuilder numericPartBuilder = new StringBuilder();
-        for (char c : postcode.toCharArray()) {
-            if (Character.isDigit(c)) {
-                numericPartBuilder.append(c);
-            } else {
-                break;
-            }
-        }
-        String numericPart = numericPartBuilder.toString();
-        int numericValue = Integer.parseInt(numericPart);
-        return numericValue;
     }
 
     /**

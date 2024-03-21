@@ -9,6 +9,7 @@ import java.util.List;
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.PostalCodeMap;
+import net.group6.transitor.backend.utils.Utils;
 
 public class Database {
 
@@ -25,7 +26,6 @@ public class Database {
      * @return Returns the linked hash map that has the all zipcodes properties
      *         inside
      */
-
     public PostalCodeMap load() {
         // Load csv
         String[][] data = openAndReadCSV(constantPath);
@@ -41,8 +41,8 @@ public class Database {
             String zip = data[i][0];
             double latitude = Double.valueOf(data[i][1]);
             double longitude = Double.valueOf(data[i][2]);
-            int postalCodeNumber = seperatePostalNumber(zip);
-            String postalCode = seperatePostal(zip);
+            int postalCodeNumber = Utils.getPostalCodeNumber(zip);
+            String postalCode = Utils.getPostalCodeLetters(zip);
 
             PostCode postCode = new PostCode(postalCode, postalCodeNumber, new Coordinate(longitude, latitude));
 
@@ -85,26 +85,6 @@ public class Database {
         String[][] dataArray = data.toArray(new String[0][]); // ArrayList to Array
 
         return dataArray;
-    }
-
-    /**
-     * 
-     * @param zip Zip code as a string
-     * @return Return the Postal Number
-     */
-
-    private int seperatePostalNumber(String zip) {
-        return Integer.parseInt(zip.substring(0, 4)); // Take the first 4 Indexes (Numbers)
-    }
-
-    /**
-     * 
-     * @param zip Zip code as a string
-     * @return Return the Postal
-     */
-
-    private String seperatePostal(String zip) {
-        return zip.substring(4); // Take after the Index 4 (Strings)
     }
 
     public PostalCodeMap getPostalCodeMap() {
