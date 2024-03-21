@@ -3,9 +3,12 @@ package net.group6.transitor.backend.database;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.group6.transitor.backend.api.API;
+import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.PostalCodeMap;
@@ -25,15 +28,28 @@ public class Database {
      * 
      * @param zip The zip code that will be retrieved
      * @return Returns the postal code that has the same zip code
-     * @throws IllegalArgumentException Throws an exception if the zip code is not
-     *                                  found
+     * @throws IllegalArgumentException  Throws an exception if the zip code is not
+     *                                   found
+     * @throws RateLimitExcededException Throws an exception if the rate limit is
+     *                                   exceeded
      */
-    public PostCode retrievePostalCode(String zip) throws IllegalArgumentException {
-        PostCode postCode = coordinates.get(zip);
-        if (postCode == null) {
-            throw new IllegalArgumentException("Zip code not found");
+    public PostCode retrievePostalCode(String zip) throws IllegalArgumentException, RateLimitExcededException {
+        if (Utils.validatePostalCode(zip) == false) {
+            throw new IllegalArgumentException("Zip code is invalid");
         }
-        return coordinates.get(zip);
+
+        PostCode postcode = coordinates.get(zip);
+        if (postcode == null) {
+            // Zip code not found in local database, attempt to retrieve from API
+            try {
+                postcode = API.getPostCode(zip);
+            } catch (RateLimitExcededException e) {
+                throw new RateLimitExcededException("Rate limit exceeded");
+            } catch (IOException | URISyntaxException e) {
+                throw new IllegalArgumentException("Zip code is invalid or not found");
+            }
+        }
+        return postcode;
     }
 
     /**

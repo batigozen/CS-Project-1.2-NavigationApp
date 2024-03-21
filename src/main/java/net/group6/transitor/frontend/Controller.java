@@ -120,27 +120,8 @@ public class Controller implements Initializable {
         boolean error = false;
 
         // Retrieve postalcode information
-        String fromString = FromTextField.getText();
-        PostCode from = null;
-        try {
-            from = database.retrievePostalCode(fromString);
-        } catch (Exception e) {
-            // Show error if postalcodes are not found
-            StyleHandler.DiplayTextFiledError(FromTextField, true);
-            error = true;
-            System.out.println(e.getMessage());
-        }
-
-        String toString = ToTextField.getText();
-        PostCode to = null;
-        try {
-            to = database.retrievePostalCode(toString);
-        } catch (Exception e) {
-            // Show error if postalcodes are not found
-            StyleHandler.DiplayTextFiledError(ToTextField, true);
-            error = true;
-            System.out.println(e.getMessage());
-        }
+        PostCode from = handlePostcodeRetrieval(FromTextField);
+        PostCode to = handlePostcodeRetrieval(ToTextField);
 
         if (error || from == null || to == null) {
             return;
@@ -149,20 +130,33 @@ public class Controller implements Initializable {
         // Draw routes
         Route route = new Route(from, to, bikeSelected ? "bike" : "walk", DistType.AERIAL);
         routeList.add(route);
-
     }
 
     // TextFields
     @FXML
     private void TextFieldFromChanged() {
-        
+
         StyleHandler.DiplayTextFiledError(FromTextField, false);
     }
 
     @FXML
     private void TextFieldToChanged() {
-        
+
         StyleHandler.DiplayTextFiledError(ToTextField, false);
+    }
+
+    // Utility functions
+    private PostCode handlePostcodeRetrieval(TextField field) {
+        String fromString = field.getText();
+        PostCode postcode = null;
+        try {
+            postcode = database.retrievePostalCode(fromString);
+        } catch (Exception e) {
+            // Show error if postalcodes are not found
+            StyleHandler.DiplayTextFiledError(field, true);
+            System.out.println(e.getMessage());
+        }
+        return postcode;
     }
 
 }
