@@ -50,7 +50,7 @@ public class Controller implements Initializable {
     // ========================================================================================================================
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        MapView map = new MapView("map3.jpg");
+        MapView map = new MapView("map.jpg");
         // map.toBack();
         UIPane.getChildren().add(map);
 

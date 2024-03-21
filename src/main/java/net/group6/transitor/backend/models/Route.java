@@ -7,9 +7,15 @@ public class Route extends LinkedList<Coordinate> {
     private String type;
     private double duration;
     private double distance;
-    private static int id = 0;
+    private int id;
+    private static int idCount = 0;
 
-    public Route() {
+    public Route(double distance, double duration, String type) {
         super();
+        this.id = id;
+        id++;
+        this.duration = duration;
+        this.distance = distance;
+        this.type = type;
     }
 }
