@@ -2,6 +2,14 @@ package net.group6.transitor.backend.models;
 
 import java.util.LinkedHashMap;
 
+/**
+ * PostalCodeMap
+ * 
+ * A PostalCodeMap is a linked hash map of postal codes
+ * The postal codes are inserted in the map in order.
+ * 
+ * @see PostCode
+ */
 public class PostalCodeMap extends LinkedHashMap<String, PostCode> {
     private static final long serialVersionUID = 1L;
 
