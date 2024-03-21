@@ -57,7 +57,6 @@ public class Database {
             double latitude = Double.valueOf(temp[1].replace(',', '.'));
             double longitude = Double.valueOf(temp[2].replace(',', '.'));
             int postalCodeNumber = Utils.getPostalCodeNumber(zip);
-            System.out.println(zip);
 
             PostCode postCode = new PostCode(zip, postalCodeNumber, new Coordinate(longitude, latitude));
 

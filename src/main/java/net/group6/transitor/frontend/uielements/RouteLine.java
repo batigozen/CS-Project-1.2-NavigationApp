@@ -68,7 +68,7 @@ public class RouteLine extends Group {
      */
     private Line createLine(double startX, double startY, double endX, double endY) {
         Line line = new Line(startX, startY, endX, endY);
-        line.setStrokeWidth(8);
+        line.setStrokeWidth(6);
         line.setStroke(javafx.scene.paint.Color.web(RouteColor.getColorByID(route.getId())));
         line.setStrokeLineCap(StrokeLineCap.ROUND);
         return line;
@@ -82,10 +82,10 @@ public class RouteLine extends Group {
      * @return The dot
      */
     private Circle createDot(double posX, double posY) {
-        Circle circle = new Circle(10);
+        Circle circle = new Circle(7);
         circle.setFill(javafx.scene.paint.Color.WHITE);
         circle.setStroke(javafx.scene.paint.Color.BLACK);
-        circle.setStrokeWidth(4);
+        circle.setStrokeWidth(3);
         circle.setLayoutX(posX);
         circle.setLayoutY(posY);
         return circle;
