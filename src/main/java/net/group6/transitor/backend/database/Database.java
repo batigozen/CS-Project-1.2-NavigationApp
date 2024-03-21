@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import net.group6.transitor.backend.models.Coordinate;
@@ -33,14 +34,13 @@ public class Database {
         // Parse
         PostalCodeMap hashMap = new PostalCodeMap();
 
-        // We use this object to be able to initialize the point values more easily
-        List<PostCode> tempPostCodes = new ArrayList<>();
-
-        for (int i = 0; i < data.length; i++) {
+        // Start from index 1 to skip headers row
+        for (int i = 1; i < data.length; i++) {
+            String[] temp = data[1];
             // Definitions
-            String zip = data[i][0];
-            double latitude = Double.valueOf(data[i][1]);
-            double longitude = Double.valueOf(data[i][2]);
+            String zip = temp[0];
+            double latitude = Double.valueOf(temp[1].replace(',', '.'));
+            double longitude = Double.valueOf(temp[2].replace(',', '.'));
             int postalCodeNumber = Utils.getPostalCodeNumber(zip);
             String postalCode = Utils.getPostalCodeLetters(zip);
 
@@ -48,10 +48,7 @@ public class Database {
 
             // Put into the LinkedHashMap and the temp list
             hashMap.put(data[i][0], postCode);
-            tempPostCodes.add(postCode);
         }
-
-        new PointValues(tempPostCodes); // intializing the point values based on the list
 
         return hashMap;
     }

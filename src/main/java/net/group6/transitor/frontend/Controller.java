@@ -9,6 +9,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
+import net.group6.transitor.backend.database.Database;
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.Route;
 import net.group6.transitor.frontend.handlers.CoordinateTranslator;
@@ -24,6 +25,7 @@ public class Controller implements Initializable {
     // ========================================================================================================================
     private boolean bikeSelected = true;
     private boolean walkSelected = false;
+    private Database database;
     MapView map;
     RouteList routeList;
 
@@ -54,10 +56,13 @@ public class Controller implements Initializable {
     // ========================================================================================================================
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        // Initialize Map
         map = new MapView("map.jpg");
         routeList = new RouteList(map, RoutesPane);
-
         UIPane.getChildren().add(map);
+
+        // Initialize Database
+        database = new Database();
 
         // TODO Remove this test:
         Coordinate coord1 = new Coordinate(5.6984060398564, 50.8489078372576);

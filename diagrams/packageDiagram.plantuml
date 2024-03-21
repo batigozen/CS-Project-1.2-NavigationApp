@@ -1,0 +1,46 @@
+@startuml
+
+package "net.group6.transitor" {
+  package backend {
+    package api {
+      [API.java]
+      [RateLimiter.java]
+    }
+    package calculators {
+      [ActualCalculator.java]
+      [ArealCalculator.java]
+      [DistanceCalculator.java]
+    }
+    package database {
+      [Database.java]
+    }
+    package models {
+      [Coordinate.java]
+      [District.java]
+      [Neighbourhood.java]
+      [PostalCodeMap.java]
+      [PostCode.java]
+      [Route.java]
+    }
+    package utils {
+      [Utils.java]
+    }
+  }
+  package frontend {
+    package handlers {
+      [CoordinateTranslator.java]
+      [RouteColor.java]
+      [RouteList.java]
+      [StyleHandler.java]
+    }
+    package uielements {
+      [MapView.java]
+      [RouteCard.java]
+      [RouteLine.java]
+      [Controller.java]
+      [Main.java]
+    }
+  }
+}
+
+@enduml
