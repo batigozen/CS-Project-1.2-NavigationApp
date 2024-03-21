@@ -9,6 +9,7 @@ import java.util.List;
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.PostalCodeMap;
+import net.group6.transitor.backend.utils.Utils;
 
 public class Database {
 
@@ -41,7 +42,7 @@ public class Database {
             String zip = data[i][0];
             double latitude = Double.valueOf(data[i][1]);
             double longitude = Double.valueOf(data[i][2]);
-            int postalCodeNumber = seperatePostalNumber(zip);
+            int postalCodeNumber = Utils.seperatePostalNumber(zip);
             String postalCode = seperatePostal(zip);
 
             PostCode postCode = new PostCode(postalCode, postalCodeNumber, new Coordinate(longitude, latitude));
@@ -85,16 +86,6 @@ public class Database {
         String[][] dataArray = data.toArray(new String[0][]); // ArrayList to Array
 
         return dataArray;
-    }
-
-    /**
-     * 
-     * @param zip Zip code as a string
-     * @return Return the Postal Number
-     */
-
-    private int seperatePostalNumber(String zip) {
-        return Integer.parseInt(zip.substring(0, 4)); // Take the first 4 Indexes (Numbers)
     }
 
     /**
