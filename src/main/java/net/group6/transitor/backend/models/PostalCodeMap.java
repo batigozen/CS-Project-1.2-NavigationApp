@@ -1,6 +1,7 @@
 package net.group6.transitor.backend.models;
 
 import java.util.LinkedHashMap;
+import java.util.Objects;
 
 /**
  * PostalCodeMap
@@ -68,22 +69,9 @@ public class PostalCodeMap extends LinkedHashMap<String, PostCode> {
         return this.equals(other);
     }
 
+    @Override
     public int hashCode() {
-        return this.hashCode();
-    }
-
-    public boolean equals(PostalCodeMap other) {
-        if (this.size() != other.size()) {
-            return false;
-        }
-        for (String postalCode : this.keySet()) {
-            if (!other.containsPostCode(postalCode)) {
-                return false;
-            }
-            if (!this.getPostCode(postalCode).equals(other.getPostCode(postalCode))) {
-                return false;
-            }
-        }
-        return true;
+        // Example hash code implementation, modify according to your needs
+        return Objects.hash(super.hashCode());
     }
 }
