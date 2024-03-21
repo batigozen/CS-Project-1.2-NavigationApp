@@ -11,15 +11,25 @@ import java.net.URL;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.PostCode;
 
 import java.nio.charset.StandardCharsets;
 import java.net.URLEncoder;
 
+/**
+ * API class
+ * For test purposes: https://postal-code-api-phi.vercel.app/
+ */
 public class API {
     private static final String API_URL = "https://computerscience.dacs.unimaas.nl";
 
-    public static String sendGetRequest(String endpoint) throws IOException, URISyntaxException {
+    public static PostCode getPostCode(String postcode) throws IOException, URISyntaxException {
+        String response = sendPostRequest("/get_coordinates", postcode);
+        return parseResponse(response);
+    }
+
+    private static String sendGetRequest(String endpoint) throws IOException, URISyntaxException {
 
         URI uri = new URI(API_URL + endpoint);
         URL url = uri.toURL();
@@ -42,11 +52,12 @@ public class API {
         }
     }
 
-    public static String sendPostRequest(String endpoint, String postcode) throws IOException, URISyntaxException {
-        endpoint = encodeEndpoint(endpoint);
+    private static String sendPostRequest(String endpoint, String postcode) throws IOException, URISyntaxException {
+        // endpoint = encodeEndpoint(endpoint);
         System.out.println(endpoint);
         URI uri = new URI(API_URL + endpoint);
         URL url = uri.toURL();
+        System.out.println(url.toString());
 
         String requestBody = "{\"postcode\": \"" + postcode + "\"}";
 
@@ -75,27 +86,23 @@ public class API {
         }
     }
 
-    public static PostCode returnPostCodeFromString(String postCodeInfo) {
-        PostCode postcode = new PostCode();
+    private static PostCode parseResponse(String postCodeInfo) {
         postCodeInfo = cleanString(postCodeInfo);
         System.out.println(postCodeInfo);
-        String[] parts = postCodeInfo.split(",");
-        for (String part : parts) {
-            String[] keyValue = part.split(":");
-            if(keyValue[0].equalsIgnoreCase("latitude")) postcode.setLatitude(Double.parseDouble(keyValue[1]));
-            else if(keyValue[0].equalsIgnoreCase("longitude")) postcode.setLongitude(Double.parseDouble(keyValue[1]));
-            else if(keyValue[0].equalsIgnoreCase("postcode")) {
-                postcode.setPostalCode(keyValue[1]);
-                int postcodeInt = getPostcodeNumber(keyValue[1]);
-                postcode.setPostalCodeNumber(postcodeInt);
-            }
-        }
-        return postcode;
+
+        String latitude = postCodeInfo.substring(postCodeInfo.indexOf("latitude") + 9,
+                postCodeInfo.indexOf("longitude") - 1);
+        String longitude = postCodeInfo.substring(postCodeInfo.indexOf("longitude") + 10,
+                postCodeInfo.indexOf("postcode") - 1);
+        String postalCode = postCodeInfo.substring(postCodeInfo.indexOf("postcode") + 10);
+
+        return new PostCode(postalCode, getPostcodeNumber(postalCode), new Coordinate(Double.parseDouble(latitude),
+                Double.parseDouble(longitude)));
     }
 
     public static String cleanString(String jsonString) {
         String cleanString = jsonString.replaceAll("[\\s\"]", "");
-        cleanString = cleanString.substring(1, cleanString.length()- 1);
+        cleanString = cleanString.substring(1, cleanString.length() - 1);
         return cleanString;
     }
 
@@ -123,5 +130,14 @@ public class API {
             encodedEndpoint = endpoint.replace(curlyContent, URLEncoder.encode(curlyContent, StandardCharsets.UTF_8));
         }
         return encodedEndpoint;
+    }
+
+    public static void main(String[] args) {
+        try {
+            PostCode postcode = getPostCode("6211LX");
+            System.out.println(postcode);
+        } catch (IOException | URISyntaxException e) {
+            e.printStackTrace();
+        }
     }
 }

@@ -17,9 +17,9 @@ public class PostCode {
         this.postalCodeNumber = postalCodeNumber;
         this.coordinate = coordinate;
     }
-    
+
     public PostCode() {
-        
+
     }
 
     // Generate all getters and setters
@@ -33,6 +33,18 @@ public class PostCode {
 
     public Coordinate getCoordinate() {
         return coordinate;
+    }
+
+    public void setPostalCode(String postalCode) {
+        this.postalCode = postalCode;
+    }
+
+    public void setPostalCodeNumber(int postalCodeNumber) {
+        this.postalCodeNumber = postalCodeNumber;
+    }
+
+    public void setCoordinate(Coordinate coordinate) {
+        this.coordinate = coordinate;
     }
 
     public String toString() {
