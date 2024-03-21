@@ -95,21 +95,21 @@ public class Controller implements Initializable {
     // Buttons
     @FXML
     private void BikeButtonClick(ActionEvent event) {
-        //bikeSelected = !bikeSelected;
+        // bikeSelected = !bikeSelected;
         bikeSelected = true;
-        //StyleHandler.ChangeButtonSelection(BikeButton, bikeSelected);
+        // StyleHandler.ChangeButtonSelection(BikeButton, bikeSelected);
         updateButtondStyle();
     }
 
     @FXML
     private void WalkButtonClick(ActionEvent event) {
-        //walkSelected = !walkSelected;
+        // walkSelected = !walkSelected;
         bikeSelected = false;
-        //StyleHandler.ChangeButtonSelection(WalkButton, walkSelected);
+        // StyleHandler.ChangeButtonSelection(WalkButton, walkSelected);
         updateButtondStyle();
     }
 
-    private void updateButtondStyle(){
+    private void updateButtondStyle() {
         StyleHandler.ChangeButtonSelection(BikeButton, bikeSelected);
         StyleHandler.ChangeButtonSelection(WalkButton, !bikeSelected);
     }

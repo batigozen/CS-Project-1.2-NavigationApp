@@ -89,6 +89,7 @@ public class Route extends LinkedList<Coordinate> {
             default:
                 throw new IllegalArgumentException("Invalid type");
         }
+        System.out.println("Route created: " + this);
     }
 
     public String getType() {
@@ -101,6 +102,10 @@ public class Route extends LinkedList<Coordinate> {
 
     public double getDuration() {
         return duration;
+    }
+
+    public String getFormattedDuration() {
+        return DistanceCalculator.convertTimeSeconds(duration);
     }
 
     public double getDistance() {

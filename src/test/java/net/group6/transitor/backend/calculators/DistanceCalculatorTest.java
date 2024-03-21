@@ -7,17 +7,43 @@ import org.junit.jupiter.api.Test;
 class DistanceCalculatorTest {
     @Test
     void testCalcWalkingTime() {
-        double distance = 10.0; // Assuming a distance of 10.0 km
-        String expectedTime = "1hr 57min"; // Expected walking time for 10.0 km
-        String actualTime = DistanceCalculator.calcWalkingTime(distance);
-        assertEquals(expectedTime, actualTime);
+        // Test case 1: distance = 10 km
+        double distance1 = 10.0;
+        double expectedTime1 = 7200.0; // 2 hours in seconds
+        double actualTime1 = DistanceCalculator.calcWalkingTime(distance1);
+        assertEquals(expectedTime1, actualTime1);
+
+        // Test case 2: distance = 5.5 km
+        double distance2 = 5.5;
+        double expectedTime2 = 3960.0; // 1 hour and 6 minutes in seconds
+        double actualTime2 = DistanceCalculator.calcWalkingTime(distance2);
+        assertEquals(expectedTime2, actualTime2);
+
+        // Test case 3: distance = 0 km
+        double distance3 = 0.0;
+        double expectedTime3 = 0.0; // 0 seconds
+        double actualTime3 = DistanceCalculator.calcWalkingTime(distance3);
+        assertEquals(expectedTime3, actualTime3);
     }
 
     @Test
     void testCalcCyclingTime() {
-        double distance = 20.0; // Assuming a distance of 20.0 km
-        String expectedTime = "54min"; // Expected cycling time for 20.0 km
-        String actualTime = DistanceCalculator.calcCyclingTime(distance);
-        assertEquals(expectedTime, actualTime);
+        // Test case 1: distance = 10 km
+        double distance1 = 10.0;
+        double expectedTime1 = 1636.3636363636363; // 27 minutes and 16 seconds in seconds
+        double actualTime1 = DistanceCalculator.calcCyclingTime(distance1);
+        assertEquals(expectedTime1, actualTime1);
+
+        // Test case 2: distance = 5.5 km
+        double distance2 = 5.5;
+        double expectedTime2 = 900.0; // 15 minutes in seconds
+        double actualTime2 = DistanceCalculator.calcCyclingTime(distance2);
+        assertEquals(expectedTime2, actualTime2);
+
+        // Test case 3: distance = 0 km
+        double distance3 = 0.0;
+        double expectedTime3 = 0.0; // 0 seconds
+        double actualTime3 = DistanceCalculator.calcCyclingTime(distance3);
+        assertEquals(expectedTime3, actualTime3);
     }
 }
