@@ -68,7 +68,7 @@ public class RouteLine extends Group {
     private Line createLine(double startX, double startY, double endX, double endY) {
         Line line = new Line(startX, startY, endX, endY);
         line.setStrokeWidth(8);
-        line.setStroke(javafx.scene.paint.Color.web(RouteColor.RED));
+        line.setStroke(javafx.scene.paint.Color.web(RouteColor.getColorByID(route.getId())));
         line.setStrokeLineCap(StrokeLineCap.ROUND);
         return line;
     }

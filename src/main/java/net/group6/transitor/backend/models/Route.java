@@ -16,6 +16,7 @@ import java.util.LinkedList;
 public class Route extends LinkedList<Coordinate> {
     private static final long serialVersionUID = 1L;
     private String type;
+    private String distType;
     private double duration;
     private double distance;
     private int id;
@@ -28,16 +29,22 @@ public class Route extends LinkedList<Coordinate> {
      * @param distance The distance of the route
      * @param type     The type of the route
      */
-    public Route(double duration, double distance, String type) {
+    public Route(double duration, double distance, String type, String distType) {
         super();
         this.duration = duration;
         this.distance = distance;
         this.type = type;
-        id++;
+        this.distType = distType;
+        id = idCount;
+        idCount++;
     }
 
     public String getType() {
         return type;
+    }
+
+    public String getDistType(){
+        return distType;
     }
 
     public double getDuration() {
@@ -65,7 +72,7 @@ public class Route extends LinkedList<Coordinate> {
     }
 
     public void setId(int id) {
-        Route.id = id;
+        this.id = id;
     }
 
     public void addCoordinate(Coordinate coord) {
