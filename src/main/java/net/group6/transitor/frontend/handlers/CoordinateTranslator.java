@@ -41,8 +41,6 @@ public class CoordinateTranslator {
 
         double latDistance = END_LATITUDE - START_LATITUDE;
         this.latConstant = latDistance / mapHeight;
-        System.out.println(map.getRealHeight());
-        System.out.println(latConstant);
     }
 
     /**
@@ -52,8 +50,6 @@ public class CoordinateTranslator {
      * @return The x position
      */
     public double getXPosition(Coordinate coordiante) {
-        System.out.println(coordiante.getLongitude() - START_LONGITUDE);
-        System.out.println((coordiante.getLongitude() - START_LONGITUDE) / longConstant);
         return (coordiante.getLongitude() - START_LONGITUDE) / longConstant;
     }
 

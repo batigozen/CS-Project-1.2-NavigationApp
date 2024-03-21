@@ -117,15 +117,6 @@ public class Controller implements Initializable {
     @FXML
     private void GoButtonClick(ActionEvent event) {
         RoutesPane.setVisible(true);
-<<<<<<< HEAD
-        
-        String from = FromTextField.getText();
-        String to = ToTextField.getText();
-
-        StyleHandler.DiplayTextFiledError(FromTextField, true);
-
-        
-=======
         boolean error = false;
 
         // Retrieve postalcode information
@@ -159,18 +150,19 @@ public class Controller implements Initializable {
         Route route = new Route(from, to, bikeSelected ? "bike" : "walk", DistType.AERIAL);
         routeList.add(route);
 
->>>>>>> 8bb1a35b5737a5851dfbe794fb7ed20c89ddbdd1
     }
 
     // TextFields
     @FXML
-    private void TextFieldChanged(ActionEvent event) {
-<<<<<<< HEAD
+    private void TextFieldFromChanged() {
         
-=======
         StyleHandler.DiplayTextFiledError(FromTextField, false);
+    }
+
+    @FXML
+    private void TextFieldToChanged() {
+        
         StyleHandler.DiplayTextFiledError(ToTextField, false);
->>>>>>> 8bb1a35b5737a5851dfbe794fb7ed20c89ddbdd1
     }
 
 }

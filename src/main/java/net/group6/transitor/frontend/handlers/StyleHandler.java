@@ -25,11 +25,11 @@ public class StyleHandler {
         String style = textField.getStyle();
 
         if (state) {
-            style = style.replace("rgb(80,80,80)", "#ff3636"); // Change textfield style to selected
-            style = style.replace("white", "#ff363619");
+            style = style.replace("rgb(80,80,80);", "#ff3636;"); // Change textfield style to selected
+            style = style.replace("white;", "#ff363619;");
         } else {
-            style = style.replace("#ff3636", "rgb(80,80,80)"); // Change textfield style to unselected
-            style = style.replace("#ff363619", "white");
+            style = style.replace("#ff3636;", "rgb(80,80,80);"); // Change textfield style to unselected
+            style = style.replace("#ff363619;", "white;");
         }
 
         textField.setStyle(style);

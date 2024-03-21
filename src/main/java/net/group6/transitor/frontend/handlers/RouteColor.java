@@ -38,8 +38,6 @@ public class RouteColor {
     };
 
     public static String getColorByID(int id){
-        System.out.println(id%allColors.length + " COLORID");
-        System.out.println(allColors[id%allColors.length]);
         return allColors[id%allColors.length];
     }
 }

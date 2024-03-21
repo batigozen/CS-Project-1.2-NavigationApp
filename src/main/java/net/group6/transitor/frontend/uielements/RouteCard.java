@@ -7,6 +7,8 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Font;
+import net.group6.transitor.backend.calculators.DistanceCalculator;
+import net.group6.transitor.backend.models.DistType;
 import net.group6.transitor.backend.models.Route;
 import net.group6.transitor.frontend.handlers.RouteColor;
 
@@ -26,10 +28,10 @@ public class RouteCard extends Pane {
             this.getChildren().add(walkIcon);
         }
 
-        if (route.getDistType().equals("aerial")) {
+        if (route.getDistType() == DistType.AERIAL) {
             Label label = createDistanceTypeLabel("Aerial Distance");
             this.getChildren().add(label);
-        } else if (route.getDistType().equals("routed")) {
+        } else if (route.getDistType() == DistType.ACTUAL) {
             Label label = createDistanceTypeLabel("Routed Distance");
             this.getChildren().add(label);
         }
@@ -58,7 +60,8 @@ public class RouteCard extends Pane {
         return label;
     }
 
-    private Label createMinutesLabel(String minutes) {
+    private Label createMinutesLabel(double seconds) {
+        String minutes = DistanceCalculator.convertTimeSeconds(seconds);
         Label label = new Label();
         label.setTextFill(Color.BLACK);
         label.setFont(new Font("Frutiger", 15.0));
