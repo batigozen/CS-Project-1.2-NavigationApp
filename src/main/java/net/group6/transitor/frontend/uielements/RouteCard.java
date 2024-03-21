@@ -12,7 +12,21 @@ import net.group6.transitor.backend.models.DistType;
 import net.group6.transitor.backend.models.Route;
 import net.group6.transitor.frontend.handlers.RouteColor;
 
+/**
+ * RouteCard
+ * 
+ * RouteCard is a javafx node that displays informations about the route,
+ * like, distance, duration, type, distance type, the route's color
+ * 
+ * @attribute route The route to display
+ */
 public class RouteCard extends Pane {
+
+    /**
+     * Constructor for RouteCard
+     * 
+     * @param route Route object
+     */
     public RouteCard(Route route) {
         super();
         setCardStyle();
@@ -43,6 +57,9 @@ public class RouteCard extends Pane {
 
     }
 
+    /**
+     * Method for setting the card's style and size
+     */
     private void setCardStyle() {
         this.setStyle(
                 "-fx-background-color: white; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #d1d1d1; -fx-border-radius: 10px;");
@@ -50,6 +67,11 @@ public class RouteCard extends Pane {
         this.setPrefHeight(60);
     }
 
+    /**
+     * Method for creating the distance type label on the route card
+     * @param text Distance type as a string
+     * @return Formated label node
+     */
     private Label createDistanceTypeLabel(String text) {
         Label label = new Label();
         label.setTextFill(Color.BLACK);
@@ -60,6 +82,11 @@ public class RouteCard extends Pane {
         return label;
     }
 
+    /**
+     * Method for creating the minutes label on the route card
+     * @param seconds Seconds as a double
+     * @return Formated label node
+     */
     private Label createMinutesLabel(double seconds) {
         String minutes = DistanceCalculator.convertTimeSeconds(seconds);
         Label label = new Label();
@@ -70,7 +97,11 @@ public class RouteCard extends Pane {
         label.setText(minutes);
         return label;
     }
-
+    /**
+     * Method for creating the kilometer label on the route card
+     * @param km Kilometers as a double
+     * @return Formated label node
+     */
     private Label createKMLabel(double km) {
         km = km*100;
         km = Math.round(km);
@@ -84,6 +115,11 @@ public class RouteCard extends Pane {
         return label;
     }
 
+    /**
+     * Method for creating the dot with the assigned color for the route
+     * @param color Color code of the desired color
+     * @return  Formated circle node
+     */
     private Pane createCircle(String color) {
         Pane circle = new Pane();
         circle.setPrefHeight(20);
@@ -96,6 +132,10 @@ public class RouteCard extends Pane {
         return circle;
     }
 
+    /**
+     * Method for creating the bike icon on the card
+     * @return Formatted group node with the svg paths
+     */
     private Group createBikeIcon() {
         Group group = new Group();
         SVGPath head = new SVGPath();
@@ -137,6 +177,10 @@ public class RouteCard extends Pane {
         return group;
     }
 
+    /**
+     * Method for creating the walk icon on the card
+     * @return Formatted group node with the svg paths
+     */
     private Group createWalkIcon() {
         Group group = new Group();
         SVGPath head = new SVGPath();
