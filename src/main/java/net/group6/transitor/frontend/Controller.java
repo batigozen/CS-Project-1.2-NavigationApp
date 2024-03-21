@@ -60,16 +60,27 @@ public class Controller implements Initializable {
         UIPane.getChildren().add(map);
 
         // TODO Remove this test:
-        Coordinate coord1 = new Coordinate(5.68984481307892, 50.84329622913405);
-        Coordinate coord2 = new Coordinate(5.696351733656708, 50.85665114460541);
-        Coordinate coord3 = new Coordinate(5.712782122112466, 50.85117161280495);
-        Route route = new Route(10.2, 10, "bike", "aerial");
+        Coordinate coord1 = new Coordinate(5.6984060398564, 50.8489078372576);
+        Coordinate coord3 = new Coordinate(5.7342847853829, 50.8391149701999);
+        Coordinate coord2 = new Coordinate(5.712782122112466, 50.85117161280495);
+
+        Coordinate coord4 = new Coordinate(5.6886702460439, 50.8639579030092);
+        Coordinate coord6 = new Coordinate(5.6497485021983, 50.8378171995227);
+
+        Route route = new Route(10.2, 10, "bike", "routed");
         route.setId(2);
         route.add(coord1);
         route.add(coord2);
         route.add(coord3);
 
+        Route route2 = new Route(7.2, 12, "walk", "aerial");
+
+        route2.setId(1);
+        route2.add(coord4);
+        route2.add(coord6);
+
         routeList.add(route);
+        routeList.add(route2);
 
     }
 

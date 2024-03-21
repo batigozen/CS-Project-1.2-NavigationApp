@@ -27,7 +27,7 @@ public class RouteList {
     private void addCard(Route route){
         RouteCard card = new RouteCard(route);
         routeList.size();
-        double yCoord = ((routeList.size() - 1)*60) + 200;
+        double yCoord = ((routeList.size() - 1)*70) + 200;
         card.setLayoutY(yCoord);
         card.setLayoutX(10);
         routePane.getChildren().add(card);
