@@ -9,18 +9,15 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
+import javafx.scene.shape.SVGPath;
 import net.group6.transitor.backend.database.Database;
-import net.group6.transitor.backend.models.Coordinate;
+import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.models.DistType;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.Route;
-import net.group6.transitor.frontend.handlers.CoordinateTranslator;
-import net.group6.transitor.frontend.handlers.RouteColor;
 import net.group6.transitor.frontend.handlers.RouteList;
 import net.group6.transitor.frontend.handlers.StyleHandler;
 import net.group6.transitor.frontend.uielements.MapView;
-import net.group6.transitor.frontend.uielements.RouteCard;
-import net.group6.transitor.frontend.uielements.RouteLine;
 
 public class Controller implements Initializable {
     // Global Variables
@@ -56,6 +53,9 @@ public class Controller implements Initializable {
 
     @FXML
     private Pane RoutesPane;
+
+    @FXML
+    private SVGPath WarningSymbol;
 
     // Initialisation
     // ========================================================================================================================
@@ -115,6 +115,13 @@ public class Controller implements Initializable {
     @FXML
     private void ClearButtonClick(){
         RoutesPane.setVisible(false);
+        FromTextField.setText("");
+        ToTextField.setText("");
+
+        StyleHandler.DiplayTextFieldError(FromTextField, false);
+        StyleHandler.DiplayTextFieldError(ToTextField, false);
+        WarningSymbol.setVisible(false);
+
         routeList.clear();
     }
 
@@ -125,7 +132,7 @@ public class Controller implements Initializable {
 
     @FXML
     private void GoButtonClick(ActionEvent event) {
-        RoutesPane.setVisible(true);
+        //WarningSymbol.setVisible(false);
         boolean error = false;
 
         // Retrieve postalcode information
@@ -139,19 +146,20 @@ public class Controller implements Initializable {
         // Draw routes
         Route route = new Route(from, to, bikeSelected ? "bike" : "walk", DistType.AERIAL);
         routeList.add(route);
+        RoutesPane.setVisible(true);
     }
 
     // TextFields
     @FXML
     private void TextFieldFromChanged() {
 
-        StyleHandler.DiplayTextFiledError(FromTextField, false);
+        StyleHandler.DiplayTextFieldError(FromTextField, false);
     }
 
     @FXML
     private void TextFieldToChanged() {
 
-        StyleHandler.DiplayTextFiledError(ToTextField, false);
+        StyleHandler.DiplayTextFieldError(ToTextField, false);
     }
 
     // Utility functions
@@ -160,9 +168,12 @@ public class Controller implements Initializable {
         PostCode postcode = null;
         try {
             postcode = database.retrievePostalCode(fromString);
-        } catch (Exception e) {
+        } catch (RateLimitExcededException e) {
+            // Show error if ratelimit reached
+            WarningSymbol.setVisible(true);
+        } catch (Exception e){
             // Show error if postalcodes are not found
-            StyleHandler.DiplayTextFiledError(field, true);
+            StyleHandler.DiplayTextFieldError(field, true);
             System.out.println(e.getMessage());
         }
         return postcode;

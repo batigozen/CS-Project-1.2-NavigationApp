@@ -20,7 +20,7 @@ public class StyleHandler {
         button.setStyle(style);
     }
 
-    public static void DiplayTextFiledError(TextField textField, boolean state) { // Function to handle the textfield
+    public static void DiplayTextFieldError(TextField textField, boolean state) { // Function to handle the textfield
                                                                                   // error display
         String style = textField.getStyle();
 
