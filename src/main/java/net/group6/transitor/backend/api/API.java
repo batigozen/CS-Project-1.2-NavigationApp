@@ -11,18 +11,59 @@ import java.net.URL;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.PostCode;
 
 import java.nio.charset.StandardCharsets;
 import java.net.URLEncoder;
 
+/**
+ * API
+ * 
+ * The API class is used to communicate with the backend API
+ * 
+ * @attribute API_URL The URL of the API
+ */
 public class API {
+    public static final RateLimiter rateLimiter = new RateLimiter(100, 10);
+
+    /*
+     * TODO The URL of the API. This is currently hard-coded, will need to be moved
+     * to a config file in the future
+     */
     private static final String API_URL = "https://computerscience.dacs.unimaas.nl";
 
-    public static String sendGetRequest(String endpoint) throws IOException, URISyntaxException {
+    /**
+     * Get the coordinates of a postcode
+     * 
+     * @param postcode The postcode to get the coordinates for
+     * @return The coordinates of the postcode
+     * @throws IOException
+     * @throws URISyntaxException
+     */
+    public static PostCode getPostCode(String postcode) throws IOException, URISyntaxException {
+        String response = sendPostRequest("/get_coordinates", postcode);
+        return parseResponse(response);
+    }
 
-        URI uri = new URI(API_URL + endpoint);
+    /**
+     * Send a GET request to the API (currently unused)
+     * 
+     * @param endpoint The endpoint to send the request to
+     * @return Response
+     * @throws IOException
+     * @throws URISyntaxException
+     */
+    private static String sendGetRequest(String endpoint) throws IOException, URISyntaxException {
+
+        // Rate Limiting
+        if (!rateLimiter.allowRequest(1)) {
+            throw new IOException("Rate limit exceeded");
+        }
+
+        URI uri = new URI(API_URL + encodeEndpoint(endpoint));
         URL url = uri.toURL();
+
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
         connection.setRequestMethod("GET");
 
@@ -42,10 +83,23 @@ public class API {
         }
     }
 
-    public static String sendPostRequest(String endpoint, String postcode) throws IOException, URISyntaxException {
-        endpoint = encodeEndpoint(endpoint);
-        System.out.println(endpoint);
-        URI uri = new URI(API_URL + endpoint);
+    /**
+     * Send a POST request to the API
+     * 
+     * @param endpoint The endpoint to send the request to
+     * @param postcode The postcode to send with the request
+     * @return Response
+     * @throws IOException
+     * @throws URISyntaxException
+     */
+    private static String sendPostRequest(String endpoint, String postcode) throws IOException, URISyntaxException {
+
+        // Rate Limiting
+        if (!rateLimiter.allowRequest(1)) {
+            throw new IOException("Rate limit exceeded");
+        }
+
+        URI uri = new URI(API_URL + encodeEndpoint(endpoint));
         URL url = uri.toURL();
 
         String requestBody = "{\"postcode\": \"" + postcode + "\"}";
@@ -75,30 +129,44 @@ public class API {
         }
     }
 
-    public static PostCode returnPostCodeFromString(String postCodeInfo) {
-        PostCode postcode = new PostCode();
-        postCodeInfo = cleanString(postCodeInfo);
-        System.out.println(postCodeInfo);
-        String[] parts = postCodeInfo.split(",");
-        for (String part : parts) {
-            String[] keyValue = part.split(":");
-            if(keyValue[0].equalsIgnoreCase("latitude")) postcode.setLatitude(Double.parseDouble(keyValue[1]));
-            else if(keyValue[0].equalsIgnoreCase("longitude")) postcode.setLongitude(Double.parseDouble(keyValue[1]));
-            else if(keyValue[0].equalsIgnoreCase("postcode")) {
-                postcode.setPostalCode(keyValue[1]);
-                int postcodeInt = getPostcodeNumber(keyValue[1]);
-                postcode.setPostalCodeNumber(postcodeInt);
-            }
-        }
-        return postcode;
+    /**
+     * Parse the response from the API
+     * 
+     * @param postCodeInfo The response from the API
+     * @return The coordinates of the postcode
+     */
+    private static PostCode parseResponse(String response) {
+        response = cleanString(response);
+        System.out.println("\n Clean string: " + response);
+
+        String latitude = response.substring(response.indexOf("latitude") + 9,
+                response.indexOf("longitude") - 1);
+        String longitude = response.substring(response.indexOf("longitude") + 10,
+                response.indexOf("postcode") - 1);
+        String postalCode = response.substring(response.indexOf("postcode") + 9);
+
+        return new PostCode(postalCode, getPostcodeNumber(postalCode), new Coordinate(Double.parseDouble(latitude),
+                Double.parseDouble(longitude)));
     }
 
+    /**
+     * Clean the string from the API response
+     * 
+     * @param jsonString The string to clean
+     * @return The cleaned string
+     */
     public static String cleanString(String jsonString) {
         String cleanString = jsonString.replaceAll("[\\s\"]", "");
-        cleanString = cleanString.substring(1, cleanString.length()- 1);
+        cleanString = cleanString.substring(1, cleanString.length() - 1);
         return cleanString;
     }
 
+    /**
+     * Get the numeric part of a postcode
+     * 
+     * @param postcode The postcode to get the number from
+     * @return The numeric part of the postcode
+     */
     public static int getPostcodeNumber(String postcode) {
         StringBuilder numericPartBuilder = new StringBuilder();
         for (char c : postcode.toCharArray()) {
@@ -113,15 +181,35 @@ public class API {
         return numericValue;
     }
 
+    /**
+     * Encode the endpoint
+     * 
+     * @param endpoint The endpoint to encode
+     * @return The encoded endpoint
+     */
     private static String encodeEndpoint(String endpoint) {
-        String encodedEndpoint = "";
+        String encodedEndpoint = endpoint;
         Pattern pattern = Pattern.compile("\\{([^}]*)\\}");
         Matcher matcher = pattern.matcher(endpoint);
         while (matcher.find()) {
             String curlyContent = matcher.group(1);
-            curlyContent = "{" + curlyContent + "}";
-            encodedEndpoint = endpoint.replace(curlyContent, URLEncoder.encode(curlyContent, StandardCharsets.UTF_8));
+            String encodedCurlyContent = URLEncoder.encode(curlyContent, StandardCharsets.UTF_8);
+            encodedEndpoint = encodedEndpoint.replace("{" + curlyContent + "}", encodedCurlyContent);
         }
         return encodedEndpoint;
+    }
+
+    /**
+     * Test the API
+     * 
+     * @param args The arguments
+     */
+    public static void main(String[] args) {
+        try {
+            PostCode postcode = getPostCode("6211LX");
+            System.out.println(postcode);
+        } catch (IOException | URISyntaxException e) {
+            e.printStackTrace();
+        }
     }
 }

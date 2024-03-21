@@ -1,5 +1,16 @@
 package net.group6.transitor.backend.models;
 
+/**
+ * PostCode
+ * 
+ * A postal code is a code that represents a specific area
+ * 
+ * @attribute postalCode The postal code
+ * @attribute postalCodeNumber The postal code number
+ * @attribute coordinate The coordinate of the postal code
+ * 
+ * @see Coordinate
+ */
 public class PostCode {
     private String postalCode;
     private int postalCodeNumber;
@@ -17,12 +28,8 @@ public class PostCode {
         this.postalCodeNumber = postalCodeNumber;
         this.coordinate = coordinate;
     }
-    
-    public PostCode() {
-        
-    }
 
-    // Generate all getters and setters
+    // Ggetters and setters
     public String getPostalCode() {
         return postalCode;
     }
@@ -35,9 +42,20 @@ public class PostCode {
         return coordinate;
     }
 
+    public void setPostalCode(String postalCode) {
+        this.postalCode = postalCode;
+    }
+
+    public void setPostalCodeNumber(int postalCodeNumber) {
+        this.postalCodeNumber = postalCodeNumber;
+    }
+
+    public void setCoordinate(Coordinate coordinate) {
+        this.coordinate = coordinate;
+    }
+
     public String toString() {
-        return "Postal Code: " + postalCode + ", Postal Code Number: " + postalCodeNumber + ", Longitude: "
-                + coordinate.getLongitude()
-                + ", Latitude: " + coordinate.getLatitude();
+        return String.format("Postal Code: %s (%.6f, %.6f)",
+                postalCode, coordinate.getLongitude(), coordinate.getLatitude());
     }
 }
