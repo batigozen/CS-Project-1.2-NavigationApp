@@ -1,11 +1,10 @@
-package test.java.net.group6.transitor.backend.utils;
+package net.group6.transitor.backend.calculators;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-import net.group6.transitor.backend.calculators.ArealCalculator;
-import net.group6.transitor.backend.utils.Coordinate;
+import net.group6.transitor.backend.models.Coordinate;
 
 class ArealCalculatorTest {
     @Test

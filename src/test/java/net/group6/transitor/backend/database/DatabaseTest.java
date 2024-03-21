@@ -1,4 +1,4 @@
-package test.java.net.group6.transitor.backend.utils;
+package net.group6.transitor.backend.database;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -6,10 +6,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import net.group6.transitor.backend.database.Database;
-import net.group6.transitor.backend.utils.Coordinate;
-import net.group6.transitor.backend.utils.PostCode;
-import net.group6.transitor.backend.utils.PostalCodeMap;
+import net.group6.transitor.backend.models.Coordinate;
+import net.group6.transitor.backend.models.PostCode;
+import net.group6.transitor.backend.models.PostalCodeMap;
 
 class DatabaseTest {
     private Database database;
