@@ -26,7 +26,7 @@ import java.net.URLEncoder;
  * @attribute API_URL The URL of the API
  */
 public class API {
-    public static final RateLimiter rateLimiter = new RateLimiter(100, 10);
+    public static final RateLimiter rateLimiter = new RateLimiter(100, 40, 5, 1);
 
     /*
      * TODO The URL of the API. This is currently hard-coded, will need to be moved
@@ -58,7 +58,7 @@ public class API {
     private static String sendGetRequest(String endpoint) throws IOException, URISyntaxException {
 
         // Rate Limiting
-        if (!rateLimiter.allowRequest(1)) {
+        if (!rateLimiter.allowRequest()) {
             throw new IOException("Rate limit exceeded");
         }
 
@@ -96,7 +96,7 @@ public class API {
     private static String sendPostRequest(String endpoint, String postcode) throws IOException, URISyntaxException {
 
         // Rate Limiting
-        if (!rateLimiter.allowRequest(1)) {
+        if (!rateLimiter.allowRequest()) {
             throw new IOException("Rate limit exceeded");
         }
 
