@@ -77,8 +77,9 @@ public class Route extends LinkedList<Coordinate> {
 
         // Calculate distance
         this.distance = calculator.distance(from.getCoordinate(), to.getCoordinate());
-        this.add(from.getCoordinate());
-        this.add(to.getCoordinate());
+
+        this.addFirst(from.getCoordinate());
+        this.addLast(to.getCoordinate());
 
         // Calculate duration based on type
         switch (type) {
