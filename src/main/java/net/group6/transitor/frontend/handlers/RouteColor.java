@@ -1,7 +1,5 @@
 package net.group6.transitor.frontend.handlers;
 
-import java.lang.reflect.Field;
-
 /**
  * RouteColor
  * 
