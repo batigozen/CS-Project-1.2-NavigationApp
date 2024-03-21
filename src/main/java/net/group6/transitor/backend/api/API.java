@@ -153,8 +153,7 @@ public class API {
         String postalCode = response.substring(response.indexOf("postcode") + 9);
 
         return new PostCode(postalCode, Utils.getPostalCodeNumber(postalCode),
-                new Coordinate(Double.parseDouble(latitude),
-                        Double.parseDouble(longitude)));
+                new Coordinate(Double.parseDouble(longitude), Double.parseDouble(latitude)));
     }
 
     /**
