@@ -156,13 +156,14 @@ public class Route extends LinkedList<Coordinate> {
     public String toString() {
         return "Route [type=" + type + ", duration=" + duration + ", distance=" + distance + "]";
     }
+
     @Override
     public boolean equals(Object object) {
-        if(!(object instanceof Route)) return false;
+        if (!(object instanceof Route))
+            return false;
         Route route = (Route) object;
 
-        
-        return this.type.equals(route.getType()) && this.duration == route.getDuration() 
+        return this.type.equals(route.getType()) && this.duration == route.getDuration()
                 && this.distance == route.getDistance();
     }
 }
