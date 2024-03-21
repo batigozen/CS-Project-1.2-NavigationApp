@@ -64,10 +64,6 @@ public class Route extends LinkedList<Coordinate> {
         this.distance = distance;
     }
 
-    public void setId(int id) {
-        Route.id = id;
-    }
-
     public void addCoordinate(Coordinate coord) {
         this.add(coord);
     }
