@@ -53,6 +53,15 @@ public class Database {
     }
 
     /**
+     * Insert a new zip code to the database
+     * 
+     * @param postCode The zip code that will be inserted
+     */
+    public void insertPostCode(PostCode postCode) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    /**
      * Take the zip code file and turn it into an array. Note: The first columns
      * refers to zip, second latitude, and third longitude
      * 
