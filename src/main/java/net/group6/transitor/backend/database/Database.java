@@ -34,9 +34,6 @@ public class Database {
         // Parse
         PostalCodeMap hashMap = new PostalCodeMap();
 
-        // We use this object to be able to initialize the point values more easily
-        List<PostCode> tempPostCodes = new ArrayList<>();
-
         // Start from index 1 to skip headers row
         for (int i = 1; i < data.length; i++) {
             String[] temp = data[1];
@@ -51,7 +48,6 @@ public class Database {
 
             // Put into the LinkedHashMap and the temp list
             hashMap.put(data[i][0], postCode);
-            tempPostCodes.add(postCode);
         }
 
         return hashMap;
