@@ -6,6 +6,27 @@ import javafx.scene.Group;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
+/**
+ * Display a map view
+ * 
+ * @attribute mapView The image view to display the map
+ * @attribute map The image of the map
+ * @attribute width The width of the screen
+ * @attribute height The height of the screen
+ * @attribute scaledWidth The scaled width of the map
+ * @attribute scaledHeight The scaled height of the map
+ * @attribute realWidth The real width of the map (in the image view)
+ * @attribute realHeight The real height of the map (in the image view)
+ * @attribute deltaHeight The amount of height that is not displayed
+ * @attribute MIN_SCALE The minimum scale of the map
+ * @attribute MAX_SCALE The maximum scale of the map
+ * @attribute originalMouseX The original mouse x position
+ * @attribute originalMouseY The original mouse y position
+ * @attribute originalTranslateX The original translate x position
+ * @attribute originalTranslateY The original translate y position
+ * 
+ * @see Group
+ */
 public class MapView extends Group {
     private ImageView mapView;
     private Image map;
@@ -27,6 +48,11 @@ public class MapView extends Group {
     private double originalTranslateX;
     private double originalTranslateY;
 
+    /**
+     * Create a new MapView instance
+     * 
+     * @param path The path to the map image
+     */
     public MapView(String path){
         super();
         mapView = new ImageView();
@@ -34,6 +60,11 @@ public class MapView extends Group {
         this.getChildren().add(mapView);
     }
 
+    /**
+     * Set the map image
+     * 
+     * @param path The path to the map image
+     */
     private void setMap(String path){
         InputStream file = getClass().getResourceAsStream(path);
         map = new Image(file);
@@ -49,8 +80,14 @@ public class MapView extends Group {
         setEvents(map);
     }
 
+    /**
+     * Set the events for the map (like scrool to zoom and drag to move)
+     * 
+     * @param map The map image
+     */
     private void setEvents(Image map){
 
+        // Store the original mouse position and translation
         this.setOnMousePressed(event -> {
             originalMouseX = event.getSceneX();
             originalMouseY = event.getSceneY();
@@ -58,6 +95,7 @@ public class MapView extends Group {
             originalTranslateY = this.getTranslateY();
         });
 
+        // Drag to move
         this.setOnMouseDragged(event -> {
             double offsetX = event.getSceneX() - originalMouseX;
             double offsetY = event.getSceneY() - originalMouseY;
@@ -88,6 +126,7 @@ public class MapView extends Group {
             this.setTranslateY(newTranslateY);
         });
 
+        // Zoom in and out
         this.setOnScroll(event -> {
             double deltaY = event.getDeltaY();
             double scaleFactor = this.getScaleX() + deltaY / 100;
@@ -128,23 +167,37 @@ public class MapView extends Group {
             event.consume();
         });
     }
-
+    /**
+     * Calculate the constants for the map
+     */
     private void calculateConstants(){
         double aspectRatio = map.getWidth() / map.getHeight();
         realWidth = mapView.getFitWidth();
         realHeight = mapView.getFitWidth() / aspectRatio;
         deltaHeight = (realHeight - height)/2;
     }
-
+    /**
+     * Calculate the scaled width and height of the map
+     */
     private void calculateScaled(){
         scaledWidth = realWidth*this.getScaleX();
         scaledHeight = realHeight*this.getScaleY();
     }
 
+    /**
+     * Get the real width of the map
+     * 
+     * @return The real width of the map
+     */
     public double getRealWidth(){
         return realWidth;
     }
 
+    /**
+     * Get the real height of the map
+     * 
+     * @return The real height of the map
+     */
     public double getRealHeight(){
         return realHeight;
     }
