@@ -4,7 +4,6 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import net.group6.transitor.backend.models.Coordinate;
@@ -19,6 +18,22 @@ public class Database {
 
     public Database() {
         this.coordinates = load();
+    }
+
+    /**
+     * Retrieve the postal code from the database
+     * 
+     * @param zip The zip code that will be retrieved
+     * @return Returns the postal code that has the same zip code
+     * @throws IllegalArgumentException Throws an exception if the zip code is not
+     *                                  found
+     */
+    public PostCode retrievePostalCode(String zip) throws IllegalArgumentException {
+        PostCode postCode = coordinates.get(zip);
+        if (postCode == null) {
+            throw new IllegalArgumentException("Zip code not found");
+        }
+        return coordinates.get(zip);
     }
 
     /**
@@ -51,6 +66,15 @@ public class Database {
         }
 
         return hashMap;
+    }
+
+    /**
+     * Insert a new zip code to the database
+     * 
+     * @param postCode The zip code that will be inserted
+     */
+    public void insertPostCode(PostCode postCode) {
+        throw new UnsupportedOperationException("Not implemented yet");
     }
 
     /**

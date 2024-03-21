@@ -8,7 +8,7 @@ package "net.group6.transitor" {
     }
     package calculators {
       [ActualCalculator.java]
-      [ArealCalculator.java]
+      [AerialCalculator.java]
       [DistanceCalculator.java]
     }
     package database {
