@@ -55,8 +55,7 @@ public class PostCode {
     }
 
     public String toString() {
-        return "Postal Code: " + postalCode + ", Postal Code Number: " + postalCodeNumber + ", Longitude: "
-                + coordinate.getLongitude()
-                + ", Latitude: " + coordinate.getLatitude();
+        return String.format("Postal Code: %s (%.6f, %.6f)",
+                postalCode, coordinate.getLongitude(), coordinate.getLatitude());
     }
 }

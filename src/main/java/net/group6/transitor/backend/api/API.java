@@ -25,6 +25,11 @@ import java.net.URLEncoder;
  * @attribute API_URL The URL of the API
  */
 public class API {
+    /*
+     * TODO The URL of the API. This is currently hard-coded, will need to be moved
+     * to a
+     * config file in the future
+     */
     private static final String API_URL = "https://computerscience.dacs.unimaas.nl";
 
     /**
@@ -41,7 +46,7 @@ public class API {
     }
 
     /**
-     * Send a GET request to the API
+     * Send a GET request to the API (currently unused)
      * 
      * @param endpoint The endpoint to send the request to
      * @return Response
@@ -81,13 +86,10 @@ public class API {
      * @throws URISyntaxException
      */
     private static String sendPostRequest(String endpoint, String postcode) throws IOException, URISyntaxException {
-        // endpoint = encodeEndpoint(endpoint);
-        System.out.println(endpoint);
-        URI uri = new URI(API_URL + endpoint);
+        URI uri = new URI(API_URL + encodeEndpoint(endpoint));
         URL url = uri.toURL();
-        System.out.println(url.toString());
 
-        String requestBody = "{\"postcode  \": \"" + postcode + "\"}";
+        String requestBody = "{\"postcode\": \"" + postcode + "\"}";
 
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
         connection.setRequestMethod("POST");
@@ -120,15 +122,15 @@ public class API {
      * @param postCodeInfo The response from the API
      * @return The coordinates of the postcode
      */
-    private static PostCode parseResponse(String postCodeInfo) {
-        postCodeInfo = cleanString(postCodeInfo);
-        System.out.println(postCodeInfo);
+    private static PostCode parseResponse(String response) {
+        response = cleanString(response);
+        System.out.println("\n Clean string: " + response);
 
-        String latitude = postCodeInfo.substring(postCodeInfo.indexOf("latitude") + 9,
-                postCodeInfo.indexOf("longitude") - 1);
-        String longitude = postCodeInfo.substring(postCodeInfo.indexOf("longitude") + 10,
-                postCodeInfo.indexOf("postcode") - 1);
-        String postalCode = postCodeInfo.substring(postCodeInfo.indexOf("postcode") + 10);
+        String latitude = response.substring(response.indexOf("latitude") + 9,
+                response.indexOf("longitude") - 1);
+        String longitude = response.substring(response.indexOf("longitude") + 10,
+                response.indexOf("postcode") - 1);
+        String postalCode = response.substring(response.indexOf("postcode") + 9);
 
         return new PostCode(postalCode, getPostcodeNumber(postalCode), new Coordinate(Double.parseDouble(latitude),
                 Double.parseDouble(longitude)));
@@ -166,14 +168,20 @@ public class API {
         return numericValue;
     }
 
+    /**
+     * Encode the endpoint
+     * 
+     * @param endpoint The endpoint to encode
+     * @return The encoded endpoint
+     */
     private static String encodeEndpoint(String endpoint) {
-        String encodedEndpoint = "";
+        String encodedEndpoint = endpoint;
         Pattern pattern = Pattern.compile("\\{([^}]*)\\}");
         Matcher matcher = pattern.matcher(endpoint);
         while (matcher.find()) {
             String curlyContent = matcher.group(1);
-            curlyContent = "{" + curlyContent + "}";
-            encodedEndpoint = endpoint.replace(curlyContent, URLEncoder.encode(curlyContent, StandardCharsets.UTF_8));
+            String encodedCurlyContent = URLEncoder.encode(curlyContent, StandardCharsets.UTF_8);
+            encodedEndpoint = encodedEndpoint.replace("{" + curlyContent + "}", encodedCurlyContent);
         }
         return encodedEndpoint;
     }
