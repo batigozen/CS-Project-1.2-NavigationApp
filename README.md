@@ -1,7 +1,4 @@
 # Transitor
-
-
-
 Feel free to explore each module to understand its purpose and functionality.
 
 ## Description
