@@ -21,6 +21,22 @@ public class Database {
     }
 
     /**
+     * Retrieve the postal code from the database
+     * 
+     * @param zip The zip code that will be retrieved
+     * @return Returns the postal code that has the same zip code
+     * @throws IllegalArgumentException Throws an exception if the zip code is not
+     *                                  found
+     */
+    public PostCode retrievePostalCode(String zip) throws IllegalArgumentException {
+        PostCode postCode = coordinates.get(zip);
+        if (postCode == null) {
+            throw new IllegalArgumentException("Zip code not found");
+        }
+        return coordinates.get(zip);
+    }
+
+    /**
      * Create a new linked hash map that contains every information of each zip code
      * 
      * @return Returns the linked hash map that has the all zipcodes properties

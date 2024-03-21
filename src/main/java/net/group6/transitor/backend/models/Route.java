@@ -2,6 +2,10 @@ package net.group6.transitor.backend.models;
 
 import java.util.LinkedList;
 
+import net.group6.transitor.backend.calculators.ActualCalculator;
+import net.group6.transitor.backend.calculators.AerialCalculator;
+import net.group6.transitor.backend.calculators.DistanceCalculator;
+
 /**
  * Route
  * 
@@ -10,42 +14,88 @@ import java.util.LinkedList;
  * distance of the route
  * 
  * @attribute type The type of the route
- * @attribute duration The duration of the route
- * @attribute distance The distance of the route
+ * @attribute duration The duration of the route in seconds
+ * @attribute distance The distance of the route in kilometers
  * 
  * @see Coordinate
  */
 public class Route extends LinkedList<Coordinate> {
     private static final long serialVersionUID = 1L;
+
     private String type;
-    private String distType;
+    private DistType distType;
     private double duration;
     private double distance;
+
     private int id;
     private static int idCount = 0;
 
     /**
      * Create a new Route instance
+     * FOR TESTING PURPOSES ONLY
      * 
      * @param duration The duration of the route
      * @param distance The distance of the route
-     * @param type     The type of the route
+     * @param type     The type of means of transport (e.g. bike, walk, car)
+     * 
      */
-    public Route(double duration, double distance, String type, String distType) {
+    public Route(double duration, double distance, String type, DistType distType) {
         super();
         this.duration = duration;
         this.distance = distance;
         this.type = type;
         this.distType = distType;
+
         id = idCount;
         idCount++;
+    }
+
+    /**
+     * Create a new Route instance
+     * 
+     * @param from The starting point of the route
+     * @param to   The ending point of the route
+     */
+    public Route(PostCode from, PostCode to, String type, DistType distType) throws IllegalArgumentException {
+        super();
+        this.type = type;
+        this.distType = distType;
+        id = idCount;
+        idCount++;
+
+        DistanceCalculator calculator;
+        switch (distType) {
+            case AERIAL:
+                calculator = new AerialCalculator();
+                break;
+            case ACTUAL:
+                calculator = new ActualCalculator();
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid distType");
+        }
+
+        // Calculate distance
+        this.distance = calculator.distance(from.getCoordinate(), to.getCoordinate());
+
+        // Calculate duration based on type
+        switch (type) {
+            case "walk":
+                this.duration = DistanceCalculator.calcWalkingTime(this.distance);
+                break;
+            case "bike":
+                this.duration = DistanceCalculator.calcCyclingTime(this.distance);
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid type");
+        }
     }
 
     public String getType() {
         return type;
     }
 
-    public String getDistType(){
+    public DistType getDistType() {
         return distType;
     }
 

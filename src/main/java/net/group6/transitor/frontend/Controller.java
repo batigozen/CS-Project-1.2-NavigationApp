@@ -11,6 +11,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
 import net.group6.transitor.backend.database.Database;
 import net.group6.transitor.backend.models.Coordinate;
+import net.group6.transitor.backend.models.DistType;
+import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.Route;
 import net.group6.transitor.frontend.handlers.CoordinateTranslator;
 import net.group6.transitor.frontend.handlers.RouteColor;
@@ -64,29 +66,28 @@ public class Controller implements Initializable {
         // Initialize Database
         database = new Database();
 
-        // TODO Remove this test:
-        Coordinate coord1 = new Coordinate(5.6984060398564, 50.8489078372576);
-        Coordinate coord3 = new Coordinate(5.7342847853829, 50.8391149701999);
-        Coordinate coord2 = new Coordinate(5.712782122112466, 50.85117161280495);
+        // // TODO Remove this test:
+        // Coordinate coord1 = new Coordinate(5.6984060398564, 50.8489078372576);
+        // Coordinate coord3 = new Coordinate(5.7342847853829, 50.8391149701999);
+        // Coordinate coord2 = new Coordinate(5.712782122112466, 50.85117161280495);
 
-        Coordinate coord4 = new Coordinate(5.6886702460439, 50.8639579030092);
-        Coordinate coord6 = new Coordinate(5.6497485021983, 50.8378171995227);
+        // Coordinate coord4 = new Coordinate(5.6886702460439, 50.8639579030092);
+        // Coordinate coord6 = new Coordinate(5.6497485021983, 50.8378171995227);
 
-        Route route = new Route(10.2, 10, "bike", "routed");
-        route.setId(2);
-        route.add(coord1);
-        route.add(coord2);
-        route.add(coord3);
+        // Route route = new Route(10.2, 10, "bike", "routed");
+        // route.setId(2);
+        // route.add(coord1);
+        // route.add(coord2);
+        // route.add(coord3);
 
-        Route route2 = new Route(7.2, 12, "walk", "aerial");
+        // Route route2 = new Route(7.2, 12, "walk", "aerial");
 
-        route2.setId(1);
-        route2.add(coord4);
-        route2.add(coord6);
+        // route2.setId(1);
+        // route2.add(coord4);
+        // route2.add(coord6);
 
-        routeList.add(route);
-        routeList.add(route2);
-
+        // routeList.add(route);
+        // routeList.add(route2);
     }
 
     // UI Handlers
@@ -107,17 +108,46 @@ public class Controller implements Initializable {
     @FXML
     private void GoButtonClick(ActionEvent event) {
         RoutesPane.setVisible(true);
+        boolean error = false;
 
-        // RouteCard card = new RouteCard("bike", RouteColor.RED, "aerial", 30, 12.5);
-        // card.setLayoutY(200);
-        // card.setLayoutX(10);
-        // RoutesPane.getChildren().add(card);
+        // Retrieve postalcode information
+        String fromString = FromTextField.getText();
+        PostCode from = null;
+        try {
+            from = database.retrievePostalCode(fromString);
+        } catch (Exception e) {
+            // Show error if postalcodes are not found
+            StyleHandler.DiplayTextFiledError(FromTextField, true);
+            error = true;
+            System.out.println(e.getMessage());
+        }
+
+        String toString = ToTextField.getText();
+        PostCode to = null;
+        try {
+            to = database.retrievePostalCode(toString);
+        } catch (Exception e) {
+            // Show error if postalcodes are not found
+            StyleHandler.DiplayTextFiledError(ToTextField, true);
+            error = true;
+            System.out.println(e.getMessage());
+        }
+
+        if (error || from == null || to == null) {
+            return;
+        }
+
+        // Draw routes
+        Route route = new Route(from, to, bikeSelected ? "bike" : "walk", DistType.AERIAL);
+        routeList.add(route);
+
     }
 
     // TextFields
     @FXML
     private void TextFieldChanged(ActionEvent event) {
-
+        StyleHandler.DiplayTextFiledError(FromTextField, false);
+        StyleHandler.DiplayTextFiledError(ToTextField, false);
     }
 
 }

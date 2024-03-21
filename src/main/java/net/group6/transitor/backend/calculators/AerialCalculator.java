@@ -3,7 +3,7 @@ package net.group6.transitor.backend.calculators;
 import net.group6.transitor.backend.models.Coordinate;
 
 /**
- * Class to calculate areal distance and time.
+ * Class to calculate aerial distance and time.
  * The average walking and cycling speeds are taken from the following source
  * 
  * @see <a href="https://en.wikipedia.org/wiki/Preferred_walking_speed">Average
@@ -12,7 +12,7 @@ import net.group6.transitor.backend.models.Coordinate;
  * @see <a href="https://cyclinguphill.com/average-speeds-cycling/">Average
  *      Cycling Speed</a>
  */
-public class ArealCalculator extends DistanceCalculator {
+public class AerialCalculator extends DistanceCalculator {
 
     /**
      * Method to calculate distance between two coordinates using the Harvesine
@@ -26,7 +26,7 @@ public class ArealCalculator extends DistanceCalculator {
      * 
      * @param coord1 Coordinate of the first point
      * @param coord2 Coordinate of the second point
-     * @return Areal in kilometers between the two coordinates
+     * @return Aerial in kilometers between the two coordinates
      */
     @Override
     public double distance(Coordinate coord1, Coordinate coord2) {

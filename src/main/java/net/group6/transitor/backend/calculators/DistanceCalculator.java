@@ -3,7 +3,7 @@ package net.group6.transitor.backend.calculators;
 import net.group6.transitor.backend.models.Coordinate;
 
 /**
- * Class to calculate areal distance and time.
+ * Class to calculate aerial distance and time.
  * The average walking and cycling speeds are taken from the following source
  * 
  * @see <a href="https://en.wikipedia.org/wiki/Preferred_walking_speed">Average
@@ -16,31 +16,44 @@ public abstract class DistanceCalculator {
     public static final double WALKING_SPEED = 5.1;
     public static final double CYCLING_SPEED = 22; // TODO ???
 
+    /**
+     * Abstract Method to calculate distance between two coordinates
+     * 
+     * @param coord1
+     * @param coord2
+     * @return distance in km
+     */
     public abstract double distance(Coordinate coord1, Coordinate coord2);
 
     /**
      * Method to calculate walking time
      * 
      * @param distance
-     * @return time in hours and minutes (String format: x hr y min)
+     * @return time in seconds
      */
-    public static String calcWalkingTime(double distance) {
-        double walkingTime = distance / WALKING_SPEED; // hours
-        int hours = (int) walkingTime;
-        int minutes = (int) ((walkingTime - hours) * 60);
-        return formatTime(hours, minutes);
+    public static double calcWalkingTime(double distance) {
+        return distance / WALKING_SPEED * 3600;
     }
 
     /**
      * Method to calculate cycling time
      * 
      * @param distance
+     * @return time in seconds
+     */
+    public static double calcCyclingTime(double distance) {
+        return distance / CYCLING_SPEED * 3600;
+    }
+
+    /**
+     * Method to convert time from seconds to hours and minutes
+     * 
+     * @param time
      * @return time in hours and minutes (String format: x hr y min)
      */
-    public static String calcCyclingTime(double distance) {
-        double cyclingTime = distance / CYCLING_SPEED; // hours
-        int hours = (int) cyclingTime;
-        int minutes = (int) ((cyclingTime - hours) * 60);
+    public static String convertTimeSeconds(double time) {
+        int hours = (int) time / 3600;
+        int minutes = (int) (time % 3600) / 60;
         return formatTime(hours, minutes);
     }
 
