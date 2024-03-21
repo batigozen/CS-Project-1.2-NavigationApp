@@ -104,6 +104,10 @@ public class Route extends LinkedList<Coordinate> {
         return duration;
     }
 
+    public String getFormattedDuration() {
+        return DistanceCalculator.convertTimeSeconds(duration);
+    }
+
     public double getDistance() {
         return distance;
     }

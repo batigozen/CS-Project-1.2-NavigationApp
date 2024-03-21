@@ -95,21 +95,21 @@ public class Controller implements Initializable {
     // Buttons
     @FXML
     private void BikeButtonClick(ActionEvent event) {
-        //bikeSelected = !bikeSelected;
+        // bikeSelected = !bikeSelected;
         bikeSelected = true;
-        //StyleHandler.ChangeButtonSelection(BikeButton, bikeSelected);
+        // StyleHandler.ChangeButtonSelection(BikeButton, bikeSelected);
         updateButtondStyle();
     }
 
     @FXML
     private void WalkButtonClick(ActionEvent event) {
-        //walkSelected = !walkSelected;
+        // walkSelected = !walkSelected;
         bikeSelected = false;
-        //StyleHandler.ChangeButtonSelection(WalkButton, walkSelected);
+        // StyleHandler.ChangeButtonSelection(WalkButton, walkSelected);
         updateButtondStyle();
     }
 
-    private void updateButtondStyle(){
+    private void updateButtondStyle() {
         StyleHandler.ChangeButtonSelection(BikeButton, bikeSelected);
         StyleHandler.ChangeButtonSelection(WalkButton, !bikeSelected);
     }
@@ -117,15 +117,6 @@ public class Controller implements Initializable {
     @FXML
     private void GoButtonClick(ActionEvent event) {
         RoutesPane.setVisible(true);
-<<<<<<< HEAD
-        
-        String from = FromTextField.getText();
-        String to = ToTextField.getText();
-
-        StyleHandler.DiplayTextFiledError(FromTextField, true);
-
-        
-=======
         boolean error = false;
 
         // Retrieve postalcode information
@@ -159,18 +150,13 @@ public class Controller implements Initializable {
         Route route = new Route(from, to, bikeSelected ? "bike" : "walk", DistType.AERIAL);
         routeList.add(route);
 
->>>>>>> 8bb1a35b5737a5851dfbe794fb7ed20c89ddbdd1
     }
 
     // TextFields
     @FXML
     private void TextFieldChanged(ActionEvent event) {
-<<<<<<< HEAD
-        
-=======
         StyleHandler.DiplayTextFiledError(FromTextField, false);
         StyleHandler.DiplayTextFiledError(ToTextField, false);
->>>>>>> 8bb1a35b5737a5851dfbe794fb7ed20c89ddbdd1
     }
 
 }
