@@ -1,18 +1,37 @@
 package net.group6.transitor.backend.api;
+
 import java.util.concurrent.atomic.AtomicLong;
 
-
+/* RateLimiter
+ * 
+ * A class that limits the number of requests that can be made to the API
+ * 
+ * @attribute dailyCapacity The maximum number of requests that can be made in a day
+ * @attribute hourlyCapacity The maximum number of requests that can be made in an hour
+ * @attribute minuteCapacity The maximum number of requests that can be made in a minute
+ * @attribute fiveSecondCapacity The maximum number of requests that can be made in five seconds
+ * 
+ * @attribute dailyTokens The number of requests that can be made in a day
+ * @attribute hourlyTokens The number of requests that can be made in an hour
+ * @attribute minuteTokens The number of requests that can be made in a minute
+ * @attribute fiveSecondTokens The number of requests that can be made in five seconds
+ * 
+ * @attribute lastSecondRefillTimestamp The timestamp of the last refill of the fiveSecondTokens
+ * @attribute lastMinuteRefillTimestamp The timestamp of the last refill of the minuteTokens
+ * @attribute lastHourlyRefillTimestamp The timestamp of the last refill of the hourlyTokens
+ * @attribute lastDailyRefillTimestamp The timestamp of the last refill of the dailyTokens
+*/
 public class RateLimiter {
     private final long dailyCapacity;
-    private final long hourlyCapacity; 
-    private final long minuteCapacity; 
-    private final long fiveSecondCapacity; 
-    
+    private final long hourlyCapacity;
+    private final long minuteCapacity;
+    private final long fiveSecondCapacity;
+
     private AtomicLong dailyTokens;
-    private AtomicLong hourlyTokens; 
+    private AtomicLong hourlyTokens;
     private AtomicLong minuteTokens;
     private AtomicLong fiveSecondTokens;
-    
+
     private long lastSecondRefillTimestamp;
     private long lastMinuteRefillTimestamp;
     private long lastHourlyRefillTimestamp;
@@ -21,9 +40,9 @@ public class RateLimiter {
     /**
      * creates new instance of rate limiter
      * 
-     * @param dailyCapacity max available tokens per day
-     * @param hourlyCapacity max available tokens per hour
-     * @param minuteCapacity max available tokens per minute
+     * @param dailyCapacity      max available tokens per day
+     * @param hourlyCapacity     max available tokens per hour
+     * @param minuteCapacity     max available tokens per minute
      * @param fiveSecondCapacity max available tokens per five seconds
      */
     public RateLimiter(long dailyCapacity, long hourlyCapacity, long minuteCapacity, long fiveSecondCapacity) {
@@ -36,7 +55,7 @@ public class RateLimiter {
         hourlyTokens = new AtomicLong(hourlyCapacity);
         minuteTokens = new AtomicLong(minuteCapacity);
         fiveSecondTokens = new AtomicLong(fiveSecondCapacity);
-        
+
         this.lastDailyRefillTimestamp = System.currentTimeMillis();
         this.lastHourlyRefillTimestamp = System.currentTimeMillis();
         this.lastMinuteRefillTimestamp = System.currentTimeMillis();
@@ -76,8 +95,8 @@ public class RateLimiter {
     private void refillSecondCapacity() {
         long now = System.currentTimeMillis();
         long elapsedTime = elapsedTimeCalculator(now, lastSecondRefillTimestamp);
-        long secondsPassed = elapsedTime/1000;
-        if(secondsPassed >= 5 && fiveSecondTokens.get() < fiveSecondCapacity) {
+        long secondsPassed = elapsedTime / 1000;
+        if (secondsPassed >= 5 && fiveSecondTokens.get() < fiveSecondCapacity) {
             fiveSecondTokens.incrementAndGet();
             lastSecondRefillTimestamp = System.currentTimeMillis();
         }
@@ -89,9 +108,9 @@ public class RateLimiter {
     private void refillminuteCapacity() {
         long now = System.currentTimeMillis();
         long elapsedTime = elapsedTimeCalculator(now, lastMinuteRefillTimestamp);
-        long minutesPassed = elapsedTime/1000/60;
+        long minutesPassed = elapsedTime / 1000 / 60;
         System.out.println(minutesPassed);
-        if(minutesPassed >= 1 && minuteTokens.get() < minuteCapacity) {
+        if (minutesPassed >= 1 && minuteTokens.get() < minuteCapacity) {
             minuteTokens.set(5);
             lastMinuteRefillTimestamp = System.currentTimeMillis();
         }
@@ -103,8 +122,8 @@ public class RateLimiter {
     private void refillHourlyCapacity() {
         long now = System.currentTimeMillis();
         long elapsedTime = elapsedTimeCalculator(now, lastHourlyRefillTimestamp);
-        long hoursPassed = elapsedTime/1000/60/60;
-        if(hoursPassed >= 1 && hourlyTokens.get() < hourlyCapacity) {
+        long hoursPassed = elapsedTime / 1000 / 60 / 60;
+        if (hoursPassed >= 1 && hourlyTokens.get() < hourlyCapacity) {
             hourlyTokens.set(40);
             lastHourlyRefillTimestamp = System.currentTimeMillis();
         }
@@ -116,8 +135,8 @@ public class RateLimiter {
     private void refillDailyCapacity() {
         long now = System.currentTimeMillis();
         long elapsedTime = elapsedTimeCalculator(now, lastDailyRefillTimestamp);
-        long daysPassed = elapsedTime/1000/60/60/24; 
-        if((daysPassed) >= 1 && dailyTokens.get() < dailyCapacity) {
+        long daysPassed = elapsedTime / 1000 / 60 / 60 / 24;
+        if ((daysPassed) >= 1 && dailyTokens.get() < dailyCapacity) {
             dailyTokens.set(100);
             lastDailyRefillTimestamp = System.currentTimeMillis();
         }
@@ -126,7 +145,7 @@ public class RateLimiter {
     /**
      * calculates elapsed time
      * 
-     * @param now current time stamp
+     * @param now             current time stamp
      * @param refillTimestamp time stamp of last refill
      * @return elapsed time betweem mow and last refill
      */
@@ -135,4 +154,3 @@ public class RateLimiter {
         return elapsedTime;
     }
 }
-
