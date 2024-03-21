@@ -13,6 +13,7 @@ import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.Route;
 import net.group6.transitor.frontend.handlers.CoordinateTranslator;
 import net.group6.transitor.frontend.handlers.RouteColor;
+import net.group6.transitor.frontend.handlers.RouteList;
 import net.group6.transitor.frontend.handlers.StyleHandler;
 import net.group6.transitor.frontend.uielements.MapView;
 import net.group6.transitor.frontend.uielements.RouteCard;
@@ -24,6 +25,7 @@ public class Controller implements Initializable {
     private boolean bikeSelected = true;
     private boolean walkSelected = false;
     MapView map;
+    RouteList routeList;
 
     // UI Elements
     // ===========================================================================================================================
@@ -53,6 +55,8 @@ public class Controller implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         map = new MapView("map.jpg");
+        routeList = new RouteList(map, RoutesPane);
+
         UIPane.getChildren().add(map);
 
         // TODO Remove this test:
@@ -65,13 +69,7 @@ public class Controller implements Initializable {
         route.add(coord2);
         route.add(coord3);
 
-        RouteLine routeLine = new RouteLine(route, new CoordinateTranslator(map));
-        map.getChildren().add(routeLine);
-
-        RouteCard card = new RouteCard(route);
-        card.setLayoutY(200);
-        card.setLayoutX(10);
-        RoutesPane.getChildren().add(card);
+        routeList.add(route);
 
     }
 

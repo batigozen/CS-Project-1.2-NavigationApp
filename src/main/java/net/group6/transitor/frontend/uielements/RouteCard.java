@@ -13,7 +13,6 @@ import net.group6.transitor.frontend.handlers.RouteColor;
 public class RouteCard extends Pane {
     public RouteCard(Route route) {
         super();
-
         setCardStyle();
         String color = RouteColor.getColorByID(route.getId());
 
