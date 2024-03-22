@@ -1,0 +1,39 @@
+@startuml
+
+package net.group6.transitor.backend.calculators {
+
+    abstract class DistanceCalculator {
+        {static} Double WALKING_SPEED
+        {static} Double CYCLING_SPEED
+        + {abstract} double distance(Coordinate coord1, Coordinate coord2)
+        + {static} double calcWalkingTime(double distance)
+        + {static} double calcCyclingTime(double distance)
+        + {static} String convertTimeSeconds(double time)
+        - {static} String formatTime(int hours, int minutes)
+    }
+
+    class AerialCalculator {
+        + double distance(Coordinate coord1, Coordinate coord2)
+    }
+
+    class ActualCalculator {
+        + double distance(Coordinate coord1, Coordinate coord2)
+    }
+
+    DistanceCalculator <|-- AerialCalculator
+    DistanceCalculator <|-- ActualCalculator
+}
+
+package net.group6.transitor.backend.models {
+    class Coordinate {
+        - double longitude
+        - double latitude
+        + Coordinate(double longitude, double latitude)
+        + double getLongitude()
+        + double getLatitude()
+    }
+}
+
+DistanceCalculator .down.> Coordinate : uses
+
+@enduml

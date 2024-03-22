@@ -1,0 +1,26 @@
+@startuml NeighbourhoodClassDiagram
+
+package net.group6.transitor.backend.models {
+
+    class Neighbourhood {
+        - int id
+        - String name
+        - PostCode start
+        - PostCode end
+
+        + Neighbourhood(int id, String name, PostCode start, PostCode end)
+        + int getId()
+        + String getName()
+        + PostCode getStart()
+        + PostCode getEnd()
+    }
+
+    class PostCode {
+        ...
+    }
+
+    Neighbourhood "1" *-- "1" PostCode : start >
+    Neighbourhood "1" *-- "1" PostCode : end >
+}
+
+@enduml

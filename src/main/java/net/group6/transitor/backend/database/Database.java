@@ -1,6 +1,7 @@
 package net.group6.transitor.backend.database;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.FileReader;
 import java.io.IOException;
 import java.net.URISyntaxException;
@@ -13,6 +14,7 @@ import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.PostalCodeMap;
 import net.group6.transitor.backend.utils.Utils;
+import java.io.FileWriter;
 
 /**
  * Database
@@ -57,6 +59,13 @@ public class Database {
             // Zip code not found in local database, attempt to retrieve from API
             try {
                 postcode = API.getPostCode(zip);
+                if (postcode != null) {
+                    // Save postcode to Database
+                    coordinates.addPostCode(postcode);
+                    // Save postcode to CSV
+                    openAndWriteCSV(constantPath);
+
+                }
             } catch (RateLimitExcededException e) {
                 throw new RateLimitExcededException("Rate limit exceeded");
             } catch (IOException | URISyntaxException e) {
@@ -98,7 +107,7 @@ public class Database {
     }
 
     /**
-     * Insert a new zip code to the database
+     * Insert a new zip code to the database in an ordered manner
      * 
      * @param postCode The zip code that will be inserted
      */
@@ -135,6 +144,25 @@ public class Database {
         String[][] dataArray = data.toArray(new String[0][]); // ArrayList to Array
 
         return dataArray;
+    }
+
+    /**
+     * Open and write the CSV file
+     * 
+     * @param filePath The path to the file that will be written
+     */
+    private void openAndWriteCSV(String filePath) {
+        try {
+            BufferedWriter writer = new BufferedWriter(new FileWriter(filePath));
+            for (PostCode postCode : coordinates.getPostCodeArray()) {
+                writer.write(postCode.getPostalCode() + ";" + postCode.getCoordinate().getLatitude() + ";"
+                        + postCode.getCoordinate().getLongitude());
+                writer.newLine();
+            }
+            writer.close();
+        } catch (IOException e) {
+            System.err.println("Error writing to CSV file");
+        }
     }
 
     public PostalCodeMap getPostalCodeMap() {
