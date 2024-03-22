@@ -111,7 +111,7 @@ public class RateLimiter {
         long minutesPassed = elapsedTime / 1000 / 60;
         System.out.println(minutesPassed);
         if (minutesPassed >= 1 && minuteTokens.get() < minuteCapacity) {
-            minuteTokens.set(5);
+            minuteTokens.set(this.minuteCapacity);
             lastMinuteRefillTimestamp = System.currentTimeMillis();
         }
     }
@@ -137,7 +137,7 @@ public class RateLimiter {
         long elapsedTime = elapsedTimeCalculator(now, lastDailyRefillTimestamp);
         long daysPassed = elapsedTime / 1000 / 60 / 60 / 24;
         if ((daysPassed) >= 1 && dailyTokens.get() < dailyCapacity) {
-            dailyTokens.set(100);
+            dailyTokens.set(this.dailyCapacity);
             lastDailyRefillTimestamp = System.currentTimeMillis();
         }
     }
