@@ -1,5 +1,4 @@
 @startuml BackendDiagram
-left to right direction
 skinparam packageStyle rect
 
 package backend {
@@ -39,9 +38,8 @@ package backend {
 
     RateLimitExceededException ..> API : throws >
 
-    Route -up-|> LinkedList : extends
-    Route -> Coordinate : has >
     note right of Route : LinkedList<Coordinate>
+    Route --> DistanceCalculator : uses >
 
     PostalCodeMap --> PostCode : has >
     note right of PostalCodeMap : LinkedHashMap<PostCode>
