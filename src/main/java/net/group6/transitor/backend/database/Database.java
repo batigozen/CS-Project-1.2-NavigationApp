@@ -1,12 +1,7 @@
 package net.group6.transitor.backend.database;
 
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.FileReader;
 import java.io.IOException;
 import java.net.URISyntaxException;
-import java.util.ArrayList;
-import java.util.List;
 
 import net.group6.transitor.backend.api.API;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
@@ -14,7 +9,6 @@ import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.PostalCodeMap;
 import net.group6.transitor.backend.utils.Utils;
-import java.io.FileWriter;
 
 /**
  * Database
@@ -30,49 +24,16 @@ import java.io.FileWriter;
  * @method insertPostCode Insert a new zip code to the database
  * @method openAndReadCSV Take the zip code file and turn it into an array
  */
-public class Database {
+public class Database implements CSVInterface, SQLInterface {
 
     private final String constantPath = "datasets/MassZipLatLon/export_dataframe.csv-Table 1.csv";
     private PostalCodeMap coordinates;
 
+    /**
+     * Constructor
+     */
     public Database() {
         this.coordinates = load();
-    }
-
-    /**
-     * Retrieve the postal code from the database
-     * 
-     * @param zip The zip code that will be retrieved
-     * @return Returns the postal code that has the same zip code
-     * @throws IllegalArgumentException  Throws an exception if the zip code is not
-     *                                   found
-     * @throws RateLimitExcededException Throws an exception if the rate limit is
-     *                                   exceeded
-     */
-    public PostCode retrievePostalCode(String zip) throws IllegalArgumentException, RateLimitExcededException {
-        if (Utils.validatePostalCode(zip) == false) {
-            throw new IllegalArgumentException("Zip code is invalid");
-        }
-
-        PostCode postcode = coordinates.get(zip);
-        if (postcode == null) {
-            // Zip code not found in local database, attempt to retrieve from API
-            try {
-                postcode = API.getPostCode(zip);
-                if (postcode != null) {
-                    // Save postcode to Database
-                    coordinates.addPostCode(postcode);
-                    // Save postcode to CSV
-                    openAndWriteCSV(constantPath);
-
-                }
-            } catch (RateLimitExcededException e) {
-                throw new RateLimitExcededException("Rate limit exceeded");
-            } catch (IOException | URISyntaxException e) {
-                throw new IllegalArgumentException("Zip code is invalid or not found");
-            }
-        }
-        return postcode;
     }
 
     /**
@@ -116,55 +77,46 @@ public class Database {
     }
 
     /**
-     * Take the zip code file and turn it into an array. Note: The first columns
-     * refers to zip, second latitude, and third longitude
+     * Retrieve the postal code from the database
      * 
-     * @param filePath Path to the file that contains zip codes
-     * @return Return the array that contains all lines of zip code file
+     * @param zip The zip code that will be retrieved
+     * @return Returns the postal code that has the same zip code
+     * @throws IllegalArgumentException  Throws an exception if the zip code is not
+     *                                   found
+     * @throws RateLimitExcededException Throws an exception if the rate limit is
+     *                                   exceeded
      */
-
-    // Open CSV file and read
-    private String[][] openAndReadCSV(String filePath) {
-        List<String[]> data = new ArrayList<>(); // Define the ArrayList
-
-        // Read the file and add the columns to the ArrayList
-        try {
-            BufferedReader reader = new BufferedReader(new FileReader(filePath));
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] columns = line.split(";"); // Seperate the line with ";"
-                data.add(columns);
-
-            }
-            reader.close();
-        } catch (IOException e) {
-            System.err.println("ZIP CSV file not found");
+    public PostCode retrievePostalCode(String zip) throws IllegalArgumentException, RateLimitExcededException {
+        if (Utils.validatePostalCode(zip) == false) {
+            throw new IllegalArgumentException("Zip code is invalid");
         }
 
-        String[][] dataArray = data.toArray(new String[0][]); // ArrayList to Array
+        PostCode postcode = coordinates.get(zip);
+        if (postcode == null) {
+            // Zip code not found in local database, attempt to retrieve from API
+            try {
+                postcode = API.getPostCode(zip);
+                if (postcode != null) {
+                    // Save postcode to Database
+                    coordinates.addPostCode(postcode);
+                    // Save postcode to CSV
+                    openAndWriteCSV(constantPath, coordinates.getDataArray());
 
-        return dataArray;
+                }
+            } catch (RateLimitExcededException e) {
+                throw new RateLimitExcededException("Rate limit exceeded");
+            } catch (IOException | URISyntaxException e) {
+                throw new IllegalArgumentException("Zip code is invalid or not found");
+            }
+        }
+        return postcode;
     }
 
     /**
-     * Open and write the CSV file
+     * Get the postal code map
      * 
-     * @param filePath The path to the file that will be written
+     * @return Returns the postal code map
      */
-    private void openAndWriteCSV(String filePath) {
-        try {
-            BufferedWriter writer = new BufferedWriter(new FileWriter(filePath));
-            for (PostCode postCode : coordinates.getPostCodeArray()) {
-                writer.write(postCode.getPostalCode() + ";" + postCode.getCoordinate().getLatitude() + ";"
-                        + postCode.getCoordinate().getLongitude());
-                writer.newLine();
-            }
-            writer.close();
-        } catch (IOException e) {
-            System.err.println("Error writing to CSV file");
-        }
-    }
-
     public PostalCodeMap getPostalCodeMap() {
         return coordinates;
     }

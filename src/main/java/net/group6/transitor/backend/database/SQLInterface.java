@@ -9,7 +9,7 @@ public interface SQLInterface {
     // Create SQL Database
     default void createNewDatabase(String fileName) {
 
-        String url = "jdbc:sqlite:dabase/" + fileName;
+        String url = "jdbc:sqlite:database/" + fileName;
 
         try (Connection conn = DriverManager.getConnection(url)) {
             if (conn != null) {
@@ -19,6 +19,7 @@ public interface SQLInterface {
             }
 
         } catch (SQLException e) {
+            e.printStackTrace();
             System.out.println(e.getMessage());
         }
     }

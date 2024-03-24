@@ -54,6 +54,11 @@ public class PostCode {
         this.coordinate = coordinate;
     }
 
+    public String[] getDataArray() {
+        return new String[] { postalCode, String.valueOf(coordinate.getLatitude()),
+                String.valueOf(coordinate.getLongitude()) };
+    }
+
     public String toString() {
         return String.format("Postal Code: %s (%.6f, %.6f)",
                 postalCode, coordinate.getLongitude(), coordinate.getLatitude());

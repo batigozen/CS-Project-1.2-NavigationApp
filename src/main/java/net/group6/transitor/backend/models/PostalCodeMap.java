@@ -50,6 +50,10 @@ public class PostalCodeMap extends LinkedHashMap<String, PostCode> {
         return this.values().toArray(new PostCode[this.size()]);
     }
 
+    public String[][] getDataArray() {
+        return this.values().stream().map(PostCode::getDataArray).toArray(String[][]::new);
+    }
+
     public String toString() {
         String result = "";
         for (PostCode postCode : this.values()) {
