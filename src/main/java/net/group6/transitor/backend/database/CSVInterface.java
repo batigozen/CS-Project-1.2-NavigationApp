@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public interface CSVInterface {
+public class CSVInterface {
     /**
      * Take the zip code file and turn it into an array. Note: The first columns
      * refers to zip, second latitude, and third longitude
@@ -16,7 +16,7 @@ public interface CSVInterface {
      * @param filePath Path to the file that contains zip codes
      * @return Return the array that contains all lines of zip code file
      */
-    default String[][] openAndReadCSV(String filePath) {
+    public static String[][] openAndReadCSV(String filePath) {
         List<String[]> data = new ArrayList<>(); // Define the ArrayList
 
         // Read the file and add the columns to the ArrayList
@@ -43,7 +43,7 @@ public interface CSVInterface {
      * 
      * @param filePath The path to the file that will be written
      */
-    default void openAndWriteCSV(String filePath, String[][] dataArray) {
+    public static void openAndWriteCSV(String filePath, String[][] dataArray) {
         try {
             BufferedWriter writer = new BufferedWriter(new FileWriter(filePath));
 

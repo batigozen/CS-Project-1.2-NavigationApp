@@ -24,16 +24,20 @@ import net.group6.transitor.backend.utils.Utils;
  * @method insertPostCode Insert a new zip code to the database
  * @method openAndReadCSV Take the zip code file and turn it into an array
  */
-public class Database implements CSVInterface, SQLInterface {
+public class Database {
 
     private final String constantPath = "datasets/MassZipLatLon/export_dataframe.csv-Table 1.csv";
+    private final String databasePath = "database/database.db";
     private PostalCodeMap coordinates;
+    private final DataSourceFactory dataSourceFactory;
 
     /**
      * Constructor
      */
     public Database() {
         this.coordinates = load();
+        this.dataSourceFactory = new DataSourceFactory();
+        this.dataSourceFactory.createDataSource("database", "jdbc:sqlite:" + databasePath);
     }
 
     /**
@@ -44,7 +48,7 @@ public class Database implements CSVInterface, SQLInterface {
      */
     public PostalCodeMap load() {
         // Load csv
-        String[][] data = openAndReadCSV(constantPath);
+        String[][] data = CSVInterface.openAndReadCSV(constantPath);
 
         // Parse
         PostalCodeMap hashMap = new PostalCodeMap();
@@ -100,7 +104,7 @@ public class Database implements CSVInterface, SQLInterface {
                     // Save postcode to Database
                     coordinates.addPostCode(postcode);
                     // Save postcode to CSV
-                    openAndWriteCSV(constantPath, coordinates.getDataArray());
+                    CSVInterface.openAndWriteCSV(constantPath, coordinates.getDataArray());
 
                 }
             } catch (RateLimitExcededException e) {
