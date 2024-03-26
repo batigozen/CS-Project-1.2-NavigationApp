@@ -15,6 +15,8 @@ public class PostCode {
     private String postalCode;
     private int postalCodeNumber;
     private Coordinate coordinate;
+    private int neighbourhoodKey;
+    private int districtKey;
 
     /**
      * Constructor for PostCode
@@ -29,6 +31,24 @@ public class PostCode {
         this.coordinate = coordinate;
     }
 
+    /**
+     * Constructor for PostCode
+     * 
+     * @param postalCode
+     * @param postalCodeNumber
+     * @param coordinate
+     * @param districtKey
+     * @param neighbourhoodKey
+     */
+    public PostCode(String postalCode, int postalCodeNumber, Coordinate coordinate, int districtKey,
+            int neighbourhoodKey) {
+        this.postalCode = postalCode;
+        this.postalCodeNumber = postalCodeNumber;
+        this.coordinate = coordinate;
+        this.districtKey = districtKey;
+        this.neighbourhoodKey = neighbourhoodKey;
+    }
+
     // Ggetters and setters
     public String getPostalCode() {
         return postalCode;
@@ -40,6 +60,14 @@ public class PostCode {
 
     public Coordinate getCoordinate() {
         return coordinate;
+    }
+
+    public int getNeighbourhoodKey() {
+        return neighbourhoodKey;
+    }
+
+    public int getDistrictKey() {
+        return districtKey;
     }
 
     public void setPostalCode(String postalCode) {

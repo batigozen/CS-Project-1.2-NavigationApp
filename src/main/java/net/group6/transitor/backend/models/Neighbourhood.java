@@ -13,14 +13,16 @@ package net.group6.transitor.backend.models;
 public class Neighbourhood {
     private int id;
     private String name;
-    private PostCode start;
-    private PostCode end;
+    private String start;
+    private String end;
+    private int districtKey;
 
-    public Neighbourhood(int id, String name, PostCode start, PostCode end) {
+    public Neighbourhood(int id, String name, String start, String end, int districtKey) {
         this.id = id;
         this.name = name;
         this.start = start;
         this.end = end;
+        this.districtKey = districtKey;
     }
 
     public int getId() {
@@ -31,11 +33,15 @@ public class Neighbourhood {
         return name;
     }
 
-    public PostCode getStart() {
+    public String getStart() {
         return start;
     }
 
-    public PostCode getEnd() {
+    public String getEnd() {
         return end;
+    }
+
+    public int getDistrictKey() {
+        return districtKey;
     }
 }
