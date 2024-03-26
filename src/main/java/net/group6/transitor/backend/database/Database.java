@@ -48,9 +48,6 @@ public class Database {
      * Constructor
      */
     public Database() throws SQLException {
-        // Load existing CSV File
-        this.coordinates = load();
-
         // Create SQL Database and connections
         this.dataSourceFactory = new DataSourceFactory();
         this.dataSourceFactory.createDataSource("database", "jdbc:sqlite:" + databasePath);
@@ -60,9 +57,10 @@ public class Database {
         SQLInterface.createPath("database");
         SQLInterface.createTables(postcodesDataSource);
 
+        // Check if dataset has already been loaded into the database
+
         // Load initial dataset
         loadCSVDataset();
-
     }
 
     /**
@@ -156,7 +154,13 @@ public class Database {
             throw new IllegalArgumentException("Zip code is invalid");
         }
 
-        PostCode postcode = coordinates.get(zip);
+        PostCode postcode = null;
+        try {
+            postcode = SQLInterface.readPostCode(postcodesDataSource, zip);
+        } catch (SQLException e) {
+            throw new IllegalArgumentException("Database error, possible ");
+        }
+
         if (postcode == null) {
             // Zip code not found in local database, attempt to retrieve from API
             try {
@@ -174,7 +178,7 @@ public class Database {
             } catch (IOException | URISyntaxException e) {
                 throw new IllegalArgumentException("Zip code is invalid or not found");
             } catch (SQLException e) {
-                throw new IllegalArgumentException("Database error");
+                throw new IllegalArgumentException("Database error in updating the dataset");
             }
         }
         return postcode;
