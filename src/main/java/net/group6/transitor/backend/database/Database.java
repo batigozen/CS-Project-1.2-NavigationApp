@@ -30,7 +30,7 @@ import net.group6.transitor.backend.utils.Utils;
 public class Database {
 
     private final String constantPath = "datasets/MassZipLatLon/export_dataframe.csv-Table 1.csv";
-    private final String databasePath = "database/database.db";
+    private final String databasePath = "database/database.sqlite";
     private PostalCodeMap coordinates;
     private final DataSourceFactory dataSourceFactory;
     private final DataSource postcodesDataSource;
