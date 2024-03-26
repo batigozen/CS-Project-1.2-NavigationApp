@@ -7,9 +7,13 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import javax.sql.DataSource;
+
+import net.group6.transitor.backend.models.District;
 
 /**
  * The SQLInterface interface provides methods for interacting with an SQL
@@ -41,6 +45,13 @@ public class SQLInterface {
                 + " name TEXT\n"
                 + ");";
 
+        String sqlDistrictPostalCodes = "CREATE TABLE IF NOT EXISTS district_postalcodes (" +
+                "district_key INTEGER, " +
+                "postalcode INTEGER CHECK (postalcode >= 1000 AND postalcode <= 9999), " +
+                "PRIMARY KEY (district_key, postalcode), " +
+                "FOREIGN KEY (district_key) REFERENCES district(key) " +
+                ");";
+
         // SQL statement for creating the postcodes table
         String sqlPostcodes = "CREATE TABLE IF NOT EXISTS postcodes (\n"
                 + " key TEXT PRIMARY KEY,\n"
@@ -66,6 +77,7 @@ public class SQLInterface {
             Statement stmt = connection.createStatement();
             // Create tables
             stmt.execute(sqlDistrict);
+            stmt.execute(sqlDistrictPostalCodes);
             stmt.execute(sqlPostcodes);
             stmt.execute(sqlNeighborhood);
             System.out.println("Tables have been created.");
@@ -83,14 +95,50 @@ public class SQLInterface {
      * @param name       the name
      * @throws SQLException if an SQL exception occurs
      */
-    public static void insertDistrict(DataSource datasource, int key, String name) throws SQLException {
-        String sql = "INSERT INTO district(key, name) VALUES(?, ?);";
+    public static void insertDistrict(DataSource dataSource, String districtName,
+            List<Integer> postalCodes) throws SQLException {
+        String insertDistrictSql = "INSERT INTO district (name) VALUES (?);";
+        String insertPostalCodeSql = "INSERT INTO district_postalcodes (district_key, postalcode) VALUES (?, ?);";
 
-        try (Connection connection = datasource.getConnection();
-                PreparedStatement pstmt = connection.prepareStatement(sql)) {
-            pstmt.setInt(1, key);
-            pstmt.setString(2, name);
-            pstmt.executeUpdate();
+        try (Connection connection = dataSource.getConnection()) {
+            // Disable auto-commit for transactional integrity
+            connection.setAutoCommit(false);
+
+            try (PreparedStatement insertDistrictStmt = connection.prepareStatement(insertDistrictSql,
+                    Statement.RETURN_GENERATED_KEYS)) {
+                insertDistrictStmt.setString(1, districtName);
+                int affectedRows = insertDistrictStmt.executeUpdate();
+
+                if (affectedRows == 0) {
+                    throw new SQLException("Creating district failed, no rows affected.");
+                }
+
+                try (ResultSet generatedKeys = insertDistrictStmt.getGeneratedKeys()) {
+                    if (generatedKeys.next()) {
+                        int districtKey = generatedKeys.getInt(1);
+
+                        try (PreparedStatement insertPostalCodeStmt = connection
+                                .prepareStatement(insertPostalCodeSql)) {
+                            for (Integer postalCode : postalCodes) {
+                                insertPostalCodeStmt.setInt(1, districtKey);
+                                insertPostalCodeStmt.setInt(2, postalCode);
+                                insertPostalCodeStmt.addBatch();
+                            }
+                            insertPostalCodeStmt.executeBatch();
+                        }
+                    } else {
+                        throw new SQLException("Creating district failed, no ID obtained.");
+                    }
+                }
+
+                // Commit transaction
+                connection.commit();
+            } catch (SQLException ex) {
+                connection.rollback();
+                throw ex;
+            } finally {
+                connection.setAutoCommit(true);
+            }
         }
     }
 
@@ -153,7 +201,7 @@ public class SQLInterface {
      * @return the details of the postcode
      * @throws SQLException if an SQL exception occurs
      */
-    public static String[] readPostcodeDetails(DataSource dataSource, String postcodeKey) throws SQLException {
+    public static String[] readPostcode(DataSource dataSource, String postcodeKey) throws SQLException {
         String[] postcodeDetails = null;
         String sql = "SELECT p.key AS postcode_key, p.number, p.longitude, p.latitude, " +
                 "n.key AS neighborhood_key, n.name AS neighborhood_name, " +
@@ -190,16 +238,28 @@ public class SQLInterface {
      * @param datasource the data source
      * @throws SQLException if an SQL exception occurs
      */
-    public static void readDistricts(DataSource datasource) throws SQLException {
-        String sql = "SELECT * FROM district;";
+    public static Map<String, List<Integer>> readDistricts(DataSource dataSource) throws SQLException {
+        Map<String, List<Integer>> districtPostalCodes = new HashMap<>();
+        String sql = "SELECT d.name AS district_name, dp.postalcode " +
+                "FROM district d " +
+                "LEFT JOIN district_postalcodes dp ON d.key = dp.district_key " +
+                "ORDER BY d.name, dp.postalcode;";
 
-        try (Connection connection = datasource.getConnection();
+        try (Connection connection = dataSource.getConnection();
                 PreparedStatement pstmt = connection.prepareStatement(sql);
                 ResultSet rs = pstmt.executeQuery()) {
             while (rs.next()) {
-                System.out.println("District Key: " + rs.getInt("key") + " Name: " + rs.getString("name"));
+                String districtName = rs.getString("district_name");
+                int postalCode = rs.getInt("postalcode");
+                if (postalCode == 0 && rs.wasNull()) {
+                    // Handle case where district might have no postal codes
+                    postalCode = -1; // or use another placeholder to indicate no postal codes
+                }
+
+                districtPostalCodes.computeIfAbsent(districtName, k -> new ArrayList<>()).add(postalCode);
             }
         }
+        return districtPostalCodes;
     }
 
     /**

@@ -10,22 +10,22 @@ package net.group6.transitor.backend.models;
  * @attribute postalCodes The postal codes that are in the district
  */
 public class District {
-    private String districtNumber;
-    private String districtName;
+    private int number;
+    private String name;
     private int[] postalCodes;
 
-    public District(String districtNumber, String districtName, int[] postalCodes) {
-        this.districtNumber = districtNumber;
-        this.districtName = districtName;
+    public District(int number, String name, int[] postalCodes) {
+        this.number = number;
+        this.name = name;
         this.postalCodes = postalCodes;
     }
 
-    public String getDistrictNumber() {
-        return districtNumber;
+    public int getDistrictNumber() {
+        return number;
     }
 
     public String getDistrictName() {
-        return districtName;
+        return name;
     }
 
     public int[] getPostalCodes() {
