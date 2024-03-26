@@ -89,6 +89,7 @@ public class Controller implements Initializable {
             database = new Database();
         } catch (Exception e) {
             // TODO Show error message on GUI
+            e.printStackTrace();
             System.out.println(e.getMessage());
         }
     }

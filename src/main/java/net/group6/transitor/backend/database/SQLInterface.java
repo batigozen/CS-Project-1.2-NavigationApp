@@ -65,7 +65,7 @@ public class SQLInterface {
 
         // SQL statement for creating the neighborhood table
         String sqlNeighborhood = "CREATE TABLE IF NOT EXISTS neighborhood (\n"
-                + " key INTEGER PRIMARY KEY,\n"
+                + " key TEXT PRIMARY KEY,\n"
                 + " name TEXT,\n"
                 + " district_key INTEGER,\n"
                 + " start_postcode TEXT,\n"
@@ -99,8 +99,8 @@ public class SQLInterface {
      * @throws SQLException if an SQL exception occurs
      */
     public static void insertDistrict(DataSource dataSource, District district) throws SQLException {
-        String insertDistrictSql = "INSERT INTO district (key, name) VALUES (?, ?);";
-        String insertPostalCodeSql = "INSERT INTO district_postalcodes (district_key, postalcode) VALUES (?, ?);";
+        String insertDistrictSql = "INSERT OR REPLACE INTO district (key, name) VALUES (?, ?);";
+        String insertPostalCodeSql = "INSERT OR REPLACE INTO district_postalcodes (district_key, postalcode) VALUES (?, ?);";
 
         try (Connection connection = dataSource.getConnection()) {
             // Start a transaction
@@ -143,9 +143,9 @@ public class SQLInterface {
      * @param postcode   the postcode
      * @throws SQLException if an SQL exception occurs
      */
-    public static void insertPostcode(DataSource datasource, PostCode postcode)
+    public static void insertPostCode(DataSource datasource, PostCode postcode)
             throws SQLException {
-        String sql = "INSERT INTO postcodes(key, number, longitude, latitude) VALUES(?, ?, ?, ?);";
+        String sql = "INSERT OR REPLACE INTO postcodes(key, number, longitude, latitude) VALUES(?, ?, ?, ?);";
 
         try (Connection connection = datasource.getConnection();
                 PreparedStatement pstmt = connection.prepareStatement(sql)) {
@@ -165,11 +165,11 @@ public class SQLInterface {
      * @throws SQLException if an SQL exception occurs
      */
     public static void insertNeighborhood(DataSource datasource, Neighbourhood neighbourhood) throws SQLException {
-        String sql = "INSERT INTO neighborhood(key, name, district_key, start_postcode, end_postcode) VALUES(?, ?, ?, ?, ?);";
+        String sql = "INSERT OR REPLACE INTO neighborhood(key, name, district_key, start_postcode, end_postcode) VALUES(?, ?, ?, ?, ?)";
 
         try (Connection connection = datasource.getConnection();
                 PreparedStatement pstmt = connection.prepareStatement(sql)) {
-            pstmt.setInt(1, neighbourhood.getId());
+            pstmt.setString(1, neighbourhood.getId());
             pstmt.setString(2, neighbourhood.getName());
             pstmt.setInt(3, neighbourhood.getDistrictKey());
             pstmt.setString(4, neighbourhood.getStart());
@@ -186,7 +186,7 @@ public class SQLInterface {
      * @return the details of the postcode
      * @throws SQLException if an SQL exception occurs
      */
-    public static PostCode readPostcode(DataSource dataSource, String postcodeKey) throws SQLException {
+    public static PostCode readPostCode(DataSource dataSource, String postcodeKey) throws SQLException {
         PostCode code = null;
         String sql = "SELECT p.key AS postcode_key, p.number, p.longitude, p.latitude, " +
                 "n.key AS neighborhood_key, n.name AS neighborhood_name, " +
@@ -207,7 +207,7 @@ public class SQLInterface {
                             new Coordinate(rs.getDouble("longitude"),
                                     rs.getDouble("latitude")),
                             rs.getInt("district_key"),
-                            rs.getInt("neighborhood_key"));
+                            rs.getString("neighborhood_key"));
                 }
             }
         }
@@ -303,7 +303,7 @@ public class SQLInterface {
                 ResultSet rs = pstmt.executeQuery()) {
             while (rs.next()) {
                 neighborhoods.add(new Neighbourhood(
-                        rs.getInt("key"),
+                        rs.getString("key"),
                         rs.getString("name"),
                         rs.getString("start_postcode"),
                         rs.getString("end_postcode"),
@@ -331,7 +331,7 @@ public class SQLInterface {
 
         try (Connection connection = dataSource.getConnection();
                 PreparedStatement pstmt = connection.prepareStatement(sql)) {
-            pstmt.setInt(1, neighborhood.getId());
+            pstmt.setString(1, neighborhood.getId());
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
                     postcodes.add(new PostCode(
@@ -379,7 +379,7 @@ public class SQLInterface {
                 // latitude
                 Coordinate coordinate = new Coordinate(rs.getDouble("longitude"), rs.getDouble("latitude"));
                 int districtKey = district.getDistrictNumber(); // Use the district number from the District object
-                int neighbourhoodKey = rs.getInt("neighbourhoodKey");
+                String neighbourhoodKey = rs.getString("neighbourhoodKey");
 
                 postCodes.add(new PostCode(postalCode, postalCodeNumber, coordinate, districtKey, neighbourhoodKey));
             }

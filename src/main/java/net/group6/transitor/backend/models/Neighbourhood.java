@@ -11,13 +11,13 @@ package net.group6.transitor.backend.models;
  * @attribute end The end postcode of the neighbourhood
  */
 public class Neighbourhood {
-    private int id;
+    private String id; // This is in the form 0-DistrictName, where "00" is the district id
     private String name;
     private String start;
     private String end;
     private int districtKey;
 
-    public Neighbourhood(int id, String name, String start, String end, int districtKey) {
+    public Neighbourhood(String id, String name, String start, String end, int districtKey) {
         this.id = id;
         this.name = name;
         this.start = start;
@@ -25,7 +25,7 @@ public class Neighbourhood {
         this.districtKey = districtKey;
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 

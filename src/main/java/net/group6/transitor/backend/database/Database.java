@@ -3,12 +3,15 @@ package net.group6.transitor.backend.database;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.sql.DataSource;
 
 import net.group6.transitor.backend.api.API;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
-import net.group6.transitor.backend.models.Coordinate;
+import net.group6.transitor.backend.models.District;
+import net.group6.transitor.backend.models.Neighbourhood;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.PostalCodeMap;
 import net.group6.transitor.backend.utils.Utils;
@@ -28,10 +31,16 @@ import net.group6.transitor.backend.utils.Utils;
  * @method openAndReadCSV Take the zip code file and turn it into an array
  */
 public class Database {
+    // Dataset paths
+    private static final String baseDatasetPath = "datasets/MassZipLatLon/";
+    private static final String postcodesDatasetPath = "datasets/MassZipLatLon/export_dataframe.csv-Table 1.csv";
+    private static final String districtsDatasetPath = "datasets/MassZipLatLon/Areas in Maastricht-Table 1.csv";
+    private static final String databasePath = "database/database.sqlite";
 
-    private final String constantPath = "datasets/MassZipLatLon/export_dataframe.csv-Table 1.csv";
-    private final String databasePath = "database/database.sqlite";
+    // PostalCode HashMap
     private PostalCodeMap coordinates;
+
+    // Database datafactory and datasource
     private final DataSourceFactory dataSourceFactory;
     private final DataSource postcodesDataSource;
 
@@ -50,6 +59,10 @@ public class Database {
         // Generate Tables if they don't exist
         SQLInterface.createPath("database");
         SQLInterface.createTables(postcodesDataSource);
+
+        // Load initial dataset
+        loadCSVDataset();
+
     }
 
     /**
@@ -60,27 +73,63 @@ public class Database {
      */
     public PostalCodeMap load() {
         // Load csv
-        String[][] data = CSVInterface.openAndReadCSV(constantPath);
+        List<PostCode> data = CSVInterface.readPostcodes(postcodesDatasetPath);
 
         // Parse
         PostalCodeMap hashMap = new PostalCodeMap();
-
-        // Start from index 1 to skip headers row
-        for (int i = 1; i < data.length; i++) {
-            String[] temp = data[i];
-            // Definitions
-            String zip = temp[0];
-            double latitude = Double.valueOf(temp[1].replace(',', '.'));
-            double longitude = Double.valueOf(temp[2].replace(',', '.'));
-            int postalCodeNumber = Utils.getPostalCodeNumber(zip);
-
-            PostCode postCode = new PostCode(zip, postalCodeNumber, new Coordinate(longitude, latitude));
-
+        for (PostCode postcode : data) {
             // Put into the LinkedHashMap and the temp list
-            hashMap.addPostCode(postCode);
+            hashMap.addPostCode(postcode);
         }
 
         return hashMap;
+    }
+
+    public void loadCSVDataset() {
+        // Load Postcodes
+        List<PostCode> postcodes = CSVInterface.readPostcodes(postcodesDatasetPath);
+
+        // Load Districts
+        List<District> districts = CSVInterface.readDistricts(districtsDatasetPath);
+
+        // Load Neighbourhoods for each district
+        List<Neighbourhood> neighbourhoods = new ArrayList<>();
+        for (District district : districts) {
+            // Get district neighbourhoods path
+            String neighbourhoodsPath = String.format("%sWijk 0%d %s-Table 1.csv", baseDatasetPath,
+                    district.getDistrictNumber(),
+                    district.getDistrictName());
+
+            // Load district neighbourhoods
+            List<Neighbourhood> districtNeighbourhoods = CSVInterface.readDistrictNeighbourhoods(neighbourhoodsPath,
+                    district.getDistrictNumber());
+            neighbourhoods.addAll(districtNeighbourhoods);
+        }
+
+        // Dump to database
+        for (PostCode postcode : postcodes) {
+            try {
+                SQLInterface.insertPostCode(postcodesDataSource, postcode);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+
+        for (District district : districts) {
+            try {
+                SQLInterface.insertDistrict(postcodesDataSource, district);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+
+        for (Neighbourhood neighbourhood : neighbourhoods) {
+            try {
+                SQLInterface.insertNeighborhood(postcodesDataSource, neighbourhood);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
     }
 
     /**
@@ -113,16 +162,19 @@ public class Database {
             try {
                 postcode = API.getPostCode(zip);
                 if (postcode != null) {
-                    // Save postcode to Database
+                    // Save postcode to HashMap
                     coordinates.addPostCode(postcode);
-                    // Save postcode to CSV
-                    CSVInterface.openAndWriteCSV(constantPath, coordinates.getDataArray());
+
+                    // Save postcode to database
+                    SQLInterface.insertPostCode(postcodesDataSource, postcode);
 
                 }
             } catch (RateLimitExcededException e) {
                 throw new RateLimitExcededException("Rate limit exceeded");
             } catch (IOException | URISyntaxException e) {
                 throw new IllegalArgumentException("Zip code is invalid or not found");
+            } catch (SQLException e) {
+                throw new IllegalArgumentException("Database error");
             }
         }
         return postcode;

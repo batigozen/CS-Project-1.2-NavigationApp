@@ -15,7 +15,7 @@ public class PostCode {
     private String postalCode;
     private int postalCodeNumber;
     private Coordinate coordinate;
-    private int neighbourhoodKey;
+    private String neighbourhoodKey;
     private int districtKey;
 
     /**
@@ -41,7 +41,7 @@ public class PostCode {
      * @param neighbourhoodKey
      */
     public PostCode(String postalCode, int postalCodeNumber, Coordinate coordinate, int districtKey,
-            int neighbourhoodKey) {
+            String neighbourhoodKey) {
         this.postalCode = postalCode;
         this.postalCodeNumber = postalCodeNumber;
         this.coordinate = coordinate;
@@ -62,7 +62,7 @@ public class PostCode {
         return coordinate;
     }
 
-    public int getNeighbourhoodKey() {
+    public String getNeighbourhoodKey() {
         return neighbourhoodKey;
     }
 
