@@ -146,6 +146,45 @@ public class SQLInterface {
     }
 
     /**
+     * Reads the details of a postcode from the database.
+     *
+     * @param dataSource  the data source
+     * @param postcodeKey the postcode key
+     * @return the details of the postcode
+     * @throws SQLException if an SQL exception occurs
+     */
+    public static String[] readPostcodeDetails(DataSource dataSource, String postcodeKey) throws SQLException {
+        String[] postcodeDetails = null;
+        String sql = "SELECT p.key AS postcode_key, p.number, p.longitude, p.latitude, " +
+                "n.key AS neighborhood_key, n.name AS neighborhood_name, " +
+                "d.key AS district_key, d.name AS district_name " +
+                "FROM postcodes p " +
+                "JOIN neighborhood n ON p.key = n.start_postcode OR p.key = n.end_postcode " +
+                "JOIN district d ON n.district_key = d.key " +
+                "WHERE p.key = ?;";
+
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, postcodeKey);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    postcodeDetails = new String[] {
+                            rs.getString("postcode_key"),
+                            String.valueOf(rs.getInt("number")),
+                            String.valueOf(rs.getDouble("longitude")),
+                            String.valueOf(rs.getDouble("latitude")),
+                            String.valueOf(rs.getInt("neighborhood_key")),
+                            rs.getString("neighborhood_name"),
+                            String.valueOf(rs.getInt("district_key")),
+                            rs.getString("district_name")
+                    };
+                }
+            }
+        }
+        return postcodeDetails;
+    }
+
+    /**
      * Reads all districts from the database.
      *
      * @param datasource the data source
@@ -218,6 +257,77 @@ public class SQLInterface {
             }
         }
         return neighborhoods;
+    }
+
+    /**
+     * Reads all postcodes for a neighborhood from the database.
+     *
+     * @param dataSource       the data source
+     * @param neighborhoodName the neighborhood name
+     * @return a list of postcodes
+     * @throws SQLException if an SQL exception occurs
+     */
+    public static List<String[]> readPostcodesForNeighborhood(DataSource dataSource, String neighborhoodName)
+            throws SQLException {
+        List<String[]> postcodes = new ArrayList<>();
+        String sql = "SELECT p.* FROM postcodes p " +
+                "JOIN neighborhood n ON p.key = n.start_postcode OR p.key = n.end_postcode " +
+                "WHERE n.name = ? " +
+                "ORDER BY p.key;"; // Ordering by the postcode key
+
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, neighborhoodName);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    postcodes.add(new String[] {
+                            rs.getString("key"),
+                            String.valueOf(rs.getInt("number")),
+                            String.valueOf(rs.getDouble("longitude")),
+                            String.valueOf(rs.getDouble("latitude"))
+                    });
+                }
+            }
+        }
+        return postcodes;
+    }
+
+    /**
+     * Reads all postcodes for a district from the database.
+     *
+     * @param dataSource   the data source
+     * @param districtName the district name
+     * @return a list of postcodes
+     * @throws SQLException if an SQL exception occurs
+     */
+    public static List<String[]> readPostcodesForDistrict(DataSource dataSource, String districtName)
+            throws SQLException {
+        List<String[]> postcodes = new ArrayList<>();
+        // SQL query to select postcodes from a specific district, ordered by postcode
+        // key.
+        // Assumes a relationship between postcodes and districts through the
+        // neighborhood table.
+        String sql = "SELECT p.* FROM postcodes p " +
+                "JOIN neighborhood n ON p.key = n.start_postcode OR p.key = n.end_postcode " +
+                "JOIN district d ON n.district_key = d.key " +
+                "WHERE d.name = ? " +
+                "ORDER BY p.key;";
+
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, districtName);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    postcodes.add(new String[] {
+                            rs.getString("key"),
+                            String.valueOf(rs.getInt("number")),
+                            String.valueOf(rs.getDouble("longitude")),
+                            String.valueOf(rs.getDouble("latitude"))
+                    });
+                }
+            }
+        }
+        return postcodes;
     }
 
     // Insert data into SQL Tables
