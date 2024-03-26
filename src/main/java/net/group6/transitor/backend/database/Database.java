@@ -2,6 +2,9 @@ package net.group6.transitor.backend.database;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
+import java.sql.SQLException;
+
+import javax.sql.DataSource;
 
 import net.group6.transitor.backend.api.API;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
@@ -30,14 +33,23 @@ public class Database {
     private final String databasePath = "database/database.db";
     private PostalCodeMap coordinates;
     private final DataSourceFactory dataSourceFactory;
+    private final DataSource postcodesDataSource;
 
     /**
      * Constructor
      */
-    public Database() {
+    public Database() throws SQLException {
+        // Load existing CSV File
         this.coordinates = load();
+
+        // Create SQL Database and connections
         this.dataSourceFactory = new DataSourceFactory();
         this.dataSourceFactory.createDataSource("database", "jdbc:sqlite:" + databasePath);
+        this.postcodesDataSource = dataSourceFactory.getDataSource("database");
+
+        // Generate Tables if they don't exist
+        SQLInterface.createPath("database");
+        SQLInterface.createTables(postcodesDataSource);
     }
 
     /**

@@ -85,7 +85,12 @@ public class Controller implements Initializable {
         UIPane.getChildren().add(map);
 
         // Initialize Database
-        database = new Database();
+        try {
+            database = new Database();
+        } catch (Exception e) {
+            // TODO Show error message on GUI
+            System.out.println(e.getMessage());
+        }
     }
 
     // UI Handlers
