@@ -286,7 +286,7 @@ public class SQLInterface {
         } catch (SQLException e) {
             e.printStackTrace(); // Replace with better error handling
         }
-        throw new IllegalArgumentException("Postcode not found");
+        throw new IllegalArgumentException("Postcode not found: " + postcodeKey);
     }
 
     /**

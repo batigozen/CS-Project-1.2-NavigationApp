@@ -154,7 +154,8 @@ public class Database {
      * @throws RateLimitExcededException Throws an exception if the rate limit is
      *                                   exceeded
      */
-    public PostCode retrievePostalCode(String zip) throws IllegalArgumentException, RateLimitExcededException {
+    public PostCode retrievePostalCode(String zip)
+            throws IllegalArgumentException, RateLimitExcededException, SQLException, IOException, URISyntaxException {
         if (Utils.validatePostalCode(zip) == false) {
             throw new IllegalArgumentException("Zip code is invalid");
         }
@@ -186,12 +187,8 @@ public class Database {
                 } else {
                     throw new IllegalArgumentException("Zip code is invalid or not found");
                 }
-            } catch (RateLimitExcededException e) {
-                throw new RateLimitExcededException("Rate limit exceeded");
-            } catch (IOException | URISyntaxException e) {
-                throw new IllegalArgumentException("Zip code is invalid or not found");
-            } catch (SQLException e) {
-                throw new IllegalArgumentException("Database error in updating the dataset");
+            } finally {
+                // Return the postal code
             }
         }
         return postcode;

@@ -50,51 +50,14 @@ public class API {
     }
 
     /**
-     * Send a GET request to the API (currently unused)
+     * Send a POST request to the API.
      * 
-     * @param endpoint The endpoint to send the request to
-     * @return Response
-     * @throws IOException
-     * @throws URISyntaxException
-     */
-    private static String sendGetRequest(String endpoint)
-            throws IOException, URISyntaxException, RateLimitExcededException {
-
-        // Rate Limiting
-        if (!rateLimiter.allowRequest()) {
-            throw new RateLimitExcededException("Rate limit exceeded");
-        }
-
-        URI uri = new URI(API_URL + encodeEndpoint(endpoint));
-        URL url = uri.toURL();
-
-        HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-        connection.setRequestMethod("GET");
-
-        int responseCode = connection.getResponseCode();
-
-        if (responseCode == HttpURLConnection.HTTP_OK) {
-            BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));
-            StringBuilder response = new StringBuilder();
-            String line;
-            while ((line = reader.readLine()) != null) {
-                response.append(line);
-            }
-            reader.close();
-            return response.toString();
-        } else {
-            throw new IOException("GET request failed with response code: " + responseCode);
-        }
-    }
-
-    /**
-     * Send a POST request to the API
-     * 
-     * @param endpoint The endpoint to send the request to
-     * @param postcode The postcode to send with the request
-     * @return Response
-     * @throws IOException
-     * @throws URISyntaxException
+     * @param endpoint The endpoint to send the request to.
+     * @param postcode The postcode to send with the request.
+     * @return The response as a String.
+     * @throws IOException               If an I/O error occurs.
+     * @throws URISyntaxException        If the URI syntax is incorrect.
+     * @throws RateLimitExcededException If the rate limit is exceeded.
      */
     private static String sendPostRequest(String endpoint, String postcode)
             throws IOException, URISyntaxException, RateLimitExcededException {
@@ -110,29 +73,48 @@ public class API {
         String requestBody = "{\"postcode\": \"" + postcode + "\"}";
 
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-        connection.setRequestMethod("POST");
-        connection.setRequestProperty("Content-Type", "application/json");
-        connection.setDoOutput(true);
+        try {
+            connection.setRequestMethod("POST");
+            connection.setRequestProperty("Content-Type", "application/json");
+            connection.setDoOutput(true);
+            connection.setConnectTimeout(5000); // Set connection timeout to 5000 milliseconds
+            connection.setReadTimeout(5000); // Set read timeout to 5000 milliseconds
 
-        OutputStream outputStream = connection.getOutputStream();
-        outputStream.write(requestBody.getBytes());
-        outputStream.flush();
-        outputStream.close();
-
-        int responseCode = connection.getResponseCode();
-        if (responseCode == HttpURLConnection.HTTP_OK) {
-            BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));
-            StringBuilder response = new StringBuilder();
-            String line;
-            while ((line = reader.readLine()) != null) {
-                response.append(line);
+            try (OutputStream outputStream = connection.getOutputStream()) {
+                outputStream.write(requestBody.getBytes());
+                outputStream.flush();
             }
-            reader.close();
-            return response.toString();
-        } else if (responseCode == 429) {
-            throw new RateLimitExcededException("Rate limit exceeded");
-        } else {
-            throw new IOException("POST request failed with response code: " + responseCode);
+
+            int responseCode = connection.getResponseCode();
+            if (responseCode == HttpURLConnection.HTTP_OK) {
+                try (BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()))) {
+                    StringBuilder response = new StringBuilder();
+                    String line;
+                    while ((line = reader.readLine()) != null) {
+                        response.append(line);
+                    }
+                    return response.toString();
+                }
+            } else if (responseCode == 429) {
+                throw new RateLimitExcededException("Rate limit exceeded");
+            } else {
+                // Improved error handling for non-OK responses
+                String errorMessage = "POST request failed with response code: " + responseCode;
+                if (connection.getErrorStream() != null) {
+                    try (BufferedReader errorReader = new BufferedReader(
+                            new InputStreamReader(connection.getErrorStream()))) {
+                        StringBuilder errorResponse = new StringBuilder();
+                        String line;
+                        while ((line = errorReader.readLine()) != null) {
+                            errorResponse.append(line);
+                        }
+                        errorMessage += ". Error message: " + errorResponse.toString();
+                    }
+                }
+                throw new IOException(errorMessage);
+            }
+        } finally {
+            connection.disconnect(); // Ensure the connection is closed after the request
         }
     }
 
