@@ -154,7 +154,7 @@ public class Route extends LinkedList<Coordinate> {
     }
 
     public String toString() {
-        return "Route [type=" + type + ", duration=" + duration + ", distance=" + distance + "]";
+        return "Route [type=" + type + ", duration=" + duration + "seconds, distance=" + distance + "km]";
     }
 
     @Override

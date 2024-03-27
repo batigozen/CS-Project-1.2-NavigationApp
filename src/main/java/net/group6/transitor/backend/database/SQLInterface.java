@@ -91,6 +91,66 @@ public class SQLInterface {
     }
 
     /**
+     * Return the number of postcodes in the database.
+     *
+     * @param conn the database connection
+     */
+    public static int getPostCodeCount(DataSource datasource)
+            throws SQLException {
+        String sql = "SELECT COUNT(*) FROM postcodes;";
+        int count = 0;
+        try (Connection connection = datasource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    count = rs.getInt(1);
+                }
+            }
+        }
+        return count;
+    }
+
+    /**
+     * Return the number of districts in the database.
+     *
+     * @param conn the database connection
+     */
+    public static int getDistrictCount(DataSource datasource)
+            throws SQLException {
+        String sql = "SELECT COUNT(*) FROM district;";
+        int count = 0;
+        try (Connection connection = datasource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    count = rs.getInt(1);
+                }
+            }
+        }
+        return count;
+    }
+
+    /**
+     * Return the number of neighborhoods in the database.
+     *
+     * @param conn the database connection
+     */
+    public static int getNeighborhoodCount(DataSource datasource)
+            throws SQLException {
+        String sql = "SELECT COUNT(*) FROM neighborhood;";
+        int count = 0;
+        try (Connection connection = datasource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    count = rs.getInt(1);
+                }
+            }
+        }
+        return count;
+    }
+
+    /**
      * Inserts a district into the database.
      * Update both the district and district_postalcodes tables.
      *
@@ -186,32 +246,47 @@ public class SQLInterface {
      * @return the details of the postcode
      * @throws SQLException if an SQL exception occurs
      */
-    public static PostCode readPostCode(DataSource dataSource, String postcodeKey) throws SQLException {
-        PostCode code = null;
-        String sql = "SELECT p.key AS postcode_key, p.number, p.longitude, p.latitude, " +
-                "n.key AS neighborhood_key, n.name AS neighborhood_name, " +
-                "d.key AS district_key, d.name AS district_name " +
+    public static PostCode readPostCode(DataSource dataSource, String postcodeKey)
+            throws SQLException, IllegalArgumentException {
+        String sql = "SELECT " +
+                "p.key AS postcode_key, " +
+                "p.number, " +
+                "p.longitude, " +
+                "p.latitude, " +
+                "IFNULL(d.key, -1) AS district_key, " +
+                "n.key AS neighborhood_key " +
                 "FROM postcodes p " +
-                "JOIN neighborhood n ON p.key = n.start_postcode OR p.key = n.end_postcode " +
-                "JOIN district d ON n.district_key = d.key " +
+                "LEFT JOIN neighborhood n ON p.key BETWEEN n.start_postcode AND n.end_postcode " +
+                "LEFT JOIN district d ON n.district_key = d.key " +
                 "WHERE p.key = ?;";
 
-        try (Connection connection = dataSource.getConnection();
-                PreparedStatement pstmt = connection.prepareStatement(sql)) {
+        try (Connection conn = dataSource.getConnection();
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
             pstmt.setString(1, postcodeKey);
+
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
-                    code = new PostCode(
-                            rs.getString("postcode_key"),
-                            rs.getInt("number"),
-                            new Coordinate(rs.getDouble("longitude"),
-                                    rs.getDouble("latitude")),
-                            rs.getInt("district_key"),
-                            rs.getString("neighborhood_key"));
+                    String postalCode = rs.getString("postcode_key");
+                    int postalCodeNumber = rs.getInt("number");
+                    double longitude = rs.getDouble("longitude");
+                    double latitude = rs.getDouble("latitude");
+                    Coordinate coordinate = new Coordinate(longitude, latitude);
+
+                    int districtKey = rs.getInt("district_key");
+                    if (districtKey == -1) { // Check if district_key was NULL, which is replaced by -1
+                        districtKey = 0; // Assuming 0 is not a valid district key and represents 'no district'
+                    }
+
+                    String neighborhoodKey = rs.getString("neighborhood_key");
+
+                    return new PostCode(postalCode, postalCodeNumber, coordinate, districtKey, neighborhoodKey);
                 }
             }
+        } catch (SQLException e) {
+            e.printStackTrace(); // Replace with better error handling
         }
-        return code;
+        throw new IllegalArgumentException("Postcode not found");
     }
 
     /**

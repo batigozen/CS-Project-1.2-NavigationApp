@@ -167,6 +167,7 @@ public class Controller implements Initializable {
         }
 
         // Draw routes
+        System.out.println("Calculating route from " + from + " to " + to);
         Route route = new Route(from, to, bikeSelected ? "bike" : "walk", DistType.AERIAL);
         routeList.add(route);
         RoutesPane.setVisible(true);

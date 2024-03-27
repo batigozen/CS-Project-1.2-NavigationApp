@@ -58,9 +58,14 @@ public class Database {
         SQLInterface.createTables(postcodesDataSource);
 
         // Check if dataset has already been loaded into the database
+        int codesCount = SQLInterface.getPostCodeCount(postcodesDataSource);
+        int neighborhoodsCount = SQLInterface.getNeighborhoodCount(postcodesDataSource);
+        int districtCount = SQLInterface.getDistrictCount(postcodesDataSource);
 
-        // Load initial dataset
-        loadCSVDataset();
+        if (codesCount < 2780 || districtCount < 7 || neighborhoodsCount < 44) {
+            // Load dataset
+            loadCSVDataset();
+        }
     }
 
     /**
@@ -160,9 +165,11 @@ public class Database {
         } catch (SQLException e) {
             throw new IllegalArgumentException("Database error, possible ");
         }
+        System.out.println("Retrieved postalcode: " + postcode);
 
         if (postcode == null) {
             // Zip code not found in local database, attempt to retrieve from API
+            System.out.println("Zip code not found in local database, attempting to retrieve from API");
             try {
                 postcode = API.getPostCode(zip);
                 if (postcode != null) {
@@ -171,7 +178,8 @@ public class Database {
 
                     // Save postcode to database
                     SQLInterface.insertPostCode(postcodesDataSource, postcode);
-
+                } else {
+                    throw new IllegalArgumentException("Zip code is invalid or not found");
                 }
             } catch (RateLimitExcededException e) {
                 throw new RateLimitExcededException("Rate limit exceeded");
