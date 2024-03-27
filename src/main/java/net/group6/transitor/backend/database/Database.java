@@ -162,11 +162,15 @@ public class Database {
         PostCode postcode = null;
         try {
             postcode = SQLInterface.readPostCode(postcodesDataSource, zip);
+        } catch (IllegalArgumentException e) {
+            e.printStackTrace();
+            System.out.println(e.getMessage());
         } catch (SQLException e) {
-            throw new IllegalArgumentException("Database error, possible ");
+            e.printStackTrace();
+            System.out.println("Database error in retrieving the dataset");
         }
-        System.out.println("Retrieved postalcode: " + postcode);
 
+        System.out.println("Retrieved postalcode: " + postcode);
         if (postcode == null) {
             // Zip code not found in local database, attempt to retrieve from API
             System.out.println("Zip code not found in local database, attempting to retrieve from API");
@@ -178,6 +182,7 @@ public class Database {
 
                     // Save postcode to database
                     SQLInterface.insertPostCode(postcodesDataSource, postcode);
+                    System.out.println("Received postal code from API and inserted into DB: " + postcode);
                 } else {
                     throw new IllegalArgumentException("Zip code is invalid or not found");
                 }
