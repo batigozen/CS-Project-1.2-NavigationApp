@@ -50,14 +50,14 @@ public class API {
     }
 
     /**
-     * Send a POST request to the API.
+     * Send a POST request to the API
      * 
-     * @param endpoint The endpoint to send the request to.
-     * @param postcode The postcode to send with the request.
-     * @return The response as a String.
-     * @throws IOException               If an I/O error occurs.
-     * @throws URISyntaxException        If the URI syntax is incorrect.
-     * @throws RateLimitExcededException If the rate limit is exceeded.
+     * @param endpoint The endpoint to send the request to
+     * @param postcode The postcode to send with the request
+     * @return The response from the API
+     * @throws IOException
+     * @throws URISyntaxException
+     * @throws RateLimitExcededException
      */
     private static String sendPostRequest(String endpoint, String postcode)
             throws IOException, URISyntaxException, RateLimitExcededException {
