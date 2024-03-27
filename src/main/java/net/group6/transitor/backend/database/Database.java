@@ -71,6 +71,7 @@ public class Database {
     /**
      * Create a new linked hash map that contains every information of each zip code
      * 
+     * @deprecated Use loadCSVDataset() instead to load CSV for the first time.
      * @return Returns the linked hash map that has the all zipcodes properties
      *         inside
      */
@@ -88,6 +89,10 @@ public class Database {
         return hashMap;
     }
 
+    /**
+     * Load the CSV dataset into the database.
+     * Should run only once.
+     */
     public void loadCSVDataset() {
         // Load Postcodes
         List<PostCode> postcodes = CSVInterface.readPostcodes(postcodesDatasetPath);
