@@ -18,7 +18,7 @@ public class Coordinate {
      * @param longitude The longitude of the coordinate
      * @param latitude  The latitude of the coordinate
      */
-    public Coordinate(double longitude, double latitude) {
+    public Coordinate(double latitude, double longitude) {
         this.longitude = longitude;
         this.latitude = latitude;
     }

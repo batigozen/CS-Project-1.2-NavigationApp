@@ -271,7 +271,7 @@ public class SQLInterface {
                     int postalCodeNumber = rs.getInt("number");
                     double longitude = rs.getDouble("longitude");
                     double latitude = rs.getDouble("latitude");
-                    Coordinate coordinate = new Coordinate(longitude, latitude);
+                    Coordinate coordinate = new Coordinate(latitude, longitude);
 
                     int districtKey = rs.getInt("district_key");
                     if (districtKey == -1) { // Check if district_key was NULL, which is replaced by -1
@@ -352,8 +352,8 @@ public class SQLInterface {
                 postcodes.add(new PostCode(
                         rs.getString("key"),
                         (rs.getInt("number")), new Coordinate(
-                                (rs.getDouble("longitude")),
-                                (rs.getDouble("latitude")))));
+                                (rs.getDouble("latitude")),
+                                (rs.getDouble("longitude")))));
             }
         }
         return postcodes;
@@ -412,8 +412,8 @@ public class SQLInterface {
                     postcodes.add(new PostCode(
                             rs.getString("key"),
                             rs.getInt("number"),
-                            new Coordinate(rs.getDouble("longitude"),
-                                    rs.getDouble("latitude")),
+                            new Coordinate(rs.getDouble("latitude"),
+                                    rs.getDouble("longitude")),
                             neighborhood.getDistrictKey(),
                             neighborhood.getId()));
                 }
@@ -452,7 +452,7 @@ public class SQLInterface {
                 int postalCodeNumber = rs.getInt("postalCodeNumber");
                 // Assuming Coordinate is defined with a constructor that takes longitude and
                 // latitude
-                Coordinate coordinate = new Coordinate(rs.getDouble("longitude"), rs.getDouble("latitude"));
+                Coordinate coordinate = new Coordinate(rs.getDouble("latitude"), rs.getDouble("longitude"));
                 int districtKey = district.getDistrictNumber(); // Use the district number from the District object
                 String neighbourhoodKey = rs.getString("neighbourhoodKey");
 
