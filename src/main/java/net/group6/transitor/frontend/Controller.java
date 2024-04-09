@@ -16,6 +16,7 @@ import net.group6.transitor.backend.models.DistType;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.Route;
 import net.group6.transitor.backend.models.RouteType;
+import net.group6.transitor.backend.models.TransportationType;
 import net.group6.transitor.frontend.handlers.RouteList;
 import net.group6.transitor.frontend.handlers.StyleHandler;
 import net.group6.transitor.frontend.uielements.MapView;
@@ -34,8 +35,7 @@ import net.group6.transitor.frontend.uielements.MapView;
 public class Controller implements Initializable {
     // Global Variables
     // ========================================================================================================================
-    private boolean bikeSelected = true;
-    // private boolean walkSelected = false;
+    private TransportationType selectedTransportationType = TransportationType.BIKE;
     private Database database;
     MapView map;
     RouteList routeList;
@@ -47,6 +47,9 @@ public class Controller implements Initializable {
 
     @FXML
     private Button WalkButton;
+
+    @FXML
+    private Button BusButton;
 
     @FXML
     private Button GoButton;
@@ -106,9 +109,7 @@ public class Controller implements Initializable {
      */
     @FXML
     private void BikeButtonClick(ActionEvent event) {
-        // bikeSelected = !bikeSelected;
-        bikeSelected = true;
-        // StyleHandler.ChangeButtonSelection(BikeButton, bikeSelected);
+        selectedTransportationType = TransportationType.BIKE;
         updateButtondStyle();
     }
 
@@ -119,9 +120,18 @@ public class Controller implements Initializable {
      */
     @FXML
     private void WalkButtonClick(ActionEvent event) {
-        // walkSelected = !walkSelected;
-        bikeSelected = false;
-        // StyleHandler.ChangeButtonSelection(WalkButton, walkSelected);
+        selectedTransportationType = TransportationType.WALK;
+        updateButtondStyle();
+    }
+
+    /**
+     * Handle the bus button click
+     * 
+     * @param event The event of the button click
+     */
+    @FXML
+    private void BusButtonClick(ActionEvent event) {
+        selectedTransportationType = TransportationType.BUS;
         updateButtondStyle();
     }
 
@@ -145,8 +155,9 @@ public class Controller implements Initializable {
      * Update the button style
      */
     private void updateButtondStyle() {
-        StyleHandler.ChangeButtonSelection(BikeButton, bikeSelected);
-        StyleHandler.ChangeButtonSelection(WalkButton, !bikeSelected);
+        StyleHandler.ChangeButtonSelection(BikeButton, selectedTransportationType == TransportationType.BIKE);
+        StyleHandler.ChangeButtonSelection(WalkButton, selectedTransportationType == TransportationType.WALK);
+        StyleHandler.ChangeButtonSelection(BusButton, selectedTransportationType == TransportationType.BUS);
     }
 
     /**
@@ -169,7 +180,7 @@ public class Controller implements Initializable {
 
         // Draw routes
         System.out.println("Calculating route from " + from + " to " + to);
-        Route route = new Route(from, to, bikeSelected ? "bike" : "walk", DistType.AERIAL, RouteType.DIRECT);
+        Route route = new Route(from, to, selectedTransportationType, DistType.AERIAL, RouteType.DIRECT);
         routeList.add(route);
         RoutesPane.setVisible(true);
     }

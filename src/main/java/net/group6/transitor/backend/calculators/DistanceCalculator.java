@@ -11,10 +11,13 @@ import net.group6.transitor.backend.models.Coordinate;
  *      Speed</a>
  * @see <a href="https://cyclinguphill.com/average-speeds-cycling/">Average
  *      Cycling Speed</a>
+ * 
+ * @see <a href="https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-article-BGPK-3454-3160/c/httpwww_bg_utp_edu_plartarchiwum20motoryzacji2011golebiewski2.pdf">Average Bus Speed</a>
  */
 public abstract class DistanceCalculator {
     public static final double WALKING_SPEED = 5.1;
     public static final double CYCLING_SPEED = 22; // TODO ???
+    public static final double BUS_SPEED = 27;
 
     /**
      * Abstract Method to calculate distance between two coordinates
@@ -43,6 +46,16 @@ public abstract class DistanceCalculator {
      */
     public static double calcCyclingTime(double distance) {
         return distance / CYCLING_SPEED * 3600;
+    }
+
+    /**
+     * Method to calculate bus time
+     * 
+     * @param distance
+     * @return time in seconds
+     */
+    public static double calcBusTime(double distance) {
+        return distance / BUS_SPEED * 3600;
     }
 
     /**
