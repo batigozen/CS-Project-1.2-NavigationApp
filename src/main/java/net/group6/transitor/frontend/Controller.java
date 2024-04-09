@@ -15,6 +15,7 @@ import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.models.DistType;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.Route;
+import net.group6.transitor.backend.models.RouteType;
 import net.group6.transitor.frontend.handlers.RouteList;
 import net.group6.transitor.frontend.handlers.StyleHandler;
 import net.group6.transitor.frontend.uielements.MapView;
@@ -168,7 +169,7 @@ public class Controller implements Initializable {
 
         // Draw routes
         System.out.println("Calculating route from " + from + " to " + to);
-        Route route = new Route(from, to, bikeSelected ? "bike" : "walk", DistType.AERIAL);
+        Route route = new Route(from, to, bikeSelected ? "bike" : "walk", DistType.AERIAL, RouteType.DIRECT);
         routeList.add(route);
         RoutesPane.setVisible(true);
     }
