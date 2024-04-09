@@ -12,6 +12,8 @@ import javafx.scene.text.TextAlignment;
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.Route;
+import net.group6.transitor.backend.models.RouteType;
+import net.group6.transitor.backend.models.TransportationType;
 import net.group6.transitor.frontend.handlers.CoordinateTranslator;
 import net.group6.transitor.frontend.handlers.RouteColor;
 
@@ -28,6 +30,7 @@ import net.group6.transitor.frontend.handlers.RouteColor;
 public class RouteLine extends Group {
     private Route route;
     private CoordinateTranslator trans;
+    private boolean dashed;
 
     /**
      * Create a new RouteLine instance
@@ -39,6 +42,7 @@ public class RouteLine extends Group {
         super();
         this.route = route;
         this.trans = trans;
+        this.dashed = (route.getType() == TransportationType.WALK);
         createRoute();
     }
 
@@ -81,6 +85,8 @@ public class RouteLine extends Group {
         line.setStrokeWidth(6);
         line.setStroke(javafx.scene.paint.Color.web(RouteColor.getColorByID(route.getId())));
         line.setStrokeLineCap(StrokeLineCap.ROUND);
+        if (dashed) line.getStrokeDashArray().addAll(7d);
+        
         return line;
     }
 
