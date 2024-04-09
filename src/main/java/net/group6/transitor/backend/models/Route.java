@@ -22,7 +22,7 @@ import net.group6.transitor.backend.calculators.DistanceCalculator;
 public class Route extends LinkedList<Coordinate> {
     private static final long serialVersionUID = 1L;
 
-    private String type;
+    private TransportationType type;
     private DistType distType;
     private double duration;
     private double distance;
@@ -42,7 +42,7 @@ public class Route extends LinkedList<Coordinate> {
      * @param type     The type of means of transport (e.g. bike, walk, car)
      * 
      */
-    public Route(double duration, double distance, String type, DistType distType) {
+    public Route(double duration, double distance, TransportationType type, DistType distType) {
         super();
         this.duration = duration;
         this.distance = distance;
@@ -58,7 +58,7 @@ public class Route extends LinkedList<Coordinate> {
      * @param from The starting point of the route
      * @param to   The ending point of the route
      */
-    public Route(PostCode from, PostCode to, String type, DistType distType, RouteType routeType) throws IllegalArgumentException {
+    public Route(PostCode from, PostCode to, TransportationType type, DistType distType, RouteType routeType) throws IllegalArgumentException {
         super();
         this.type = type;
         this.distType = distType;
@@ -88,11 +88,14 @@ public class Route extends LinkedList<Coordinate> {
 
         // Calculate duration based on type
         switch (type) {
-            case "walk":
+            case WALK:
                 this.duration = DistanceCalculator.calcWalkingTime(this.distance);
                 break;
-            case "bike":
+            case BIKE:
                 this.duration = DistanceCalculator.calcCyclingTime(this.distance);
+                break;
+            case BUS:
+                this.duration = DistanceCalculator.calcBusTime(this.distance);
                 break;
             default:
                 throw new IllegalArgumentException("Invalid type");
@@ -101,7 +104,7 @@ public class Route extends LinkedList<Coordinate> {
         System.out.println("Route created: " + this);
     }
 
-    public String getType() {
+    public TransportationType getType() {
         return type;
     }
 
@@ -149,7 +152,7 @@ public class Route extends LinkedList<Coordinate> {
         this.routeType = routeType;
     }
 
-    public void setType(String type) {
+    public void setType(TransportationType type) {
         this.type = type;
     }
 

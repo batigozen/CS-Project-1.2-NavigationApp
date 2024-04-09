@@ -100,7 +100,7 @@ public class RouteLine extends Group {
         circle.setStroke(javafx.scene.paint.Color.BLACK);
         circle.setStrokeWidth(3);
 
-        label.setLayoutX(-55);
+        label.setLayoutX(-57);
         label.setLayoutY(-9);
 
         group.setLayoutX(posX);
@@ -115,14 +115,14 @@ public class RouteLine extends Group {
         
         pane.setStyle("-fx-background-color: ffffffcb; -fx-background-radius: 3px;");
         pane.setPrefHeight(16);
-        pane.setPrefWidth(44);
+        pane.setPrefWidth(46);
         
 
         label.setTextFill(Color.BLACK);
         label.setFont(new Font("Frutiger Bold", 12.0));
         label.setTextAlignment(TextAlignment.CENTER);
         label.setText(text);
-        label.setTranslateX(2);
+        label.setTranslateX(3);
         label.setTranslateY(1);
 
 

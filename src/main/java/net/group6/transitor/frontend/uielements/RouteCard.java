@@ -13,6 +13,7 @@ import net.group6.transitor.backend.models.DistType;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.Route;
 import net.group6.transitor.backend.models.RouteType;
+import net.group6.transitor.backend.models.TransportationType;
 import net.group6.transitor.frontend.handlers.RouteColor;
 
 /**
@@ -37,13 +38,13 @@ public class RouteCard extends Pane {
 
         Node circle = createCircle(color);
 
-        if (route.getType().equals("bike")) {
+        if (route.getType().equals(TransportationType.BIKE)) {
             Node bikeIcon = createBikeIcon();
             this.getChildren().add(bikeIcon);
-        } else if (route.getType().equals("walk")) {
+        } else if (route.getType().equals(TransportationType.WALK)) {
             Node walkIcon = createWalkIcon();
             this.getChildren().add(walkIcon);
-        } else if (route.getType().equals("bus")){
+        } else if (route.getType().equals(TransportationType.BUS)){
             Node busIcon = createBusIcon();
             this.getChildren().add(busIcon);
         }
