@@ -32,9 +32,9 @@ import net.group6.transitor.backend.utils.Utils;
  */
 public class Database {
     // Dataset paths
-    private static final String baseDatasetPath = "datasets/MassZipLatLon/";
-    private static final String postcodesDatasetPath = "datasets/MassZipLatLon/export_dataframe.csv-Table 1.csv";
-    private static final String districtsDatasetPath = "datasets/MassZipLatLon/Areas in Maastricht-Table 1.csv";
+    private static final String baseDatasetPath = "datasets/postcodes/MassZipLatLon/";
+    private static final String postcodesDatasetPath = "datasets/postcodes/MassZipLatLon/export_dataframe.csv-Table 1.csv";
+    private static final String districtsDatasetPath = "datasets/postcodes/MassZipLatLon/Areas in Maastricht-Table 1.csv";
     private static final String databasePath = "database/database.sqlite";
 
     // PostalCode HashMap

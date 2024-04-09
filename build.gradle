@@ -50,6 +50,8 @@ dependencies {
     implementation 'org.xerial:sqlite-jdbc:3.45.2.0'
     implementation 'ch.qos.logback:logback-classic:1.5.3'
     implementation 'com.zaxxer:HikariCP:5.1.0'
+    implementation 'com.graphhopper:graphhopper-core:8.0'
+    implementation 'com.graphhopper:graphhopper-reader-osm:3.0-pre3'
 
 }
 
