@@ -1,10 +1,16 @@
 package net.group6.transitor.frontend.uielements;
 
 import javafx.scene.Group;
+import javafx.scene.control.Label;
+import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.StrokeLineCap;
+import javafx.scene.text.Font;
+import javafx.scene.text.TextAlignment;
 import net.group6.transitor.backend.models.Coordinate;
+import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.Route;
 import net.group6.transitor.frontend.handlers.CoordinateTranslator;
 import net.group6.transitor.frontend.handlers.RouteColor;
@@ -42,7 +48,11 @@ public class RouteLine extends Group {
     private void createRoute() {
 
         Coordinate start = route.getFirst();
-        Circle startDot = createDot(trans.getXPosition(start), trans.getYPosition(start));
+
+        PostCode from = route.getFromCode();
+        PostCode to = route.getToCode();
+        
+        Group startDot = createDot(trans.getXPosition(start), trans.getYPosition(start), from.getPostalCode());
 
         for (Coordinate coordinate : route) {
             Line line = createLine(trans.getXPosition(start), trans.getYPosition(start), trans.getXPosition(coordinate),
@@ -53,7 +63,7 @@ public class RouteLine extends Group {
         }
 
         Coordinate end = route.getLast();
-        Circle endDot = createDot(trans.getXPosition(end), trans.getYPosition(end));
+        Group endDot = createDot(trans.getXPosition(end), trans.getYPosition(end), to.getPostalCode());
         this.getChildren().addAll(startDot, endDot);
     }
 
@@ -81,14 +91,45 @@ public class RouteLine extends Group {
      * @param posY The y position of the dot
      * @return The dot
      */
-    private Circle createDot(double posX, double posY) {
+    private Group createDot(double posX, double posY, String text) {
+        Group group = new Group();
+        Pane label = createLabel(text);
+
         Circle circle = new Circle(7);
         circle.setFill(javafx.scene.paint.Color.WHITE);
         circle.setStroke(javafx.scene.paint.Color.BLACK);
         circle.setStrokeWidth(3);
-        circle.setLayoutX(posX);
-        circle.setLayoutY(posY);
-        return circle;
+
+        label.setLayoutX(-55);
+        label.setLayoutY(-9);
+
+        group.setLayoutX(posX);
+        group.setLayoutY(posY);
+        group.getChildren().addAll(circle, label);
+        return group;
+    }
+
+    private Pane createLabel(String text){
+        Label label = new Label();
+        Pane pane = new Pane();
+        
+        pane.setStyle("-fx-background-color: ffffffcb; -fx-background-radius: 3px;");
+        pane.setPrefHeight(16);
+        pane.setPrefWidth(44);
+        
+
+        label.setTextFill(Color.BLACK);
+        label.setFont(new Font("Frutiger Bold", 12.0));
+        label.setTextAlignment(TextAlignment.CENTER);
+        label.setText(text);
+        label.setTranslateX(2);
+        label.setTranslateY(1);
+
+
+        pane.getChildren().add(label);
+
+
+        return pane;
     }
 
 }

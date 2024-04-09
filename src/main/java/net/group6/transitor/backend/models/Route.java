@@ -26,6 +26,9 @@ public class Route extends LinkedList<Coordinate> {
     private DistType distType;
     private double duration;
     private double distance;
+    private PostCode from;
+    private PostCode to;
+    private RouteType routeType;
 
     private int id;
     private static int idCount = 0;
@@ -45,7 +48,6 @@ public class Route extends LinkedList<Coordinate> {
         this.distance = distance;
         this.type = type;
         this.distType = distType;
-
         id = idCount;
         idCount++;
     }
@@ -56,10 +58,13 @@ public class Route extends LinkedList<Coordinate> {
      * @param from The starting point of the route
      * @param to   The ending point of the route
      */
-    public Route(PostCode from, PostCode to, String type, DistType distType) throws IllegalArgumentException {
+    public Route(PostCode from, PostCode to, String type, DistType distType, RouteType routeType) throws IllegalArgumentException {
         super();
         this.type = type;
         this.distType = distType;
+        this.from = from;
+        this.to = to;
+        this.routeType = routeType;
         id = idCount;
         idCount++;
 
@@ -118,6 +123,30 @@ public class Route extends LinkedList<Coordinate> {
 
     public int getId() {
         return id;
+    }
+
+    public PostCode getFromCode(){
+        return from;
+    }
+
+    public PostCode getToCode(){
+        return to;
+    }
+
+    public RouteType getRouteType(){
+        return routeType;
+    }
+
+    public void setFromCode(PostCode from){
+        this.from = from;
+    }
+
+    public void setToCode(PostCode to){
+        this.to = to;
+    }
+
+    public void setRouteType(RouteType routeType){
+        this.routeType = routeType;
     }
 
     public void setType(String type) {
