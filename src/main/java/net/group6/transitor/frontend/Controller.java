@@ -3,13 +3,16 @@ package net.group6.transitor.frontend;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.SVGPath;
+import javafx.util.Duration;
 import net.group6.transitor.backend.database.Database;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.models.DistType;
@@ -70,7 +73,13 @@ public class Controller implements Initializable {
     private Pane RoutesPane;
 
     @FXML
+    private Pane ErrorPopUp;
+
+    @FXML
     private SVGPath WarningSymbol;
+
+    @FXML
+    private Label ErrorLabel;
 
     // Initialisation
     // ========================================================================================================================
@@ -147,6 +156,7 @@ public class Controller implements Initializable {
         StyleHandler.DiplayTextFieldError(FromTextField, false);
         StyleHandler.DiplayTextFieldError(ToTextField, false);
         WarningSymbol.setVisible(false);
+        ErrorPopUp.setVisible(false);
 
         routeList.clear();
     }
@@ -222,12 +232,26 @@ public class Controller implements Initializable {
         } catch (RateLimitExcededException e) {
             // Show error if ratelimit reached
             WarningSymbol.setVisible(true);
+            ShowError("Rate Limited");
         } catch (Exception e) {
             // Show error if postalcodes are not found
             StyleHandler.DiplayTextFieldError(field, true);
             System.out.println(e.getMessage());
+            ShowError(e.getMessage());
         }
         return postcode;
+    }
+
+    private void ShowError(String errormsg){
+        ErrorLabel.setText("Error: " + errormsg);
+        ErrorPopUp.setVisible(true);
+
+        FadeTransition ft = new FadeTransition(Duration.millis(3000), ErrorPopUp);
+        ft.setFromValue(1.0);
+        ft.setToValue(0);
+        ft.setCycleCount(0);
+        ft.setAutoReverse(true);
+        ft.play();
     }
 
 }
