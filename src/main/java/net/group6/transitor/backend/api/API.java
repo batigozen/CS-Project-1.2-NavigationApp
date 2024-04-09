@@ -14,7 +14,7 @@ import java.util.regex.Pattern;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.PostCode;
-import net.group6.transitor.backend.utils.Utils;
+import net.group6.transitor.utils.Utils;
 
 import java.nio.charset.StandardCharsets;
 import java.net.URLEncoder;
@@ -77,6 +77,7 @@ public class API {
             connection.setRequestMethod("POST");
             connection.setRequestProperty("Content-Type", "application/json");
             connection.setDoOutput(true);
+            // TODO Save connection timeout into config file
             connection.setConnectTimeout(5000); // Set connection timeout to 5000 milliseconds
             connection.setReadTimeout(5000); // Set read timeout to 5000 milliseconds
 

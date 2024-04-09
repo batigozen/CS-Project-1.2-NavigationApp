@@ -14,7 +14,7 @@ import net.group6.transitor.backend.models.District;
 import net.group6.transitor.backend.models.Neighbourhood;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.PostalCodeMap;
-import net.group6.transitor.backend.utils.Utils;
+import net.group6.transitor.utils.Utils;
 
 /**
  * Database
