@@ -82,6 +82,7 @@ public class RouteList {
         card.setLayoutX(10);
         routePane.getChildren().add(card);
         routeCards.add(card);
+        EventHandler.initRouteCardEvent(card, this);
     }
 
     /**
@@ -93,6 +94,7 @@ public class RouteList {
         RouteLine routeLine = new RouteLine(route, new CoordinateTranslator(map));
         map.getChildren().add(routeLine);
         routeLines.add(routeLine);
+        EventHandler.initRouteLineEvent(routeLine, this);
     }
 
     /**
@@ -100,7 +102,15 @@ public class RouteList {
      * 
      * @return The list of routes
      */
-    public ArrayList<Route> getList(){
+    public ArrayList<Route> getRouteList(){
         return routeList;
+    }
+
+    public ArrayList<RouteLine> getLineList(){
+        return routeLines;
+    }
+
+    public ArrayList<RouteCard> getCardList(){
+        return routeCards;
     }
 }

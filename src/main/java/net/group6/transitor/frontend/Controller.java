@@ -10,6 +10,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.SVGPath;
 import javafx.util.Duration;
@@ -176,7 +178,7 @@ public class Controller implements Initializable {
      * @param event The event of the button click
      */
     @FXML
-    private void GoButtonClick(ActionEvent event) {
+    private void GoButtonClick() {
         // WarningSymbol.setVisible(false);
         boolean error = false;
 
@@ -201,18 +203,29 @@ public class Controller implements Initializable {
      * Handle the from textfield change
      */
     @FXML
-    private void TextFieldFromChanged() {
+    private void TextFieldFromChanged(KeyEvent event) {
 
         StyleHandler.DiplayTextFieldError(FromTextField, false);
+        EnterPressed(event);
+
     }
 
     /**
      * Handle the to textfield change
      */
     @FXML
-    private void TextFieldToChanged() {
+    private void TextFieldToChanged(KeyEvent event) {
 
         StyleHandler.DiplayTextFieldError(ToTextField, false);
+        EnterPressed(event);
+        
+    }
+
+    private void EnterPressed(KeyEvent event) {   
+        if (event.getCode() == KeyCode.ENTER){
+            GoButtonClick();
+        }
+        
     }
 
     // Utility functions
@@ -225,7 +238,7 @@ public class Controller implements Initializable {
      * @return The postalcode object
      */
     private PostCode handlePostcodeRetrieval(TextField field) {
-        String fromString = field.getText();
+        String fromString = field.getText().toUpperCase();
         PostCode postcode = null;
         try {
             postcode = database.retrievePostalCode(fromString);

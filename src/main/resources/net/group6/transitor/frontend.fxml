@@ -152,7 +152,7 @@
                         <Font name="Helvetica" size="15.0" />
                      </font>
                   </Label>
-                  <TextField fx:id="FromTextField" layoutX="20.0" layoutY="40.0" onKeyTyped="#TextFieldFromChanged" prefHeight="28.0" prefWidth="270.0" promptText="From..." style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;">
+                  <TextField fx:id="FromTextField" layoutX="20.0" layoutY="40.0" onKeyPressed="#TextFieldFromChanged" prefHeight="28.0" prefWidth="270.0" promptText="From..." style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;">
                      <cursor>
                         <Cursor fx:constant="TEXT" />
                      </cursor>
@@ -160,7 +160,7 @@
                         <Font name="Frutiger" size="13.0" />
                      </font>
                   </TextField>
-                  <TextField fx:id="ToTextField" layoutX="20.0" layoutY="78.0" onKeyTyped="#TextFieldToChanged" prefHeight="28.0" prefWidth="270.0" promptText="To..." style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;">
+                  <TextField fx:id="ToTextField" layoutX="20.0" layoutY="78.0" onKeyPressed="#TextFieldToChanged" prefHeight="28.0" prefWidth="270.0" promptText="To..." style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;">
                      <cursor>
                         <Cursor fx:constant="TEXT" />
                      </cursor>
