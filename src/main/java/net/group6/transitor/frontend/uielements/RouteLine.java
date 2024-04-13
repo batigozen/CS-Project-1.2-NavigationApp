@@ -12,7 +12,6 @@ import javafx.scene.text.TextAlignment;
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.Route;
-import net.group6.transitor.backend.models.RouteType;
 import net.group6.transitor.backend.models.TransportationType;
 import net.group6.transitor.frontend.handlers.CoordinateTranslator;
 import net.group6.transitor.frontend.handlers.RouteColor;
@@ -136,6 +135,10 @@ public class RouteLine extends Group {
 
 
         return pane;
+    }
+
+    public Route getRoute(){
+        return route;
     }
 
 }

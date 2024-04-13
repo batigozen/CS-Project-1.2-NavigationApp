@@ -24,8 +24,9 @@ import net.group6.transitor.frontend.handlers.RouteColor;
  * 
  * @attribute route The route to display
  */
-public class RouteCard extends Pane {
+public class RouteCard extends Pane{
 
+    private Route route;
     /**
      * Constructor for RouteCard
      * 
@@ -33,6 +34,7 @@ public class RouteCard extends Pane {
      */
     public RouteCard(Route route) {
         super();
+        this.route = route;
         setCardStyle();
         String color = RouteColor.getColorByID(route.getId());
 
@@ -270,5 +272,9 @@ public class RouteCard extends Pane {
         label.setAlignment(Pos.CENTER_RIGHT);
         label.setText(text);
         return label;
+    }
+
+    public Route getRoute(){
+        return route;
     }
 }
