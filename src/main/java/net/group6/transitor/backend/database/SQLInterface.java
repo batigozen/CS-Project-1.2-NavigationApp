@@ -16,6 +16,7 @@ import javax.sql.DataSource;
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.District;
 import net.group6.transitor.backend.models.PostCode;
+import net.group6.transitor.utils.Logger;
 import net.group6.transitor.backend.models.Neighbourhood;
 
 /**
@@ -41,7 +42,7 @@ public class SQLInterface {
      *
      * @param conn the database connection
      */
-    public static void createTables(DataSource datasource) {
+    public static void createTables(DataSource datasource) throws SQLException {
         // SQL statement for creating the district table
         String sqlDistrict = "CREATE TABLE IF NOT EXISTS district (\n"
                 + " key INTEGER PRIMARY KEY,\n"
@@ -83,10 +84,11 @@ public class SQLInterface {
             stmt.execute(sqlDistrictPostalCodes);
             stmt.execute(sqlPostcodes);
             stmt.execute(sqlNeighborhood);
-            System.out.println("Tables have been created.");
+            Logger.info("Tables have been created.");
         } catch (Exception e) {
             // Handle the exception
-            System.out.println(e.getMessage());
+            Logger.error(e.getMessage());
+            throw e;
         }
     }
 

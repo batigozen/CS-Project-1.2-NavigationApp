@@ -14,7 +14,9 @@ import java.util.regex.Pattern;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.PostCode;
-import net.group6.transitor.backend.utils.Utils;
+import net.group6.transitor.utils.Config;
+import net.group6.transitor.utils.Config.ApiProperties;
+import net.group6.transitor.utils.Utils;
 
 import java.nio.charset.StandardCharsets;
 import java.net.URLEncoder;
@@ -25,15 +27,21 @@ import java.net.URLEncoder;
  * The API class is used to communicate with the backend API
  * 
  * @attribute API_URL The URL of the API
+ * @attribute rateLimiter The rate limiter object
  */
 public class API {
-    public static final RateLimiter rateLimiter = new RateLimiter(100, 40, 5, 1);
+    public final RateLimiter rateLimiter;
+    private final Config config;
 
-    /*
-     * TODO The URL of the API. This is currently hard-coded, will need to be moved
-     * to a config file in the future
+    /**
+     * Constructor
+     * 
+     * @param config The configuration object
      */
-    private static final String API_URL = "https://computerscience.dacs.unimaas.nl";
+    public API(Config config) {
+        this.config = config;
+        this.rateLimiter = RateLimitManager.getRateLimiter(config);
+    }
 
     /**
      * Get the coordinates of a postcode
@@ -43,23 +51,25 @@ public class API {
      * @throws IOException
      * @throws URISyntaxException
      */
-    public static PostCode getPostCode(String postcode)
+    public PostCode getPostCode(String postcode)
             throws IOException, URISyntaxException, RateLimitExcededException {
-        String response = sendPostRequest("/get_coordinates", postcode);
+        ApiProperties properties = Config.getApiParameters(config);
+        String response = sendPostRequest(properties, postcode);
         return parseResponse(response);
     }
 
     /**
      * Send a POST request to the API
      * 
-     * @param endpoint The endpoint to send the request to
-     * @param postcode The postcode to send with the request
+     * @param requestParameters The parameters of the request
+     * @param postcode          The postcode to get the information for
      * @return The response from the API
+     * 
      * @throws IOException
      * @throws URISyntaxException
      * @throws RateLimitExcededException
      */
-    private static String sendPostRequest(String endpoint, String postcode)
+    private String sendPostRequest(ApiProperties requestParameters, String postcode)
             throws IOException, URISyntaxException, RateLimitExcededException {
 
         // Rate Limiting
@@ -67,18 +77,19 @@ public class API {
             throw new RateLimitExcededException("Rate limit exceeded");
         }
 
-        URI uri = new URI(API_URL + encodeEndpoint(endpoint));
+        URI uri = new URI(requestParameters.url + encodeEndpoint(requestParameters.endpoint));
         URL url = uri.toURL();
 
-        String requestBody = "{\"postcode\": \"" + postcode + "\"}";
+        String requestBody = requestParameters.body.replace("{postcode}", postcode);
 
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
         try {
-            connection.setRequestMethod("POST");
+            connection.setRequestMethod(requestParameters.method);
             connection.setRequestProperty("Content-Type", "application/json");
             connection.setDoOutput(true);
-            connection.setConnectTimeout(5000); // Set connection timeout to 5000 milliseconds
-            connection.setReadTimeout(5000); // Set read timeout to 5000 milliseconds
+            connection.setConnectTimeout(config.connectionTimeout.connectTimeout); // Set connection timeout to 5000
+                                                                                   // milliseconds
+            connection.setReadTimeout(config.connectionTimeout.readTimeout); // Set read timeout to 5000 milliseconds
 
             try (OutputStream outputStream = connection.getOutputStream()) {
                 outputStream.write(requestBody.getBytes());
@@ -126,7 +137,6 @@ public class API {
      */
     private static PostCode parseResponse(String response) {
         response = cleanString(response);
-        System.out.println("\n Clean string: " + response);
 
         String latitude = response.substring(response.indexOf("latitude") + 9,
                 response.indexOf("longitude") - 1);
@@ -166,19 +176,5 @@ public class API {
             encodedEndpoint = encodedEndpoint.replace("{" + curlyContent + "}", encodedCurlyContent);
         }
         return encodedEndpoint;
-    }
-
-    /**
-     * Test the API
-     * 
-     * @param args The arguments
-     */
-    public static void main(String[] args) {
-        try {
-            PostCode postcode = getPostCode("6211LX");
-            System.out.println(postcode);
-        } catch (IOException | URISyntaxException | RateLimitExcededException e) {
-            e.printStackTrace();
-        }
     }
 }

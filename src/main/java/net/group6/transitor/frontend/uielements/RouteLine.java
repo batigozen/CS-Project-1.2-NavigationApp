@@ -54,7 +54,7 @@ public class RouteLine extends Group {
 
         PostCode from = route.getFromCode();
         PostCode to = route.getToCode();
-        
+
         Group startDot = createDot(trans.getXPosition(start), trans.getYPosition(start), from.getPostalCode());
 
         for (Coordinate coordinate : route) {
@@ -62,7 +62,6 @@ public class RouteLine extends Group {
                     trans.getYPosition(coordinate));
             this.getChildren().add(line);
             start = coordinate;
-            System.out.println(trans.getXPosition(start));
         }
 
         Coordinate end = route.getLast();
@@ -130,14 +129,12 @@ public class RouteLine extends Group {
         label.setTranslateX(3);
         label.setTranslateY(1);
 
-
         pane.getChildren().add(label);
-
 
         return pane;
     }
 
-    public Route getRoute(){
+    public Route getRoute() {
         return route;
     }
 

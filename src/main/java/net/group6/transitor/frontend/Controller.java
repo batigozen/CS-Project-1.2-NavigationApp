@@ -1,7 +1,14 @@
 package net.group6.transitor.frontend;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.net.URL;
 import java.util.ResourceBundle;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
@@ -15,7 +22,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.SVGPath;
 import javafx.util.Duration;
-import net.group6.transitor.backend.database.Database;
+import net.group6.transitor.backend.database.DataFacade;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.models.DistType;
 import net.group6.transitor.backend.models.PostCode;
@@ -25,6 +32,8 @@ import net.group6.transitor.backend.models.TransportationType;
 import net.group6.transitor.frontend.handlers.RouteList;
 import net.group6.transitor.frontend.handlers.StyleHandler;
 import net.group6.transitor.frontend.uielements.MapView;
+import net.group6.transitor.utils.Config;
+import net.group6.transitor.utils.Logger;
 
 /**
  * Controller
@@ -41,7 +50,9 @@ public class Controller implements Initializable {
     // Global Variables
     // ========================================================================================================================
     private TransportationType selectedTransportationType = TransportationType.BIKE;
-    private Database database;
+    private DataFacade database;
+    private Config config;
+
     MapView map;
     RouteList routeList;
 
@@ -94,18 +105,40 @@ public class Controller implements Initializable {
      */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        // Initialize Config
+        ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
+        try (InputStream is = Thread.currentThread().getContextClassLoader()
+                .getResourceAsStream("net/group6/transitor/config.yaml")) {
+            if (is == null) {
+                throw new FileNotFoundException("Resource not found: net/group6/transitor/frontend/config.yaml");
+            }
+            config = mapper.readValue(is, Config.class);
+        } catch (Exception e) {
+            config = null;
+            e.printStackTrace();
+        }
+
+        // Initiate logger setting global log level from config
+        new Logger(config.loggingLevel);
+
         // Initialize Map
         map = new MapView("map.jpg");
         routeList = new RouteList(map, RoutesPane);
         UIPane.getChildren().add(map);
 
-        // Initialize Database
-        try {
-            database = new Database();
-        } catch (Exception e) {
-            // TODO Show error message on GUI
-            e.printStackTrace();
-            System.out.println(e.getMessage());
+        // Check if config is loaded
+        if (config != null) {
+            // Initialize Database
+            try {
+                database = new DataFacade(config);
+            } catch (Exception e) {
+                // Show error message on GUI
+                showError(e.getMessage());
+                e.printStackTrace();
+            }
+        } else {
+            // Show error message on GUI
+            showError("Config file not configured properly");
         }
     }
 
@@ -191,7 +224,7 @@ public class Controller implements Initializable {
         }
 
         // Draw routes
-        System.out.println("Calculating route from " + from + " to " + to);
+        Logger.debug("Calculating route from " + from + " to " + to);
         Route route = new Route(from, to, selectedTransportationType, DistType.AERIAL, RouteType.DIRECT);
         routeList.add(route);
         RoutesPane.setVisible(true);
@@ -204,10 +237,8 @@ public class Controller implements Initializable {
      */
     @FXML
     private void TextFieldFromChanged(KeyEvent event) {
-
         StyleHandler.DiplayTextFieldError(FromTextField, false);
         EnterPressed(event);
-
     }
 
     /**
@@ -215,17 +246,14 @@ public class Controller implements Initializable {
      */
     @FXML
     private void TextFieldToChanged(KeyEvent event) {
-
         StyleHandler.DiplayTextFieldError(ToTextField, false);
         EnterPressed(event);
-        
     }
 
-    private void EnterPressed(KeyEvent event) {   
-        if (event.getCode() == KeyCode.ENTER){
+    private void EnterPressed(KeyEvent event) {
+        if (event.getCode() == KeyCode.ENTER) {
             GoButtonClick();
         }
-        
     }
 
     // Utility functions
@@ -245,21 +273,26 @@ public class Controller implements Initializable {
         } catch (RateLimitExcededException e) {
             // Show error if ratelimit reached
             WarningSymbol.setVisible(true);
-            ShowError("Rate Limited");
+            showError("Rate Limited");
         } catch (Exception e) {
             // Show error if postalcodes are not found
+            Logger.error(e.getMessage());
             StyleHandler.DiplayTextFieldError(field, true);
-            System.out.println(e.getMessage());
-            ShowError(e.getMessage());
+            showError(e.getMessage());
         }
         return postcode;
     }
 
-    private void ShowError(String errormsg){
+    /**
+     * Show an error message on the GUI for a short period of time
+     * 
+     * @param errormsg The error message to display
+     */
+    private void showError(String errormsg) {
         ErrorLabel.setText("Error: " + errormsg);
         ErrorPopUp.setVisible(true);
 
-        FadeTransition ft = new FadeTransition(Duration.millis(3000), ErrorPopUp);
+        FadeTransition ft = new FadeTransition(Duration.millis(9000), ErrorPopUp);
         ft.setFromValue(1.0);
         ft.setToValue(0);
         ft.setCycleCount(0);

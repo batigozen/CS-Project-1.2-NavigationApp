@@ -1,4 +1,4 @@
-package net.group6.transitor.backend.utils;
+package net.group6.transitor.utils;
 
 /**
  * Utils

@@ -5,6 +5,7 @@ import java.util.LinkedList;
 import net.group6.transitor.backend.calculators.ActualCalculator;
 import net.group6.transitor.backend.calculators.AerialCalculator;
 import net.group6.transitor.backend.calculators.DistanceCalculator;
+import net.group6.transitor.utils.Logger;
 
 /**
  * Route
@@ -101,7 +102,7 @@ public class Route extends LinkedList<Coordinate> {
                 throw new IllegalArgumentException("Invalid type");
         }
 
-        System.out.println("Route created: " + this);
+        Logger.info("Route created: " + this);
     }
 
     public TransportationType getType() {

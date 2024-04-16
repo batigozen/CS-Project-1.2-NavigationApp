@@ -11,7 +11,7 @@ import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.District;
 import net.group6.transitor.backend.models.Neighbourhood;
 import net.group6.transitor.backend.models.PostCode;
-import net.group6.transitor.backend.utils.Utils;
+import net.group6.transitor.utils.Utils;
 
 public class CSVInterface {
     /**
@@ -20,7 +20,7 @@ public class CSVInterface {
      * @param filePath Path to the file that contains postal codes
      * @return Return the list of postal codes
      */
-    public static List<PostCode> readPostcodes(String filePath) {
+    public static List<PostCode> readPostcodes(String filePath) throws IOException {
         List<PostCode> postcodes = new ArrayList<>();
         String[][] data = openAndReadCSV(filePath);
 
@@ -39,7 +39,7 @@ public class CSVInterface {
      * @param filePath Path to the file that contains districts
      * @return Return the list of districts
      */
-    public static List<District> readDistricts(String filePath) {
+    public static List<District> readDistricts(String filePath) throws IOException {
         List<District> districts = new ArrayList<>();
         String[][] data = openAndReadCSV(filePath);
 
@@ -65,7 +65,8 @@ public class CSVInterface {
     }
 
     // Read neighbourhoods per district
-    public static List<Neighbourhood> readDistrictNeighbourhoods(String filePath, int districtNumber) {
+    public static List<Neighbourhood> readDistrictNeighbourhoods(String filePath, int districtNumber)
+            throws IOException {
         List<Neighbourhood> neighborhoods = new ArrayList<>();
         String[][] data = openAndReadCSV(filePath);
 
@@ -94,24 +95,18 @@ public class CSVInterface {
      * @param filePath Path to the file that contains zip codes
      * @return Return the array that contains all lines of zip code file
      */
-    private static String[][] openAndReadCSV(String filePath) {
+    private static String[][] openAndReadCSV(String filePath) throws IOException {
         List<String[]> data = new ArrayList<>(); // Define the ArrayList
 
         // Read the file and add the columns to the ArrayList
-        try {
-            BufferedReader reader = new BufferedReader(new FileReader(filePath));
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] columns = line.split(";"); // Seperate the line with ";"
-                data.add(columns);
+        BufferedReader reader = new BufferedReader(new FileReader(filePath));
+        String line;
+        while ((line = reader.readLine()) != null) {
+            String[] columns = line.split(";"); // Seperate the line with ";"
+            data.add(columns);
 
-            }
-            reader.close();
-        } catch (IOException e) {
-            System.err.println("ZIP CSV file not found");
-        } catch (Exception e) {
-            System.out.println("Issue reading CSV file");
         }
+        reader.close();
 
         data.remove(0);
         String[][] dataArray = data.toArray(new String[0][]); // ArrayList to Array
