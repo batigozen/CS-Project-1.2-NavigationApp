@@ -1,8 +1,12 @@
+environment: 'dev' # 'dev' or 'prod'. Other strings will break the program
+loggingLevel: 1 # 0: off, 1: debug, 2: info, 3: warn, 4: error, 5: fatal
+
 dev:
   api:
     url: "https://postal-code-api-phi.vercel.app"
     endpoint: "/latlng/{coordinate}"
     method: "GET"
+    body: "{}"
   database:
     path: "database/development.sqlite"
 
@@ -21,6 +25,10 @@ rateLimit:
   minuteCapacity: 5
   fiveSecondCapacity: 1
 
+connectionTimeout:
+  connectTimeout: 10000
+  readTimeout: 10000
+  
 datasets:
   demographics: "datasets/demographics/CBS_2021_Maastricht_PostalCode_demographics"
   gfts:
@@ -35,6 +43,6 @@ datasets:
     trips: "datasets/gfts/trips.txt"
   mapdata: "datasets/mapdata/Maastricht.osm.pbf"
   postcodes:
-    generalDistrictPath: "datasets/postcodes/MassZipLatLon/Wijk 0{districtNumber} {districtName}-Table 1.csv"
-    areas: "datasets/postcodes/MassZipLatLon/Areas in Maastricht-Table 1.csv"
-    postcodes: "datasets/postcodes/MassZipLatLon/export_dataframe.csv-Table 1.csv"
+    generalDistrictPath: "datasets/postcodes/Wijk 0{districtNumber} {districtName}-Table 1.csv"
+    districts: "datasets/postcodes/Areas in Maastricht-Table 1.csv"
+    postcodes: "datasets/postcodes/export_dataframe.csv-Table 1.csv"

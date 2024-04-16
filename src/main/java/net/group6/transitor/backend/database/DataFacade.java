@@ -14,6 +14,8 @@ import net.group6.transitor.backend.models.District;
 import net.group6.transitor.backend.models.Neighbourhood;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.PostalCodeMap;
+import net.group6.transitor.utils.Config;
+import net.group6.transitor.utils.Logger;
 import net.group6.transitor.utils.Utils;
 
 /**
@@ -30,12 +32,9 @@ import net.group6.transitor.utils.Utils;
  * @method insertPostCode Insert a new zip code to the database
  * @method openAndReadCSV Take the zip code file and turn it into an array
  */
-public class Database {
-    // Dataset paths
-    private static final String baseDatasetPath = "datasets/postcodes/MassZipLatLon/";
-    private static final String postcodesDatasetPath = "datasets/postcodes/MassZipLatLon/export_dataframe.csv-Table 1.csv";
-    private static final String districtsDatasetPath = "datasets/postcodes/MassZipLatLon/Areas in Maastricht-Table 1.csv";
-    private static final String databasePath = "database/database.sqlite";
+public class DataFacade {
+    private Config config;
+    private API api;
 
     // PostalCode HashMap
     private PostalCodeMap coordinates;
@@ -46,12 +45,20 @@ public class Database {
 
     /**
      * Constructor
+     * 
+     * @param config The configuration object
      */
-    public Database() throws SQLException {
-        // Create SQL Database and connections
+    public DataFacade(Config config) throws SQLException, IOException {
+        // Set configuration
+        this.config = config;
+        this.api = new API(config);
+
+        // Create SQL Database and connections based on the environment (dev/prod)
+        String dataSourceString = "jdbc:sqlite:"
+                + (config.environment.equals("dev") ? config.dev.database.path : config.prod.database.path);
         this.dataSourceFactory = new DataSourceFactory();
-        this.dataSourceFactory.createDataSource("database", "jdbc:sqlite:" + databasePath);
-        this.postcodesDataSource = dataSourceFactory.getDataSource("database");
+        this.dataSourceFactory.createDataSource(config.environment, dataSourceString);
+        this.postcodesDataSource = dataSourceFactory.getDataSource(config.environment);
 
         // Generate Tables if they don't exist
         SQLInterface.createPath("database");
@@ -69,44 +76,23 @@ public class Database {
     }
 
     /**
-     * Create a new linked hash map that contains every information of each zip code
-     * 
-     * @deprecated Use loadCSVDataset() instead to load CSV for the first time.
-     * @return Returns the linked hash map that has the all zipcodes properties
-     *         inside
-     */
-    public PostalCodeMap load() {
-        // Load csv
-        List<PostCode> data = CSVInterface.readPostcodes(postcodesDatasetPath);
-
-        // Parse
-        PostalCodeMap hashMap = new PostalCodeMap();
-        for (PostCode postcode : data) {
-            // Put into the LinkedHashMap and the temp list
-            hashMap.addPostCode(postcode);
-        }
-
-        return hashMap;
-    }
-
-    /**
      * Load the CSV dataset into the database.
      * Should run only once.
      */
-    public void loadCSVDataset() {
+    public void loadCSVDataset() throws IOException {
         // Load Postcodes
-        List<PostCode> postcodes = CSVInterface.readPostcodes(postcodesDatasetPath);
+        List<PostCode> postcodes = CSVInterface.readPostcodes(config.datasets.postcodes.postcodes);
 
         // Load Districts
-        List<District> districts = CSVInterface.readDistricts(districtsDatasetPath);
+        List<District> districts = CSVInterface.readDistricts(config.datasets.postcodes.districts);
 
         // Load Neighbourhoods for each district
         List<Neighbourhood> neighbourhoods = new ArrayList<>();
         for (District district : districts) {
             // Get district neighbourhoods path
-            String neighbourhoodsPath = String.format("%sWijk 0%d %s-Table 1.csv", baseDatasetPath,
-                    district.getDistrictNumber(),
-                    district.getDistrictName());
+            String neighbourhoodsPath = config.datasets.postcodes.generalDistrictPath.replace("{districtNumber}",
+                    String.valueOf(district.getDistrictNumber()));
+            neighbourhoodsPath = neighbourhoodsPath.replace("{districtName}", district.getDistrictName());
 
             // Load district neighbourhoods
             List<Neighbourhood> districtNeighbourhoods = CSVInterface.readDistrictNeighbourhoods(neighbourhoodsPath,
@@ -170,25 +156,25 @@ public class Database {
             postcode = SQLInterface.readPostCode(postcodesDataSource, zip);
         } catch (IllegalArgumentException e) {
             e.printStackTrace();
-            System.out.println(e.getMessage());
+            Logger.error("Zip code " + zip + " returned error: " + e.getMessage());
         } catch (SQLException e) {
             e.printStackTrace();
-            System.out.println("Database error in retrieving the dataset");
+            Logger.error("Database error in retrieving the postcode: " + zip);
         }
 
-        System.out.println("Retrieved postalcode: " + postcode);
+        Logger.info("Retrieved postalcode: " + postcode);
         if (postcode == null) {
             // Zip code not found in local database, attempt to retrieve from API
-            System.out.println("Zip code not found in local database, attempting to retrieve from API");
+            Logger.warning("Zip code not found in local database, attempting to retrieve from API: " + zip);
             try {
-                postcode = API.getPostCode(zip);
+                postcode = api.getPostCode(zip);
                 if (postcode != null) {
                     // Save postcode to HashMap
                     coordinates.addPostCode(postcode);
 
                     // Save postcode to database
                     SQLInterface.insertPostCode(postcodesDataSource, postcode);
-                    System.out.println("Received postal code from API and inserted into DB: " + postcode);
+                    Logger.info("Received postal code from API and inserted into DB: " + postcode);
                 } else {
                     throw new IllegalArgumentException("Zip code is invalid or not found");
                 }

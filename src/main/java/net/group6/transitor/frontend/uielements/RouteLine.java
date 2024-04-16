@@ -54,7 +54,7 @@ public class RouteLine extends Group {
 
         PostCode from = route.getFromCode();
         PostCode to = route.getToCode();
-        
+
         Group startDot = createDot(trans.getXPosition(start), trans.getYPosition(start), from.getPostalCode());
 
         for (Coordinate coordinate : route) {
@@ -62,7 +62,6 @@ public class RouteLine extends Group {
                     trans.getYPosition(coordinate));
             this.getChildren().add(line);
             start = coordinate;
-            System.out.println(trans.getXPosition(start));
         }
 
         Coordinate end = route.getLast();
@@ -84,8 +83,9 @@ public class RouteLine extends Group {
         line.setStrokeWidth(6);
         line.setStroke(javafx.scene.paint.Color.web(RouteColor.getColorByID(route.getId())));
         line.setStrokeLineCap(StrokeLineCap.ROUND);
-        if (dashed) line.getStrokeDashArray().addAll(7d);
-        
+        if (dashed)
+            line.getStrokeDashArray().addAll(7d);
+
         return line;
     }
 
@@ -114,14 +114,13 @@ public class RouteLine extends Group {
         return group;
     }
 
-    private Pane createLabel(String text){
+    private Pane createLabel(String text) {
         Label label = new Label();
         Pane pane = new Pane();
-        
+
         pane.setStyle("-fx-background-color: ffffffcb; -fx-background-radius: 3px;");
         pane.setPrefHeight(16);
         pane.setPrefWidth(46);
-        
 
         label.setTextFill(Color.BLACK);
         label.setFont(new Font("Frutiger Bold", 12.0));
@@ -130,14 +129,12 @@ public class RouteLine extends Group {
         label.setTranslateX(3);
         label.setTranslateY(1);
 
-
         pane.getChildren().add(label);
-
 
         return pane;
     }
 
-    public Route getRoute(){
+    public Route getRoute() {
         return route;
     }
 
