@@ -59,8 +59,7 @@ public class Route extends LinkedList<Coordinate> {
      * @param from The starting point of the route
      * @param to   The ending point of the route
      */
-    public Route(PostCode from, PostCode to, TransportationType type, DistType distType, RouteType routeType)
-            throws IllegalArgumentException {
+    public Route(PostCode from, PostCode to, TransportationType type, DistType distType, RouteType routeType) throws IllegalArgumentException {
         super();
         this.type = type;
         this.distType = distType;
@@ -130,27 +129,27 @@ public class Route extends LinkedList<Coordinate> {
         return id;
     }
 
-    public PostCode getFromCode() {
+    public PostCode getFromCode(){
         return from;
     }
 
-    public PostCode getToCode() {
+    public PostCode getToCode(){
         return to;
     }
 
-    public RouteType getRouteType() {
+    public RouteType getRouteType(){
         return routeType;
     }
 
-    public void setFromCode(PostCode from) {
+    public void setFromCode(PostCode from){
         this.from = from;
     }
 
-    public void setToCode(PostCode to) {
+    public void setToCode(PostCode to){
         this.to = to;
     }
 
-    public void setRouteType(RouteType routeType) {
+    public void setRouteType(RouteType routeType){
         this.routeType = routeType;
     }
 
