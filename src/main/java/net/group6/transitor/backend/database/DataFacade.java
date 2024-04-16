@@ -166,21 +166,18 @@ public class DataFacade {
         if (postcode == null) {
             // Zip code not found in local database, attempt to retrieve from API
             Logger.warning("Zip code not found in local database, attempting to retrieve from API: " + zip);
-            try {
-                postcode = api.getPostCode(zip);
-                if (postcode != null) {
-                    // Save postcode to HashMap
-                    coordinates.addPostCode(postcode);
+            postcode = api.getPostCode(zip);
+            if (postcode != null) {
+                // Save postcode to HashMap
+                coordinates.addPostCode(postcode);
 
-                    // Save postcode to database
-                    SQLInterface.insertPostCode(postcodesDataSource, postcode);
-                    Logger.info("Received postal code from API and inserted into DB: " + postcode);
-                } else {
-                    throw new IllegalArgumentException("Zip code is invalid or not found");
-                }
-            } finally {
-                // Return the postal code
+                // Save postcode to database
+                SQLInterface.insertPostCode(postcodesDataSource, postcode);
+                Logger.info("Received postal code from API and inserted into DB: " + postcode);
+            } else {
+                throw new IllegalArgumentException("Zip code is invalid or not found");
             }
+
         }
         return postcode;
     }

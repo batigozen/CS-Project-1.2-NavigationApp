@@ -237,10 +237,8 @@ public class Controller implements Initializable {
      */
     @FXML
     private void TextFieldFromChanged(KeyEvent event) {
-
         StyleHandler.DiplayTextFieldError(FromTextField, false);
         EnterPressed(event);
-
     }
 
     /**
@@ -248,17 +246,14 @@ public class Controller implements Initializable {
      */
     @FXML
     private void TextFieldToChanged(KeyEvent event) {
-
         StyleHandler.DiplayTextFieldError(ToTextField, false);
         EnterPressed(event);
-
     }
 
     private void EnterPressed(KeyEvent event) {
         if (event.getCode() == KeyCode.ENTER) {
             GoButtonClick();
         }
-
     }
 
     // Utility functions
@@ -288,6 +283,11 @@ public class Controller implements Initializable {
         return postcode;
     }
 
+    /**
+     * Show an error message on the GUI for a short period of time
+     * 
+     * @param errormsg The error message to display
+     */
     private void showError(String errormsg) {
         ErrorLabel.setText("Error: " + errormsg);
         ErrorPopUp.setVisible(true);
