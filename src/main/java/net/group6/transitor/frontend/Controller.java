@@ -1,8 +1,6 @@
 package net.group6.transitor.frontend;
 
-import java.io.IOException;
 import java.io.InputStream;
-import java.io.File;
 import java.io.FileNotFoundException;
 import java.net.URL;
 import java.util.ResourceBundle;
