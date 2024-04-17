@@ -14,6 +14,11 @@ test {
     useJUnitPlatform()
 }
 
+run {
+    standardOutput = System.out
+    errorOutput = System.err
+}
+
 tasks.test {
     // Enables standard out and standard error output to be captured and displayed
     // in the console when tests are run.

@@ -6,10 +6,11 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.sql.DataSource;
+import com.zaxxer.hikari.HikariDataSource;
 
 import net.group6.transitor.backend.api.API;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
+import net.group6.transitor.backend.errors.ServiceDownException;
 import net.group6.transitor.backend.models.District;
 import net.group6.transitor.backend.models.Neighbourhood;
 import net.group6.transitor.backend.models.PostCode;
@@ -41,7 +42,7 @@ public class DataFacade {
 
     // Database datafactory and datasource
     private final DataSourceFactory dataSourceFactory;
-    private final DataSource postcodesDataSource;
+    private final HikariDataSource postcodesDataSource;
 
     /**
      * Constructor
@@ -79,7 +80,7 @@ public class DataFacade {
      * Load the CSV dataset into the database.
      * Should run only once.
      */
-    public void loadCSVDataset() throws IOException {
+    public void loadCSVDataset() throws IOException, SQLException {
         // Load Postcodes
         List<PostCode> postcodes = CSVInterface.readPostcodes(config.datasets.postcodes.postcodes);
 
@@ -102,27 +103,18 @@ public class DataFacade {
 
         // Dump to database
         for (PostCode postcode : postcodes) {
-            try {
-                SQLInterface.insertPostCode(postcodesDataSource, postcode);
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
+            SQLInterface.insertPostCode(postcodesDataSource, postcode);
+
         }
 
         for (District district : districts) {
-            try {
-                SQLInterface.insertDistrict(postcodesDataSource, district);
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
+            SQLInterface.insertDistrict(postcodesDataSource, district);
+
         }
 
         for (Neighbourhood neighbourhood : neighbourhoods) {
-            try {
-                SQLInterface.insertNeighborhood(postcodesDataSource, neighbourhood);
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
+            SQLInterface.insertNeighborhood(postcodesDataSource, neighbourhood);
+
         }
     }
 
@@ -144,9 +136,15 @@ public class DataFacade {
      *                                   found
      * @throws RateLimitExcededException Throws an exception if the rate limit is
      *                                   exceeded
+     * @throws SQLException              Throws an exception if the SQL query fails
+     * @throws IOException               Throws an exception if the file is not
+     *                                   found
+     * @throws URISyntaxException        Throws an exception if the URI is invalid
+     * @throws ServiceDownException      Throws an exception if the service is down
      */
     public PostCode retrievePostalCode(String zip)
-            throws IllegalArgumentException, RateLimitExcededException, SQLException, IOException, URISyntaxException {
+            throws IllegalArgumentException, RateLimitExcededException, SQLException, IOException, URISyntaxException,
+            ServiceDownException {
         if (Utils.validatePostalCode(zip) == false) {
             throw new IllegalArgumentException("Zip code is invalid");
         }
@@ -155,10 +153,12 @@ public class DataFacade {
         try {
             postcode = SQLInterface.readPostCode(postcodesDataSource, zip);
         } catch (IllegalArgumentException e) {
-            e.printStackTrace();
+            Logger.printStackTrace(e);
+            ;
             Logger.error("Zip code " + zip + " returned error: " + e.getMessage());
         } catch (SQLException e) {
-            e.printStackTrace();
+            Logger.printStackTrace(e);
+            ;
             Logger.error("Database error in retrieving the postcode: " + zip);
         }
 
@@ -168,9 +168,6 @@ public class DataFacade {
             Logger.warning("Zip code not found in local database, attempting to retrieve from API: " + zip);
             postcode = api.getPostCode(zip);
             if (postcode != null) {
-                // Save postcode to HashMap
-                coordinates.addPostCode(postcode);
-
                 // Save postcode to database
                 SQLInterface.insertPostCode(postcodesDataSource, postcode);
                 Logger.info("Received postal code from API and inserted into DB: " + postcode);

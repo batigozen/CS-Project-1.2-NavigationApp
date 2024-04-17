@@ -113,7 +113,8 @@ public class Controller implements Initializable {
             config = mapper.readValue(is, Config.class);
         } catch (Exception e) {
             config = null;
-            e.printStackTrace();
+            Logger.printStackTrace(e);
+            ;
         }
 
         // Initiate logger setting global log level from config
@@ -132,7 +133,8 @@ public class Controller implements Initializable {
             } catch (Exception e) {
                 // Show error message on GUI
                 showError(e.getMessage());
-                e.printStackTrace();
+                Logger.printStackTrace(e);
+                ;
             }
         } else {
             // Show error message on GUI
@@ -274,6 +276,8 @@ public class Controller implements Initializable {
             showError("Rate Limited");
         } catch (Exception e) {
             // Show error if postalcodes are not found
+            Logger.printStackTrace(e);
+            ;
             Logger.error(e.getMessage());
             StyleHandler.DiplayTextFieldError(field, true);
             showError(e.getMessage());

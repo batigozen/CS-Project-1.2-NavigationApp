@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.sql.DataSource;
+import com.zaxxer.hikari.HikariDataSource;
 
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.District;
@@ -42,7 +42,7 @@ public class SQLInterface {
      *
      * @param conn the database connection
      */
-    public static void createTables(DataSource datasource) throws SQLException {
+    public static void createTables(HikariDataSource datasource) throws SQLException {
         // SQL statement for creating the district table
         String sqlDistrict = "CREATE TABLE IF NOT EXISTS district (\n"
                 + " key INTEGER PRIMARY KEY,\n"
@@ -97,7 +97,7 @@ public class SQLInterface {
      *
      * @param conn the database connection
      */
-    public static int getPostCodeCount(DataSource datasource)
+    public static int getPostCodeCount(HikariDataSource datasource)
             throws SQLException {
         String sql = "SELECT COUNT(*) FROM postcodes;";
         int count = 0;
@@ -117,7 +117,7 @@ public class SQLInterface {
      *
      * @param conn the database connection
      */
-    public static int getDistrictCount(DataSource datasource)
+    public static int getDistrictCount(HikariDataSource datasource)
             throws SQLException {
         String sql = "SELECT COUNT(*) FROM district;";
         int count = 0;
@@ -137,7 +137,7 @@ public class SQLInterface {
      *
      * @param conn the database connection
      */
-    public static int getNeighborhoodCount(DataSource datasource)
+    public static int getNeighborhoodCount(HikariDataSource datasource)
             throws SQLException {
         String sql = "SELECT COUNT(*) FROM neighborhood;";
         int count = 0;
@@ -160,7 +160,7 @@ public class SQLInterface {
      * @param district   the district
      * @throws SQLException if an SQL exception occurs
      */
-    public static void insertDistrict(DataSource dataSource, District district) throws SQLException {
+    public static void insertDistrict(HikariDataSource dataSource, District district) throws SQLException {
         String insertDistrictSql = "INSERT OR REPLACE INTO district (key, name) VALUES (?, ?);";
         String insertPostalCodeSql = "INSERT OR REPLACE INTO district_postalcodes (district_key, postalcode) VALUES (?, ?);";
 
@@ -205,7 +205,7 @@ public class SQLInterface {
      * @param postcode   the postcode
      * @throws SQLException if an SQL exception occurs
      */
-    public static void insertPostCode(DataSource datasource, PostCode postcode)
+    public static void insertPostCode(HikariDataSource datasource, PostCode postcode)
             throws SQLException {
         String sql = "INSERT OR REPLACE INTO postcodes(key, number, longitude, latitude) VALUES(?, ?, ?, ?);";
 
@@ -226,7 +226,8 @@ public class SQLInterface {
      * @param neighbourhood the neighborhood
      * @throws SQLException if an SQL exception occurs
      */
-    public static void insertNeighborhood(DataSource datasource, Neighbourhood neighbourhood) throws SQLException {
+    public static void insertNeighborhood(HikariDataSource datasource, Neighbourhood neighbourhood)
+            throws SQLException {
         String sql = "INSERT OR REPLACE INTO neighborhood(key, name, district_key, start_postcode, end_postcode) VALUES(?, ?, ?, ?, ?)";
 
         try (Connection connection = datasource.getConnection();
@@ -248,7 +249,7 @@ public class SQLInterface {
      * @return the details of the postcode
      * @throws SQLException if an SQL exception occurs
      */
-    public static PostCode readPostCode(DataSource dataSource, String postcodeKey)
+    public static PostCode readPostCode(HikariDataSource dataSource, String postcodeKey)
             throws SQLException, IllegalArgumentException {
         String sql = "SELECT " +
                 "p.key AS postcode_key, " +
@@ -286,9 +287,11 @@ public class SQLInterface {
                 }
             }
         } catch (SQLException e) {
-            e.printStackTrace(); // Replace with better error handling
+            Logger.printStackTrace(e);
+            ; // Replace with better error handling
         }
-        throw new IllegalArgumentException("Postcode not found: " + postcodeKey);
+        throw new IllegalArgumentException(
+                String.format("Postcode not found in %s database: ", dataSource.getPoolName()) + postcodeKey);
     }
 
     /**
@@ -298,7 +301,7 @@ public class SQLInterface {
      * @return a list of districts
      * @throws SQLException if an SQL exception occurs
      */
-    public static List<District> readDistricts(DataSource dataSource) throws SQLException {
+    public static List<District> readDistricts(HikariDataSource dataSource) throws SQLException {
         Map<Integer, List<Integer>> districtPostalCodesMap = new HashMap<>();
         Map<Integer, String> districtNamesMap = new HashMap<>();
         String sql = "SELECT d.key AS district_key, d.name AS district_name, dp.postalcode " +
@@ -343,7 +346,7 @@ public class SQLInterface {
      * @return a list of postcodes
      * @throws SQLException if an SQL exception occurs
      */
-    public static List<PostCode> readPostcodes(DataSource dataSource) throws SQLException {
+    public static List<PostCode> readPostcodes(HikariDataSource dataSource) throws SQLException {
         List<PostCode> postcodes = new ArrayList<>();
         String sql = "SELECT * FROM postcodes;";
 
@@ -368,7 +371,7 @@ public class SQLInterface {
      * @return a list of neighborhoods
      * @throws SQLException if an SQL exception occurs
      */
-    public static List<Neighbourhood> readNeighborhoods(DataSource dataSource) throws SQLException {
+    public static List<Neighbourhood> readNeighborhoods(HikariDataSource dataSource) throws SQLException {
         List<Neighbourhood> neighborhoods = new ArrayList<>();
         String sql = "SELECT n.key, n.name, n.district_key, n.start_postcode, n.end_postcode, d.name AS district_name "
                 +
@@ -398,7 +401,7 @@ public class SQLInterface {
      * @return a list of postcodes
      * @throws SQLException if an SQL exception occurs
      */
-    public static List<PostCode> readPostcodesForNeighborhood(DataSource dataSource, Neighbourhood neighborhood)
+    public static List<PostCode> readPostcodesForNeighborhood(HikariDataSource dataSource, Neighbourhood neighborhood)
             throws SQLException {
         List<PostCode> postcodes = new ArrayList<>();
         String sql = "SELECT p.* FROM postcodes p " +
@@ -432,7 +435,7 @@ public class SQLInterface {
      * @return a list of postcodes
      * @throws SQLException if an SQL exception occurs
      */
-    public static List<PostCode> readPostCodesForDistrict(DataSource dataSource, District district)
+    public static List<PostCode> readPostCodesForDistrict(HikariDataSource dataSource, District district)
             throws SQLException {
         List<PostCode> postCodes = new ArrayList<>();
         // SQL query to join district_postalcodes with postcodes to fetch postal code

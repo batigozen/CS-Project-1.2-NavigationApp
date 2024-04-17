@@ -1,7 +1,5 @@
 package net.group6.transitor.utils;
 
-import java.util.logging.Level;
-
 public class Logger {
 
     // Define log levels
@@ -26,10 +24,29 @@ public class Logger {
 
     public Logger(int level) {
         currentLevel = level;
+    }
 
-        // Turn off Hikari logging level
-        java.util.logging.Logger.getLogger("com.zaxxer.hikari.pool.HikariPool").setLevel(Level.WARNING);
-        java.util.logging.Logger.getLogger("com.zaxxer.hikari.pool.HikariConfig").setLevel(Level.WARNING);
+    // Method to log an exception's stack trace as ERROR
+    public static void printStackTrace(Exception e) {
+        // First log the exception message
+        error("Exception: " + e.toString());
+
+        // Get the stack trace elements
+        StackTraceElement[] elements = e.getStackTrace();
+
+        // Log each stack trace element
+        for (StackTraceElement element : elements) {
+            if (element.toString().contains("net.group6.transitor")) {
+                log(ERROR, ANSI_WHITE, "ERROR", "    at " + element.toString(), false);
+            }
+        }
+
+        // If the exception has a cause, recursively log the cause
+        Throwable cause = e.getCause();
+        if (cause != null) {
+            log(ERROR, ANSI_WHITE, "ERROR", "Caused by: " + cause.toString(), false);
+            printStackTrace((Exception) cause); // Recursive call if there are nested causes
+        }
     }
 
     // Helper method to get the name of the class that called the logger
@@ -54,36 +71,42 @@ public class Logger {
     }
 
     // Generic log method
-    private static void log(int level, String color, String levelStr, String message) {
+    private static void log(int level, String color, String levelStr, String message, boolean includeInfo) {
         if (level >= currentLevel) {
             String timeStamp = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new java.util.Date());
             String className = getCallerClassName();
-            System.out.println(color + timeStamp + " [" + levelStr + "] " + className + " - " + message + ANSI_RESET);
+            if (includeInfo) {
+                System.out
+                        .println(color + timeStamp + " [" + levelStr + "] " + className + " - " + message + ANSI_RESET);
+            } else {
+                System.out.println(color + message + ANSI_RESET);
+            }
+
         }
     }
 
     // Log an error message
     public static void error(String message) {
-        log(ERROR, ANSI_RED, "ERROR", message);
+        log(ERROR, ANSI_RED, "ERROR", message, true);
     }
 
     // Log a warning message
     public static void warning(String message) {
-        log(WARN, ANSI_YELLOW, "WARNING", message);
+        log(WARN, ANSI_YELLOW, "WARNING", message, true);
     }
 
     // Log an informational message
     public static void info(String message) {
-        log(INFO, ANSI_BLUE, "INFO", message);
+        log(INFO, ANSI_BLUE, "INFO", message, true);
     }
 
     // Log a debug message
     public static void debug(String message) {
-        log(DEBUG, ANSI_CYAN, "DEBUG", message);
+        log(DEBUG, ANSI_CYAN, "DEBUG", message, true);
     }
 
     // Log a fatal message
     public static void fatal(String message) {
-        log(FATAL, ANSI_PURPLE, "FATAL", message);
+        log(FATAL, ANSI_PURPLE, "FATAL", message, true);
     }
 }

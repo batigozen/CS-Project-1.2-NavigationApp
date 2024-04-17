@@ -8,13 +8,17 @@ import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import net.group6.transitor.backend.errors.RateLimitExcededException;
+import net.group6.transitor.backend.errors.ServiceDownException;
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.utils.Config;
+import net.group6.transitor.utils.Logger;
 import net.group6.transitor.utils.Config.ApiProperties;
 import net.group6.transitor.utils.Utils;
 
@@ -44,7 +48,12 @@ public class API {
     }
 
     /**
-     * Get the coordinates of a postcode
+     * Get the coordinates of a postcode.
+     * Sends either a GET or POST request based on the configuration.
+     * The dev API is used for testing, which responds to a GET request,
+     * while the prod API is used for the actual application, which responds to a
+     * POST request.
+     * The response is then parsed and returned as a PostCode object.
      * 
      * @param postcode The postcode to get the coordinates for
      * @return The PostCode object with the requested information
@@ -52,10 +61,17 @@ public class API {
      * @throws URISyntaxException
      */
     public PostCode getPostCode(String postcode)
-            throws IOException, URISyntaxException, RateLimitExcededException {
+            throws IOException, URISyntaxException, RateLimitExcededException, ServiceDownException {
         ApiProperties properties = Config.getApiParameters(config);
-        String response = sendPostRequest(properties, postcode);
-        return parseResponse(response);
+        if (properties.method.equals("GET")) {
+            Logger.debug("Sending a GET request to the API");
+            String response = sendGetRequest(properties, postcode);
+            return parseResponse(response);
+        } else {
+            Logger.debug("Sending a POST request to the API");
+            String response = sendPostRequest(properties, postcode);
+            return parseResponse(response);
+        }
     }
 
     /**
@@ -70,7 +86,7 @@ public class API {
      * @throws RateLimitExcededException
      */
     private String sendPostRequest(ApiProperties requestParameters, String postcode)
-            throws IOException, URISyntaxException, RateLimitExcededException {
+            throws IOException, URISyntaxException, RateLimitExcededException, ServiceDownException {
 
         // Rate Limiting
         if (!rateLimiter.allowRequest()) {
@@ -96,36 +112,92 @@ public class API {
                 outputStream.flush();
             }
 
-            int responseCode = connection.getResponseCode();
-            if (responseCode == HttpURLConnection.HTTP_OK) {
-                try (BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()))) {
-                    StringBuilder response = new StringBuilder();
-                    String line;
-                    while ((line = reader.readLine()) != null) {
-                        response.append(line);
-                    }
-                    return response.toString();
-                }
-            } else if (responseCode == 429) {
-                throw new RateLimitExcededException("Rate limit exceeded");
-            } else {
-                // Improved error handling for non-OK responses
-                String errorMessage = "POST request failed with response code: " + responseCode;
-                if (connection.getErrorStream() != null) {
-                    try (BufferedReader errorReader = new BufferedReader(
-                            new InputStreamReader(connection.getErrorStream()))) {
-                        StringBuilder errorResponse = new StringBuilder();
-                        String line;
-                        while ((line = errorReader.readLine()) != null) {
-                            errorResponse.append(line);
-                        }
-                        errorMessage += ". Error message: " + errorResponse.toString();
-                    }
-                }
-                throw new IOException(errorMessage);
-            }
+            return processConnection(connection, config);
         } finally {
             connection.disconnect(); // Ensure the connection is closed after the request
+        }
+    }
+
+    /**
+     * Send a GET request to the API
+     * Used for testing --> Calls the test API, which responds to a GET request
+     * 
+     * @param requestParameters The parameters of the request
+     * @param postcode          The postcode to get the information for
+     * @return The response from the API
+     * 
+     * @throws IOException
+     * @throws URISyntaxException
+     * @throws RateLimitExcededException
+     */
+    private String sendGetRequest(ApiProperties requestParameters, String postcode)
+            throws IOException, URISyntaxException, RateLimitExcededException, ServiceDownException {
+
+        // Rate Limiting
+        if (!rateLimiter.allowRequest()) {
+            throw new RateLimitExcededException("Rate limit exceeded");
+        }
+
+        // Build the complete URL with parameters
+        String endpoint = requestParameters.endpoint.replace("{postcode}", postcode);
+        URI uri = new URI(requestParameters.url + encodeEndpoint(endpoint));
+        URL url = uri.toURL();
+
+        HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+        try {
+            connection.setRequestMethod("GET");
+            connection.setRequestProperty("Content-Type", "application/json");
+            connection.setConnectTimeout(config.connectionTimeout.connectTimeout); // Set connection timeout to 5000
+                                                                                   // milliseconds
+            connection.setReadTimeout(config.connectionTimeout.readTimeout); // Set read timeout to 5000 milliseconds
+
+            return processConnection(connection, config);
+        } finally {
+            connection.disconnect(); // Ensure the connection is closed after the request
+        }
+    }
+
+    /**
+     * Process the connection and return the response, or raise the
+     * appropriate errors
+     * 
+     * @param connection The connection to process
+     * @return The response from the API
+     * @throws IOException
+     * @throws RateLimitExcededException
+     */
+    private static String processConnection(HttpURLConnection connection, Config config)
+            throws IOException, RateLimitExcededException, ServiceDownException {
+        int responseCode = connection.getResponseCode();
+        if (responseCode == HttpURLConnection.HTTP_OK) {
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()))) {
+                StringBuilder response = new StringBuilder();
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    response.append(line);
+                }
+                return response.toString();
+            }
+        } else if (responseCode == 429) {
+            throw new RateLimitExcededException("Rate limit exceeded");
+
+        } else if (config.environment.equals("prod") && responseCode == 404) {
+            throw new ServiceDownException("The API service is down");
+        } else {
+            // Improved error handling for non-OK responses
+            String errorMessage = "POST request failed with response code: " + responseCode;
+            if (connection.getErrorStream() != null) {
+                try (BufferedReader errorReader = new BufferedReader(
+                        new InputStreamReader(connection.getErrorStream()))) {
+                    StringBuilder errorResponse = new StringBuilder();
+                    String line;
+                    while ((line = errorReader.readLine()) != null) {
+                        errorResponse.append(line);
+                    }
+                    errorMessage += ". Error message: " + errorResponse.toString();
+                }
+            }
+            throw new IOException(errorMessage);
         }
     }
 
@@ -137,15 +209,21 @@ public class API {
      */
     private static PostCode parseResponse(String response) {
         response = cleanString(response);
+        HashMap<String, String> responseMap = new HashMap<>();
+        String[] pieces = response.split(",");
 
-        String latitude = response.substring(response.indexOf("latitude") + 9,
-                response.indexOf("longitude") - 1);
-        String longitude = response.substring(response.indexOf("longitude") + 10,
-                response.indexOf("postcode") - 1);
-        String postalCode = response.substring(response.indexOf("postcode") + 9);
+        for (String piece : pieces) {
+            String label = piece.substring(0, piece.indexOf(":"));
+            String value = piece.substring(piece.indexOf(":") + 1);
+            responseMap.put(label.toLowerCase().replace("al", ""), value);
+        }
 
-        return new PostCode(postalCode, Utils.getPostalCodeNumber(postalCode),
-                new Coordinate(Double.parseDouble(latitude), Double.parseDouble(longitude)));
+        double latitude = Double.parseDouble(responseMap.get("latitude"));
+        double longitude = Double.parseDouble(responseMap.get("longitude"));
+        String postcode = responseMap.get("postcode");
+        int postcodeNumber = Utils.getPostalCodeNumber(postcode);
+
+        return new PostCode(postcode, postcodeNumber, new Coordinate(latitude, longitude));
     }
 
     /**
