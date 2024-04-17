@@ -9,7 +9,6 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.HashMap;
-import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -24,6 +23,7 @@ import net.group6.transitor.utils.Utils;
 
 import java.nio.charset.StandardCharsets;
 import java.net.URLEncoder;
+import java.net.UnknownHostException;
 
 /**
  * API
@@ -59,19 +59,28 @@ public class API {
      * @return The PostCode object with the requested information
      * @throws IOException
      * @throws URISyntaxException
+     * @throws RateLimitExcededException
+     * @throws ServiceDownException
      */
     public PostCode getPostCode(String postcode)
             throws IOException, URISyntaxException, RateLimitExcededException, ServiceDownException {
         ApiProperties properties = Config.getApiParameters(config);
-        if (properties.method.equals("GET")) {
-            Logger.debug("Sending a GET request to the API");
-            String response = sendGetRequest(properties, postcode);
-            return parseResponse(response);
-        } else {
-            Logger.debug("Sending a POST request to the API");
-            String response = sendPostRequest(properties, postcode);
-            return parseResponse(response);
+
+        try {
+            if (properties.method.equals("GET")) {
+                Logger.debug("Sending a GET request to the API");
+                String response = sendGetRequest(properties, postcode);
+                return parseResponse(response);
+            } else {
+                Logger.debug("Sending a POST request to the API");
+                String response = sendPostRequest(properties, postcode);
+                return parseResponse(response);
+            }
+        } catch (UnknownHostException e) {
+            throw new ServiceDownException(
+                    "The API service (%s) is down".formatted(Config.getApiParameters(config).url));
         }
+
     }
 
     /**
@@ -84,6 +93,7 @@ public class API {
      * @throws IOException
      * @throws URISyntaxException
      * @throws RateLimitExcededException
+     * @throws ServiceDownException
      */
     private String sendPostRequest(ApiProperties requestParameters, String postcode)
             throws IOException, URISyntaxException, RateLimitExcededException, ServiceDownException {
@@ -129,6 +139,7 @@ public class API {
      * @throws IOException
      * @throws URISyntaxException
      * @throws RateLimitExcededException
+     * @throws ServiceDownException
      */
     private String sendGetRequest(ApiProperties requestParameters, String postcode)
             throws IOException, URISyntaxException, RateLimitExcededException, ServiceDownException {
@@ -165,6 +176,7 @@ public class API {
      * @return The response from the API
      * @throws IOException
      * @throws RateLimitExcededException
+     * @throws ServiceDownException
      */
     private static String processConnection(HttpURLConnection connection, Config config)
             throws IOException, RateLimitExcededException, ServiceDownException {

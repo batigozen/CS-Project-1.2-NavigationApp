@@ -2,8 +2,6 @@ package net.group6.transitor.backend.api;
 
 import java.util.concurrent.atomic.AtomicLong;
 
-import net.group6.transitor.utils.Logger;
-
 /* RateLimiter
  * 
  * A class that limits the number of requests that can be made to the API
@@ -111,7 +109,6 @@ public class RateLimiter {
         long now = System.currentTimeMillis();
         long elapsedTime = elapsedTimeCalculator(now, lastMinuteRefillTimestamp);
         long minutesPassed = elapsedTime / 1000 / 60;
-        Logger.info("Minutes passed: " + minutesPassed);
         if (minutesPassed >= 1 && minuteTokens.get() < minuteCapacity) {
             minuteTokens.set(this.minuteCapacity);
             lastMinuteRefillTimestamp = System.currentTimeMillis();

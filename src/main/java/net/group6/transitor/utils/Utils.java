@@ -32,11 +32,23 @@ public class Utils {
 
     /**
      * Validate the postal code (4 numbers and 2 letters)
+     * It also ensures that the postal code is within a certain range, making sure
+     * it belongs in Maastricht.
+     * 
+     * The postal code is valid if it matches the following regex:
+     * ^[0-9]{4}[a-zA-Z]{2}$
+     * 
+     * The postal code's number must be between 6200 and 6299
      * 
      * @param postcode Postcode as a string
      * @return Return true if the postal code is valid
      */
     public static boolean validatePostalCode(String postcode) {
-        return postcode.matches("^[0-9]{4}[a-zA-Z]{2}$");
+        if (!postcode.matches("^[0-9]{4}[a-zA-Z]{2}$")) {
+            return false;
+        }
+
+        int number = getPostalCodeNumber(postcode);
+        return number >= 6200 && number <= 6299;
     }
 }

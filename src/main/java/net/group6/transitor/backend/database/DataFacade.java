@@ -9,6 +9,8 @@ import java.util.List;
 import com.zaxxer.hikari.HikariDataSource;
 
 import net.group6.transitor.backend.api.API;
+import net.group6.transitor.backend.errors.InvalidPostCodeException;
+import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.errors.ServiceDownException;
 import net.group6.transitor.backend.models.District;
@@ -143,38 +145,34 @@ public class DataFacade {
      * @throws ServiceDownException      Throws an exception if the service is down
      */
     public PostCode retrievePostalCode(String zip)
-            throws IllegalArgumentException, RateLimitExcededException, SQLException, IOException, URISyntaxException,
-            ServiceDownException {
+            throws RateLimitExcededException, ServiceDownException, PostcodeNotFoundException, InvalidPostCodeException,
+            SQLException, IOException, URISyntaxException {
+
+        // Validate postcode code
         if (Utils.validatePostalCode(zip) == false) {
-            throw new IllegalArgumentException("Zip code is invalid");
+            throw new InvalidPostCodeException("Zip code is invalid");
         }
 
         PostCode postcode = null;
         try {
+            // Read postcode from local database (either dev or prod database)
             postcode = SQLInterface.readPostCode(postcodesDataSource, zip);
-        } catch (IllegalArgumentException e) {
-            Logger.printStackTrace(e);
-            ;
-            Logger.error("Zip code " + zip + " returned error: " + e.getMessage());
-        } catch (SQLException e) {
-            Logger.printStackTrace(e);
-            ;
-            Logger.error("Database error in retrieving the postcode: " + zip);
-        }
-
-        Logger.info("Retrieved postalcode: " + postcode);
-        if (postcode == null) {
-            // Zip code not found in local database, attempt to retrieve from API
-            Logger.warning("Zip code not found in local database, attempting to retrieve from API: " + zip);
+        } catch (PostcodeNotFoundException e) {
+            // Postcode code not found in local database, attempt to retrieve from API
+            Logger.warning("Postal code (%s) not found in local database, attempting to retrieve from API (%s)"
+                    .formatted(zip, Config.getApiParameters(config).url));
             postcode = api.getPostCode(zip);
             if (postcode != null) {
                 // Save postcode to database
                 SQLInterface.insertPostCode(postcodesDataSource, postcode);
-                Logger.info("Received postal code from API and inserted into DB: " + postcode);
+                Logger.info(
+                        String.format("Received postal code from API and inserted into \"%s\" DB: ", config.environment)
+                                + postcode);
             } else {
-                throw new IllegalArgumentException("Zip code is invalid or not found");
+                throw new PostcodeNotFoundException(
+                        "Postal code %s not found in \"%s\" database or API (%s)".formatted(zip, config.environment,
+                                Config.getApiParameters(config).url));
             }
-
         }
         return postcode;
     }

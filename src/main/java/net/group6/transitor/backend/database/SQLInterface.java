@@ -13,6 +13,7 @@ import java.util.Map;
 
 import com.zaxxer.hikari.HikariDataSource;
 
+import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.District;
 import net.group6.transitor.backend.models.PostCode;
@@ -250,7 +251,7 @@ public class SQLInterface {
      * @throws SQLException if an SQL exception occurs
      */
     public static PostCode readPostCode(HikariDataSource dataSource, String postcodeKey)
-            throws SQLException, IllegalArgumentException {
+            throws SQLException, PostcodeNotFoundException {
         String sql = "SELECT " +
                 "p.key AS postcode_key, " +
                 "p.number, " +
@@ -286,12 +287,9 @@ public class SQLInterface {
                     return new PostCode(postalCode, postalCodeNumber, coordinate, districtKey, neighborhoodKey);
                 }
             }
-        } catch (SQLException e) {
-            Logger.printStackTrace(e);
-            ; // Replace with better error handling
         }
-        throw new IllegalArgumentException(
-                String.format("Postcode not found in %s database: ", dataSource.getPoolName()) + postcodeKey);
+        throw new PostcodeNotFoundException(
+                String.format("Postcode not found in \"%s\" database: ", dataSource.getPoolName()) + postcodeKey);
     }
 
     /**

@@ -3,7 +3,8 @@ package net.group6.transitor.backend.errors;
 /**
  * InvalidPostCodeException
  * 
- * A class that contains the exception for when the rate limit is exceeded
+ * InvalidPostCodeException is an exception that is thrown when a postcode is
+ * not valid.
  */
 public class InvalidPostCodeException extends Exception {
     public InvalidPostCodeException(String message) {

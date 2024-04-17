@@ -21,7 +21,9 @@ import javafx.scene.layout.Pane;
 import javafx.scene.shape.SVGPath;
 import javafx.util.Duration;
 import net.group6.transitor.backend.database.DataFacade;
+import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
+import net.group6.transitor.backend.errors.ServiceDownException;
 import net.group6.transitor.backend.models.DistType;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.Route;
@@ -268,19 +270,32 @@ public class Controller implements Initializable {
     private PostCode handlePostcodeRetrieval(TextField field) {
         String fromString = field.getText().toUpperCase();
         PostCode postcode = null;
+
         try {
             postcode = database.retrievePostalCode(fromString);
         } catch (RateLimitExcededException e) {
             // Show error if ratelimit reached
             WarningSymbol.setVisible(true);
             showError("Rate Limited");
-        } catch (Exception e) {
+        } catch (PostcodeNotFoundException e) {
             // Show error if postalcodes are not found
+            Logger.printStackTrace(e);
+            ;
+            StyleHandler.DiplayTextFieldError(field, true);
+            showError("Invalid Postal Code");
+
+        } catch (ServiceDownException e) {
             Logger.printStackTrace(e);
             ;
             Logger.error(e.getMessage());
             StyleHandler.DiplayTextFieldError(field, true);
-            showError(e.getMessage());
+            showError("API Service Down");
+        } catch (Exception e) {
+            // Show error if postalcodes are not found
+            Logger.printStackTrace(e);
+            ;
+            StyleHandler.DiplayTextFieldError(field, true);
+            showError("An exception occurred. Check trace.");
         }
         return postcode;
     }
