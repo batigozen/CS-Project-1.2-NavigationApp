@@ -1,5 +1,7 @@
 package net.group6.transitor.utils;
 
+import java.util.logging.Level;
+
 public class Logger {
 
     // Define log levels
@@ -24,6 +26,10 @@ public class Logger {
 
     public Logger(int level) {
         currentLevel = level;
+
+        // Turn off Hikari logging level
+        java.util.logging.Logger.getLogger("com.zaxxer.hikari.pool.HikariPool").setLevel(Level.WARNING);
+        java.util.logging.Logger.getLogger("com.zaxxer.hikari.pool.HikariConfig").setLevel(Level.WARNING);
     }
 
     // Helper method to get the name of the class that called the logger
