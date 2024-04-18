@@ -52,7 +52,7 @@
                         <Cursor fx:constant="HAND" />
                      </cursor>
                   </Pane>
-                  <Label layoutX="22.0" layoutY="189.0" text="Routes">
+                  <Label layoutX="22.0" layoutY="219.0" text="Routes">
                      <font>
                         <Font name="Frutiger Bold" size="16.0" />
                      </font>
@@ -134,7 +134,7 @@
                         <Cursor fx:constant="HAND" />
                      </cursor>
                   </Pane>
-                  <Button fx:id="ClearButton" layoutX="258.0" layoutY="184.0" mnemonicParsing="false" onAction="#ClearButtonClick" style="-fx-background-color: white; -fx-border-color: #d1d1d1; -fx-border-radius: 14px; -fx-background-radius: 14px; -fx-background-insets: 0;" text="     Clear">
+                  <Button fx:id="ClearButton" layoutX="258.0" layoutY="214.0" mnemonicParsing="false" onAction="#ClearButtonClick" style="-fx-background-color: white; -fx-border-color: #d1d1d1; -fx-border-radius: 14px; -fx-background-radius: 14px; -fx-background-insets: 0;" text="     Clear">
                      <font>
                         <Font name="Frutiger" size="12.0" />
                      </font>
@@ -142,10 +142,10 @@
                         <Cursor fx:constant="HAND" />
                      </cursor>
                   </Button>
-                  <SVGPath content="M1082.2,896.6l410.2-410c51.5-51.5,51.5-134.6,0-186.1s-134.6-51.5-186.1,0l-410.2,410L486,300.4c-51.5-51.5-134.6-51.5-186.1,0s-51.5,134.6,0,186.1l410.2,410l-410.2,410c-51.5,51.5-51.5,134.6,0,186.1c51.6,51.5,135,51.5,186.1,0l410.2-410l410.2,410c51.5,51.5,134.6,51.5,186.1,0c51.1-51.5,51.1-134.6-0.5-186.2L1082.2,896.6z" layoutX="-623.0" layoutY="-700.5" scaleX="0.008" scaleY="0.008" />
+                  <SVGPath content="M1082.2,896.6l410.2-410c51.5-51.5,51.5-134.6,0-186.1s-134.6-51.5-186.1,0l-410.2,410L486,300.4c-51.5-51.5-134.6-51.5-186.1,0s-51.5,134.6,0,186.1l410.2,410l-410.2,410c-51.5,51.5-51.5,134.6,0,186.1c51.6,51.5,135,51.5,186.1,0l410.2-410l410.2,410c51.5,51.5,134.6,51.5,186.1,0c51.1-51.5,51.1-134.6-0.5-186.2L1082.2,896.6z" layoutX="-623.0" layoutY="-670.5" scaleX="0.008" scaleY="0.008" />
                </children>
             </Pane>
-            <Pane layoutX="1040.0" layoutY="10.0" prefHeight="190.0" prefWidth="310.0" style="-fx-background-color: white; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #d1d1d1; -fx-border-radius: 10px;">
+            <Pane fx:id="ControlPane" layoutX="1040.0" layoutY="10.0" prefHeight="190.0" prefWidth="310.0" style="-fx-background-color: white; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #d1d1d1; -fx-border-radius: 10px;">
                <children>
                   <Label layoutX="90.0" layoutY="113.0" textFill="WHITE">
                      <font>
@@ -173,7 +173,7 @@
                         <Font name="Frutiger Bold" size="16.0" />
                      </font>
                   </Label>
-                  <Button fx:id="BikeButton" layoutX="15.0" layoutY="150.0" mnemonicParsing="false" onAction="#BikeButtonClick" style="-fx-background-color: #00eaeb61; -fx-border-color: #009a9b; -fx-border-radius: 14px; -fx-background-radius: 14px; -fx-background-insets: 0;" text="     Bike">
+                  <Button fx:id="BikeButton" layoutX="15.0" layoutY="150.0" mnemonicParsing="false" onAction="#BikeButtonClick" prefHeight="26.0" prefWidth="62.0" style="-fx-background-color: #00eaeb61; -fx-border-color: #009a9b; -fx-border-radius: 14px; -fx-background-radius: 14px; -fx-background-insets: 0;" text="     Bike">
                      <font>
                         <Font name="Frutiger" size="13.0" />
                      </font>
@@ -181,7 +181,7 @@
                         <Cursor fx:constant="HAND" />
                      </cursor>
                   </Button>
-                  <Button fx:id="WalkButton" layoutX="84.0" layoutY="150.0" mnemonicParsing="false" onAction="#WalkButtonClick" style="-fx-background-color: white; -fx-border-color: #d1d1d1; -fx-border-radius: 14px; -fx-background-radius: 14px; -fx-background-insets: 0;" text="     Walk">
+                  <Button fx:id="WalkButton" layoutX="84.0" layoutY="150.0" mnemonicParsing="false" onAction="#WalkButtonClick" prefHeight="26.0" prefWidth="67.0" style="-fx-background-color: white; -fx-border-color: #d1d1d1; -fx-border-radius: 14px; -fx-background-radius: 14px; -fx-background-insets: 0;" text="     Walk">
                      <font>
                         <Font name="Frutiger" size="13.0" />
                      </font>
@@ -204,7 +204,7 @@
                   <SVGPath content="M367.55,192H323.79a4,4,0,0,1-3.51-2.08l-31.74-58.17h0A31,31,0,0,0,239.16,124h0L169.3,194.4a32.56,32.56,0,0,0-9.3,22.4c0,17.4,12.6,23.6,18.5,27.1C207,260.32,227.07,272.33,238.08,279a4,4,0,0,1,1.92,3.41v69.12c0,8.61,6.62,16,15.23,16.43A16,16,0,0,0,272,352V266a16,16,0,0,0-6.66-13l-37-26.61a4,4,0,0,1-.58-6l42-44.79a4,4,0,0,1,6.42.79L298,215.77A16,16,0,0,0,312,224h56a16,16,0,0,0,16-16.77C383.58,198.62,376.16,192,367.55,192Z" layoutX="-240.0" layoutY="-79.0" scaleX="0.04" scaleY="0.04" />
                   <SVGPath content="M388,448a92,92,0,1,1,92-92A92.1,92.1,0,0,1,388,448Zm0-152a60,60,0,1,0,60,60A60.07,60.07,0,0,0,388,296Z" layoutX="-362.0" layoutY="-189.0" scaleX="0.04" scaleY="0.04" />
                   <SVGPath fx:id="WarningSymbol" content="M9.821,118.048h104.4c7.3,0,12-7.7,8.7-14.2l-52.2-92.5c-3.601-7.199-13.9-7.199-17.5,0l-52.2,92.5C-2.179,110.348,2.521,118.048,9.821,118.048z M70.222,96.548c0,4.8-3.5,8.5-8.5,8.5s-8.5-3.7-8.5-8.5v-0.2c0-4.8,3.5-8.5,8.5-8.5s8.5,3.7,8.5,8.5V96.548z M57.121,34.048h9.801c2.699,0,4.3,2.3,4,5.2l-4.301,37.6c-0.3,2.7-2.1,4.4-4.6,4.4s-4.3-1.7-4.6-4.4l-4.301-37.6C52.821,36.348,54.422,34.048,57.121,34.048z" fill="#eb8f20" layoutX="225.0" layoutY="-44.0" scaleX="0.15" scaleY="0.15" visible="false" />
-                  <Button fx:id="BusButton" layoutX="158.0" layoutY="150.0" mnemonicParsing="false" onAction="#BusButtonClick" style="-fx-background-color: white; -fx-border-color: #d1d1d1; -fx-border-radius: 14px; -fx-background-radius: 14px; -fx-background-insets: 0;" text="     Bus">
+                  <Button fx:id="BusButton" layoutX="158.0" layoutY="150.0" mnemonicParsing="false" onAction="#BusButtonClick" prefHeight="26.0" prefWidth="57.0" style="-fx-background-color: white; -fx-border-color: #d1d1d1; -fx-border-radius: 14px; -fx-background-radius: 14px; -fx-background-insets: 0;" text="     Bus">
                      <font>
                         <Font name="Frutiger" size="13.0" />
                      </font>
@@ -213,7 +213,7 @@
                      </cursor>
                   </Button>
                   <SVGPath content="M367.524,92.122c-4.208-21.045-17.678-29.463-37.882-37.882c-19.918-8.299-67.648-18.229-102.872-18.507    C191.548,36.012,143.819,45.941,123.9,54.24c-20.204,8.418-33.673,16.836-37.882,37.882L70.866,208.794V369.56h26.096v25.211    c0,30.739,44.984,30.739,44.984,0V369.56h83.048h0.263h86.341v25.211c0,30.739,44.983,30.739,44.983,0V369.56h26.096V208.794    L367.524,92.122z M162.625,65.184h62.631h65.662c12.628,0,12.628,18.941,0,18.941h-65.815h-62.478    C149.997,84.125,149.997,65.184,162.625,65.184z M119.472,319.162c-11.918,0-21.58-9.662-21.58-21.58s9.662-21.579,21.58-21.579    s21.58,9.661,21.58,21.579S131.39,319.162,119.472,319.162z M225.256,221.09H110.797c-11.206,0-13.552-8.051-12.452-16.162    l11.793-84.621c1.62-10.281,5.105-17.059,18.444-17.059h96.521h99.857c13.34,0,16.824,6.778,18.443,17.059l11.795,84.621    c1.1,8.111-1.246,16.162-12.452,16.162H225.256z M334.07,319.162c-11.918,0-21.579-9.662-21.579-21.58    s9.661-21.579,21.579-21.579s21.579,9.661,21.579,21.579S345.988,319.162,334.07,319.162z" layoutX="-53.0" layoutY="-64.0" scaleX="0.04" scaleY="0.04" />
-                  <Button fx:id="AerialDistanceButton" layoutX="15.0" layoutY="115.0" mnemonicParsing="false" onAction="#AerialDistanceButtonClick" style="-fx-background-color: #00eaeb61; -fx-border-color: #009a9b; -fx-border-radius: 14px; -fx-background-radius: 14px; -fx-background-insets: 0;" text="     Aerial Ditance">
+                  <Button fx:id="AerialDistanceButton" layoutX="15.0" layoutY="115.0" mnemonicParsing="false" onAction="#AerialDistanceButtonClick" prefHeight="26.0" prefWidth="127.0" style="-fx-background-color: #00eaeb61; -fx-border-color: #009a9b; -fx-border-radius: 14px; -fx-background-radius: 14px; -fx-background-insets: 0;" text="     Aerial Ditance">
                      <font>
                         <Font name="Frutiger" size="13.0" />
                      </font>
@@ -221,7 +221,7 @@
                         <Cursor fx:constant="HAND" />
                      </cursor>
                   </Button>
-                  <Button fx:id="RoutedDistanceButton" layoutX="140.0" layoutY="115.0" mnemonicParsing="false" onAction="#RoutedDistanceButtonClick" style="-fx-background-color: white; -fx-border-color: #d1d1d1; -fx-border-radius: 14px; -fx-background-radius: 14px; -fx-background-insets: 0;" text="     Routed Distance">
+                  <Button fx:id="RoutedDistanceButton" layoutX="149.0" layoutY="115.0" mnemonicParsing="false" onAction="#RoutedDistanceButtonClick" prefHeight="26.0" prefWidth="147.0" style="-fx-background-color: white; -fx-border-color: #d1d1d1; -fx-border-radius: 14px; -fx-background-radius: 14px; -fx-background-insets: 0;" text="     Routed Distance">
                      <font>
                         <Font name="Frutiger" size="13.0" />
                      </font>
@@ -229,8 +229,8 @@
                         <Cursor fx:constant="HAND" />
                      </cursor>
                   </Button>
-                  <SVGPath content="M16.63,105.75c0.01-4.03,2.3-7.97,6.03-12.38L1.09,79.73c-1.36-0.59-1.33-1.42-0.54-2.4l4.57-3.9c0.83-0.51,1.71-0.73,2.66-0.47l26.62,4.5l22.18-24.02L4.8,18.41c-1.31-0.77-1.42-1.64-0.07-2.65l7.47-5.96l67.5,18.97L99.64,7.45c6.69-5.79,13.19-8.38,18.18-7.15c2.75,0.68,3.72,1.5,4.57,4.08c1.65,5.06-0.91,11.86-6.96,18.86L94.11,43.18l18.97,67.5l-5.96,7.47c-1.01,1.34-1.88,1.23-2.65-0.07L69.43,66.31L45.41,88.48l4.5,26.62c0.26,0.94,0.05,1.82-0.47,2.66l-3.9,4.57c-0.97,0.79-1.81,0.82-2.4-0.54l-13.64-21.57c-4.43,3.74-8.37,6.03-12.42,6.03C16.71,106.24,16.63,106.11,16.63,105.75L16.63,105.75z" layoutX="-30.0" layoutY="67.0" scaleX="0.1" scaleY="0.1" />
-                  <SVGPath content="M870.4 0a153.6 153.6 0 0 0-153.6 153.6c0 133.632 153.6 307.2 153.6 307.2s153.6-173.568 153.6-307.2a153.6 153.6 0 0 0-153.6-153.6z m0 230.4A76.8 76.8 0 1 1 947.2 153.6 76.8 76.8 0 0 1 870.4 230.4zM256 256a256 256 0 0 0-256 256c0 222.72 256 512 256 512s256-289.28 256-512a256 256 0 0 0-256-256z m0 384A128 128 0 1 1 384 512 128 128 0 0 1 256 640zM669.184 538.624a204.8 204.8 0 0 0-13.312 81.408v14.848h51.2v-13.312a159.232 159.232 0 0 1 9.216-61.44 129.024 129.024 0 0 1 5.632-11.776l-45.056-24.576q-4.096 6.656-7.68 14.848zM713.728 475.648l34.304 37.888a174.08 174.08 0 0 1 79.36-38.912l-11.264-51.2a224.768 224.768 0 0 0-102.4 52.224zM319.488 972.8l4.608 51.2c36.864-3.072 71.68-7.68 102.4-12.8l-8.704-51.2c-29.184 5.632-62.976 9.728-98.304 12.8zM606.72 892.928l-6.656 5.12 30.72 40.96 9.216-7.168a194.56 194.56 0 0 0 59.904-86.016l-48.64-16.896a141.824 141.824 0 0 1-44.544 64zM467.968 950.784l11.264 51.2a530.944 530.944 0 0 0 102.4-33.28l-20.992-47.104a487.424 487.424 0 0 1-92.672 29.184zM658.944 687.104c0 20.48 3.072 41.472 3.072 62.464v35.328l51.2 5.12a403.456 403.456 0 0 0 0-40.448c0-22.016 0-44.544-3.072-66.048z" layoutX="-356.0" layoutY="-384.0" scaleX="0.015" scaleY="0.015" />
+                  <SVGPath content="M16.63,105.75c0.01-4.03,2.3-7.97,6.03-12.38L1.09,79.73c-1.36-0.59-1.33-1.42-0.54-2.4l4.57-3.9c0.83-0.51,1.71-0.73,2.66-0.47l26.62,4.5l22.18-24.02L4.8,18.41c-1.31-0.77-1.42-1.64-0.07-2.65l7.47-5.96l67.5,18.97L99.64,7.45c6.69-5.79,13.19-8.38,18.18-7.15c2.75,0.68,3.72,1.5,4.57,4.08c1.65,5.06-0.91,11.86-6.96,18.86L94.11,43.18l18.97,67.5l-5.96,7.47c-1.01,1.34-1.88,1.23-2.65-0.07L69.43,66.31L45.41,88.48l4.5,26.62c0.26,0.94,0.05,1.82-0.47,2.66l-3.9,4.57c-0.97,0.79-1.81,0.82-2.4-0.54l-13.64-21.57c-4.43,3.74-8.37,6.03-12.42,6.03C16.71,106.24,16.63,106.11,16.63,105.75L16.63,105.75z" layoutX="-28.0" layoutY="67.0" scaleX="0.1" scaleY="0.1" />
+                  <SVGPath content="M870.4 0a153.6 153.6 0 0 0-153.6 153.6c0 133.632 153.6 307.2 153.6 307.2s153.6-173.568 153.6-307.2a153.6 153.6 0 0 0-153.6-153.6z m0 230.4A76.8 76.8 0 1 1 947.2 153.6 76.8 76.8 0 0 1 870.4 230.4zM256 256a256 256 0 0 0-256 256c0 222.72 256 512 256 512s256-289.28 256-512a256 256 0 0 0-256-256z m0 384A128 128 0 1 1 384 512 128 128 0 0 1 256 640zM669.184 538.624a204.8 204.8 0 0 0-13.312 81.408v14.848h51.2v-13.312a159.232 159.232 0 0 1 9.216-61.44 129.024 129.024 0 0 1 5.632-11.776l-45.056-24.576q-4.096 6.656-7.68 14.848zM713.728 475.648l34.304 37.888a174.08 174.08 0 0 1 79.36-38.912l-11.264-51.2a224.768 224.768 0 0 0-102.4 52.224zM319.488 972.8l4.608 51.2c36.864-3.072 71.68-7.68 102.4-12.8l-8.704-51.2c-29.184 5.632-62.976 9.728-98.304 12.8zM606.72 892.928l-6.656 5.12 30.72 40.96 9.216-7.168a194.56 194.56 0 0 0 59.904-86.016l-48.64-16.896a141.824 141.824 0 0 1-44.544 64zM467.968 950.784l11.264 51.2a530.944 530.944 0 0 0 102.4-33.28l-20.992-47.104a487.424 487.424 0 0 1-92.672 29.184zM658.944 687.104c0 20.48 3.072 41.472 3.072 62.464v35.328l51.2 5.12a403.456 403.456 0 0 0 0-40.448c0-22.016 0-44.544-3.072-66.048z" layoutX="-342.0" layoutY="-384.0" scaleX="0.015" scaleY="0.015" />
                </children>
             </Pane>
             <Pane fx:id="ErrorPopUp" layoutX="710.0" layoutY="10.0" prefHeight="57.0" prefWidth="310.0" style="-fx-background-color: #f89d93cc; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #ff3636; -fx-border-radius: 10px;" visible="false">

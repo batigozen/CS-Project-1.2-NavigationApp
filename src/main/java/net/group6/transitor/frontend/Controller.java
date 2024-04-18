@@ -14,6 +14,7 @@ import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -95,6 +96,9 @@ public class Controller implements Initializable {
 
     @FXML
     private Pane RoutesPane;
+
+    @FXML
+    private Pane ControlPane;
 
     @FXML
     private Pane ErrorPopUp;
@@ -252,6 +256,8 @@ public class Controller implements Initializable {
         // WarningSymbol.setVisible(false);
         boolean error = false;
 
+        disableControls(true);
+
         // Retrieve postalcode information
         PostCode from = handlePostcodeRetrieval(FromTextField);
         PostCode to = handlePostcodeRetrieval(ToTextField);
@@ -279,6 +285,8 @@ public class Controller implements Initializable {
             Logger.printStackTrace(e);
             showError("Error when calculating route.");
         }
+
+        disableControls(false);
 
     }
 
@@ -365,6 +373,21 @@ public class Controller implements Initializable {
         ft.setCycleCount(0);
         ft.setAutoReverse(true);
         ft.play();
+    }
+
+    private void disableControls(boolean enabled){
+
+        for (Node node : ControlPane.getChildren()) {
+            if (!(node instanceof Label)){
+                node.setDisable(enabled);
+            }
+        }
+
+        if (enabled){
+            GoButton.setText("...");
+        } else {
+            GoButton.setText("Go");
+        }
     }
 
 }
