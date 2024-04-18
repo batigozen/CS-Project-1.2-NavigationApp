@@ -28,17 +28,18 @@ import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.errors.ServiceDownException;
-import net.group6.transitor.backend.models.DistType;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.Route;
 import net.group6.transitor.backend.models.RouteConfig;
-import net.group6.transitor.backend.models.RouteType;
-import net.group6.transitor.backend.models.TransportationType;
 import net.group6.transitor.frontend.handlers.RouteList;
 import net.group6.transitor.frontend.handlers.StyleHandler;
 import net.group6.transitor.frontend.uielements.MapView;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
+
+import net.group6.transitor.backend.models.RouteConfig.TransportationType;
+import net.group6.transitor.backend.models.RouteConfig.DistType;
+import net.group6.transitor.backend.models.RouteConfig.RouteType;
 
 /**
  * Controller
@@ -69,7 +70,7 @@ public class Controller implements Initializable {
 
     @FXML
     private Button RoutedDistanceButton;
-    
+
     @FXML
     private Button BikeButton;
 
@@ -375,15 +376,15 @@ public class Controller implements Initializable {
         ft.play();
     }
 
-    private void disableControls(boolean enabled){
+    private void disableControls(boolean enabled) {
 
         for (Node node : ControlPane.getChildren()) {
-            if (!(node instanceof Label)){
+            if (!(node instanceof Label)) {
                 node.setDisable(enabled);
             }
         }
 
-        if (enabled){
+        if (enabled) {
             GoButton.setText("...");
         } else {
             GoButton.setText("Go");

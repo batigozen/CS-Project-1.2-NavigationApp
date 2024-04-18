@@ -4,6 +4,7 @@ import java.util.LinkedList;
 
 import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.models.Coordinate;
+import net.group6.transitor.backend.models.RouteConfig;
 import net.group6.transitor.utils.Config;
 
 /**
@@ -21,9 +22,11 @@ import net.group6.transitor.utils.Config;
  *      Bus Speed</a>
  */
 public abstract class DistanceCalculator {
+    protected RouteConfig routeConfig;
     protected Config config;
 
-    public DistanceCalculator(Config config) {
+    public DistanceCalculator(RouteConfig routeConfig, Config config) {
+        this.routeConfig = routeConfig;
         this.config = config;
     }
 

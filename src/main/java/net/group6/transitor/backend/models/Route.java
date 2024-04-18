@@ -6,6 +6,9 @@ import net.group6.transitor.backend.calculators.ActualCalculator;
 import net.group6.transitor.backend.calculators.AerialCalculator;
 import net.group6.transitor.backend.calculators.DistanceCalculator;
 import net.group6.transitor.backend.errors.NoRouteFoundException;
+import net.group6.transitor.backend.models.RouteConfig.DistType;
+import net.group6.transitor.backend.models.RouteConfig.RouteType;
+import net.group6.transitor.backend.models.RouteConfig.TransportationType;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
 
@@ -50,10 +53,10 @@ public class Route extends LinkedList<Coordinate> {
         DistanceCalculator calculator;
         switch (routeConfig.distType) {
             case AERIAL:
-                calculator = new AerialCalculator(config);
+                calculator = new AerialCalculator(routeConfig, config);
                 break;
             case ACTUAL:
-                calculator = new ActualCalculator(config);
+                calculator = new ActualCalculator(routeConfig, config);
                 break;
             default:
                 throw new IllegalArgumentException("Invalid distType");
@@ -73,6 +76,7 @@ public class Route extends LinkedList<Coordinate> {
         this.distance = calculator.getDistance(this);
 
         // Calculate duration based on type
+        // TODO Move this logic within the calculator class
         switch (this.routeConfig.type) {
             case WALK:
                 this.duration = calculator.calcWalkingTime(this.distance);

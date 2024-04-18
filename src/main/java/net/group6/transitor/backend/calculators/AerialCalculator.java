@@ -3,6 +3,7 @@ package net.group6.transitor.backend.calculators;
 import java.util.LinkedList;
 
 import net.group6.transitor.backend.models.Coordinate;
+import net.group6.transitor.backend.models.RouteConfig;
 import net.group6.transitor.utils.Config;
 
 /**
@@ -17,8 +18,8 @@ import net.group6.transitor.utils.Config;
  */
 public class AerialCalculator extends DistanceCalculator {
 
-    public AerialCalculator(Config config) {
-        super(config);
+    public AerialCalculator(RouteConfig routeConfig, Config config) {
+        super(routeConfig, config);
     }
 
     /**
