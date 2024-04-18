@@ -9,12 +9,13 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Font;
 import net.group6.transitor.backend.calculators.DistanceCalculator;
-import net.group6.transitor.backend.models.DistType;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.Route;
-import net.group6.transitor.backend.models.RouteType;
-import net.group6.transitor.backend.models.TransportationType;
 import net.group6.transitor.frontend.handlers.RouteColor;
+
+import net.group6.transitor.backend.models.RouteConfig.TransportationType;
+import net.group6.transitor.backend.models.RouteConfig.DistType;
+import net.group6.transitor.backend.models.RouteConfig.RouteType;
 
 /**
  * RouteCard

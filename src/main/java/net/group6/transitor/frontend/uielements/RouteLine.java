@@ -12,9 +12,9 @@ import javafx.scene.text.TextAlignment;
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.Route;
-import net.group6.transitor.backend.models.TransportationType;
 import net.group6.transitor.frontend.handlers.CoordinateTranslator;
 import net.group6.transitor.frontend.handlers.RouteColor;
+import net.group6.transitor.backend.models.RouteConfig.TransportationType;
 
 /**
  * Display a route line on the map
@@ -83,8 +83,9 @@ public class RouteLine extends Group {
         line.setStrokeWidth(6);
         line.setStroke(javafx.scene.paint.Color.web(RouteColor.getColorByID(route.getId())));
         line.setStrokeLineCap(StrokeLineCap.ROUND);
-        if (dashed) line.getStrokeDashArray().addAll(7d);
-        
+        if (dashed)
+            line.getStrokeDashArray().addAll(7d);
+
         return line;
     }
 
@@ -113,14 +114,13 @@ public class RouteLine extends Group {
         return group;
     }
 
-    private Pane createLabel(String text){
+    private Pane createLabel(String text) {
         Label label = new Label();
         Pane pane = new Pane();
-        
+
         pane.setStyle("-fx-background-color: ffffffcb; -fx-background-radius: 3px;");
         pane.setPrefHeight(16);
         pane.setPrefWidth(46);
-        
 
         label.setTextFill(Color.BLACK);
         label.setFont(new Font("Frutiger Bold", 12.0));

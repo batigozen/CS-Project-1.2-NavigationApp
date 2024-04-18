@@ -12,9 +12,12 @@ import com.graphhopper.util.shapes.GHPoint;
 
 import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.models.Coordinate;
+import net.group6.transitor.backend.models.RouteConfig;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
+import net.group6.transitor.backend.models.RouteConfig.TransportationType;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
@@ -27,8 +30,8 @@ import java.util.List;
  */
 public class ActualCalculator extends DistanceCalculator {
 
-    public ActualCalculator(Config config) {
-        super(config);
+    public ActualCalculator(RouteConfig routeConfig, Config config) {
+        super(routeConfig, config);
     }
 
     /**
@@ -44,14 +47,13 @@ public class ActualCalculator extends DistanceCalculator {
      */
     @Override
     public double getDistance(LinkedList<Coordinate> coordinates) {
-        double distance = 0;
+        double totalDistance = 0.0;
         for (int i = 0; i < coordinates.size() - 1; i++) {
-            Coordinate point1 = coordinates.get(i);
-            Coordinate point2 = coordinates.get(i + 1);
-            distance += Math.sqrt(Math.pow(point1.getLatitude() - point2.getLatitude(), 2)
-                    + Math.pow(point1.getLongitude() - point2.getLongitude(), 2));
+            totalDistance += haversine(
+                    coordinates.get(i).getLatitude(), coordinates.get(i).getLongitude(),
+                    coordinates.get(i + 1).getLatitude(), coordinates.get(i + 1).getLongitude());
         }
-        return distance;
+        return totalDistance;
     }
 
     /**
@@ -81,6 +83,17 @@ public class ActualCalculator extends DistanceCalculator {
         for (GHPoint point : route) {
             coordinates.add(new Coordinate(point.getLat(), point.getLon()));
         }
+
+        // Remove graphopper cache
+        File graphFolder = new File(hopper.getGraphHopperLocation());
+        if (graphFolder.exists()) {
+            System.out.println("Deleting old graph cache...");
+            for (File file : graphFolder.listFiles()) {
+                if (!file.isDirectory()) {
+                    file.delete();
+                }
+            }
+        }
         return coordinates;
     }
 
@@ -91,25 +104,35 @@ public class ActualCalculator extends DistanceCalculator {
      * @param osmFile The path to the OpenStreetMap (.osm) file.
      * @return A configured {@link GraphHopper} instance ready for routing.
      */
-    static GraphHopper createGraphHopperInstance(String osmFile) {
+    private GraphHopper createGraphHopperInstance(String osmFile) {
         GraphHopper hopper = new GraphHopper();
         hopper.setOSMFile(osmFile);
         hopper.setGraphHopperLocation("target/routing-graph-cache");
 
         // Create a new custom model
         CustomModel customModel = new CustomModel();
-        // // Set speed modifications: Reduce the speed limit on "residential" roads
-        // customModel.addToSpeed(If("road_class == RESIDENTIAL", MULTIPLY, "0.8"));
-        // // Set priority modifications: Decrease priority for "destination" access
-        // roads
-        // customModel.addToPriority(If("road_access == DESTINATION", MULTIPLY, "0.5"));
 
-        // TODO Define the profile using the custom model. Make it dynamic between
-        // bike/foot/bus
-        Profile profile = new Profile("car")
-                .setVehicle("car")
-                .setWeighting("custom")
-                .setCustomModel(customModel);
+        Profile profile = null;
+        switch (this.routeConfig.type) {
+            case BIKE:
+                profile = new Profile("foot")
+                        .setVehicle("foot")
+                        .setWeighting("custom")
+                        .setCustomModel(customModel);
+                break;
+            case WALK:
+                profile = new Profile("bike")
+                        .setVehicle("bike")
+                        .setWeighting("custom")
+                        .setCustomModel(customModel);
+                break;
+            default:
+                profile = new Profile("car")
+                        .setVehicle("car")
+                        .setWeighting("custom")
+                        .setCustomModel(customModel);
+                break;
+        }
 
         hopper.setProfiles(profile);
         hopper.importOrLoad();
@@ -124,7 +147,7 @@ public class ActualCalculator extends DistanceCalculator {
      * @param end    The ending {@link Coordinate}.
      * @return A list of {@link GHPoint} representing the route from start to end.
      */
-    static List<GHPoint> getRouteWithDijkstra(GraphHopper hopper, Coordinate start, Coordinate end) {
+    private List<GHPoint> getRouteWithDijkstra(GraphHopper hopper, Coordinate start, Coordinate end) {
         LocationIndex locationIndex = hopper.getLocationIndex();
         Snap snapStart = locationIndex.findClosest(start.getLatitude(), start.getLongitude(), EdgeFilter.ALL_EDGES);
         Snap snapEnd = locationIndex.findClosest(end.getLatitude(), end.getLongitude(), EdgeFilter.ALL_EDGES);
