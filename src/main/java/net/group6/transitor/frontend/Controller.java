@@ -5,6 +5,8 @@ import java.io.FileNotFoundException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import javax.swing.Action;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 
@@ -42,8 +44,8 @@ import net.group6.transitor.utils.Logger;
  * 
  * Controller is the main controller for the frontend of the application
  * 
- * @attribute bikeSelected Boolean to check if the bike button is selected
- * @attribute walkSelected Boolean to check if the walk button is selected
+ * @attribute TransportationType Enum to check which button is selected
+ * @attribute DistType Enum to check which button is selected
  * @attribute database The database object
  * @attribute map The map object
  * @attribute routeList The route list object
@@ -52,6 +54,7 @@ public class Controller implements Initializable {
     // Global Variables
     // ========================================================================================================================
     private TransportationType selectedTransportationType = TransportationType.BIKE;
+    private DistType selectedDistanceType = DistType.AERIAL;
     private DataFacade database;
     private Config config;
 
@@ -60,6 +63,12 @@ public class Controller implements Initializable {
 
     // UI Elements
     // ===========================================================================================================================
+    @FXML
+    private Button AerialDistanceButton;
+
+    @FXML
+    private Button RoutedDistanceButton;
+    
     @FXML
     private Button BikeButton;
 
@@ -184,6 +193,28 @@ public class Controller implements Initializable {
     }
 
     /**
+     * Handle the AerialDistance button click
+     * 
+     * @param event The event of the button click
+     */
+    @FXML
+    private void AerialDistanceButtonClick(ActionEvent event) {
+        selectedDistanceType = DistType.AERIAL;
+        updateButtondStyle();
+    }
+
+    /**
+     * Handle the RoutedDistance button click
+     * 
+     * @param event The event of the button click
+     */
+    @FXML
+    private void RoutedDistanceButtonClick(ActionEvent event) {
+        selectedDistanceType = DistType.ACTUAL;
+        updateButtondStyle();
+    }
+
+    /**
      * Handle the clear button click
      */
     @FXML
@@ -207,6 +238,8 @@ public class Controller implements Initializable {
         StyleHandler.ChangeButtonSelection(BikeButton, selectedTransportationType == TransportationType.BIKE);
         StyleHandler.ChangeButtonSelection(WalkButton, selectedTransportationType == TransportationType.WALK);
         StyleHandler.ChangeButtonSelection(BusButton, selectedTransportationType == TransportationType.BUS);
+        StyleHandler.ChangeButtonSelection(AerialDistanceButton, selectedDistanceType == DistType.AERIAL);
+        StyleHandler.ChangeButtonSelection(RoutedDistanceButton, selectedDistanceType == DistType.ACTUAL);
     }
 
     /**
@@ -230,7 +263,7 @@ public class Controller implements Initializable {
         // Draw routes
         Logger.debug("Calculating route from " + from + " to " + to);
         try {
-            RouteConfig routeConfig = new RouteConfig(from, to, selectedTransportationType, DistType.AERIAL,
+            RouteConfig routeConfig = new RouteConfig(from, to, selectedTransportationType, selectedDistanceType,
                     RouteType.DIRECT);
             Route route = new Route(routeConfig, config);
 
