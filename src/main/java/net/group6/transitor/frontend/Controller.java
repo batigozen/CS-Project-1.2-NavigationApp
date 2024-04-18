@@ -21,6 +21,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.shape.SVGPath;
 import javafx.util.Duration;
 import net.group6.transitor.backend.database.DataFacade;
+import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.errors.ServiceDownException;
@@ -228,12 +229,24 @@ public class Controller implements Initializable {
 
         // Draw routes
         Logger.debug("Calculating route from " + from + " to " + to);
-        RouteConfig routeConfig = new RouteConfig(from, to, selectedTransportationType, DistType.AERIAL,
-                RouteType.DIRECT);
-        Route route = new Route(routeConfig, config);
+        try {
+            RouteConfig routeConfig = new RouteConfig(from, to, selectedTransportationType, DistType.AERIAL,
+                    RouteType.DIRECT);
+            Route route = new Route(routeConfig, config);
 
-        routeList.add(route);
-        RoutesPane.setVisible(true);
+            routeList.add(route);
+            RoutesPane.setVisible(true);
+
+        } catch (NoRouteFoundException e) {
+            // Show error if no route is found
+            Logger.printStackTrace(e);
+            showError("No route found.");
+        } catch (Exception e) {
+            // Show error if error occured
+            Logger.printStackTrace(e);
+            showError("Error when calculating route.");
+        }
+
     }
 
     // TextFields

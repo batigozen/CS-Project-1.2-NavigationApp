@@ -17,6 +17,7 @@ public class Config {
     public int loggingLevel;
     public Environment dev;
     public Environment prod;
+    public Calculator calculator;
     public RateLimit rateLimit;
     public ConnectionTimeout connectionTimeout;
     public Datasets datasets;
@@ -56,6 +57,12 @@ public class Config {
         public int hourlyCapacity;
         public int minuteCapacity;
         public int fiveSecondCapacity;
+    }
+
+    public static class Calculator {
+        public double walkingSpeed;
+        public double cyclingSpeed;
+        public double busSpeed;
     }
 
     public static class ConnectionTimeout {

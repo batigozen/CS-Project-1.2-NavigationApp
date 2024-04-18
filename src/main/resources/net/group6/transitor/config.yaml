@@ -18,6 +18,11 @@ prod:
     body: "{\"postcode\": \"{postcode}\"}"
   database:
     path: "database/production.sqlite"
+
+calculator:
+  walkingSpeed: 5.1
+  cyclingSpeed: 22
+  busSpeed: 27
   
 rateLimit:
   dailyCapacity: 100

@@ -5,6 +5,7 @@ import java.util.LinkedList;
 import net.group6.transitor.backend.calculators.ActualCalculator;
 import net.group6.transitor.backend.calculators.AerialCalculator;
 import net.group6.transitor.backend.calculators.DistanceCalculator;
+import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
 
@@ -39,7 +40,7 @@ public class Route extends LinkedList<Coordinate> {
      * @param to   The ending point of the route
      */
     public Route(RouteConfig routeConfig, Config config)
-            throws IllegalArgumentException {
+            throws IllegalArgumentException, NoRouteFoundException {
         super();
         this.routeConfig = routeConfig;
 
@@ -59,19 +60,28 @@ public class Route extends LinkedList<Coordinate> {
         }
 
         // Calculate distance. Add all coordinates to the route.
-        this.addAll(calculator.getRoute(routeConfig.from.getCoordinate(), routeConfig.to.getCoordinate()));
+        LinkedList<Coordinate> coords = null;
+        coords = calculator.getRoute(routeConfig.from.getCoordinate(),
+                routeConfig.to.getCoordinate());
+
+        // If route is null, throw exception
+        if (coords == null) {
+            throw new IllegalArgumentException("Invalid coordinates");
+        }
+
+        this.addAll(coords);
         this.distance = calculator.getDistance(this);
 
         // Calculate duration based on type
         switch (this.routeConfig.type) {
             case WALK:
-                this.duration = DistanceCalculator.calcWalkingTime(this.distance);
+                this.duration = calculator.calcWalkingTime(this.distance);
                 break;
             case BIKE:
-                this.duration = DistanceCalculator.calcCyclingTime(this.distance);
+                this.duration = calculator.calcCyclingTime(this.distance);
                 break;
             case BUS:
-                this.duration = DistanceCalculator.calcBusTime(this.distance);
+                this.duration = calculator.calcBusTime(this.distance);
                 break;
             default:
                 throw new IllegalArgumentException("Invalid type");
@@ -163,7 +173,7 @@ public class Route extends LinkedList<Coordinate> {
 
     @Override
     public String toString() {
-        return String.format("Route [Type: %s, Duration: %d seconds, Distance: %.2f km]",
+        return String.format("Route [Type: %s, Duration: %.2f seconds, Distance: %.2f km]",
                 routeConfig.type, duration, distance);
     }
 

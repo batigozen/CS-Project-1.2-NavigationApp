@@ -9,6 +9,7 @@ import com.graphhopper.storage.index.LocationIndex;
 import com.graphhopper.storage.index.Snap;
 import com.graphhopper.util.shapes.GHPoint;
 
+import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
@@ -56,17 +57,24 @@ public class ActualCalculator extends DistanceCalculator {
      * Calculates the route between two coordinates using Dijkstra's Algorithm.
      * This method utilizes GraphHopper configured with a car profile to compute the
      * route.
+     * The route is returned as a LinkedList of Coordinate objects.
      *
      * @param coord1 The starting coordinate.
      * @param coord2 The destination coordinate.
      * @return A LinkedList of {@link Coordinate} representing the computed route.
+     * @throws NoRouteFoundException If no route is found between the two points.
+     * 
      */
     @Override
-    public LinkedList<Coordinate> getRoute(Coordinate coord1, Coordinate coord2) {
+    public LinkedList<Coordinate> getRoute(Coordinate coord1, Coordinate coord2) throws NoRouteFoundException {
         GraphHopper hopper = createGraphHopperInstance(this.config.datasets.mapdata);
         List<GHPoint> route = getRouteWithDijkstra(hopper, coord1, coord2);
         Logger.debug("Route calculated: " + route);
         hopper.close();
+
+        if (route.isEmpty()) {
+            throw new NoRouteFoundException("No route found between the two points.");
+        }
 
         LinkedList<Coordinate> coordinates = new LinkedList<>();
         for (GHPoint point : route) {

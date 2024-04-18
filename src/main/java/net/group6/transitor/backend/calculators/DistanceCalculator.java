@@ -2,6 +2,7 @@ package net.group6.transitor.backend.calculators;
 
 import java.util.LinkedList;
 
+import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.utils.Config;
 
@@ -20,9 +21,6 @@ import net.group6.transitor.utils.Config;
  *      Bus Speed</a>
  */
 public abstract class DistanceCalculator {
-    public static final double WALKING_SPEED = 5.1;
-    public static final double CYCLING_SPEED = 22; // TODO ???
-    public static final double BUS_SPEED = 27;
     protected Config config;
 
     public DistanceCalculator(Config config) {
@@ -44,7 +42,7 @@ public abstract class DistanceCalculator {
      * @param coord2 Coordinate of the second point
      * @return distance in km
      */
-    public abstract LinkedList<Coordinate> getRoute(Coordinate coord1, Coordinate coord2);
+    public abstract LinkedList<Coordinate> getRoute(Coordinate coord1, Coordinate coord2) throws NoRouteFoundException;
 
     /**
      * Method to calculate walking time
@@ -52,8 +50,8 @@ public abstract class DistanceCalculator {
      * @param distance
      * @return time in seconds
      */
-    public static double calcWalkingTime(double distance) {
-        return distance / WALKING_SPEED * 3600;
+    public double calcWalkingTime(double distance) {
+        return distance / this.config.calculator.walkingSpeed * 3600;
     }
 
     /**
@@ -62,8 +60,8 @@ public abstract class DistanceCalculator {
      * @param distance
      * @return time in seconds
      */
-    public static double calcCyclingTime(double distance) {
-        return distance / CYCLING_SPEED * 3600;
+    public double calcCyclingTime(double distance) {
+        return distance / this.config.calculator.cyclingSpeed * 3600;
     }
 
     /**
@@ -72,8 +70,8 @@ public abstract class DistanceCalculator {
      * @param distance
      * @return time in seconds
      */
-    public static double calcBusTime(double distance) {
-        return distance / BUS_SPEED * 3600;
+    public double calcBusTime(double distance) {
+        return distance / this.config.calculator.busSpeed * 3600;
     }
 
     /**
