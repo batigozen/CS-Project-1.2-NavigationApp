@@ -281,10 +281,12 @@ public class Controller implements Initializable {
             // Show error if no route is found
             Logger.printStackTrace(e);
             showError("No route found.");
+            disableControls(false);
         } catch (Exception e) {
             // Show error if error occured
             Logger.printStackTrace(e);
             showError("Error when calculating route.");
+            disableControls(false);
         }
 
         disableControls(false);
@@ -336,12 +338,14 @@ public class Controller implements Initializable {
             // Show error if ratelimit reached
             WarningSymbol.setVisible(true);
             showError("Rate Limited");
+            disableControls(false);
         } catch (PostcodeNotFoundException e) {
             // Show error if postalcodes are not found
             Logger.printStackTrace(e);
             ;
             StyleHandler.DiplayTextFieldError(field, true);
             showError("Invalid Postal Code");
+            disableControls(false);
 
         } catch (ServiceDownException e) {
             Logger.printStackTrace(e);
@@ -349,12 +353,14 @@ public class Controller implements Initializable {
             Logger.error(e.getMessage());
             StyleHandler.DiplayTextFieldError(field, true);
             showError("API Service Down");
+            disableControls(false);
         } catch (Exception e) {
             // Show error if postalcodes are not found
             Logger.printStackTrace(e);
             ;
             StyleHandler.DiplayTextFieldError(field, true);
             showError("Exception occurred. Check trace.");
+            disableControls(false);
         }
         return postcode;
     }
