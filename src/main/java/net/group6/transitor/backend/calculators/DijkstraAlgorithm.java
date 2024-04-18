@@ -32,6 +32,7 @@ public class DijkstraAlgorithm {
     private double[] distTo;
     private EdgeIteratorState[] edgeTo;
     private PriorityQueue<Vertex> pq;
+    private int source;
 
     /**
      * Represents a vertex in the graph, encapsulating its identifier and the
@@ -91,6 +92,7 @@ public class DijkstraAlgorithm {
      * @param source the index of the source node
      */
     public void findRoute(int source) {
+        this.source = source; // Store the source index
         distTo[source] = 0.0;
         pq.add(new Vertex(source, 0.0));
 
@@ -123,13 +125,14 @@ public class DijkstraAlgorithm {
      */
     public List<Integer> getPath(int target) {
         List<Integer> path = new ArrayList<>();
-        if (distTo[target] < Double.POSITIVE_INFINITY) {
-            // Reconstruct the path by moving backwards from the target
-            for (EdgeIteratorState e = edgeTo[target]; e != null; e = edgeTo[e.getBaseNode()]) {
-                path.add(e.getAdjNode());
-            }
-            Collections.reverse(path);
+        if (distTo[target] == Double.POSITIVE_INFINITY) {
+            return path; // Return empty path if target is unreachable
         }
+        for (int at = target; at != source; at = edgeTo[at].getBaseNode()) {
+            path.add(at);
+        }
+        path.add(source); // Add the source node explicitly at the end
+        Collections.reverse(path);
         return path;
     }
 }
