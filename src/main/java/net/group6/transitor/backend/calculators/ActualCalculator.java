@@ -15,7 +15,6 @@ import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.RouteConfig;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
-import net.group6.transitor.backend.models.RouteConfig.TransportationType;
 
 import java.io.File;
 import java.util.ArrayList;
