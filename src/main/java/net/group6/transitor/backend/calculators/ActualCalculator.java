@@ -7,6 +7,7 @@ import com.graphhopper.storage.BaseGraph;
 import com.graphhopper.storage.NodeAccess;
 import com.graphhopper.storage.index.LocationIndex;
 import com.graphhopper.storage.index.Snap;
+import com.graphhopper.util.CustomModel;
 import com.graphhopper.util.shapes.GHPoint;
 
 import net.group6.transitor.backend.errors.NoRouteFoundException;
@@ -94,7 +95,23 @@ public class ActualCalculator extends DistanceCalculator {
         GraphHopper hopper = new GraphHopper();
         hopper.setOSMFile(osmFile);
         hopper.setGraphHopperLocation("target/routing-graph-cache");
-        hopper.setProfiles(new Profile("car").setVehicle("car").setWeighting("fastest"));
+
+        // Create a new custom model
+        CustomModel customModel = new CustomModel();
+        // // Set speed modifications: Reduce the speed limit on "residential" roads
+        // customModel.addToSpeed(If("road_class == RESIDENTIAL", MULTIPLY, "0.8"));
+        // // Set priority modifications: Decrease priority for "destination" access
+        // roads
+        // customModel.addToPriority(If("road_access == DESTINATION", MULTIPLY, "0.5"));
+
+        // TODO Define the profile using the custom model. Make it dynamic between
+        // bike/foot/bus
+        Profile profile = new Profile("car")
+                .setVehicle("car")
+                .setWeighting("custom")
+                .setCustomModel(customModel);
+
+        hopper.setProfiles(profile);
         hopper.importOrLoad();
         return hopper;
     }
