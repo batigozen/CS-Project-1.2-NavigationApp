@@ -353,7 +353,7 @@ public class Controller implements Initializable {
             Logger.printStackTrace(e);
             ;
             StyleHandler.DiplayTextFieldError(field, true);
-            showError("An exception occurred. Check trace.");
+            showError("Exception occurred. Check trace.");
         }
         return postcode;
     }
