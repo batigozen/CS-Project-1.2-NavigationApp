@@ -5,6 +5,7 @@ import java.util.LinkedList;
 import net.group6.transitor.backend.calculators.ActualCalculator;
 import net.group6.transitor.backend.calculators.AerialCalculator;
 import net.group6.transitor.backend.calculators.DistanceCalculator;
+import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
 
 /**
@@ -23,35 +24,13 @@ import net.group6.transitor.utils.Logger;
 public class Route extends LinkedList<Coordinate> {
     private static final long serialVersionUID = 1L;
 
-    private TransportationType type;
-    private DistType distType;
+    private RouteConfig routeConfig;
+
     private double duration;
     private double distance;
-    private PostCode from;
-    private PostCode to;
-    private RouteType routeType;
 
     private int id;
     private static int idCount = 0;
-
-    /**
-     * Create a new Route instance
-     * FOR TESTING PURPOSES ONLY
-     * 
-     * @param duration The duration of the route
-     * @param distance The distance of the route
-     * @param type     The type of means of transport (e.g. bike, walk, car)
-     * 
-     */
-    public Route(double duration, double distance, TransportationType type, DistType distType) {
-        super();
-        this.duration = duration;
-        this.distance = distance;
-        this.type = type;
-        this.distType = distType;
-        id = idCount;
-        idCount++;
-    }
 
     /**
      * Create a new Route instance
@@ -59,35 +38,32 @@ public class Route extends LinkedList<Coordinate> {
      * @param from The starting point of the route
      * @param to   The ending point of the route
      */
-    public Route(PostCode from, PostCode to, TransportationType type, DistType distType, RouteType routeType)
+    public Route(RouteConfig routeConfig, Config config)
             throws IllegalArgumentException {
         super();
-        this.type = type;
-        this.distType = distType;
-        this.from = from;
-        this.to = to;
-        this.routeType = routeType;
+        this.routeConfig = routeConfig;
+
         id = idCount;
         idCount++;
 
         DistanceCalculator calculator;
-        switch (distType) {
+        switch (routeConfig.distType) {
             case AERIAL:
-                calculator = new AerialCalculator();
+                calculator = new AerialCalculator(config);
                 break;
             case ACTUAL:
-                calculator = new ActualCalculator();
+                calculator = new ActualCalculator(config);
                 break;
             default:
                 throw new IllegalArgumentException("Invalid distType");
         }
 
-        // Calculate distance
-        this.addAll(calculator.getRoute(from.getCoordinate(), to.getCoordinate()));
+        // Calculate distance. Add all coordinates to the route.
+        this.addAll(calculator.getRoute(routeConfig.from.getCoordinate(), routeConfig.to.getCoordinate()));
         this.distance = calculator.getDistance(this);
 
         // Calculate duration based on type
-        switch (type) {
+        switch (this.routeConfig.type) {
             case WALK:
                 this.duration = DistanceCalculator.calcWalkingTime(this.distance);
                 break;
@@ -105,11 +81,11 @@ public class Route extends LinkedList<Coordinate> {
     }
 
     public TransportationType getType() {
-        return type;
+        return this.routeConfig.type;
     }
 
     public DistType getDistType() {
-        return distType;
+        return this.routeConfig.distType;
     }
 
     public double getDuration() {
@@ -129,31 +105,31 @@ public class Route extends LinkedList<Coordinate> {
     }
 
     public PostCode getFromCode() {
-        return from;
+        return this.routeConfig.from;
     }
 
     public PostCode getToCode() {
-        return to;
+        return this.routeConfig.to;
     }
 
     public RouteType getRouteType() {
-        return routeType;
+        return this.routeConfig.routeType;
     }
 
     public void setFromCode(PostCode from) {
-        this.from = from;
+        this.routeConfig.from = from;
     }
 
     public void setToCode(PostCode to) {
-        this.to = to;
+        this.routeConfig.to = to;
     }
 
     public void setRouteType(RouteType routeType) {
-        this.routeType = routeType;
+        this.routeConfig.routeType = routeType;
     }
 
     public void setType(TransportationType type) {
-        this.type = type;
+        this.routeConfig.type = type;
     }
 
     public void setDuration(double duration) {
@@ -187,7 +163,8 @@ public class Route extends LinkedList<Coordinate> {
 
     @Override
     public String toString() {
-        return String.format("Route [Type: %s, Duration: %d seconds, Distance: %.2f km]", type, duration, distance);
+        return String.format("Route [Type: %s, Duration: %d seconds, Distance: %.2f km]",
+                routeConfig.type, duration, distance);
     }
 
     @Override
@@ -196,7 +173,7 @@ public class Route extends LinkedList<Coordinate> {
             return false;
         Route route = (Route) object;
 
-        return this.type.equals(route.getType()) && this.duration == route.getDuration()
+        return this.routeConfig.type.equals(route.getType()) && this.duration == route.getDuration()
                 && this.distance == route.getDistance();
     }
 }

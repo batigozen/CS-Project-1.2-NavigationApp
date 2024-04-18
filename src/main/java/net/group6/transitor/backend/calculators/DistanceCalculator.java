@@ -3,6 +3,7 @@ package net.group6.transitor.backend.calculators;
 import java.util.LinkedList;
 
 import net.group6.transitor.backend.models.Coordinate;
+import net.group6.transitor.utils.Config;
 
 /**
  * Class to calculate aerial distance and time.
@@ -22,6 +23,11 @@ public abstract class DistanceCalculator {
     public static final double WALKING_SPEED = 5.1;
     public static final double CYCLING_SPEED = 22; // TODO ???
     public static final double BUS_SPEED = 27;
+    protected Config config;
+
+    public DistanceCalculator(Config config) {
+        this.config = config;
+    }
 
     /**
      * Abstract Method to calculate distance between two coordinates

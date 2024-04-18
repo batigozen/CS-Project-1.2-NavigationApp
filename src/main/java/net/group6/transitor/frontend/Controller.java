@@ -27,6 +27,7 @@ import net.group6.transitor.backend.errors.ServiceDownException;
 import net.group6.transitor.backend.models.DistType;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.Route;
+import net.group6.transitor.backend.models.RouteConfig;
 import net.group6.transitor.backend.models.RouteType;
 import net.group6.transitor.backend.models.TransportationType;
 import net.group6.transitor.frontend.handlers.RouteList;
@@ -227,7 +228,10 @@ public class Controller implements Initializable {
 
         // Draw routes
         Logger.debug("Calculating route from " + from + " to " + to);
-        Route route = new Route(from, to, selectedTransportationType, DistType.AERIAL, RouteType.DIRECT);
+        RouteConfig routeConfig = new RouteConfig(from, to, selectedTransportationType, DistType.AERIAL,
+                RouteType.DIRECT);
+        Route route = new Route(routeConfig, config);
+
         routeList.add(route);
         RoutesPane.setVisible(true);
     }

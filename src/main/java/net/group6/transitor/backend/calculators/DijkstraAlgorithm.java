@@ -2,7 +2,6 @@ package net.group6.transitor.backend.calculators;
 
 import com.graphhopper.util.EdgeIterator;
 import com.graphhopper.util.EdgeIteratorState;
-import com.graphhopper.storage.NodeAccess;
 import com.graphhopper.storage.Graph;
 
 import java.util.PriorityQueue;
@@ -30,7 +29,6 @@ import java.util.Collections;
 public class DijkstraAlgorithm {
 
     private Graph graph;
-    private NodeAccess nodeAccess;
     private double[] distTo;
     private EdgeIteratorState[] edgeTo;
     private PriorityQueue<Vertex> pq;
@@ -76,7 +74,6 @@ public class DijkstraAlgorithm {
      */
     public DijkstraAlgorithm(Graph graph) {
         this.graph = graph;
-        this.nodeAccess = graph.getNodeAccess();
         int numNodes = graph.getNodes();
         distTo = new double[numNodes];
         edgeTo = new EdgeIteratorState[numNodes];

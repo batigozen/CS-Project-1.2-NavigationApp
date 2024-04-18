@@ -3,6 +3,7 @@ package net.group6.transitor.backend.calculators;
 import java.util.LinkedList;
 
 import net.group6.transitor.backend.models.Coordinate;
+import net.group6.transitor.utils.Config;
 
 /**
  * Class to calculate aerial distance and time.
@@ -15,6 +16,10 @@ import net.group6.transitor.backend.models.Coordinate;
  *      Cycling Speed</a>
  */
 public class AerialCalculator extends DistanceCalculator {
+
+    public AerialCalculator(Config config) {
+        super(config);
+    }
 
     /**
      * Method to calculate distance between two coordinates using the Harvesine

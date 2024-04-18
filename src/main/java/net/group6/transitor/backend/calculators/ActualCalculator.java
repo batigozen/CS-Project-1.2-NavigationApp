@@ -10,6 +10,7 @@ import com.graphhopper.storage.index.Snap;
 import com.graphhopper.util.shapes.GHPoint;
 
 import net.group6.transitor.backend.models.Coordinate;
+import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
 
 import java.util.ArrayList;
@@ -23,6 +24,10 @@ import java.util.List;
  * actual route and distance calculations.
  */
 public class ActualCalculator extends DistanceCalculator {
+
+    public ActualCalculator(Config config) {
+        super(config);
+    }
 
     /**
      * Calculates the distance between a list of coordinates using a simple
@@ -58,7 +63,7 @@ public class ActualCalculator extends DistanceCalculator {
      */
     @Override
     public LinkedList<Coordinate> getRoute(Coordinate coord1, Coordinate coord2) {
-        GraphHopper hopper = createGraphHopperInstance("path/to/maastricht.osm.pbf");
+        GraphHopper hopper = createGraphHopperInstance(this.config.datasets.mapdata);
         List<GHPoint> route = getRouteWithDijkstra(hopper, coord1, coord2);
         Logger.debug("Route calculated: " + route);
         hopper.close();
