@@ -24,6 +24,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.shape.SVGPath;
 import javafx.util.Duration;
 import net.group6.transitor.backend.database.DataFacade;
+import net.group6.transitor.backend.errors.InvalidPostCodeException;
 import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
@@ -353,6 +354,14 @@ public class Controller implements Initializable {
             Logger.error(e.getMessage());
             StyleHandler.DiplayTextFieldError(field, true);
             showError("API Service Down");
+            disableControls(false);
+
+        } catch (InvalidPostCodeException e) {
+            // Show error if postalcodes are not found
+            Logger.printStackTrace(e);
+            ;
+            StyleHandler.DiplayTextFieldError(field, true);
+            showError("Invalid Postal Code");
             disableControls(false);
         } catch (Exception e) {
             // Show error if postalcodes are not found

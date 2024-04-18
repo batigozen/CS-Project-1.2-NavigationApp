@@ -86,7 +86,7 @@ public class ActualCalculator extends DistanceCalculator {
         // Remove graphopper cache
         File graphFolder = new File(hopper.getGraphHopperLocation());
         if (graphFolder.exists()) {
-            System.out.println("Deleting old graph cache...");
+            Logger.debug("Deleting old graph cache...");
             for (File file : graphFolder.listFiles()) {
                 if (!file.isDirectory()) {
                     file.delete();
@@ -154,7 +154,8 @@ public class ActualCalculator extends DistanceCalculator {
         BaseGraph graph = hopper.getBaseGraph();
 
         DijkstraAlgorithm dijkstra = new DijkstraAlgorithm(graph);
-        dijkstra.findRoute(snapStart.getClosestNode());
+        // AStarAlgorithm dijkstra = new AStarAlgorithm(graph);
+        dijkstra.findRoute(snapStart.getClosestNode()); // snapEnd.getClosestNode()
         List<Integer> nodePath = dijkstra.getPath(snapEnd.getClosestNode());
 
         List<GHPoint> points = new ArrayList<>();

@@ -12,6 +12,7 @@ import java.util.HashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.errors.ServiceDownException;
 import net.group6.transitor.backend.models.Coordinate;
@@ -63,7 +64,8 @@ public class API {
      * @throws ServiceDownException
      */
     public PostCode getPostCode(String postcode)
-            throws IOException, URISyntaxException, RateLimitExcededException, ServiceDownException {
+            throws IOException, URISyntaxException, RateLimitExcededException, ServiceDownException,
+            PostcodeNotFoundException {
         ApiProperties properties = Config.getApiParameters(config);
 
         try {
@@ -96,7 +98,8 @@ public class API {
      * @throws ServiceDownException
      */
     private String sendPostRequest(ApiProperties requestParameters, String postcode)
-            throws IOException, URISyntaxException, RateLimitExcededException, ServiceDownException {
+            throws IOException, URISyntaxException, RateLimitExcededException, ServiceDownException,
+            PostcodeNotFoundException {
 
         // Rate Limiting
         if (!rateLimiter.allowRequest()) {
@@ -142,7 +145,8 @@ public class API {
      * @throws ServiceDownException
      */
     private String sendGetRequest(ApiProperties requestParameters, String postcode)
-            throws IOException, URISyntaxException, RateLimitExcededException, ServiceDownException {
+            throws IOException, URISyntaxException, RateLimitExcededException, ServiceDownException,
+            PostcodeNotFoundException {
 
         // Rate Limiting
         if (!rateLimiter.allowRequest()) {
@@ -179,7 +183,7 @@ public class API {
      * @throws ServiceDownException
      */
     private static String processConnection(HttpURLConnection connection, Config config)
-            throws IOException, RateLimitExcededException, ServiceDownException {
+            throws IOException, RateLimitExcededException, ServiceDownException, PostcodeNotFoundException {
         int responseCode = connection.getResponseCode();
         if (responseCode == HttpURLConnection.HTTP_OK) {
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()))) {
@@ -195,6 +199,9 @@ public class API {
 
         } else if (config.environment.equals("prod") && responseCode == 404) {
             throw new ServiceDownException("The API service is down");
+        } else if (config.environment.equals("dev") && responseCode == 404) {
+            throw new PostcodeNotFoundException(
+                    "Postcode not found in API (%s)".formatted(Config.getApiParameters(config).url));
         } else {
             // Improved error handling for non-OK responses
             String errorMessage = "POST request failed with response code: " + responseCode;
