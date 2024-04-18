@@ -1,6 +1,7 @@
 package net.group6.transitor.frontend.uielements;
 
 import javafx.scene.Group;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
@@ -31,6 +32,9 @@ public class RouteLine extends Group {
     private CoordinateTranslator trans;
     private boolean dashed;
 
+    private RouteLineLabel startLabel;
+    private RouteLineLabel endLabel;
+
     /**
      * Create a new RouteLine instance
      * 
@@ -55,7 +59,10 @@ public class RouteLine extends Group {
         PostCode from = route.getFromCode();
         PostCode to = route.getToCode();
 
-        Group startDot = createDot(trans.getXPosition(start), trans.getYPosition(start), from.getPostalCode());
+        startLabel = new RouteLineLabel(from.getPostalCode());
+        endLabel = new RouteLineLabel(to.getPostalCode());
+
+        Group startDot = createDot(trans.getXPosition(start), trans.getYPosition(start), startLabel);
 
         for (Coordinate coordinate : route) {
             Line line = createLine(trans.getXPosition(start), trans.getYPosition(start), trans.getXPosition(coordinate),
@@ -65,7 +72,7 @@ public class RouteLine extends Group {
         }
 
         Coordinate end = route.getLast();
-        Group endDot = createDot(trans.getXPosition(end), trans.getYPosition(end), to.getPostalCode());
+        Group endDot = createDot(trans.getXPosition(end), trans.getYPosition(end), endLabel);
         this.getChildren().addAll(startDot, endDot);
     }
 
@@ -96,9 +103,8 @@ public class RouteLine extends Group {
      * @param posY The y position of the dot
      * @return The dot
      */
-    private Group createDot(double posX, double posY, String text) {
+    private Group createDot(double posX, double posY, RouteLineLabel label) {
         Group group = new Group();
-        Pane label = createLabel(text);
 
         Circle circle = new Circle(7);
         circle.setFill(javafx.scene.paint.Color.WHITE);
@@ -107,6 +113,7 @@ public class RouteLine extends Group {
 
         label.setLayoutX(-57);
         label.setLayoutY(-9);
+        label.setVisible(false);
 
         group.setLayoutX(posX);
         group.setLayoutY(posY);
@@ -114,28 +121,13 @@ public class RouteLine extends Group {
         return group;
     }
 
-    private Pane createLabel(String text) {
-        Label label = new Label();
-        Pane pane = new Pane();
-
-        pane.setStyle("-fx-background-color: ffffffcb; -fx-background-radius: 3px;");
-        pane.setPrefHeight(16);
-        pane.setPrefWidth(46);
-
-        label.setTextFill(Color.BLACK);
-        label.setFont(new Font("Frutiger Bold", 12.0));
-        label.setTextAlignment(TextAlignment.CENTER);
-        label.setText(text);
-        label.setTranslateX(3);
-        label.setTranslateY(1);
-
-        pane.getChildren().add(label);
-
-        return pane;
-    }
-
     public Route getRoute() {
         return route;
+    }
+
+    public void showLabel(boolean enabled){
+        startLabel.setVisible(enabled);
+        endLabel.setVisible(enabled);
     }
 
 }
