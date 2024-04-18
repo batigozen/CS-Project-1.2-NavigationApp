@@ -59,7 +59,8 @@ public class Route extends LinkedList<Coordinate> {
      * @param from The starting point of the route
      * @param to   The ending point of the route
      */
-    public Route(PostCode from, PostCode to, TransportationType type, DistType distType, RouteType routeType) throws IllegalArgumentException {
+    public Route(PostCode from, PostCode to, TransportationType type, DistType distType, RouteType routeType)
+            throws IllegalArgumentException {
         super();
         this.type = type;
         this.distType = distType;
@@ -82,10 +83,8 @@ public class Route extends LinkedList<Coordinate> {
         }
 
         // Calculate distance
-        this.distance = calculator.distance(from.getCoordinate(), to.getCoordinate());
-
-        this.addFirst(from.getCoordinate());
-        this.addLast(to.getCoordinate());
+        this.addAll(calculator.getRoute(from.getCoordinate(), to.getCoordinate()));
+        this.distance = calculator.getDistance(this);
 
         // Calculate duration based on type
         switch (type) {
@@ -129,27 +128,27 @@ public class Route extends LinkedList<Coordinate> {
         return id;
     }
 
-    public PostCode getFromCode(){
+    public PostCode getFromCode() {
         return from;
     }
 
-    public PostCode getToCode(){
+    public PostCode getToCode() {
         return to;
     }
 
-    public RouteType getRouteType(){
+    public RouteType getRouteType() {
         return routeType;
     }
 
-    public void setFromCode(PostCode from){
+    public void setFromCode(PostCode from) {
         this.from = from;
     }
 
-    public void setToCode(PostCode to){
+    public void setToCode(PostCode to) {
         this.to = to;
     }
 
-    public void setRouteType(RouteType routeType){
+    public void setRouteType(RouteType routeType) {
         this.routeType = routeType;
     }
 
@@ -186,8 +185,9 @@ public class Route extends LinkedList<Coordinate> {
         this.addAll(route);
     }
 
+    @Override
     public String toString() {
-        return "Route [type=" + type + ", duration=" + duration + "seconds, distance=" + distance + "km]";
+        return String.format("Route [Type: %s, Duration: %d seconds, Distance: %.2f km]", type, duration, distance);
     }
 
     @Override

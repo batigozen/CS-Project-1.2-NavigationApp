@@ -1,5 +1,7 @@
 package net.group6.transitor.backend.calculators;
 
+import java.util.LinkedList;
+
 import net.group6.transitor.backend.models.Coordinate;
 
 /**
@@ -24,12 +26,14 @@ public class AerialCalculator extends DistanceCalculator {
      * @see <a href=""
      * @see Coordinate
      * 
-     * @param coord1 Coordinate of the first point
-     * @param coord2 Coordinate of the second point
+     * @param coordinates List of coordinates (Assumed to be 2 coordinates)
      * @return Aerial in kilometers between the two coordinates
      */
     @Override
-    public double distance(Coordinate coord1, Coordinate coord2) {
+    public double getDistance(LinkedList<Coordinate> coordinates) {
+        Coordinate coord1 = coordinates.get(0);
+        Coordinate coord2 = coordinates.get(1);
+
         // Difference in longitude
         double theta = coord1.getLongitude() - coord2.getLongitude();
         double dist = Math.sin(Math.toRadians(coord1.getLatitude())) * Math.sin(Math.toRadians(coord2.getLatitude()))
@@ -40,5 +44,22 @@ public class AerialCalculator extends DistanceCalculator {
         dist = dist * 60 * 1.1515; // Convert to nautical miles
         dist = dist * 1.609344; // Convert to kilometers
         return (dist); // Return distance in kilometers
+    }
+
+    /**
+     * Method to calculate the route between two coordinates
+     * In Arial calculator, this merely returns a straight route between the 2
+     * coordinates
+     * 
+     * @param coord1 Coordinate of the first point
+     * @param coord2 Coordinate of the second point
+     * @return LinkedList of Coordinates representing the route
+     */
+    @Override
+    public LinkedList<Coordinate> getRoute(Coordinate coord1, Coordinate coord2) {
+        LinkedList<Coordinate> route = new LinkedList<Coordinate>();
+        route.add(coord1);
+        route.add(coord2);
+        return route;
     }
 }

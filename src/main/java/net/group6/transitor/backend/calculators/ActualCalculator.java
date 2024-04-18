@@ -1,13 +1,118 @@
 package net.group6.transitor.backend.calculators;
 
-import net.group6.transitor.backend.models.Coordinate;
+import com.graphhopper.GraphHopper;
+import com.graphhopper.config.Profile;
+import com.graphhopper.routing.util.EdgeFilter;
+import com.graphhopper.storage.BaseGraph;
+import com.graphhopper.storage.NodeAccess;
+import com.graphhopper.storage.index.LocationIndex;
+import com.graphhopper.storage.index.Snap;
+import com.graphhopper.util.shapes.GHPoint;
 
+import net.group6.transitor.backend.models.Coordinate;
+import net.group6.transitor.utils.Logger;
+
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+
+/**
+ * Provides calculation methods for distances and routes using Dijkstra's
+ * algorithm.
+ * This class extends {@link DistanceCalculator}, specializing its methods for
+ * actual route and distance calculations.
+ */
 public class ActualCalculator extends DistanceCalculator {
 
+    /**
+     * Calculates the distance between a list of coordinates using a simple
+     * Euclidean distance formula.
+     * This is a straightforward implementation that does not consider road
+     * connections or actual travel distance.
+     *
+     * @param coordinates A LinkedList of {@link Coordinate} objects representing
+     *                    points between which distance is measured.
+     * @return The summed distance in kilometers between each consecutive pair of
+     *         coordinates in the list.
+     */
     @Override
-    public double distance(Coordinate coord1, Coordinate coord2) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'distance'");
+    public double getDistance(LinkedList<Coordinate> coordinates) {
+        double distance = 0;
+        for (int i = 0; i < coordinates.size() - 1; i++) {
+            Coordinate point1 = coordinates.get(i);
+            Coordinate point2 = coordinates.get(i + 1);
+            distance += Math.sqrt(Math.pow(point1.getLatitude() - point2.getLatitude(), 2)
+                    + Math.pow(point1.getLongitude() - point2.getLongitude(), 2));
+        }
+        return distance;
     }
 
+    /**
+     * Calculates the route between two coordinates using Dijkstra's Algorithm.
+     * This method utilizes GraphHopper configured with a car profile to compute the
+     * route.
+     *
+     * @param coord1 The starting coordinate.
+     * @param coord2 The destination coordinate.
+     * @return A LinkedList of {@link Coordinate} representing the computed route.
+     */
+    @Override
+    public LinkedList<Coordinate> getRoute(Coordinate coord1, Coordinate coord2) {
+        GraphHopper hopper = createGraphHopperInstance("path/to/maastricht.osm.pbf");
+        List<GHPoint> route = getRouteWithDijkstra(hopper, coord1, coord2);
+        Logger.debug("Route calculated: " + route);
+        hopper.close();
+
+        LinkedList<Coordinate> coordinates = new LinkedList<>();
+        for (GHPoint point : route) {
+            coordinates.add(new Coordinate(point.getLat(), point.getLon()));
+        }
+        return coordinates;
+    }
+
+    /**
+     * Creates and configures a GraphHopper instance with data from a specified OSM
+     * file.
+     *
+     * @param osmFile The path to the OpenStreetMap (.osm) file.
+     * @return A configured {@link GraphHopper} instance ready for routing.
+     */
+    static GraphHopper createGraphHopperInstance(String osmFile) {
+        GraphHopper hopper = new GraphHopper();
+        hopper.setOSMFile(osmFile);
+        hopper.setGraphHopperLocation("target/routing-graph-cache");
+        hopper.setProfiles(new Profile("car").setVehicle("car").setWeighting("fastest"));
+        hopper.importOrLoad();
+        return hopper;
+    }
+
+    /**
+     * Uses Dijkstra's algorithm to find a route between two geographic points.
+     *
+     * @param hopper The GraphHopper instance initialized with graph data.
+     * @param start  The starting {@link Coordinate}.
+     * @param end    The ending {@link Coordinate}.
+     * @return A list of {@link GHPoint} representing the route from start to end.
+     */
+    static List<GHPoint> getRouteWithDijkstra(GraphHopper hopper, Coordinate start, Coordinate end) {
+        LocationIndex locationIndex = hopper.getLocationIndex();
+        Snap snapStart = locationIndex.findClosest(start.getLatitude(), start.getLongitude(), EdgeFilter.ALL_EDGES);
+        Snap snapEnd = locationIndex.findClosest(end.getLatitude(), end.getLongitude(), EdgeFilter.ALL_EDGES);
+
+        BaseGraph graph = hopper.getBaseGraph();
+
+        DijkstraAlgorithm dijkstra = new DijkstraAlgorithm(graph);
+        dijkstra.findRoute(snapStart.getClosestNode());
+        List<Integer> nodePath = dijkstra.getPath(snapEnd.getClosestNode());
+
+        List<GHPoint> points = new ArrayList<>();
+        NodeAccess nodeAccess = graph.getNodeAccess();
+        for (int node : nodePath) {
+            double lat = nodeAccess.getLat(node);
+            double lon = nodeAccess.getLon(node);
+            points.add(new GHPoint(lat, lon));
+        }
+
+        return points;
+    }
 }

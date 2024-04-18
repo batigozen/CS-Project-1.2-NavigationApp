@@ -1,5 +1,7 @@
 package net.group6.transitor.backend.calculators;
 
+import java.util.LinkedList;
+
 import net.group6.transitor.backend.models.Coordinate;
 
 /**
@@ -12,7 +14,9 @@ import net.group6.transitor.backend.models.Coordinate;
  * @see <a href="https://cyclinguphill.com/average-speeds-cycling/">Average
  *      Cycling Speed</a>
  * 
- * @see <a href="https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-article-BGPK-3454-3160/c/httpwww_bg_utp_edu_plartarchiwum20motoryzacji2011golebiewski2.pdf">Average Bus Speed</a>
+ * @see <a href=
+ *      "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-article-BGPK-3454-3160/c/httpwww_bg_utp_edu_plartarchiwum20motoryzacji2011golebiewski2.pdf">Average
+ *      Bus Speed</a>
  */
 public abstract class DistanceCalculator {
     public static final double WALKING_SPEED = 5.1;
@@ -22,11 +26,19 @@ public abstract class DistanceCalculator {
     /**
      * Abstract Method to calculate distance between two coordinates
      * 
-     * @param coord1
-     * @param coord2
+     * @param coordinates List of coordinates
      * @return distance in km
      */
-    public abstract double distance(Coordinate coord1, Coordinate coord2);
+    public abstract double getDistance(LinkedList<Coordinate> coordinates);
+
+    /**
+     * Abstract Method to calculate route between two coordinates
+     * 
+     * @param coord1 Coordinate of the first point
+     * @param coord2 Coordinate of the second point
+     * @return distance in km
+     */
+    public abstract LinkedList<Coordinate> getRoute(Coordinate coord1, Coordinate coord2);
 
     /**
      * Method to calculate walking time
