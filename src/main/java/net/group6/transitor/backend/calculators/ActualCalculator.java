@@ -44,14 +44,13 @@ public class ActualCalculator extends DistanceCalculator {
      */
     @Override
     public double getDistance(LinkedList<Coordinate> coordinates) {
-        double distance = 0;
+        double totalDistance = 0.0;
         for (int i = 0; i < coordinates.size() - 1; i++) {
-            Coordinate point1 = coordinates.get(i);
-            Coordinate point2 = coordinates.get(i + 1);
-            distance += Math.sqrt(Math.pow(point1.getLatitude() - point2.getLatitude(), 2)
-                    + Math.pow(point1.getLongitude() - point2.getLongitude(), 2));
+            totalDistance += haversine(
+                    coordinates.get(i).getLatitude(), coordinates.get(i).getLongitude(),
+                    coordinates.get(i + 1).getLatitude(), coordinates.get(i + 1).getLongitude());
         }
-        return distance;
+        return totalDistance;
     }
 
     /**

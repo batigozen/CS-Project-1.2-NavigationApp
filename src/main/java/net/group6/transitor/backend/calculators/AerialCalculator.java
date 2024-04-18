@@ -39,16 +39,7 @@ public class AerialCalculator extends DistanceCalculator {
         Coordinate coord1 = coordinates.get(0);
         Coordinate coord2 = coordinates.get(1);
 
-        // Difference in longitude
-        double theta = coord1.getLongitude() - coord2.getLongitude();
-        double dist = Math.sin(Math.toRadians(coord1.getLatitude())) * Math.sin(Math.toRadians(coord2.getLatitude()))
-                + Math.cos(Math.toRadians(coord1.getLatitude())) * Math.cos(Math.toRadians(coord2.getLatitude()))
-                        * Math.cos(Math.toRadians(theta));
-        dist = Math.acos(dist); // Inverse cosine
-        dist = Math.toDegrees(dist); // Convert to degrees
-        dist = dist * 60 * 1.1515; // Convert to nautical miles
-        dist = dist * 1.609344; // Convert to kilometers
-        return (dist); // Return distance in kilometers
+        return haversine(coord1.getLatitude(), coord1.getLongitude(), coord2.getLatitude(), coord2.getLongitude());
     }
 
     /**
