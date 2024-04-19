@@ -3,6 +3,7 @@ package net.group6.transitor.frontend.uielements;
 import java.io.InputStream;
 
 import javafx.scene.Group;
+import javafx.scene.Node;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
@@ -136,6 +137,13 @@ public class MapView extends Group {
 
             this.setScaleX(scaleFactor);
             this.setScaleY(scaleFactor);
+            System.out.println(scaleFactor);
+            for (Node node : this.getChildren()) {
+                if (node instanceof RouteLine){
+                    ((RouteLine)node).setLineScale(((MAX_SCALE+(2*MIN_SCALE))-scaleFactor)/MAX_SCALE);
+                    ((RouteLine)node).setDotScale(((MAX_SCALE+(2*MIN_SCALE))-scaleFactor)/MAX_SCALE);
+                }
+            }
 
 
             // Ensure the map cannot move out of the frame

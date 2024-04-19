@@ -8,6 +8,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.StrokeLineCap;
+import javafx.scene.shape.StrokeType;
 import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
 import net.group6.transitor.backend.models.Coordinate;
@@ -28,12 +29,18 @@ import net.group6.transitor.backend.models.RouteConfig.TransportationType;
  * @see Group
  */
 public class RouteLine extends Group {
+    private static final double LINE_WIDTH = 6;
+    private static final double DOT_RADIUS = 7;
+    private static final double DOT_STROKE_WIDTH = 3;
+    private static final double LABEL_OFFSET_X = -57;
+    private static final double LABEL_OFFSET_Y = -9;
+
     private Route route;
     private CoordinateTranslator trans;
     private boolean dashed;
 
     private RouteLineLabel startLabel;
-    private RouteLineLabel endLabel;
+    private RouteLineLabel endLabel;        
 
     /**
      * Create a new RouteLine instance
@@ -87,11 +94,12 @@ public class RouteLine extends Group {
      */
     private Line createLine(double startX, double startY, double endX, double endY) {
         Line line = new Line(startX, startY, endX, endY);
-        line.setStrokeWidth(6);
+        line.setStrokeWidth(LINE_WIDTH);
         line.setStroke(javafx.scene.paint.Color.web(RouteColor.getColorByID(route.getId())));
+        line.setStrokeType(StrokeType.CENTERED);
         line.setStrokeLineCap(StrokeLineCap.ROUND);
-        if (dashed)
-            line.getStrokeDashArray().addAll(7d);
+        // if (dashed)
+        //     line.getStrokeDashArray().addAll(7d);
 
         return line;
     }
@@ -106,13 +114,13 @@ public class RouteLine extends Group {
     private Group createDot(double posX, double posY, RouteLineLabel label) {
         Group group = new Group();
 
-        Circle circle = new Circle(7);
+        Circle circle = new Circle(DOT_RADIUS);
         circle.setFill(javafx.scene.paint.Color.WHITE);
         circle.setStroke(javafx.scene.paint.Color.BLACK);
-        circle.setStrokeWidth(3);
+        circle.setStrokeWidth(DOT_STROKE_WIDTH);
 
-        label.setLayoutX(-57);
-        label.setLayoutY(-9);
+        label.setLayoutX(LABEL_OFFSET_X);
+        label.setLayoutY(LABEL_OFFSET_Y);
         label.setVisible(false);
 
         group.setLayoutX(posX);
@@ -128,6 +136,36 @@ public class RouteLine extends Group {
     public void showLabel(boolean enabled){
         startLabel.setVisible(enabled);
         endLabel.setVisible(enabled);
+    }
+
+    public void setLineScale(double scaleFactor){
+        System.out.println(scaleFactor);
+        for (Node node : this.getChildren()) {
+            if (node instanceof Line){
+                ((Line)node).setStrokeWidth(LINE_WIDTH*scaleFactor);
+            }
+        }
+    }
+
+    public void setDotScale(double scaleFactor){
+        if (scaleFactor<0.4) scaleFactor = 0.4;
+        System.out.println(scaleFactor);
+        for (Node node : this.getChildren()) {
+            if (node instanceof Group){
+                for (Node groupNode : ((Group)node).getChildren()) {
+                    if (groupNode instanceof Circle){
+                        ((Circle)groupNode).setRadius(scaleFactor*DOT_RADIUS);
+                        ((Circle)groupNode).setStrokeWidth(scaleFactor*DOT_STROKE_WIDTH);
+                    }
+
+                    if (groupNode instanceof RouteLineLabel){
+                        ((RouteLineLabel)groupNode).setScaleX(scaleFactor);
+                        ((RouteLineLabel)groupNode).setScaleY(scaleFactor);
+                        ((RouteLineLabel)groupNode).setLayoutX((LABEL_OFFSET_X*(scaleFactor/2)+(LABEL_OFFSET_X/2)));
+                    }
+                }
+            }
+        }
     }
 
 }
