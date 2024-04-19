@@ -1,93 +1,36 @@
 package net.group6.transitor.backend.calculators;
 
 import com.graphhopper.util.EdgeIterator;
-import com.graphhopper.util.EdgeIteratorState;
 import com.graphhopper.storage.Graph;
-import java.util.PriorityQueue;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Collections;
 
 /**
- * Implementation of A* algorithm for finding the shortest path in a graph using
- * a heuristic.
- * The A* algorithm is a more efficient and effective extension of Dijkstra's
- * algorithm.
- * It employs a heuristic to estimate the distance to the target which helps in
- * guiding the search.
- *
- * @property graph The graph on which the pathfinding will be performed.
- * @property distTo Array storing the shortest known distance from the source
- *           node to each other node.
- * @property edgeTo Array storing the last edge used to reach each node on the
- *           shortest path.
- * @property pq Priority queue used for determining the next node to process
- *           based on estimated total cost.
- * @property source Index of the source node from which to start the
- *           pathfinding.
- * @property target Index of the target node to which the path needs to be
- *           found.
+ * A* algorithm implementation for finding the shortest path in a graph.
+ * This class extends {@link RoutingAlgorithm} and provides methods to compute
+ * the
+ * shortest path from a source node to a target node using the A* algorithm.
+ * 
+ * Properties:
+ * - {@code graph}: An instance of {@code Graph} representing the graph on which
+ * the algorithm operates.
+ * - {@code nodeAccess}: Provides access to the nodes' geographical data.
+ * - {@code distTo}: An array of doubles holding the shortest known distance
+ * from the source node to each other node.
+ * - {@code edgeTo}: An array storing the last edge on the shortest path to each
+ * node.
+ * - {@code pq}: A priority queue used to select the next node to visit based on
+ * the shortest distance.
  */
-public class AStarAlgorithm {
-
-    private Graph graph;
-    private double[] distTo;
-    private EdgeIteratorState[] edgeTo;
-    private PriorityQueue<Vertex> pq;
-    private int source;
-    private int target;
-
-    /**
-     * Helper class that represents vertices in the graph with their associated
-     * costs in the priority queue.
-     */
-    private static class Vertex implements Comparable<Vertex> {
-        private int id;
-        private double cost;
-
-        /**
-         * Constructs a Vertex with an identifier and a cost.
-         * 
-         * @param id   The unique identifier of the vertex within the graph.
-         * @param cost The f(n) cost of the vertex as calculated by g(n) + h(n), where
-         *             g(n) is the actual cost from the start to n, and h(n) is the
-         *             heuristic estimated cost from n to the target.
-         */
-        public Vertex(int id, double cost) {
-            this.id = id;
-            this.cost = cost;
-        }
-
-        /**
-         * Compares this vertex to another vertex based on their f(n) costs.
-         * 
-         * @param that The vertex to compare against.
-         * @return A negative integer, zero, or a positive integer as this vertex's cost
-         *         is less than, equal to, or greater than the specified vertex's cost.
-         */
-        @Override
-        public int compareTo(Vertex that) {
-            return Double.compare(this.cost, that.cost);
-        }
-    }
-
+public class AStarAlgorithm extends RoutingAlgorithm {
     /**
      * Initializes a new instance of the AStarAlgorithm.
      * 
      * @param graph The graph on which to run the algorithm.
      */
     public AStarAlgorithm(Graph graph) {
-        this.graph = graph;
-        int numNodes = graph.getNodes();
-        distTo = new double[numNodes];
-        edgeTo = new EdgeIteratorState[numNodes];
-        pq = new PriorityQueue<>();
-
-        // Initialize all distances to infinity, indicating that they are initially
-        // unreachable
-        for (int i = 0; i < numNodes; i++) {
-            distTo[i] = Double.POSITIVE_INFINITY;
-        }
+        super(graph);
     }
 
     /**

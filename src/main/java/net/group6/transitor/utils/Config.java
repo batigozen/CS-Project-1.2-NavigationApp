@@ -60,6 +60,7 @@ public class Config {
     }
 
     public static class Calculator {
+        public String algorithm;
         public double walkingSpeed;
         public double cyclingSpeed;
         public double busSpeed;

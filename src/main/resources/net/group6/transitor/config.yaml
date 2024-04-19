@@ -20,6 +20,7 @@ prod:
     path: "database/production.sqlite"
 
 calculator:
+  algorithm: "astar" # 'dijkstra' or 'astar'. Other strings will break the program
   walkingSpeed: 5.1
   cyclingSpeed: 22
   busSpeed: 27

@@ -152,11 +152,27 @@ public class ActualCalculator extends DistanceCalculator {
         Snap snapEnd = locationIndex.findClosest(end.getLatitude(), end.getLongitude(), EdgeFilter.ALL_EDGES);
 
         BaseGraph graph = hopper.getBaseGraph();
+        RoutingAlgorithm algorithm = null;
 
-        DijkstraAlgorithm dijkstra = new DijkstraAlgorithm(graph);
-        // AStarAlgorithm dijkstra = new AStarAlgorithm(graph);
-        dijkstra.findRoute(snapStart.getClosestNode()); // snapEnd.getClosestNode()
-        List<Integer> nodePath = dijkstra.getPath(snapEnd.getClosestNode());
+        // Choose the algorithm based on the configuration
+        switch (config.calculator.algorithm) {
+            case "dijkstra":
+                Logger.info("Using Dijkstra's algorithm for route calculation.");
+                algorithm = new DijkstraAlgorithm(graph);
+                break;
+            case "astar":
+                Logger.info("Using A* algorithm for route calculation.");
+                algorithm = new AStarAlgorithm(graph);
+                break;
+            default:
+                Logger.info("Using Dijkstra's algorithm for route calculation.");
+                algorithm = new DijkstraAlgorithm(graph);
+                break;
+        }
+
+        // Run the algorithm and retrieve the path
+        algorithm.findRoute(snapStart.getClosestNode(), snapEnd.getClosestNode());
+        List<Integer> nodePath = algorithm.getPath(snapEnd.getClosestNode());
 
         List<GHPoint> points = new ArrayList<>();
         NodeAccess nodeAccess = graph.getNodeAccess();
