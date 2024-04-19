@@ -8,6 +8,7 @@ import net.group6.transitor.backend.models.Route;
 import net.group6.transitor.frontend.uielements.MapView;
 import net.group6.transitor.frontend.uielements.RouteCard;
 import net.group6.transitor.frontend.uielements.RouteLine;
+import net.group6.transitor.utils.Config;
 
 /**
  * RouteList
@@ -26,6 +27,7 @@ public class RouteList {
     private ArrayList<RouteLine> routeLines = new ArrayList<>();
     private Pane routePane;
     private MapView map;
+    private Config config;
 
     /**
      * Create a new RouteList instance
@@ -33,9 +35,10 @@ public class RouteList {
      * @param map The map to display the route lines
      * @param routePane The pane to display the route cards
      */
-    public RouteList(MapView map, Pane routePane){
+    public RouteList(MapView map, Pane routePane, Config config){
         this.routePane = routePane;
         this.map = map;
+        this.config = config;
     }
 
     /**
@@ -91,7 +94,7 @@ public class RouteList {
      * @param route The route to add
      */
     private void addLine(Route route){
-        RouteLine routeLine = new RouteLine(route, new CoordinateTranslator(map));
+        RouteLine routeLine = new RouteLine(route, new CoordinateTranslator(map, config));
         map.getChildren().add(routeLine);
         routeLines.add(routeLine);
         EventHandler.initRouteLineEvent(routeLine, this);

@@ -130,15 +130,14 @@ public class Controller implements Initializable {
         } catch (Exception e) {
             config = null;
             Logger.printStackTrace(e);
-            ;
         }
 
         // Initiate logger setting global log level from config
         new Logger(config.loggingLevel);
 
         // Initialize Map
-        map = new MapView("map.jpg");
-        routeList = new RouteList(map, RoutesPane);
+        map = new MapView(config.map.img);
+        routeList = new RouteList(map, RoutesPane, config);
         UIPane.getChildren().add(map);
 
         // Check if config is loaded

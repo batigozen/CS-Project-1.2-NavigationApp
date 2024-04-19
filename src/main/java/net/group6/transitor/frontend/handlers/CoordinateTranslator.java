@@ -2,6 +2,7 @@ package net.group6.transitor.frontend.handlers;
 
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.frontend.uielements.MapView;
+import net.group6.transitor.utils.Config;
 
 /**
  * CoordinateTranslator
@@ -19,22 +20,29 @@ public class CoordinateTranslator {
     private double mapWidth;
     private double mapHeight;
 
-    private static final double START_LONGITUDE = 5.5426;
-    private static final double END_LONGITUDE = 5.8475;
-    private static final double START_LATITUDE = 50.9333;
-    private static final double END_LATITUDE = 50.7682;
+    private double START_LONGITUDE;
+    private double END_LONGITUDE;
+    private double START_LATITUDE;
+    private double END_LATITUDE;
 
     private double latConstant;
     private double longConstant;
+    private Config config;
 
     /**
      * Create a new CoordinateTranslator instance
      * 
      * @param map The map to translate coordinates for
      */
-    public CoordinateTranslator(MapView map) {
+    public CoordinateTranslator(MapView map, Config config) {
         this.mapWidth = map.getRealWidth();
         this.mapHeight = map.getRealHeight();
+        this.config = config;
+
+        this.START_LONGITUDE = config.map.coordinates.start.longitude;
+        this.END_LONGITUDE = config.map.coordinates.end.longitude;
+        this.START_LATITUDE = config.map.coordinates.start.latitude;
+        this.END_LATITUDE = config.map.coordinates.end.latitude;
 
         double longDistance = END_LONGITUDE - START_LONGITUDE;
         this.longConstant = longDistance / mapWidth;

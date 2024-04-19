@@ -52,3 +52,13 @@ datasets:
     generalDistrictPath: "datasets/postcodes/Wijk 0{districtNumber} {districtName}-Table 1.csv"
     districts: "datasets/postcodes/Areas in Maastricht-Table 1.csv"
     postcodes: "datasets/postcodes/export_dataframe.csv-Table 1.csv"
+
+map:
+  img: "map.jpg"
+  coordinates:
+    start:
+      longitude: 5.5426
+      latitude: 50.9333
+    end:
+      longitude: 5.8475
+      latitude: 50.7682

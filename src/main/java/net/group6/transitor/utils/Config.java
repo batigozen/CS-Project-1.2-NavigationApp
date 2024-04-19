@@ -21,6 +21,7 @@ public class Config {
     public RateLimit rateLimit;
     public ConnectionTimeout connectionTimeout;
     public Datasets datasets;
+    public Map map;
 
     public static ApiProperties getApiParameters(Config config) {
         return config.environment.equals("dev") ? config.dev.api : config.prod.api;
@@ -94,5 +95,25 @@ public class Config {
         public String generalDistrictPath;
         public String districts;
         public String postcodes;
+    }
+
+    public static class Map {
+        public String img;
+        public Coordinates coordinates;
+    }
+
+    public static class Coordinates {
+        public Start start;
+        public End end;
+    }
+
+    public static class Start {
+        public double longitude;
+        public double latitude;
+    }
+
+    public static class End {
+        public double longitude;
+        public double latitude;
     }
 }
