@@ -6,6 +6,18 @@ This JavaFX application calculates and renders the distance between two postal c
 
 Transitor is a JavaFX application designed to calculate the distance between two postal codes in Maastricht and render it on a map interface. It provides a user-friendly interface for users to input the codes and visualize the distance between them, while being able to switch between transportation types (biking, walking).
 
+## Table of contents
+3. [Features](#features)
+4. [Database](#database)
+   - [Postal Codes Schema](#postal-codes-schema)
+   - [Bus Routes Schema](#bus-routes-schema)
+5. [Routing Algorithms](#routing-algorithms)
+   - [Dijkstra's Algorithm](#dijkstras-algorithm)
+     - [The `findRoute` Function](#the-findroute-function)
+   - [The A* Algorithm Implementation](#the-a-algorithm-implementation)
+6. [Usage](#usage)
+7. [Credits](#credits)
+
 ![UI Screenshot](img/UIScreenshot.png "UI Screenshot")
 
 ## Features
@@ -330,7 +342,6 @@ private double heuristic(int v) {
 
 This A* implementation efficiently guides the search towards the target using the heuristic, which predicts the remaining distance to the target, thereby exploring paths that are both cost-effective and likely closer to the goal. This dual consideration (actual cost and estimated cost) typically allows A* to find the shortest path faster than algorithms like Dijkstra's, which do not use heuristics.
 
-- - - 
 
 ## Usage
 
