@@ -2,20 +2,16 @@ package net.group6.transitor.frontend.uielements;
 
 import javafx.scene.Group;
 import javafx.scene.Node;
-import javafx.scene.control.Label;
-import javafx.scene.layout.Pane;
-import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.shape.StrokeType;
-import javafx.scene.text.Font;
-import javafx.scene.text.TextAlignment;
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.Route;
 import net.group6.transitor.frontend.handlers.CoordinateTranslator;
 import net.group6.transitor.frontend.handlers.RouteColor;
+import net.group6.transitor.utils.Logger;
 import net.group6.transitor.backend.models.RouteConfig.TransportationType;
 
 /**
@@ -40,7 +36,7 @@ public class RouteLine extends Group {
     private boolean dashed;
 
     private RouteLineLabel startLabel;
-    private RouteLineLabel endLabel;        
+    private RouteLineLabel endLabel;
 
     /**
      * Create a new RouteLine instance
@@ -99,7 +95,7 @@ public class RouteLine extends Group {
         line.setStrokeType(StrokeType.CENTERED);
         line.setStrokeLineCap(StrokeLineCap.ROUND);
         // if (dashed)
-        //     line.getStrokeDashArray().addAll(7d);
+        // line.getStrokeDashArray().addAll(7d);
 
         return line;
     }
@@ -133,35 +129,37 @@ public class RouteLine extends Group {
         return route;
     }
 
-    public void showLabel(boolean enabled){
+    public void showLabel(boolean enabled) {
         startLabel.setVisible(enabled);
         endLabel.setVisible(enabled);
     }
 
-    public void setLineScale(double scaleFactor){
-        System.out.println(scaleFactor);
+    public void setLineScale(double scaleFactor) {
+        Logger.debug("Scale factor:" + scaleFactor);
         for (Node node : this.getChildren()) {
-            if (node instanceof Line){
-                ((Line)node).setStrokeWidth(LINE_WIDTH*scaleFactor);
+            if (node instanceof Line) {
+                ((Line) node).setStrokeWidth(LINE_WIDTH * scaleFactor);
             }
         }
     }
 
-    public void setDotScale(double scaleFactor){
-        if (scaleFactor<0.4) scaleFactor = 0.4;
-        System.out.println(scaleFactor);
+    public void setDotScale(double scaleFactor) {
+        if (scaleFactor < 0.4)
+            scaleFactor = 0.4;
+        Logger.debug("Scale factor:" + scaleFactor);
         for (Node node : this.getChildren()) {
-            if (node instanceof Group){
-                for (Node groupNode : ((Group)node).getChildren()) {
-                    if (groupNode instanceof Circle){
-                        ((Circle)groupNode).setRadius(scaleFactor*DOT_RADIUS);
-                        ((Circle)groupNode).setStrokeWidth(scaleFactor*DOT_STROKE_WIDTH);
+            if (node instanceof Group) {
+                for (Node groupNode : ((Group) node).getChildren()) {
+                    if (groupNode instanceof Circle) {
+                        ((Circle) groupNode).setRadius(scaleFactor * DOT_RADIUS);
+                        ((Circle) groupNode).setStrokeWidth(scaleFactor * DOT_STROKE_WIDTH);
                     }
 
-                    if (groupNode instanceof RouteLineLabel){
-                        ((RouteLineLabel)groupNode).setScaleX(scaleFactor);
-                        ((RouteLineLabel)groupNode).setScaleY(scaleFactor);
-                        ((RouteLineLabel)groupNode).setLayoutX((LABEL_OFFSET_X*(scaleFactor/2)+(LABEL_OFFSET_X/2)));
+                    if (groupNode instanceof RouteLineLabel) {
+                        ((RouteLineLabel) groupNode).setScaleX(scaleFactor);
+                        ((RouteLineLabel) groupNode).setScaleY(scaleFactor);
+                        ((RouteLineLabel) groupNode)
+                                .setLayoutX((LABEL_OFFSET_X * (scaleFactor / 2) + (LABEL_OFFSET_X / 2)));
                     }
                 }
             }

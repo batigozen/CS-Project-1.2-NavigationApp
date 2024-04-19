@@ -18,6 +18,25 @@ Transitor is a JavaFX application designed to calculate the distance between two
 ## Database
 #### Postal Codes Schema
 ```sql
+-- Create the 'agency' table
+CREATE TABLE agency (
+    agency_id TEXT PRIMARY KEY,
+    agency_name TEXT NOT NULL,
+    agency_url TEXT NOT NULL,
+    agency_timezone TEXT NOT NULL,
+    agency_phone TEXT
+);
+
+-- Create the 'shapes' table
+CREATE TABLE shapes (
+    shape_id TEXT,
+    shape_pt_sequence INTEGER,
+    shape_pt_lat REAL,
+    shape_pt_lon REAL,
+    shape_dist_traveled REAL,
+    PRIMARY KEY (shape_id, shape_pt_sequence)
+);
+
 -- Creating the district table
 CREATE TABLE IF NOT EXISTS district (
     key INTEGER PRIMARY KEY,
@@ -55,113 +74,78 @@ CREATE TABLE IF NOT EXISTS neighborhood (
 
 #### Bus routes Schema
 ```sql
--- Agency Table
-CREATE TABLE Agency (
-    agency_id TEXT PRIMARY KEY,
-    agency_name TEXT,
-    agency_url TEXT,
-    agency_timezone TEXT,
-    agency_lang TEXT,
-    agency_phone TEXT,
-    agency_fare_url TEXT
+-- Create the 'stops' table
+CREATE TABLE stops (
+    stop_id INTEGER PRIMARY KEY,
+    stop_name TEXT NOT NULL,
+    stop_lat REAL,
+    stop_lon REAL
 );
 
--- Routes Table
-CREATE TABLE Routes (
-    route_id TEXT PRIMARY KEY,
+-- Index for stop_id in the 'stops' table
+CREATE INDEX idx_stops_stop_id ON stops (stop_id);
+
+-- Create the 'routes' table
+CREATE TABLE routes (
+    route_id INTEGER PRIMARY KEY,
     agency_id TEXT,
     route_short_name TEXT,
     route_long_name TEXT,
-    route_desc TEXT,
-    route_type INTEGER,
-    route_url TEXT,
-    route_color TEXT,
-    route_text_color TEXT,
-    FOREIGN KEY (agency_id) REFERENCES Agency(agency_id)
+    route_type INTEGER
 );
-CREATE INDEX idx_routes_agency_id ON Routes(agency_id);
 
--- Trips Table
-CREATE TABLE Trips (
-    trip_id TEXT PRIMARY KEY,
-    route_id TEXT,
-    service_id TEXT,
+-- Index for route_id in the 'routes' table
+CREATE INDEX idx_routes_route_id ON routes (route_id);
+
+-- Create the 'trips' table
+CREATE TABLE trips (
+    trip_id INTEGER PRIMARY KEY,
+    route_id INTEGER,
+    service_id INTEGER,
     trip_headsign TEXT,
     direction_id INTEGER,
-    block_id TEXT,
-    shape_id TEXT,
-    FOREIGN KEY (route_id) REFERENCES Routes(route_id),
-    FOREIGN KEY (service_id) REFERENCES CalendarDates(service_id),
-    FOREIGN KEY (shape_id) REFERENCES Shapes(shape_id)
-);
-CREATE INDEX idx_trips_route_id ON Trips(route_id);
-CREATE INDEX idx_trips_service_id ON Trips(service_id);
-CREATE INDEX idx_trips_shape_id ON Trips(shape_id);
-
--- Stops Table
-CREATE TABLE Stops (
-    stop_id TEXT PRIMARY KEY,
-    stop_code TEXT,
-    stop_name TEXT,
-    stop_desc TEXT,
-    stop_lat REAL,
-    stop_lon REAL,
-    zone_id TEXT,
-    stop_url TEXT,
-    location_type INTEGER,
-    parent_station TEXT
-);
-CREATE INDEX idx_stops_zone_id ON Stops(zone_id);
-
--- Shapes Table
-CREATE TABLE Shapes (
-    shape_id TEXT PRIMARY KEY,
-    shape_pt_lat REAL,
-    shape_pt_lon REAL,
-    shape_pt_sequence INTEGER,
-    shape_dist_traveled REAL
+    FOREIGN KEY (route_id) REFERENCES routes (route_id)
 );
 
--- Calendar Dates Table
-CREATE TABLE CalendarDates (
-    service_id TEXT,
-    date TEXT,
-    exception_type INTEGER,
-    PRIMARY KEY (service_id, date)
+-- Indexes for route_id and trip_id in the 'trips' table
+CREATE INDEX idx_trips_route_id ON trips (route_id);
+CREATE INDEX idx_trips_trip_id ON trips (trip_id);
+
+-- Create the 'stop_times' table
+CREATE TABLE stop_times (
+    trip_id INTEGER,
+    stop_id INTEGER,
+    arrival_time TEXT,
+    departure_time TEXT,
+    stop_sequence INTEGER,
+    pickup_type INTEGER,
+    drop_off_type INTEGER,
+    timepoint INTEGER,
+    shape_dist_traveled REAL,
+    fare_units_traveled REAL,
+    PRIMARY KEY (trip_id, stop_id, stop_sequence),
+    FOREIGN KEY (trip_id) REFERENCES trips (trip_id),
+    FOREIGN KEY (stop_id) REFERENCES stops (stop_id)
 );
 
--- Feed Info Table
-CREATE TABLE FeedInfo (
-    feed_publisher_name TEXT,
-    feed_publisher_url TEXT,
-    feed_lang TEXT,
-    feed_start_date TEXT,
-    feed_end_date TEXT,
-    feed_version TEXT
-);
+-- Indexes for trip_id and stop_id in the 'stop_times' table
+CREATE INDEX idx_stop_times_trip_id ON stop_times (trip_id);
+CREATE INDEX idx_stop_times_stop_id ON stop_times (stop_id);
 
--- Transfers Table
-CREATE TABLE Transfers (
-    from_stop_id TEXT,
-    to_stop_id TEXT,
-    from_route_id TEXT,
-    to_route_id TEXT,
-    from_trip_id TEXT,
-    to_trip_id TEXT,
+-- Create the 'transfers' table
+CREATE TABLE transfers (
+    from_stop_id INTEGER,
+    to_stop_id INTEGER,
     transfer_type INTEGER,
-    FOREIGN KEY (from_stop_id) REFERENCES Stops(stop_id),
-    FOREIGN KEY (to_stop_id) REFERENCES Stops(stop_id),
-    FOREIGN KEY (from_route_id) REFERENCES Routes(route_id),
-    FOREIGN KEY (to_route_id) REFERENCES Routes(route_id),
-    FOREIGN KEY (from_trip_id) REFERENCES Trips(trip_id),
-    FOREIGN KEY (to_trip_id) REFERENCES Trips(trip_id)
+    min_transfer_time INTEGER,
+    PRIMARY KEY (from_stop_id, to_stop_id),
+    FOREIGN KEY (from_stop_id) REFERENCES stops (stop_id),
+    FOREIGN KEY (to_stop_id) REFERENCES stops (stop_id)
 );
-CREATE INDEX idx_transfers_from_stop_id ON Transfers(from_stop_id);
-CREATE INDEX idx_transfers_to_stop_id ON Transfers(to_stop_id);
-CREATE INDEX idx_transfers_from_route_id ON Transfers(from_route_id);
-CREATE INDEX idx_transfers_to_route_id ON Transfers(to_route_id);
-CREATE INDEX idx_transfers_from_trip_id ON Transfers(from_trip_id);
-CREATE INDEX idx_transfers_to_trip_id ON Transfers(to_trip_id);
+
+-- Indexes for from_stop_id and to_stop_id in the 'transfers' table
+CREATE INDEX idx_transfers_from_stop_id ON transfers (from_stop_id);
+CREATE INDEX idx_transfers_to_stop_id ON transfers (to_stop_id);
 ```
 
 ## Usage
