@@ -2,9 +2,6 @@ package net.group6.transitor.backend.calculators;
 
 import com.graphhopper.util.EdgeIterator;
 import com.graphhopper.storage.Graph;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Collections;
 
 /**
  * A* algorithm implementation for finding the shortest path in a graph.
@@ -79,26 +76,5 @@ public class AStarAlgorithm extends RoutingAlgorithm {
                 }
             }
         }
-    }
-
-    /**
-     * Retrieves the shortest path from the source to the specified target node as a
-     * list of node indices.
-     * 
-     * @param target The target node index.
-     * @return A list of node indices representing the path from the source to the
-     *         target, or an empty list if no path is found.
-     */
-    public List<Integer> getPath(int target) {
-        List<Integer> path = new ArrayList<>();
-        if (distTo[target] == Double.POSITIVE_INFINITY) {
-            return path; // Return an empty path if the target is unreachable
-        }
-        for (int at = target; at != source; at = edgeTo[at].getBaseNode()) {
-            path.add(at);
-        }
-        path.add(source); // Include the source node in the path
-        Collections.reverse(path); // Reverse the path to start from the source
-        return path;
     }
 }

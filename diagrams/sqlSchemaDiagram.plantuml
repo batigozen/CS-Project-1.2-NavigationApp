@@ -1,0 +1,132 @@
+@startuml
+
+entity "agency" {
+    * agency_id : text <<PK>>
+    --
+    * agency_name : text
+    * agency_url : text
+    * agency_timezone : text
+    * agency_phone : text
+}
+
+entity "stops" {
+    * stop_id : integer <<PK>>
+    --
+    * stop_name : text
+    * stop_lat : real
+    * stop_lon : real
+}
+
+entity "routes" {
+    * route_id : integer <<PK>>
+    * agency_id : text <<FK>>
+    --
+    * route_short_name : text
+    * route_long_name : text
+    * route_type : integer
+}
+
+entity "trips" {
+    * trip_id : integer <<PK>>
+    * route_id : integer <<FK>>
+    --
+    * service_id : integer
+    * trip_headsign : text
+    * direction_id : integer
+    * shape_id : text <<FK>>
+}
+
+entity "stop_times" {
+    * trip_id : integer <<PK>>
+    * stop_id : integer <<PK>>
+    * stop_sequence : integer <<PK>>
+    --
+    * arrival_time : text
+    * departure_time : text
+    * pickup_type : integer
+    * drop_off_type : integer
+    * timepoint : integer
+    * shape_dist_traveled : real
+    * fare_units_traveled : real
+}
+
+entity "transfers" {
+    * from_stop_id : integer <<PK>>
+    * to_stop_id : integer <<PK>>
+    --
+    * transfer_type : integer
+    * min_transfer_time : integer
+}
+
+entity "shapes" {
+    * shape_id : text <<PK>>
+    * shape_pt_sequence : integer <<PK>>
+    --
+    * shape_pt_lat : real
+    * shape_pt_lon : real
+    * shape_dist_traveled : real
+}
+
+' Relationships
+agency ||--o{ routes : "has"
+routes ||--o{ trips : "includes"
+trips ||--o{ stop_times : "utilizes"
+stops ||--o{ stop_times : "serves"
+stops ||..|| transfers : "connects"
+transfers }o--|| stops : "leads to"
+shapes ||--o{ trips : "outlines"
+
+entity "agency" {
+    * agency_id : TEXT <<PK>>
+    --
+    * agency_name : TEXT
+    * agency_url : TEXT
+    * agency_timezone : TEXT
+    * agency_phone : TEXT
+}
+
+entity "shapes" {
+    * shape_id : TEXT
+    * shape_pt_sequence : INTEGER <<PK>>
+    --
+    * shape_pt_lat : REAL
+    * shape_pt_lon : REAL
+    * shape_dist_traveled : REAL
+}
+
+entity "district" {
+    * key : INTEGER <<PK>>
+    --
+    * name : TEXT
+}
+
+entity "district_postalcodes" {
+    * district_key : INTEGER <<PK>>
+    * postalcode : INTEGER <<PK>> {CHECK (postalcode >= 1000 AND postalcode <= 9999)}
+    --
+    * district_key : INTEGER <<FK>>
+}
+
+entity "postcodes" {
+    * key : TEXT <<PK>>
+    --
+    * number : INTEGER
+    * longitude : REAL
+    * latitude : REAL
+}
+
+entity "neighborhood" {
+    * key : TEXT <<PK>>
+    --
+    * name : TEXT
+    * district_key : INTEGER <<FK>>
+    * start_postcode : TEXT <<FK>>
+    * end_postcode : TEXT <<FK>>
+}
+
+district_postalcodes }|--|| district : "references"
+neighborhood }|--|| district : "references"
+neighborhood }|--|| postcodes : "start_postcode"
+neighborhood }|--|| postcodes : "end_postcode"
+
+@enduml

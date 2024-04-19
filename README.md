@@ -16,6 +16,8 @@ Transitor is a JavaFX application designed to calculate the distance between two
 - Create a route between multiple postal codes and render them at the same time.
 
 ## Database
+![SQL Schema](out/diagrams/sqlSchemaDiagram/sqlSchemaDiagram.png "SQL Schema")
+
 #### Postal Codes Schema
 ```sql
 -- Create the 'agency' table
@@ -147,6 +149,188 @@ CREATE TABLE transfers (
 CREATE INDEX idx_transfers_from_stop_id ON transfers (from_stop_id);
 CREATE INDEX idx_transfers_to_stop_id ON transfers (to_stop_id);
 ```
+
+## Routing Algorithms
+### Dijkstra's Algorithm
+The code is divided into two main functions: `findRoute` and `getPath`.
+
+#### The `findRoute` Function
+
+###### Purpose
+The `findRoute` function executes Dijkstra's algorithm to find the shortest path from a source node to all other nodes in a graph. This is particularly useful for applications like GPS where you need to find the shortest route from one point to another.
+
+###### Parameters
+- `source`: the index of the node where the search starts.
+- `target`: the index of the node where the search ends.
+
+###### Code Explanation
+1. **Initialization**: 
+   ```java
+   this.source = source; // Store the source index
+   distTo[source] = 0.0;
+   pq.add(new Vertex(source, 0.0));
+   ```
+   - `this.source` stores the source node index for use in the entire object.
+   - `distTo[source] = 0.0` sets the initial distance to the source node to zero.
+   - `pq.add(new Vertex(source, 0.0))` adds the source node to a priority queue (`pq`). The priority queue is used to process nodes in the order of their current shortest distance from the source.
+
+2. **Processing Nodes**:
+   ```java
+   while (!pq.isEmpty()) {
+       Vertex v = pq.poll();
+       int vId = v.id;
+       ...
+   }
+   ```
+   - The loop continues until there are no more nodes to process in `pq`.
+   - `Vertex v = pq.poll()` retrieves and removes the node with the shortest distance from the queue.
+   - `int vId = v.id` gets the node's index.
+
+3. **Relaxing Edges**:
+   ```java
+   EdgeIterator iter = graph.createEdgeExplorer().setBaseNode(vId);
+   while (iter.next()) {
+       int w = iter.getAdjNode();
+       double weight = iter.getDistance();
+       if (distTo[w] > distTo[vId] + weight) {
+           distTo[w] = distTo[vId] + weight;
+           edgeTo[w] = iter;
+           pq.add(new Vertex(w, distTo[w]));
+       }
+   }
+   ```
+   - The edges outgoing from node `v` are processed using an `EdgeIterator`.
+   - For each edge, `iter.next()` iterates over each adjacency. `w` is the adjacent node and `weight` is the distance to that node.
+   - The `if` condition checks if the current known distance to `w` is greater than the distance to `v` plus the weight of the edge connecting them. If true, it means a shorter path to `w` has been found:
+     - `distTo[w]` is updated to this new shorter distance.
+     - `edgeTo[w]` stores the edge leading to `w` which forms part of the shortest path found so far.
+     - `pq.add(new Vertex(w, distTo[w]))` adds the updated node to the priority queue for further processing.
+
+##### Summary
+This implementation effectively uses a priority queue to always process the closest node first, and it tracks the shortest paths using two arrays: `distTo` for distances and `edgeTo` for backtracking the path. This setup ensures efficient pathfinding and easy path reconstruction.
+
+### The `getPath` Function
+This function is common to both the Dijkstra Algorithm implementationa and the A* Algorithm implementation.
+
+###### Purpose
+The `getPath` function retrieves the shortest path from the source to a specified target node.
+
+###### Parameters
+- `target`: the index of the target node for which to find the path.
+
+###### Code Explanation
+1. **Initial Checks and Setup**:
+   ```java
+   List<Integer> path = new ArrayList<>();
+   if (distTo[target] == Double.POSITIVE_INFINITY) {
+       return path; // Return empty path if target is unreachable
+   }
+   ```
+   - Starts by creating an empty list to store the path.
+   - Checks if the target is unreachable (`distTo[target] == Double.POSITIVE_INFINITY`). If so, it returns an empty list.
+
+2. **Reconstructing the Path**:
+   ```java
+   for (int at = target; at != source; at = edgeTo[at].getBaseNode()) {
+       path.add(at);
+   }
+   path.add(source); // Add the source node explicitly at the end
+   Collections.reverse(path);
+   return path;
+   ```
+   - Starting from the target node, it traces back through each node's predecessor using `edgeTo`, adding each node to the path list.
+   - Finally, the source node is added, and the path is reversed to present it from source to target.
+   - The path is then returned.
+
+
+### The A* Algorithm Implementation
+
+The A* algorithm is an extension of Dijkstra's algorithm that includes a heuristic to estimate the distance from any node to the target. This helps prioritize paths that are more likely to lead to the target quickly.
+
+#### Class Definition
+
+```java
+public class AStarAlgorithm extends RoutingAlgorithm {
+```
+
+- The `AStarAlgorithm` class extends a `RoutingAlgorithm`, indicating it inherits properties and methods from a base class that is set up for routing on graphs.
+
+#### Constructor
+
+```java
+public AStarAlgorithm(Graph graph) {
+    super(graph);
+}
+```
+
+- The constructor initializes the `AStarAlgorithm` instance with a specific graph, calling the constructor of the base class (`RoutingAlgorithm`) to handle the initialization.
+
+#### Heuristic Method
+
+```java
+private double heuristic(int v) {
+    return Math.abs(graph.getNodeAccess().getLat(v) - graph.getNodeAccess().getLat(target))
+            + Math.abs(graph.getNodeAccess().getLon(v) - graph.getNodeAccess().getLon(target));
+}
+```
+
+- The `heuristic` method calculates an estimated cost from a vertex `v` to the target using the Manhattan distance formula. This formula is particularly useful in grid-like pathfinding problems where you can only move in orthogonal directions (like on streets aligned in a grid).
+- `graph.getNodeAccess().getLat(v)` and `graph.getNodeAccess().getLon(v)` are presumably methods to access the latitude and longitude of a node, helping to estimate the geometric distance to the target. This heuristic is crucial for A* performance as it influences the order in which nodes are explored.
+
+#### The `findRoute` Method
+
+##### Purpose
+
+- `findRoute` implements the A* algorithm to find the shortest path from a `source` node to a `target` node, guided by both path costs and heuristic estimates.
+
+###### Code Explanation
+
+1. **Initialization**:
+   ```java
+   this.source = source;
+   this.target = target;
+   distTo[source] = 0.0;
+   pq.add(new Vertex(source, heuristic(source)));
+   ```
+   - The method sets the source and target nodes.
+   - Initializes the distance to the source node as 0 and adds the source node to a priority queue (`pq`), with priority determined by the heuristic value from the source to the target.
+
+2. **Main Loop**:
+   ```java
+   while (!pq.isEmpty()) {
+       Vertex v = pq.poll();
+       int vId = v.id;
+       if (vId == target)
+           break; // Stop if the target is reached
+       ...
+   }
+   ```
+   - Continuously processes nodes from the priority queue until it is empty or the target is reached.
+   - Nodes are prioritized based on their total estimated cost to the target, combining actual path cost so far and the heuristic estimate.
+
+3. **Edge Relaxation**:
+   ```java
+   EdgeIterator iter = graph.createEdgeExplorer().setBaseNode(vId);
+   while (iter.next()) {
+       int w = iter.getAdjNode();
+       double weight = iter.getDistance();
+       double costThroughV = distTo[vId] + weight;
+       if (distTo[w] > costThroughV) {
+           distTo[w] = costThroughV;
+           edgeTo[w] = iter;
+           double estimatedTotalCost = costThroughV + heuristic(w);
+           pq.add(new Vertex(w, estimatedTotalCost));
+       }
+   }
+   ```
+   - For each node `v` processed, the algorithm explores all adjacent nodes (`w`).
+   - If a shorter path to an adjacent node is found, update the shortest known distance (`distTo[w]`), store the path via the edge leading to `w` (`edgeTo[w]`), and enqueue `w` into the priority queue with its new priority, calculated as the sum of the known shortest path and the heuristic from `w` to the target.
+
+###### Summary
+
+This A* implementation efficiently guides the search towards the target using the heuristic, which predicts the remaining distance to the target, thereby exploring paths that are both cost-effective and likely closer to the goal. This dual consideration (actual cost and estimated cost) typically allows A* to find the shortest path faster than algorithms like Dijkstra's, which do not use heuristics.
+
+- - - 
 
 ## Usage
 

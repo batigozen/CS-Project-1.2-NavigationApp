@@ -1,5 +1,7 @@
 package net.group6.transitor.backend.calculators;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.PriorityQueue;
 
@@ -101,6 +103,18 @@ public abstract class RoutingAlgorithm {
      *         source to the target,
      *         or an empty list if no path is found.
      */
-    public abstract List<Integer> getPath(int target);
+
+    public List<Integer> getPath(int target) {
+        List<Integer> path = new ArrayList<>();
+        if (distTo[target] == Double.POSITIVE_INFINITY) {
+            return path; // Return empty path if target is unreachable
+        }
+        for (int at = target; at != source; at = edgeTo[at].getBaseNode()) {
+            path.add(at);
+        }
+        path.add(source); // Add the source node explicitly at the end
+        Collections.reverse(path);
+        return path;
+    }
 
 }
