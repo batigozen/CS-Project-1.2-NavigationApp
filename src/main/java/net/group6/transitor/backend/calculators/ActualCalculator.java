@@ -20,6 +20,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Provides calculation methods for distances and routes using Dijkstra's
@@ -92,6 +93,7 @@ public class ActualCalculator extends DistanceCalculator {
                     file.delete();
                 }
             }
+            graphFolder.delete();
         }
         return coordinates;
     }
@@ -104,9 +106,11 @@ public class ActualCalculator extends DistanceCalculator {
      * @return A configured {@link GraphHopper} instance ready for routing.
      */
     private GraphHopper createGraphHopperInstance(String osmFile) {
+
+        String randomHexString = UUID.randomUUID().toString();
         GraphHopper hopper = new GraphHopper();
         hopper.setOSMFile(osmFile);
-        hopper.setGraphHopperLocation("target/routing-graph-cache");
+        hopper.setGraphHopperLocation("target/routing-graph-cache/" + randomHexString);
 
         // Create a new custom model
         CustomModel customModel = new CustomModel();

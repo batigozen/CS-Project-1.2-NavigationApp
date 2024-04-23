@@ -139,7 +139,6 @@ public class RouteLine extends Group {
     }
 
     public void setLineScale(double scaleFactor){
-        System.out.println(scaleFactor);
         for (Node node : this.getChildren()) {
             if (node instanceof Line){
                 ((Line)node).setStrokeWidth(LINE_WIDTH*scaleFactor);
@@ -149,7 +148,6 @@ public class RouteLine extends Group {
 
     public void setDotScale(double scaleFactor){
         if (scaleFactor<0.4) scaleFactor = 0.4;
-        System.out.println(scaleFactor);
         for (Node node : this.getChildren()) {
             if (node instanceof Group){
                 for (Node groupNode : ((Group)node).getChildren()) {

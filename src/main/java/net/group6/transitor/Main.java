@@ -24,7 +24,7 @@ public class Main extends Application {
         Pane root = fxmlLoader.load();
         Scene scene = new Scene(root, 1360, 800);
         stage.getIcons().add(new Image(getClass().getResourceAsStream("icon.png")));
-
+        
         stage.setResizable(false);
         stage.setTitle("TRANSITOR");
         stage.setScene(scene);

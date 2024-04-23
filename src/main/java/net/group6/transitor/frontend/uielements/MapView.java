@@ -137,7 +137,7 @@ public class MapView extends Group {
 
             this.setScaleX(scaleFactor);
             this.setScaleY(scaleFactor);
-            System.out.println(scaleFactor);
+
             for (Node node : this.getChildren()) {
                 if (node instanceof RouteLine){
                     ((RouteLine)node).setLineScale(((MAX_SCALE+(2*MIN_SCALE))-scaleFactor)/MAX_SCALE);

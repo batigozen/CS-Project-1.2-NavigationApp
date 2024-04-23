@@ -8,6 +8,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 
 import javafx.animation.FadeTransition;
+import javafx.application.Platform;
+import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -252,42 +254,50 @@ public class Controller implements Initializable {
     @FXML
     private void GoButtonClick() {
         // WarningSymbol.setVisible(false);
-        boolean error = false;
 
-        disableControls(true);
+        //disableControls(true);
 
-        // Retrieve postalcode information
-        PostCode from = handlePostcodeRetrieval(FromTextField);
-        PostCode to = handlePostcodeRetrieval(ToTextField);
+        RoutesPane.setVisible(true);
 
-        if (error || from == null || to == null) {
-            return;
-        }
-
-        // Draw routes
-        Logger.debug("Calculating route from " + from + " to " + to);
-        try {
-            RouteConfig routeConfig = new RouteConfig(from, to, selectedTransportationType, selectedDistanceType,
-                    RouteType.DIRECT);
-            Route route = new Route(routeConfig, config);
-
-            routeList.add(route);
-            RoutesPane.setVisible(true);
-
-        } catch (NoRouteFoundException e) {
-            // Show error if no route is found
-            Logger.printStackTrace(e);
-            showError("No route found.");
-            disableControls(false);
-        } catch (Exception e) {
-            // Show error if error occured
-            Logger.printStackTrace(e);
-            showError("Error when calculating route.");
-            disableControls(false);
-        }
-
-        disableControls(false);
-
+        Task<Route> routeCalculationTask = new Task<Route>() {
+            @Override
+            protected Route call() throws Exception {
+                PostCode from = handlePostcodeRetrieval(FromTextField);
+                PostCode to = handlePostcodeRetrieval(ToTextField);
+    
+                if (from == null || to == null) {
+                    return null;
+                }
+    
+                RouteConfig routeConfig = new RouteConfig(from, to, selectedTransportationType, selectedDistanceType, RouteType.DIRECT);
+                return new Route(routeConfig, config);
+            }
+        };
+    
+        // Set up handlers for success or failure
+        routeCalculationTask.setOnSucceeded(event -> {
+            Route route = routeCalculationTask.getValue();
+            if (route != null) {
+                routeList.add(route);
+                RoutesPane.setVisible(true);
+            }
+            //disableControls(false);
+        });
+    
+        routeCalculationTask.setOnFailed(event -> {
+            Platform.runLater(() -> {
+                Throwable exception = routeCalculationTask.getException();
+                if (exception instanceof NoRouteFoundException) {
+                    showError("No route found.");
+                } else {
+                    showError("Error when calculating route.");
+                    exception.printStackTrace();
+                }
+                //disableControls(false);
+            });
+        });
+    
+        new Thread(routeCalculationTask).start();
     }
 
     // TextFields
@@ -376,15 +386,17 @@ public class Controller implements Initializable {
      * @param errormsg The error message to display
      */
     private void showError(String errormsg) {
-        ErrorLabel.setText("Error: " + errormsg);
-        ErrorPopUp.setVisible(true);
-
-        FadeTransition ft = new FadeTransition(Duration.millis(9000), ErrorPopUp);
-        ft.setFromValue(1.0);
-        ft.setToValue(0);
-        ft.setCycleCount(0);
-        ft.setAutoReverse(true);
-        ft.play();
+        Platform.runLater(() -> {
+            ErrorLabel.setText("Error: " + errormsg);
+            ErrorPopUp.setVisible(true);
+    
+            FadeTransition ft = new FadeTransition(Duration.millis(9000), ErrorPopUp);
+            ft.setFromValue(1.0);
+            ft.setToValue(0);
+            ft.setCycleCount(0);
+            ft.setAutoReverse(true);
+            ft.play();
+        });
     }
 
     private void disableControls(boolean enabled) {
