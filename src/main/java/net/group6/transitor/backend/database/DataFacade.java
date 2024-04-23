@@ -121,15 +121,6 @@ public class DataFacade {
     }
 
     /**
-     * Insert a new zip code to the database in an ordered manner
-     * 
-     * @param postCode The zip code that will be inserted
-     */
-    public void insertPostCode(PostCode postCode) {
-        throw new UnsupportedOperationException("Not implemented yet");
-    }
-
-    /**
      * Retrieve the postal code from the database
      * 
      * @param zip The zip code that will be retrieved

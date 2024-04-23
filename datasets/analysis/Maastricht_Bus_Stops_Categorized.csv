@@ -1,0 +1,807 @@
+stop_id,stop_code,stop_name,stop_lat,stop_lon,location_type,parent_station,stop_timezone,wheelchair_boarding,platform_code,zone_id,City,Category
+2510277,,Bunde,50.89664106890197,5.736757294057742,0,stoparea:17821,,,2,IFF:bde,Bunde,Maastricht Outskirts
+2511615,,Maastricht,50.8506842956035,5.704599237720314,0,stoparea:17969,,,,IFF:mt,Maastricht,Central Maastricht
+2399099,97203,"Smeermaas, Industrieterrein",50.888692,5.662666,0,,,,,,Smeermaas,Near Maastricht
+2397979,89051,"Herderen, Kruispunt Tolstraat",50.803999,5.572754,0,,,,,,Herderen,Maastricht Outskirts
+2510279,,Bunde,50.896778511584735,5.736638308000525,0,stoparea:17821,,,,IFF:bde,Bunde,Maastricht Outskirts
+2511969,,Houthem-St. Gerlach,50.8733511847,5.7964682579,0,stoparea:232428,,,1,IFF:sgl,Houthem-St,Maastricht Outskirts
+2485741,44161,"Maastricht, Koningin Emmaplein",50.849292,5.678235,0,,,0,,,Maastricht,Central Maastricht
+2511622,,Maastricht Noord,50.87056885654833,5.717504666171787,0,stoparea:30382,,,2,IFF:mtn,Maastricht Noord,Near Maastricht
+2511621,,Maastricht Noord,50.87062677481607,5.717754385815858,0,stoparea:30382,,,1,IFF:mtn,Maastricht Noord,Near Maastricht
+2421156,141234,"Opgrimbie, Plein",50.942797,5.680532,0,,,,,,Opgrimbie,Maastricht Outskirts
+2398761,33684,"Millen, Steenweg",50.797194,5.54924,0,,,,,,Millen,Maastricht Outskirts
+2511623,,Maastricht Noord,50.871751883925576,5.716623438202342,0,stoparea:30382,,,,IFF:mtn,Maastricht Noord,Near Maastricht
+2510692,,Eijsden,50.7716861801,5.70989727974,0,stoparea:17937,,,2,IFF:edn,Eijsden,Maastricht Outskirts
+2512246,,Valkenburg,50.86945685703219,5.83282760472617,0,stoparea:18282,,,3,IFF:vk,Valkenburg,Maastricht Outskirts
+2511613,,Maastricht,50.8510208091,5.70534825325,0,stoparea:17969,,,5b,IFF:mt,Maastricht,Central Maastricht
+2511569,,Meerssen,50.882584469605646,5.750268795143163,0,stoparea:17812,,,1,IFF:mes,Meerssen,Maastricht Outskirts
+2510335,,Beek-Elsloo,50.947300100531386,5.786389610625203,0,stoparea:17910,,,1,IFF:bk,Beek-Elsloo,Maastricht Outskirts
+2398897,35273,"Zutendaal, Hoogstraat",50.936199,5.566087,0,,,,,,Zutendaal,Maastricht Outskirts
+2511970,,Houthem-St. Gerlach,50.8734510464,5.79647898674,0,stoparea:232428,,,2,IFF:sgl,Houthem-St,Maastricht Outskirts
+2470281,31417,"Rekem, Bovenwezet",50.916891,5.683965,0,,,,,,Rekem,Maastricht Outskirts
+2398724,31395,"Lanaken, Cultureel Centrum",50.889094,5.656046,0,,,,,,Lanaken,Near Maastricht
+2398295,33728,"Vroenhoven, Lafelterweg",50.827998,5.635453,0,,,,,,Vroenhoven,Near Maastricht
+2470306,97205,"Smeermaas, Nijverheidslaan",50.884395,5.666747,0,,,,,,Smeermaas,Near Maastricht
+2398923,33666,"Riemst, Maastrichtersteenweg",50.818295,5.611435,0,,,,,,Riemst,Maastricht Outskirts
+2470284,32432,"Opgrimbie, Kruispunt",50.938798,5.690621,0,,,,,,Opgrimbie,Maastricht Outskirts
+2398926,31482,"Lanaken, Wijngaardstraat",50.895392,5.649488,0,,,,,,Lanaken,Maastricht Outskirts
+2398540,31353,"Lanaken, Eikelenweg",50.897897,5.638799,0,,,,,,Lanaken,Maastricht Outskirts
+2398680,35311,"Zutendaal, Bessemer",50.9219,5.606733,0,,,,,,Zutendaal,Maastricht Outskirts
+2398326,31466,"Veldwezelt, Kapel",50.860498,5.615275,0,,,,,,Veldwezelt,Maastricht Outskirts
+2398694,88494,"Zutendaal, Kerk",50.932298,5.571648,0,,,,,,Zutendaal,Maastricht Outskirts
+2510278,,Bunde,50.89681337253808,5.736215368180402,0,stoparea:17821,,,,IFF:bde,Bunde,Maastricht Outskirts
+2398989,31452,"Lanaken, Tournebride",50.901895,5.677969,0,,,,,,Lanaken,Maastricht Outskirts
+2470290,33723,"Vroenhoven, Busstation perron 3",50.823392,5.624345,0,,,,,,Vroenhoven,Maastricht Outskirts
+2398103,31382,"Lanaken, Heide",50.900892,5.633655,0,,,,,,Lanaken,Maastricht Outskirts
+2421155,141233,"Opgrimbie, Plein",50.943191,5.681004,0,,,,,,Opgrimbie,Maastricht Outskirts
+2405004,31408,"Lanaken, Oud Kantoorstraat",50.918,5.610738,0,,,,,,Lanaken,Maastricht Outskirts
+2470254,133376,"Lanaken, Gemeentehuis",50.889392,5.6516,0,,,,,,Lanaken,Maastricht Outskirts
+2398373,31470,"Veldwezelt, Kruispunt",50.860392,5.623725,0,,,,,,Veldwezelt,Near Maastricht
+2398891,33634,"Herderen, Kruisherenstraat",50.806692,5.580567,0,,,,,,Herderen,Maastricht Outskirts
+2511571,,Meerssen,50.88286931426892,5.750945728165785,0,stoparea:17812,,,,IFF:mes,Meerssen,Maastricht Outskirts
+2421233,32420,"Opgrimbie, Centrum",50.946398,5.68175,0,,,,,,Opgrimbie,Maastricht Outskirts
+2511570,,Meerssen,50.88265954434647,5.750292939225567,0,stoparea:17812,,,2,IFF:mes,Meerssen,Maastricht Outskirts
+2398374,35274,"Zutendaal, Hoogstraat",50.936496,5.565903,0,,,,,,Zutendaal,Maastricht Outskirts
+2510691,,Eijsden,50.7716963577,5.7098543644,0,stoparea:17937,,,1,IFF:edn,Eijsden,Maastricht Outskirts
+2510339,,Beek-Elsloo,50.947328216694885,5.786332509571413,0,stoparea:17910,,,,IFF:bk,Beek-Elsloo,Maastricht Outskirts
+2510337,,Beek-Elsloo,50.947424599948896,5.786232829803922,0,stoparea:17910,,,3,IFF:bk,Beek-Elsloo,Maastricht Outskirts
+2512244,,Valkenburg,50.8693565429,5.83267271519,0,stoparea:18282,,,1,IFF:vk,Valkenburg,Maastricht Outskirts
+2511628,,Maastricht Randwyck,50.837259667589656,5.7175625539511055,0,stoparea:17938,,,,IFF:mtr,Maastricht Randwyck,Near Maastricht
+2511627,,Maastricht Randwyck,50.8378274893,5.71761131287,0,stoparea:17938,,,3,IFF:mtr,Maastricht Randwyck,Near Maastricht
+2511612,,Maastricht,50.8499573524,5.70583105087,0,stoparea:17969,,,5a,IFF:mt,Maastricht,Central Maastricht
+2591570,158264,"Lanaken, Instituut Sint-Barbara",50.909294,5.622227,0,,,,,,Lanaken,Maastricht Outskirts
+2591572,158369,"Opgrimbie, Bredeweg",50.948498,5.683158,0,,,,,,Opgrimbie,Maastricht Outskirts
+2591569,158263,"Lanaken, Instituut Sint-Barbara",50.909096,5.622283,0,,,,,,Lanaken,Maastricht Outskirts
+2591571,158368,"Opgrimbie, Bredeweg",50.948499,5.682859,0,,,,,,Opgrimbie,Maastricht Outskirts
+2510694,,Eijsden,50.7720831037,5.70965051651,0,stoparea:17937,,,,IFF:edn,Eijsden,Maastricht Outskirts
+2511616,,Maastricht,50.85055348689911,5.705571224915953,0,stoparea:17969,,,,IFF:mt,Maastricht,Central Maastricht
+2511626,,Maastricht Randwyck,50.8377936121,5.71749866009,0,stoparea:17938,,,2,IFF:mtr,Maastricht Randwyck,Near Maastricht
+2398681,33725,"Vroenhoven, Krijtstraat",50.829295,5.638739,0,,,,,,Vroenhoven,Near Maastricht
+2398531,94121,"Vroenhoven, Grens",50.832093,5.645411,0,,,,,,Vroenhoven,Near Maastricht
+2398121,31392,"Lanaken, Cultureel Centrum",50.889193,5.656118,0,,,,,,Lanaken,Near Maastricht
+2398469,128993,"Riemst, Klein Lafeltstraat",50.814394,5.601499,0,,,,,,Riemst,Maastricht Outskirts
+2398762,89050,"Herderen, Kruispunt Tolstraat",50.804696,5.575551,0,,,,,,Herderen,Maastricht Outskirts
+2398041,31447,"Lanaken, Sparrendal",50.902992,5.631108,0,,,,,,Lanaken,Maastricht Outskirts
+2398152,32489,"Maastricht, Bosscherweg Sluis",50.866997,5.686358,0,,,,,,Maastricht,Central Maastricht
+2398266,89053,"Riemst, Busstation perron 2",50.811896,5.596096,0,,,,,,Riemst,Maastricht Outskirts
+2398367,31397,"Neerharen, Steenweg",50.909195,5.681086,0,,,,,,Neerharen,Maastricht Outskirts
+2398369,137597,"Zutendaal, 15 Augustusstraat",50.931492,5.581004,0,,,,,,Zutendaal,Maastricht Outskirts
+2510338,,Beek-Elsloo,50.94678653394495,5.786092279870846,0,stoparea:17910,,,,IFF:bk,Beek-Elsloo,Maastricht Outskirts
+2470289,33721,"Vroenhoven, Busstation perron 1",50.823491,5.624374,0,,,,,,Vroenhoven,Maastricht Outskirts
+2399047,31462,"Veldwezelt, Grens",50.859192,5.642338,0,,,,,,Veldwezelt,Near Maastricht
+2398031,35295,"Zutendaal, Trichterweg",50.929092,5.596426,0,,,,,,Zutendaal,Maastricht Outskirts
+2397974,33726,"Vroenhoven, Krijtstraat",50.829099,5.637758,0,,,,,,Vroenhoven,Near Maastricht
+2398673,32514,"Maastricht, Gewantmakersdreef Zuid",50.844497,5.661438,0,,,,,,Maastricht,Near Maastricht
+2398456,32488,"Maastricht, Bosscherweg Grens",50.880591,5.678148,0,,,,,,Maastricht,Near Maastricht
+2398949,32487,"Maastricht, Bosscherweg Grens",50.880195,5.678401,0,,,,,,Maastricht,Near Maastricht
+2474774,35281,"Zutendaal, Papendaal",50.941293,5.549247,0,,,,,,Zutendaal,Maastricht Outskirts
+2398017,31451,"Lanaken, Tournebride",50.901293,5.678051,0,,,,,,Lanaken,Maastricht Outskirts
+2511608,,Maastricht,50.8509225927,5.70489764214,0,stoparea:17969,,,2,IFF:mt,Maastricht,Central Maastricht
+2511629,,Maastricht Randwyck,50.83779595521484,5.717569641852803,0,stoparea:17938,,,,IFF:mtr,Maastricht Randwyck,Near Maastricht
+2399012,32424,"Opgrimbie, Davidstraat",50.938399,5.681557,0,,,,,,Opgrimbie,Maastricht Outskirts
+2399023,31432,"Rekem, Populierenlaan",50.922092,5.685548,0,,,,,,Rekem,Maastricht Outskirts
+2398332,132788,"Maastricht, Caberg",50.861299,5.671849,0,,,,,,Maastricht,Central Maastricht
+2399061,97213,"Smeermaas, Kruispunt",50.882693,5.671554,0,,,,,,Smeermaas,Near Maastricht
+2398112,88804,"Mopertingen, Mathijsestraat",50.860898,5.578422,0,,,,,,Mopertingen,Maastricht Outskirts
+2470282,31418,"Rekem, Bovenwezet",50.916794,5.683467,0,,,,,,Rekem,Maastricht Outskirts
+2398106,31477,"Lanaken, Vertakking",50.892798,5.659578,0,,,,,,Lanaken,Maastricht Outskirts
+2398921,33667,"Riemst, Maastrichtersteenweg",50.818492,5.611649,0,,,,,,Riemst,Maastricht Outskirts
+2398421,123054,"Lanaken, Pietersheim",50.894897,5.665489,0,,,,,,Lanaken,Maastricht Outskirts
+2404987,31448,"Lanaken, Sparrendal",50.902596,5.63129,0,,,,,,Lanaken,Maastricht Outskirts
+2398608,110209,"Waltwilder, Sint-Remigiusstraat",50.863193,5.546744,0,,,,,,Waltwilder,Maastricht Outskirts
+2399008,31406,"Neerharen, Verbindingslaan",50.904895,5.679069,0,,,,,,Neerharen,Maastricht Outskirts
+2511614,,Maastricht,50.8506821312,5.70560574532,0,stoparea:17969,,,6,IFF:mt,Maastricht,Central Maastricht
+2510693,,Eijsden,50.7720831037,5.70965051651,0,stoparea:17937,,,,IFF:edn,Eijsden,Maastricht Outskirts
+2512248,,Valkenburg,50.86923948270501,5.832956920212645,0,stoparea:18282,,,,IFF:vk,Valkenburg,Maastricht Outskirts
+2398958,35272,"Zutendaal, Gewaai",50.931993,5.587592,0,,,,,,Zutendaal,Maastricht Outskirts
+2470283,31469,"Veldwezelt, Kruispunt",50.860197,5.626778,0,,,,,,Veldwezelt,Near Maastricht
+2511572,,Meerssen,50.88261066378966,5.750590463236803,0,stoparea:17812,,,,IFF:mes,Meerssen,Maastricht Outskirts
+2511609,,Maastricht,50.8509733943,5.70510149002,0,stoparea:17969,,,3,IFF:mt,Maastricht,Central Maastricht
+2399078,31465,"Veldwezelt, Kapel",50.860291,5.615544,0,,,,,,Veldwezelt,Maastricht Outskirts
+2397971,31435,"Lanaken, Atheneum Alicebourg",50.891191,5.654836,0,,,,,,Lanaken,Maastricht Outskirts
+2470286,32560,"Maastricht, Tongerseweg Kerkhof",50.838492,5.661658,0,,,,,,Maastricht,Near Maastricht
+2512247,,Valkenburg,50.86884626838242,5.833196400611452,0,stoparea:18282,,,,IFF:vk,Valkenburg,Maastricht Outskirts
+2510276,,Bunde,50.8971917354,5.73645114899,0,stoparea:17821,,,1,IFF:bde,Bunde,Maastricht Outskirts
+2512245,,Valkenburg,50.86941812038297,5.832768426443552,0,stoparea:18282,,,2,IFF:vk,Valkenburg,Maastricht Outskirts
+2398825,88803,"Mopertingen, Mathijsestraat",50.860798,5.57906,0,,,,,,Mopertingen,Maastricht Outskirts
+2398079,88801,"Mopertingen, Maastrichterstraat",50.861494,5.587315,0,,,,,,Mopertingen,Maastricht Outskirts
+2510336,,Beek-Elsloo,50.94736350084305,5.786292932109027,0,stoparea:17910,,,2,IFF:bk,Beek-Elsloo,Maastricht Outskirts
+2511972,,Houthem-St. Gerlach,50.873399943736935,5.796487497439726,0,stoparea:232428,,,,IFF:sgl,Houthem-St,Maastricht Outskirts
+2399105,33680,"Millen, Peperstraat",50.798891,5.556777,0,,,,,,Millen,Maastricht Outskirts
+2398047,94120,"Vroenhoven, Grens",50.831994,5.645581,0,,,,,,Vroenhoven,Near Maastricht
+2511971,,Houthem-St. Gerlach,50.87244308548684,5.795354827323902,0,stoparea:232428,,,,IFF:sgl,Houthem-St,Maastricht Outskirts
+2398480,32561,"Maastricht, Tongerseweg Kerkhof",50.838994,5.662342,0,,,,,,Maastricht,Near Maastricht
+2398648,33635,"Herderen, Kruisherenstraat",50.806199,5.579842,0,,,,,,Herderen,Maastricht Outskirts
+2470298,92468,"Vroenhoven, Burgemeester Marresbaan",50.825594,5.629011,0,,,,,,Vroenhoven,Maastricht Outskirts
+2398172,32501,"Maastricht, Caberg Grens",50.880999,5.673277,0,,,,,,Maastricht,Near Maastricht
+2398181,31405,"Neerharen, Verbindingslaan",50.905091,5.679582,0,,,,,,Neerharen,Maastricht Outskirts
+2511611,,Maastricht,50.8509869414,5.70518732071,0,stoparea:17969,,,4b,IFF:mt,Maastricht,Central Maastricht
+2399058,32431,"Opgrimbie, Kruispunt",50.938797,5.690892,0,,,,,,Opgrimbie,Maastricht Outskirts
+2474775,35312,"Zutendaal, Bessemer",50.921998,5.606875,0,,,,,,Zutendaal,Maastricht Outskirts
+2470239,123055,"Lanaken, Pietersheim",50.894692,5.664763,0,,,,,,Lanaken,Maastricht Outskirts
+2398614,32483,"Maastricht, Bosscherweg 17",50.875994,5.679668,0,,,,,,Maastricht,Near Maastricht
+2398720,123052,"Lanaken, Kapel",50.895594,5.643818,0,,,,,,Lanaken,Maastricht Outskirts
+2398528,31381,"Lanaken, Heide",50.900595,5.634237,0,,,,,,Lanaken,Maastricht Outskirts
+2399104,97206,"Smeermaas, Nijverheidslaan",50.884294,5.667528,0,,,,,,Smeermaas,Near Maastricht
+2398217,43883,"Mopertingen, Annastraat",50.861097,5.572358,0,,,,,,Mopertingen,Maastricht Outskirts
+2485666,150201,"Maastricht, Mosae Forum/Centrum",50.852299,5.693633,0,,,,,,Maastricht,Central Maastricht
+2511624,,Maastricht Noord,50.87063709642696,5.717641069416693,0,stoparea:30382,,,,IFF:mtn,Maastricht Noord,Near Maastricht
+2421235,32426,"Opgrimbie, Heirstraat",50.950195,5.684051,0,,,,,,Opgrimbie,Maastricht Outskirts
+2399087,110384,"Rekem, Daelwezeth",50.928691,5.688308,0,,,,,,Rekem,Maastricht Outskirts
+2398740,110385,"Rekem, Daelwezeth",50.929096,5.688111,0,,,,,,Rekem,Maastricht Outskirts
+2398868,31478,"Lanaken, Vertakking",50.892799,5.659379,0,,,,,,Lanaken,Maastricht Outskirts
+2398093,31354,"Lanaken, Eikelenweg",50.897898,5.638529,0,,,,,,Lanaken,Maastricht Outskirts
+2398892,32486,"Maastricht, Bosscherweg 41",50.870799,5.682959,0,,,,,,Maastricht,Near Maastricht
+2399122,132332,"Lanaken, Wijngaardstraat",50.895699,5.649177,0,,,,,,Lanaken,Maastricht Outskirts
+2485631,123239,"Lanaken, ZOL Campus Sint-Barbara",50.910092,5.627363,0,,,,,,Lanaken,Maastricht Outskirts
+2398183,97212,"Smeermaas, Kruispunt",50.882594,5.671667,0,,,,,,Smeermaas,Near Maastricht
+2398501,32485,"Maastricht, Bosscherweg 41",50.871096,5.682947,0,,,,,,Maastricht,Near Maastricht
+2470288,32565,"Maastricht, Tongerseweg Wolder",50.834498,5.651443,0,,,,,,Maastricht,Near Maastricht
+2474777,88478,"Veldwezelt, Brug Albertkanaal",50.859898,5.636008,0,,,,,,Veldwezelt,Near Maastricht
+2398842,32494,"Maastricht, Via Regia/A.Flamentstraat",50.851392,5.66865,0,,,,,,Maastricht,Central Maastricht
+2398626,32500,"Maastricht, Brusselseweg Sandersweg",50.865496,5.67213,0,,,,,,Maastricht,Near Maastricht
+2398951,128992,"Riemst, Klein Lafeltstraat",50.8146,5.602195,0,,,,,,Riemst,Maastricht Outskirts
+2399028,32490,"Maastricht, Bosscherweg Sluis",50.866997,5.686188,0,,,,,,Maastricht,Central Maastricht
+2421232,32419,"Opgrimbie, Centrum",50.946496,5.681992,0,,,,,,Opgrimbie,Maastricht Outskirts
+2398313,88495,"Zutendaal, Kerk",50.932199,5.571477,0,,,,,,Zutendaal,Maastricht Outskirts
+2511607,,Maastricht,50.8509158192,5.70481717587,0,stoparea:17969,,,1,IFF:mt,Maastricht,Central Maastricht
+2397999,32484,"Maastricht, Bosscherweg 17",50.875994,5.679526,0,,,,,,Maastricht,Near Maastricht
+2398507,35261,"Zutendaal, 15 Augustusstraat",50.931295,5.58015,0,,,,,,Zutendaal,Maastricht Outskirts
+2398845,35298,"Zutendaal, Weg naar As",50.939695,5.560253,0,,,,,,Zutendaal,Maastricht Outskirts
+2405056,88449,"Mopertingen, Annastraat",50.860898,5.572584,0,,,,,,Mopertingen,Maastricht Outskirts
+2405039,35271,"Zutendaal, Gewaai",50.932,5.588829,0,,,,,,Zutendaal,Maastricht Outskirts
+2470295,88802,"Mopertingen, Maastrichterstraat",50.861695,5.585328,0,,,,,,Mopertingen,Maastricht Outskirts
+2398245,32531,"Maastricht, Javastraat",50.842394,5.66506,0,,,,,,Maastricht,Near Maastricht
+2398877,32499,"Maastricht, Brusselseweg Sandersweg",50.865693,5.672344,0,,,,,,Maastricht,Near Maastricht
+2397978,32513,"Maastricht, Gewantmakersdreef Zuid",50.844496,5.661608,0,,,,,,Maastricht,Near Maastricht
+2470305,97204,"Smeermaas, Industrieterrein",50.888799,5.662894,0,,,,,,Smeermaas,Near Maastricht
+2398459,32502,"Maastricht, Caberg Grens",50.880595,5.673047,0,,,,,,Maastricht,Near Maastricht
+2398799,31398,"Neerharen, Steenweg",50.9104,5.681108,0,,,,,,Neerharen,Maastricht Outskirts
+2511625,,Maastricht Randwyck,50.8377834489,5.71743965149,0,stoparea:17938,,,1,IFF:mtr,Maastricht Randwyck,Near Maastricht
+2399115,33729,"Vroenhoven, Lafelterweg",50.827793,5.634586,0,,,,,,Vroenhoven,Near Maastricht
+2421234,32425,"Opgrimbie, Heirstraat",50.950096,5.684121,0,,,,,,Opgrimbie,Maastricht Outskirts
+2398787,110429,"Maastricht, Sint-Annalaan",50.849299,5.671661,0,,,,,,Maastricht,Central Maastricht
+2398813,35296,"Zutendaal, Trichterweg",50.927694,5.598938,0,,,,,,Zutendaal,Maastricht Outskirts
+2398076,123053,"Lanaken, Kapel",50.8958,5.644274,0,,,,,,Lanaken,Maastricht Outskirts
+2397966,31407,"Lanaken, Oud Kantoorstraat",50.917694,5.610794,0,,,,,,Lanaken,Maastricht Outskirts
+2398593,31431,"Rekem, Populierenlaan",50.922998,5.686123,0,,,,,,Rekem,Maastricht Outskirts
+2398843,132789,"Maastricht, Caberg",50.860993,5.672046,0,,,,,,Maastricht,Central Maastricht
+2398045,88477,"Veldwezelt, Brug Albertkanaal",50.859691,5.636234,0,,,,,,Veldwezelt,Near Maastricht
+2398850,89643,"Millen, Peperstraat",50.798997,5.557898,0,,,,,,Millen,Maastricht Outskirts
+2470297,92467,"Vroenhoven, Burgemeester Marresbaan",50.825396,5.628996,0,,,,,,Vroenhoven,Maastricht Outskirts
+2470287,32564,"Maastricht, Tongerseweg Wolder",50.834497,5.651741,0,,,,,,Maastricht,Near Maastricht
+2399013,35282,"Zutendaal, Papendaal",50.9415,5.549618,0,,,,,,Zutendaal,Maastricht Outskirts
+2397995,32423,"Opgrimbie, Davidstraat",50.938497,5.681899,0,,,,,,Opgrimbie,Maastricht Outskirts
+2398400,35297,"Zutendaal, Weg naar As",50.939191,5.56082,0,,,,,,Zutendaal,Maastricht Outskirts
+2511610,,Maastricht,50.8498421995,5.70571303368,0,stoparea:17969,,,4a,IFF:mt,Maastricht,Central Maastricht
+2399092,110210,"Waltwilder, Sint-Remigiusstraat",50.863399,5.547171,0,,,,,,Waltwilder,Maastricht Outskirts
+2398481,133375,"Lanaken, Gemeentehuis",50.889598,5.652127,0,,,,,,Lanaken,Maastricht Outskirts
+2398223,31461,"Veldwezelt, Grens",50.858994,5.642692,0,,,,,,Veldwezelt,Near Maastricht
+2474778,91070,"Millen, Steenweg",50.796996,5.549253,0,,,,,,Millen,Maastricht Outskirts
+2398772,31436,"Lanaken, Atheneum Alicebourg",50.890994,5.654764,0,,,,,,Lanaken,Maastricht Outskirts
+2578694,67200170,"Beek, Horsterweg",50.91771,5.785573,0,stoparea:416541,,0,,,Beek,Maastricht Outskirts
+2591622,27053,"Eigenbilzen, Kerk",50.875295,5.574972,0,,,,,,Eigenbilzen,Maastricht Outskirts
+2591621,27052,"Eigenbilzen, Kerk",50.875294,5.575143,0,,,,,,Eigenbilzen,Maastricht Outskirts
+2591672,87367,"Eigenbilzen, Kruising",50.867596,5.577611,0,,,,,,Eigenbilzen,Maastricht Outskirts
+2591623,27055,"Eigenbilzen, Kruising",50.867596,5.577398,0,,,,,,Eigenbilzen,Maastricht Outskirts
+2591624,27058,"Eigenbilzen, Lochtstraat",50.883596,5.566537,0,,,,,,Eigenbilzen,Maastricht Outskirts
+2591625,27059,"Eigenbilzen, Lochtstraat",50.883695,5.566466,0,,,,,,Eigenbilzen,Maastricht Outskirts
+2591627,27063,"Eigenbilzen, Molendriesstraat",50.881997,5.57112,0,,,,,,Eigenbilzen,Maastricht Outskirts
+2591626,27062,"Eigenbilzen, Molendriesstraat",50.881593,5.571246,0,,,,,,Eigenbilzen,Maastricht Outskirts
+2591629,27083,"Hees, Heesstraat",50.847593,5.614019,0,,,,,,Hees,Maastricht Outskirts
+2591628,27082,"Hees, Heesstraat",50.847394,5.614799,0,,,,,,Hees,Maastricht Outskirts
+2591630,27085,"Hees, Kruispunt Striekestraat",50.846499,5.607909,0,,,,,,Hees,Maastricht Outskirts
+2591673,87758,"Hees, Kruispunt Striekestraat",50.8463,5.608788,0,,,,,,Hees,Maastricht Outskirts
+2591632,27087,"Hees, Kruispunt Toekomststraat",50.847097,5.619426,0,,,,,,Hees,Maastricht Outskirts
+2591631,27086,"Hees, Kruispunt Toekomststraat",50.846997,5.619667,0,,,,,,Hees,Maastricht Outskirts
+2591633,27089,"Hees, Steenweg",50.847294,5.623914,0,,,,,,Hees,Near Maastricht
+2591634,27090,"Hees, Steenweg",50.8475,5.62454,0,,,,,,Hees,Near Maastricht
+2591635,27092,"Hees, Tombestraat",50.848896,5.604796,0,,,,,,Hees,Maastricht Outskirts
+2591636,27093,"Hees, Tombestraat",50.849094,5.604698,0,,,,,,Hees,Maastricht Outskirts
+2591560,129309,"Hoelbeek, Kruispunt Jonckholtstraat",50.874798,5.559314,0,,,,,,Hoelbeek,Maastricht Outskirts
+2591559,129308,"Hoelbeek, Kruispunt Jonckholtstraat",50.874591,5.559086,0,,,,,,Hoelbeek,Maastricht Outskirts
+2591659,29799,"Mopertingen, Mopertingenstraat",50.864299,5.576263,0,,,,,,Mopertingen,Maastricht Outskirts
+2591649,27194,"Mopertingen, Mopertingenstraat",50.864299,5.576078,0,,,,,,Mopertingen,Maastricht Outskirts
+2591660,31463,"Veldwezelt, Hezerweg",50.857,5.625242,0,,,,,,Veldwezelt,Near Maastricht
+2591661,31464,"Veldwezelt, Hezerweg",50.856892,5.625014,0,,,,,,Veldwezelt,Near Maastricht
+2591651,27205,"Waltwilder, Kruispunt Langstraat",50.875991,5.548209,0,,,,,,Waltwilder,Maastricht Outskirts
+2591650,27204,"Waltwilder, Kruispunt Langstraat",50.875892,5.548137,0,,,,,,Waltwilder,Maastricht Outskirts
+2578279,66560100,"Kanne, Plaats",50.814221,5.669445,0,stoparea:417984,,0,,,Kanne,Near Maastricht
+2578280,66560110,"Kanne, Statiestraat",50.817163,5.668555,0,stoparea:417985,,0,,,Kanne,Near Maastricht
+2578281,66560120,"Kanne, Statiestraat",50.817243,5.668683,0,stoparea:417985,,0,,,Kanne,Near Maastricht
+2577555,66240140,"Arensgenhout, Ravensbos",50.89164,5.837464,0,stoparea:416394,,0,,,Arensgenhout,Maastricht Outskirts
+2577556,66240150,"Arensgenhout, Ravensbos",50.891587,5.837378,0,stoparea:416394,,0,,,Arensgenhout,Maastricht Outskirts
+2577791,66320100,"Berg en Terblijt, Rijksweg/Grote Straat",50.860495,5.772412,0,stoparea:416535,,0,,,Berg En,Maastricht Outskirts
+2577792,66320110,"Berg en Terblijt, Rijksweg/Grote Straat",50.860585,5.772341,0,stoparea:416535,,0,,,Berg En,Maastricht Outskirts
+2577793,66320120,"Berg en Terblijt, Berg Kerk",50.860084,5.784835,0,stoparea:416536,,0,,,Berg En,Maastricht Outskirts
+2577794,66320130,"Berg en Terblijt, Berg Kerk",50.860007,5.783784,0,stoparea:416536,,1,,,Berg En,Maastricht Outskirts
+2577795,66320140,"Berg en Terblijt, Lindenstraat",50.858948,5.793631,0,stoparea:416537,,1,,,Berg En,Maastricht Outskirts
+2577796,66320150,"Berg en Terblijt, Lindenstraat",50.859066,5.793405,0,stoparea:416537,,1,,,Berg En,Maastricht Outskirts
+2577797,66320160,"Houthem, Stationsweg",50.872387,5.796093,0,stoparea:417642,,0,,,Houthem,Maastricht Outskirts
+2577798,66320170,"Houthem, Stationsweg",50.872902,5.792716,0,stoparea:417642,,0,,,Houthem,Maastricht Outskirts
+2577823,66320430,"Valkenburg, Reinaldstraat",50.866406,5.833468,0,stoparea:419618,,0,,,Valkenburg,Maastricht Outskirts
+2577824,66320440,"Valkenburg, St. Gerlach 2",50.871904,5.803078,0,stoparea:419613,,0,,,Valkenburg,Maastricht Outskirts
+2577825,66320450,"Valkenburg, St. Gerlach 2",50.87184,5.803376,0,stoparea:419613,,0,,,Valkenburg,Maastricht Outskirts
+2577826,66320460,"Valkenburg, Station Arriva Perron A",50.868906,5.833237,0,stoparea:419619,,1,A,,Valkenburg,Maastricht Outskirts
+2577827,66320470,"Valkenburg, Station Arriva Perron A",50.868824,5.83335,0,stoparea:419619,,1,A,,Valkenburg,Maastricht Outskirts
+2577828,66320480,"Valkenburg, Station Arriva Perron B",50.868734,5.833463,0,stoparea:419619,,1,B,,Valkenburg,Maastricht Outskirts
+2577829,66320490,"Valkenburg, Station Arriva Perron C",50.868572,5.833504,0,stoparea:419619,,1,C,,Valkenburg,Maastricht Outskirts
+2577830,66320500,"Valkenburg, Steenkolenmijn",50.857737,5.827264,0,stoparea:419620,,0,,,Valkenburg,Maastricht Outskirts
+2577831,66320510,"Valkenburg, Steenkolenmijn",50.85815,5.827538,0,stoparea:419620,,0,,,Valkenburg,Maastricht Outskirts
+2577832,66320520,"Valkenburg, Strabeek Kapel",50.871764,5.811757,0,stoparea:419621,,0,,,Valkenburg,Maastricht Outskirts
+2577833,66320530,"Valkenburg, Strabeek Kapel",50.871765,5.811416,0,stoparea:419621,,0,,,Valkenburg,Maastricht Outskirts
+2577834,66320540,"Valkenburg, Wilhelminalaan",50.86488,5.830471,0,stoparea:419622,,1,,,Valkenburg,Maastricht Outskirts
+2577835,66320550,"Valkenburg, Wilhelminalaan",50.865159,5.830474,0,stoparea:419622,,0,,,Valkenburg,Maastricht Outskirts
+2577836,66320560,"Vilt, Vinkenweg",50.857722,5.807239,0,stoparea:419604,,1,,,Vilt,Maastricht Outskirts
+2577837,66320570,"Vilt, Vinkenweg",50.857729,5.807836,0,stoparea:419604,,1,,,Vilt,Maastricht Outskirts
+2577878,66340210,"Margraten, Burg. Ronckersplein",50.818791,5.824383,0,stoparea:418305,,0,,,Margraten,Maastricht Outskirts
+2577879,66340220,"Margraten, Burg. Ronckersplein",50.818818,5.824255,0,stoparea:418305,,0,,,Margraten,Maastricht Outskirts
+2577880,66340230,"Margraten, Hendrik van Gelderstraat",50.821604,5.822054,0,stoparea:418306,,0,,,Margraten,Maastricht Outskirts
+2577881,66340240,"Margraten, Hendrik van Gelderstraat",50.821326,5.821923,0,stoparea:418306,,0,,,Margraten,Maastricht Outskirts
+2577882,66340250,"Margraten, Eijkerweg",50.825489,5.82402,0,stoparea:418304,,0,,,Margraten,Maastricht Outskirts
+2577883,66340260,"Margraten, Eijkerweg",50.825435,5.823878,0,stoparea:418304,,0,,,Margraten,Maastricht Outskirts
+2577884,66340290,"Margraten, Rijksweg",50.818353,5.82374,0,stoparea:418308,,0,,,Margraten,Maastricht Outskirts
+2577885,66340300,"Margraten, Rijksweg",50.818636,5.822423,0,stoparea:418308,,0,,,Margraten,Maastricht Outskirts
+2577886,66340350,"Margraten, Termaar",50.817817,5.82758,0,stoparea:418310,,0,,,Margraten,Maastricht Outskirts
+2577887,66340360,"Margraten, Termaar",50.817834,5.827609,0,stoparea:418310,,0,,,Margraten,Maastricht Outskirts
+2577890,66340390,"Scheulder, Kapel",50.830091,5.840301,0,stoparea:419092,,0,,,Scheulder,Maastricht Outskirts
+2577891,66340400,"Scheulder, Kapel",50.830028,5.840257,0,stoparea:419092,,0,,,Scheulder,Maastricht Outskirts
+2577892,66340410,"Sibbe, Dorpstraat",50.845601,5.822847,0,stoparea:419063,,0,,,Sibbe,Maastricht Outskirts
+2577893,66340420,"Sibbe, Dorpstraat",50.845548,5.822761,0,stoparea:419063,,0,,,Sibbe,Maastricht Outskirts
+2577894,66340430,"Sibbe, Dorpstraat/St. Rosastraat",50.844317,5.82735,0,stoparea:419064,,0,,,Sibbe,Maastricht Outskirts
+2577895,66340440,"Sibbe, Dorpstraat/St. Rosastraat",50.844289,5.827662,0,stoparea:419064,,0,,,Sibbe,Maastricht Outskirts
+2577946,66390100,"Bemelen, Mooi Bemelen",50.843916,5.784015,0,stoparea:416654,,0,,,Bemelen,Maastricht Outskirts
+2577947,66390110,"Bemelen, Mooi Bemelen",50.844007,5.783746,0,stoparea:416654,,0,,,Bemelen,Maastricht Outskirts
+2577948,66390120,"Bemelen, Gasthuis",50.843447,5.787291,0,stoparea:416655,,0,,,Bemelen,Maastricht Outskirts
+2577949,66390130,"Bemelen, Gasthuis",50.843454,5.787688,0,stoparea:416655,,0,,,Bemelen,Maastricht Outskirts
+2577950,66390140,"Bemelen, Hotel Bergrust",50.847489,5.769591,0,stoparea:416656,,0,,,Bemelen,Maastricht Outskirts
+2577951,66390150,"Bemelen, Hotel Bergrust",50.847497,5.769691,0,stoparea:416656,,0,,,Bemelen,Maastricht Outskirts
+2577952,66390160,"Bemelen, Oude Akerstraat",50.847094,5.758116,0,stoparea:416657,,0,,,Bemelen,Near Maastricht
+2577953,66390170,"Bemelen, Oude Akerstraat",50.847031,5.758385,0,stoparea:416657,,0,,,Bemelen,Near Maastricht
+2577954,66390180,"Bemelen, Laurentiusstraat",50.847672,5.76292,0,stoparea:416658,,0,,,Bemelen,Maastricht Outskirts
+2577955,66390190,"Bemelen, Laurentiusstraat",50.8476,5.762947,0,stoparea:416658,,0,,,Bemelen,Maastricht Outskirts
+2577956,66390200,"Bemelen, Reutjesstraat",50.841241,5.798558,0,stoparea:416659,,0,,,Bemelen,Maastricht Outskirts
+2577957,66390210,"Bemelen, Reutjesstraat",50.841331,5.798374,0,stoparea:416659,,0,,,Bemelen,Maastricht Outskirts
+2577958,66390220,"Cadier en Keer, Blankenberg",50.823694,5.785885,0,stoparea:416835,,0,,,Cadier En,Maastricht Outskirts
+2577959,66390230,"Cadier en Keer, Blankenberg",50.823849,5.785248,0,stoparea:416835,,0,,,Cadier En,Maastricht Outskirts
+2577960,66390260,"Cadier en Keer, Limburgerstraat",50.828499,5.760295,0,stoparea:416836,,0,,,Cadier En,Maastricht Outskirts
+2577961,66390270,"Cadier en Keer, Limburgerstraat",50.828751,5.760197,0,stoparea:416836,,0,,,Cadier En,Maastricht Outskirts
+2577962,66390280,"Cadier en Keer, Kloosterpad",50.835837,5.753412,0,stoparea:416837,,0,,,Cadier En,Near Maastricht
+2577963,66390290,"Cadier en Keer, Kloosterpad",50.836288,5.75309,0,stoparea:416837,,1,,,Cadier En,Near Maastricht
+2577964,66390300,"Cadier en Keer, Vendelstraat",50.826077,5.769642,0,stoparea:416838,,0,,,Cadier En,Maastricht Outskirts
+2577965,66390310,"Cadier en Keer, Vendelstraat",50.826035,5.768705,0,stoparea:416838,,0,,,Cadier En,Maastricht Outskirts
+2577966,66390360,"Margraten, Amerikaanse Begraafplaats",50.82114,5.803956,0,stoparea:418307,,1,,,Margraten,Maastricht Outskirts
+2577967,66390370,"Margraten, Amerikaanse Begraafplaats",50.821313,5.803504,0,stoparea:418307,,0,,,Margraten,Maastricht Outskirts
+2577968,66400100,"Gronsveld, Vroendalsweg",50.812724,5.73409,0,stoparea:417431,,0,,,Gronsveld,Maastricht Outskirts
+2577969,66400110,"Gronsveld, Vroendalsweg",50.812805,5.734176,0,stoparea:417431,,0,,,Gronsveld,Maastricht Outskirts
+2577970,66400160,"Gronsveld, Rijksweg/Kampweg",50.815599,5.728394,0,stoparea:417430,,0,,,Gronsveld,Near Maastricht
+2577971,66400170,"Gronsveld, Rijksweg/Kampweg",50.816597,5.728571,0,stoparea:417430,,0,,,Gronsveld,Near Maastricht
+2577972,66400180,"Oost-Maarland, Catharinastraat",50.795523,5.708022,0,stoparea:418715,,1,,,Oost-Maarland,Maastricht Outskirts
+2577973,66400190,"Oost-Maarland, Catharinastraat",50.796556,5.708185,0,stoparea:418715,,1,,,Oost-Maarland,Maastricht Outskirts
+2577974,66400200,"Oost-Maarland, Fun Valley",50.803981,5.707924,0,stoparea:418716,,0,,,Oost-Maarland,Maastricht Outskirts
+2577975,66400210,"Oost-Maarland, Fun Valley",50.804143,5.708195,0,stoparea:418716,,0,,,Oost-Maarland,Maastricht Outskirts
+2577976,66410100,"Eckelrade, Linderweg",50.806965,5.75344,0,stoparea:417094,,0,,,Eckelrade,Maastricht Outskirts
+2577977,66410110,"Eckelrade, Linderweg",50.807037,5.753369,0,stoparea:417094,,0,,,Eckelrade,Maastricht Outskirts
+2577978,66410120,"Eckelrade, Dorpsstraat",50.803319,5.760702,0,stoparea:417095,,1,,,Eckelrade,Maastricht Outskirts
+2577979,66410130,"Eckelrade, Dorpsstraat",50.803247,5.7609,0,stoparea:417095,,1,,,Eckelrade,Maastricht Outskirts
+2577980,66410140,"Herkenrade, Herkenrade",50.79558,5.777148,0,stoparea:417674,,0,,,Herkenrade,Maastricht Outskirts
+2578006,66420230,"Noorbeek, Mheerelindje",50.773235,5.802591,0,stoparea:418556,,0,,,Noorbeek,Maastricht Outskirts
+2578007,66420240,"Noorbeek, Schey",50.773416,5.821602,0,stoparea:418557,,1,,,Noorbeek,Maastricht Outskirts
+2578008,66420250,"Noorbeek, Schey",50.773729,5.822172,0,stoparea:418557,,0,,,Noorbeek,Maastricht Outskirts
+2578009,66420260,"Noorbeek, Wesch",50.771032,5.807716,0,stoparea:418558,,0,,,Noorbeek,Maastricht Outskirts
+2578010,66420270,"Noorbeek, Wesch",50.771176,5.807689,0,stoparea:418558,,0,,,Noorbeek,Maastricht Outskirts
+2578011,66421200,"Hoogcruts, Schilberg",50.774467,5.840438,0,stoparea:417543,,1,,,Hoogcruts,Maastricht Outskirts
+2578012,66421210,"Hoogcruts, Schilberg",50.774856,5.840017,0,stoparea:417543,,1,,,Hoogcruts,Maastricht Outskirts
+2578080,66480120,"Banholt, Kerk",50.789892,5.809816,0,stoparea:416610,,0,,,Banholt,Maastricht Outskirts
+2578081,66480130,"Banholt, Kerk",50.789837,5.809943,0,stoparea:416610,,0,,,Banholt,Maastricht Outskirts
+2578082,66480140,"Banholt, Mheerderweg 36",50.787967,5.805147,0,stoparea:416611,,0,,,Banholt,Maastricht Outskirts
+2578083,66480150,"Banholt, Mheerderweg 36",50.787743,5.804975,0,stoparea:416611,,0,,,Banholt,Maastricht Outskirts
+2578106,66490240,"Maastricht, Bergerstraat/Vijverdal",50.851377,5.730787,0,stoparea:418410,,1,,,Maastricht,Near Maastricht
+2578107,66490250,"Maastricht, Bergerstraat/Vijverdal",50.851298,5.729992,0,stoparea:418410,,0,,,Maastricht,Near Maastricht
+2578108,66490260,"Maastricht, Burg. Cortenstraat/Padualaan",50.848966,5.728199,0,stoparea:418503,,0,,,Maastricht,Near Maastricht
+2578109,66490270,"Maastricht, Burg. Cortenstraat/Padualaan",50.84894,5.728043,0,stoparea:418503,,0,,,Maastricht,Near Maastricht
+2578110,66490280,"Maastricht, Burgemeester Cortenstraat",50.84539,5.727662,0,stoparea:418405,,0,,,Maastricht,Near Maastricht
+2578111,66490290,"Maastricht, Burgemeester Cortenstraat",50.844914,5.727588,0,stoparea:418405,,0,,,Maastricht,Near Maastricht
+2578112,66490300,"Maastricht, Bloemenweg",50.84189,5.713496,0,stoparea:418412,,0,,,Maastricht,Central Maastricht
+2578113,66490310,"Maastricht, Bloemenweg",50.841421,5.714004,0,stoparea:418412,,0,,,Maastricht,Central Maastricht
+2578114,66490320,"Maastricht, Bonnefantenmuseum",50.842783,5.702514,0,stoparea:418413,,0,,,Maastricht,Central Maastricht
+2578115,66490330,"Maastricht, Bonnefantenmuseum",50.842719,5.702883,0,stoparea:418413,,0,,,Maastricht,Central Maastricht
+2578116,66490350,"Maastricht, Burg. Kessensingel-Noord",50.840322,5.733275,0,stoparea:418466,,0,,,Maastricht,Near Maastricht
+2578117,66490370,"Maastricht, Burg. Kessensingel-Zuid",50.836565,5.733218,0,stoparea:418469,,0,,,Maastricht,Near Maastricht
+2578118,66490380,"Maastricht, Burght/Demertstraat",50.837876,5.721517,0,stoparea:418430,,0,,,Maastricht,Near Maastricht
+2578119,66490390,"Maastricht, Burght/R. v. Heerstraat",50.838333,5.72196,0,stoparea:418453,,0,,,Maastricht,Near Maastricht
+2578120,66490410,"Maastricht, De Beente",50.831639,5.705135,0,stoparea:418406,,0,,,Maastricht,Near Maastricht
+2578121,66490450,"Maastricht, Doornlaan",50.847885,5.735305,0,stoparea:418431,,0,,,Maastricht,Near Maastricht
+2578122,66490460,"Maastricht, Doornlaan",50.848065,5.735008,0,stoparea:418431,,0,,,Maastricht,Near Maastricht
+2578123,66490470,"Maastricht, Dorpstraat/De Leim",50.84291,5.727587,0,stoparea:418432,,0,,,Maastricht,Near Maastricht
+2578124,66490480,"Maastricht, Dorpstraat/De Leim",50.84264,5.7275,0,stoparea:418432,,0,,,Maastricht,Near Maastricht
+2578125,66490490,"Maastricht, Dorpstraat/Kerk",50.840339,5.727554,0,stoparea:418437,,0,,,Maastricht,Near Maastricht
+2578126,66490500,"Maastricht, Dorpstraat/Kerk",50.840097,5.727339,0,stoparea:418437,,0,,,Maastricht,Near Maastricht
+2578148,66490830,"Maastricht, Randwycksingel",50.837859,5.708315,0,stoparea:418438,,0,,,Maastricht,Central Maastricht
+2577761,66300100,"Eijsden, De Bron",50.777814,5.711543,0,stoparea:417052,,1,,,Eijsden,Maastricht Outskirts
+2577762,66300110,"Eijsden, Diepstraat",50.775555,5.702865,0,stoparea:417053,,0,,,Eijsden,Maastricht Outskirts
+2577763,66300120,"Eijsden, Industrieweg",50.785075,5.712274,0,stoparea:417056,,0,,,Eijsden,Maastricht Outskirts
+2577764,66300130,"Eijsden, Industrieweg",50.783501,5.712589,0,stoparea:417056,,1,,,Eijsden,Maastricht Outskirts
+2577765,66300140,"Eijsden, Emmastraat/Bachstraat",50.782012,5.711516,0,stoparea:417049,,0,,,Eijsden,Maastricht Outskirts
+2577766,66300150,"Eijsden, Groenstraat",50.782797,5.713421,0,stoparea:417055,,0,,,Eijsden,Maastricht Outskirts
+2577767,66300160,"Eijsden, Groenstraat",50.782651,5.714299,0,stoparea:417055,,0,,,Eijsden,Maastricht Outskirts
+2577768,66300170,"Eijsden, Stiegel",50.780835,5.704702,0,stoparea:417058,,1,,,Eijsden,Maastricht Outskirts
+2577769,66300180,"Eijsden, Kingstraat/Emmastraat",50.780853,5.711096,0,stoparea:417054,,1,,,Eijsden,Maastricht Outskirts
+2577770,66300190,"Eijsden, Breusterstraat",50.777724,5.708409,0,stoparea:417051,,0,,,Eijsden,Maastricht Outskirts
+2577771,66300210,"Eijsden, Prins Bernhardstraat",50.775021,5.707512,0,stoparea:417050,,1,,,Eijsden,Maastricht Outskirts
+2577772,66300240,"Eijsden, Vroenhof",50.777632,5.702653,0,stoparea:417059,,0,,,Eijsden,Maastricht Outskirts
+2577773,66300300,"Eijsden, Poelveld",50.782597,5.720693,0,stoparea:417057,,0,,,Eijsden,Maastricht Outskirts
+2577774,66300310,"Eijsden, Poelveld",50.782525,5.720693,0,stoparea:417057,,0,,,Eijsden,Maastricht Outskirts
+2577799,66320180,"Houthem, Vroenhof 40",50.873651,5.789299,0,stoparea:417643,,0,,,Houthem,Maastricht Outskirts
+2577800,66320190,"Houthem, Vroenhof 40",50.873507,5.789525,0,stoparea:417643,,0,,,Houthem,Maastricht Outskirts
+2577801,66320200,"Houthem, Vroenhof/Stevensweg",50.875282,5.782892,0,stoparea:417641,,0,,,Houthem,Maastricht Outskirts
+2577802,66320210,"Houthem, Vroenhof/Stevensweg",50.874956,5.78367,0,stoparea:417641,,0,,,Houthem,Maastricht Outskirts
+2577803,66320220,"Sibbe, Daalhemerweg",50.848396,5.818372,0,stoparea:419062,,0,,,Sibbe,Maastricht Outskirts
+2577804,66320230,"Sibbe, Daalhemerweg",50.848423,5.818259,0,stoparea:419062,,1,,,Sibbe,Maastricht Outskirts
+2577805,66320240,"Valkenburg, Berkelplein",50.862024,5.834705,0,stoparea:419607,,1,,,Valkenburg,Maastricht Outskirts
+2577806,66320250,"Valkenburg, Berkelplein",50.861935,5.834363,0,stoparea:419607,,1,,,Valkenburg,Maastricht Outskirts
+2577807,66320260,"Valkenburg, Broekhem/Kerk",50.870656,5.824517,0,stoparea:419608,,0,,,Valkenburg,Maastricht Outskirts
+2577808,66320270,"Valkenburg, Cauberg",50.85836,5.822001,0,stoparea:419609,,1,,,Valkenburg,Maastricht Outskirts
+2577809,66320280,"Valkenburg, Cauberg",50.858504,5.821832,0,stoparea:419609,,1,,,Valkenburg,Maastricht Outskirts
+2577810,66320290,"Valkenburg, Emmaberg",50.871593,5.840153,0,stoparea:419610,,0,,,Valkenburg,Maastricht Outskirts
+2577811,66320300,"Valkenburg, Emmaberg",50.871586,5.839812,0,stoparea:419610,,0,,,Valkenburg,Maastricht Outskirts
+2577812,66320310,"Valkenburg, Geerlingshof",50.871496,5.816186,0,stoparea:419611,,0,,,Valkenburg,Maastricht Outskirts
+2577813,66320320,"Valkenburg, Geerlingshof",50.871621,5.816457,0,stoparea:419611,,0,,,Valkenburg,Maastricht Outskirts
+2577814,66320330,"Valkenburg, Geneinde",50.867361,5.830424,0,stoparea:419612,,0,,,Valkenburg,Maastricht Outskirts
+2577815,66320340,"Valkenburg, Geneinde",50.867354,5.830111,0,stoparea:419612,,0,,,Valkenburg,Maastricht Outskirts
+2577816,66320350,"Valkenburg, Grendelplein",50.862222,5.829821,0,stoparea:419614,,1,,,Valkenburg,Maastricht Outskirts
+2577817,66320360,"Valkenburg, Grendelplein",50.862106,5.829734,0,stoparea:419614,,1,,,Valkenburg,Maastricht Outskirts
+2577818,66320370,"Valkenburg, Parkhotel",50.858703,5.835766,0,stoparea:419616,,0,,,Valkenburg,Maastricht Outskirts
+2577819,66320380,"Valkenburg, Parkhotel",50.858432,5.835891,0,stoparea:419616,,0,,,Valkenburg,Maastricht Outskirts
+2577820,66320390,"Valkenburg, Prov. Weg/Cremerstraat",50.871293,5.822421,0,stoparea:419617,,0,,,Valkenburg,Maastricht Outskirts
+2577821,66320410,"Valkenburg, Prov. Weg/Cremerstraat",50.870987,5.824932,0,stoparea:419617,,0,,,Valkenburg,Maastricht Outskirts
+2577822,66320420,"Valkenburg, Reinaldstraat",50.866523,5.833441,0,stoparea:419618,,1,,,Valkenburg,Maastricht Outskirts
+2577872,66340100,"Margraten, Groot-Welsden",50.831129,5.820369,0,stoparea:417432,,0,,,Margraten,Maastricht Outskirts
+2577873,66340110,"Margraten, Groot-Welsden",50.831103,5.820198,0,stoparea:417432,,0,,,Margraten,Maastricht Outskirts
+2577874,66340120,"IJzeren, Kruisstraat no 11",50.839484,5.83108,0,stoparea:417925,,0,,,Ijzeren,Maastricht Outskirts
+2577875,66340130,"IJzeren, Kruisstraat no 11",50.83924,5.831432,0,stoparea:417925,,0,,,Ijzeren,Maastricht Outskirts
+2577896,66340450,"Sibbe, Sibberkerkstraat 1",50.841211,5.828513,0,stoparea:419065,,0,,,Sibbe,Maastricht Outskirts
+2577897,66340460,"Sibbe, Sibberkerkstraat 1",50.841545,5.828118,0,stoparea:419065,,0,,,Sibbe,Maastricht Outskirts
+2577898,66340500,"Margraten, Tromputte",50.822318,5.832931,0,stoparea:418309,,0,,,Margraten,Maastricht Outskirts
+2577899,66340510,"Margraten, Tromputte",50.822326,5.833101,0,stoparea:418309,,0,,,Margraten,Maastricht Outskirts
+2577981,66410150,"Herkenrade, Herkenrade",50.795548,5.775957,0,stoparea:417674,,0,,,Herkenrade,Maastricht Outskirts
+2577982,66410160,"Moerslag, Camping Bosrand",50.78611,5.74817,0,stoparea:418361,,0,,,Moerslag,Maastricht Outskirts
+2577983,66410170,"Moerslag, Camping Bosrand",50.786064,5.748326,0,stoparea:418361,,0,,,Moerslag,Maastricht Outskirts
+2577984,66410180,"Moerslag, T-splitsing",50.789408,5.75964,0,stoparea:418362,,0,,,Moerslag,Maastricht Outskirts
+2577985,66410190,"Moerslag, T-splitsing",50.789489,5.759584,0,stoparea:418362,,0,,,Moerslag,Maastricht Outskirts
+2577986,66410200,"Sint Geertruid, Burg. Wolfsstraat",50.797824,5.76436,0,stoparea:419095,,0,,,Sint Geertruid,Maastricht Outskirts
+2577987,66410210,"Sint Geertruid, Burg. Wolfsstraat",50.798769,5.763999,0,stoparea:419095,,0,,,Sint Geertruid,Maastricht Outskirts
+2577988,66410220,"Sint Geertruid, Centrum",50.796977,5.765204,0,stoparea:419096,,1,,,Sint Geertruid,Maastricht Outskirts
+2577989,66410230,"Sint Geertruid, Centrum",50.795279,5.764694,0,stoparea:419096,,0,,,Sint Geertruid,Maastricht Outskirts
+2577990,66410240,"Sint Geertruid, Centrum",50.79507,5.765472,0,stoparea:419096,,1,,,Sint Geertruid,Maastricht Outskirts
+2577991,66410250,"Sint Geertruid, Julianaweg",50.794651,5.769865,0,stoparea:419097,,0,,,Sint Geertruid,Maastricht Outskirts
+2577992,66410260,"Sint Geertruid, Julianaweg",50.794585,5.768219,0,stoparea:419097,,1,,,Sint Geertruid,Maastricht Outskirts
+2577993,66420100,"Mheer, Dorpsstraat",50.778331,5.792641,0,stoparea:418320,,0,,,Mheer,Maastricht Outskirts
+2577994,66420110,"Mheer, Dorpsstraat",50.778284,5.793024,0,stoparea:418320,,0,,,Mheer,Maastricht Outskirts
+2577995,66420120,"Mheer, Duivenstraat",50.784405,5.790723,0,stoparea:418322,,0,,,Mheer,Maastricht Outskirts
+2577996,66420130,"Mheer, Duivenstraat",50.785233,5.790518,0,stoparea:418322,,0,,,Mheer,Maastricht Outskirts
+2577997,66420140,"Mheer, Kerk",50.781346,5.791604,0,stoparea:418323,,0,,,Mheer,Maastricht Outskirts
+2577998,66420150,"Mheer, Kerk",50.781219,5.791702,0,stoparea:418323,,0,,,Mheer,Maastricht Outskirts
+2577999,66420160,"Mheer, Mheerderweg School",50.784047,5.797767,0,stoparea:418324,,0,,,Mheer,Maastricht Outskirts
+2578000,66420170,"Mheer, Mheerderweg School",50.784218,5.797882,0,stoparea:418324,,0,,,Mheer,Maastricht Outskirts
+2578001,66420180,"Noorbeek, Bovenstraat",50.770857,5.816149,0,stoparea:418554,,0,,,Noorbeek,Maastricht Outskirts
+2578002,66420190,"Noorbeek, Bovenstraat",50.77092,5.816093,0,stoparea:418554,,0,,,Noorbeek,Maastricht Outskirts
+2578003,66420200,"Noorbeek, Dorpstraat",50.769325,5.81218,0,stoparea:418555,,0,,,Noorbeek,Maastricht Outskirts
+2578004,66420210,"Noorbeek, Dorpstraat",50.76936,5.812549,0,stoparea:418555,,0,,,Noorbeek,Maastricht Outskirts
+2578005,66420220,"Noorbeek, Mheerelindje",50.773261,5.802704,0,stoparea:418556,,0,,,Noorbeek,Maastricht Outskirts
+2578084,66480200,"Reijmerstok, Kerk",50.800438,5.83777,0,stoparea:418972,,0,,,Reijmerstok,Maastricht Outskirts
+2578085,66480210,"Reijmerstok, Kerk",50.800392,5.837925,0,stoparea:418972,,0,,,Reijmerstok,Maastricht Outskirts
+2578092,66480280,"Reijmerstok, Kerk",50.800134,5.837327,0,stoparea:418972,,0,,,Reijmerstok,Maastricht Outskirts
+2578093,66480290,"Reijmerstok, Kerk",50.800215,5.837342,0,stoparea:418972,,0,,,Reijmerstok,Maastricht Outskirts
+2578086,66480220,"Reijmerstok, Provincialeweg",50.795457,5.833452,0,stoparea:418973,,0,,,Reijmerstok,Maastricht Outskirts
+2578087,66480230,"Reijmerstok, Provincialeweg",50.795493,5.83341,0,stoparea:418973,,0,,,Reijmerstok,Maastricht Outskirts
+2578090,66480260,"Reijmerstok, Zorgboerderij Regihoeve",50.795643,5.822264,0,stoparea:418975,,0,,,Reijmerstok,Maastricht Outskirts
+2578091,66480270,"Reijmerstok, Zorgboerderij Regihoeve",50.795732,5.822549,0,stoparea:418975,,0,,,Reijmerstok,Maastricht Outskirts
+2578094,66490100,"Maastricht, MUMC",50.835195,5.712881,0,stoparea:418390,,1,,,Maastricht,Near Maastricht
+2578095,66490110,"Maastricht, MUMC",50.835239,5.713166,0,stoparea:418390,,1,,,Maastricht,Near Maastricht
+2578096,66490120,"Maastricht, Akersteenweg",50.84379,5.72491,0,stoparea:418391,,0,,,Maastricht,Near Maastricht
+2578097,66490130,"Maastricht, Akersteenweg",50.843897,5.725081,0,stoparea:418391,,1,,,Maastricht,Near Maastricht
+2578098,66490140,"Maastricht, Oude Molenweg",50.842455,5.738317,0,stoparea:418392,,0,,,Maastricht,Near Maastricht
+2578099,66490150,"Maastricht, Oude Molenweg",50.842684,5.736856,0,stoparea:418392,,0,,,Maastricht,Near Maastricht
+2578100,66490160,"Maastricht, Nijverheidsweg",50.842413,5.719051,0,stoparea:418495,,0,,,Maastricht,Near Maastricht
+2578101,66490170,"Maastricht, Nijverheidsweg",50.84235,5.719193,0,stoparea:418495,,0,,,Maastricht,Near Maastricht
+2578102,66490180,"Maastricht, Baron van Hovellstraat",50.843154,5.708025,0,stoparea:418404,,1,,,Maastricht,Central Maastricht
+2578103,66490190,"Maastricht, Baron van Hovellstraat",50.843406,5.708027,0,stoparea:418404,,1,,,Maastricht,Central Maastricht
+2578104,66490220,"Maastricht, Bergerstraat/Bernhardlaan",50.849689,5.72386,0,stoparea:418408,,1,,,Maastricht,Near Maastricht
+2578105,66490230,"Maastricht, Bergerstraat/Bernhardlaan",50.849735,5.723647,0,stoparea:418408,,1,,,Maastricht,Near Maastricht
+2578127,66490510,"Maastricht, Drenckgaard",50.832538,5.724005,0,stoparea:418435,,0,,,Maastricht,Near Maastricht
+2578128,66490520,"Maastricht, Drenckgaard",50.832754,5.724049,0,stoparea:418435,,1,,,Maastricht,Near Maastricht
+2578129,66490530,"Maastricht, Endepolsdomein",50.838781,5.716257,0,stoparea:418443,,0,,,Maastricht,Near Maastricht
+2578130,66490540,"Maastricht, Endepolsdomein",50.837846,5.716165,0,stoparea:418443,,0,,,Maastricht,Near Maastricht
+2578131,66490550,"Maastricht, Forum MECC",50.837029,5.712795,0,stoparea:418445,,0,,,Maastricht,Near Maastricht
+2578132,66490560,"Maastricht, Forum MECC",50.837009,5.713405,0,stoparea:418445,,1,,,Maastricht,Near Maastricht
+2578133,66490570,"Maastricht, Forum MECC",50.837099,5.713363,0,stoparea:418445,,0,,,Maastricht,Near Maastricht
+2578134,66490580,"Maastricht, Forum MECC",50.837101,5.712526,0,stoparea:418445,,0,,,Maastricht,Near Maastricht
+2578135,66490590,"Maastricht, Gouvernement",50.837413,5.703925,0,stoparea:418450,,1,,,Maastricht,Central Maastricht
+2578136,66490600,"Maastricht, Gouvernement",50.838061,5.703504,0,stoparea:418450,,1,,,Maastricht,Central Maastricht
+2578137,66490610,"Maastricht, Heugemerstraat/Wardehof",50.829588,5.705447,0,stoparea:418457,,0,,,Maastricht,Near Maastricht
+2578138,66490620,"Maastricht, Langendaal",50.830694,5.724346,0,stoparea:418497,,0,,,Maastricht,Near Maastricht
+2578149,66490840,"Maastricht, Rijksweg Eykelborg",50.827274,5.729147,0,stoparea:418517,,0,,,Maastricht,Near Maastricht
+2578150,66490850,"Maastricht, Rijksweg Eykelborg",50.828163,5.729253,0,stoparea:418517,,1,,,Maastricht,Near Maastricht
+2578151,66490860,"Maastricht, Rijksweg/Veldstraat",50.836676,5.725951,0,stoparea:418539,,0,,,Maastricht,Near Maastricht
+2578152,66490870,"Maastricht, Rijksweg/Veldstraat",50.837431,5.726198,0,stoparea:418539,,0,,,Maastricht,Near Maastricht
+2578172,66491860,"Maastricht, Rijksweg/Veldstraat",50.836998,5.72672,0,stoparea:418539,,0,,,Maastricht,Near Maastricht
+2578153,66490880,"Maastricht, Roserije",50.828114,5.724526,0,stoparea:418519,,0,,,Maastricht,Near Maastricht
+2578154,66490890,"Maastricht, Roserije",50.828159,5.724612,0,stoparea:418519,,1,,,Maastricht,Near Maastricht
+2578155,66490900,"Maastricht, Scharn Kerk",50.847853,5.72467,0,stoparea:418522,,1,,,Maastricht,Near Maastricht
+2578156,66490910,"Maastricht, Scharn Kerk",50.847871,5.724812,0,stoparea:418522,,1,,,Maastricht,Near Maastricht
+2578157,66490940,"Maastricht, Sibemaweg",50.846009,5.718835,0,stoparea:418525,,0,,,Maastricht,Near Maastricht
+2578158,66490950,"Maastricht, Sibemaweg",50.846009,5.718963,0,stoparea:418525,,0,,,Maastricht,Near Maastricht
+2578159,66490960,"Maastricht, Station Randwyck",50.837485,5.716574,0,stoparea:418516,,1,,,Maastricht,Near Maastricht
+2578160,66490970,"Maastricht, Station Randwyck",50.837403,5.716943,0,stoparea:418516,,1,,,Maastricht,Near Maastricht
+2578161,66491010,"Maastricht, Vijverdal",50.850017,5.731615,0,stoparea:418542,,0,,,Maastricht,Near Maastricht
+2578162,66491020,"Maastricht, Vijverdal",50.85007,5.731772,0,stoparea:418542,,0,,,Maastricht,Near Maastricht
+2578163,66491030,"Maastricht, Bemelergrubbe",50.848542,5.731803,0,stoparea:418434,,0,,,Maastricht,Near Maastricht
+2578164,66491040,"Maastricht, Bemelergrubbe",50.848542,5.731987,0,stoparea:418434,,0,,,Maastricht,Near Maastricht
+2578165,66491070,"Maastricht, Wardehofplein",50.829818,5.70701,0,stoparea:418546,,1,,,Maastricht,Near Maastricht
+2578166,66491080,"Maastricht, Weerhuysgaard",50.833591,5.726724,0,stoparea:418547,,0,,,Maastricht,Near Maastricht
+2578167,66491090,"Maastricht, Weerhuysgaard",50.833672,5.726667,0,stoparea:418547,,1,,,Maastricht,Near Maastricht
+2578255,66502190,"Borgharen, Wiegershof",50.882769,5.694602,0,stoparea:416616,,0,,,Borgharen,Near Maastricht
+2578194,66500200,"Itteren, Geneinde",50.896925,5.705029,0,stoparea:417915,,0,,,Itteren,Maastricht Outskirts
+2578195,66500210,"Itteren, Geneinde",50.896951,5.705499,0,stoparea:417915,,0,,,Itteren,Maastricht Outskirts
+2578196,66500220,"Itteren, Hartelstein",50.892585,5.711082,0,stoparea:417916,,0,,,Itteren,Near Maastricht
+2578197,66500230,"Itteren, Hartelstein",50.892684,5.71104,0,stoparea:417916,,0,,,Itteren,Near Maastricht
+2578198,66500240,"Itteren, Meerssenhoven",50.890288,5.719096,0,stoparea:417917,,0,,,Itteren,Near Maastricht
+2578199,66500250,"Itteren, Meerssenhoven",50.89036,5.718969,0,stoparea:417917,,0,,,Itteren,Near Maastricht
+2578200,66500260,"Itteren, Op de Bos",50.894846,5.706081,0,stoparea:417914,,0,,,Itteren,Near Maastricht
+2578201,66500270,"Itteren, Op de Bos",50.895403,5.706156,0,stoparea:417914,,0,,,Itteren,Maastricht Outskirts
+2578202,66500280,"Itteren, Pasestraat",50.898695,5.698588,0,stoparea:417918,,0,,,Itteren,Maastricht Outskirts
+2578203,66500290,"Itteren, Pasestraat",50.899071,5.699131,0,stoparea:417918,,0,,,Itteren,Maastricht Outskirts
+2578204,66500300,"Maastricht, Ambyerstraat Noord",50.864657,5.732704,0,stoparea:418394,,0,,,Maastricht,Near Maastricht
+2578205,66500310,"Maastricht, Jeruzalemweg",50.870772,5.712933,0,stoparea:418461,,0,,,Maastricht,Near Maastricht
+2578206,66500320,"Maastricht, Jeruzalemweg",50.870808,5.713103,0,stoparea:418461,,0,,,Maastricht,Near Maastricht
+2578175,66494340,"Maastricht, Hoeve Rasberg",50.857133,5.750215,0,stoparea:418458,,0,,,Maastricht,Near Maastricht
+2578176,66494350,"Maastricht, Hoeve Rasberg",50.85717,5.749832,0,stoparea:418458,,0,,,Maastricht,Near Maastricht
+2578207,66500400,"Maastricht, Beukenhoven",50.864335,5.73513,0,stoparea:418409,,0,,,Maastricht,Near Maastricht
+2578208,66500410,"Maastricht, Burg. Van Oppenstraat",50.855478,5.714387,0,stoparea:418418,,0,,,Maastricht,Central Maastricht
+2578209,66500420,"Maastricht, Czaar Peterstraat",50.852331,5.717972,0,stoparea:418429,,1,,,Maastricht,Central Maastricht
+2578233,66500780,"Maastricht, Severenplein",50.863849,5.7323,0,stoparea:418524,,1,,,Maastricht,Near Maastricht
+2578234,66500810,"Maastricht, Terblijterweg",50.854355,5.729872,0,stoparea:418535,,0,,,Maastricht,Near Maastricht
+2578235,66500820,"Maastricht, Terblijterweg",50.854797,5.729194,0,stoparea:418535,,1,,,Maastricht,Near Maastricht
+2578236,66500830,"Maastricht, Korvetweg",50.87224,5.708852,0,stoparea:418474,,0,,,Maastricht,Near Maastricht
+2578237,66500840,"Maastricht, Korvetweg",50.87225,5.708511,0,stoparea:418474,,0,,,Maastricht,Near Maastricht
+2578238,66500870,"Maastricht, W. Alexanderweg/Korvetweg",50.873194,5.708262,0,stoparea:418473,,0,,,Maastricht,Near Maastricht
+2578254,66501850,"Maastricht, W. Alexanderweg/Korvetweg",50.873356,5.708206,0,stoparea:418473,,0,,,Maastricht,Near Maastricht
+2578239,66500880,"Maastricht, Withuisveld",50.853609,5.732735,0,stoparea:418551,,0,,,Maastricht,Near Maastricht
+2578240,66500890,"Maastricht, Withuisveld",50.85413,5.732909,0,stoparea:418551,,0,,,Maastricht,Near Maastricht
+2578241,66500920,"Maastricht, Scharnerweg",50.848844,5.717706,0,stoparea:418521,,1,,,Maastricht,Central Maastricht
+2578242,66500930,"Maastricht, Scharnerweg",50.848908,5.717521,0,stoparea:418521,,1,,,Maastricht,Central Maastricht
+2578244,66501201,"Maastricht, P&R Noord Perron A",50.871967,5.716294,0,stoparea:418502,,0,A,,Maastricht,Near Maastricht
+2578243,66501200,"Maastricht, P&R Noord Perron A",50.871967,5.716294,0,stoparea:418502,,0,A,,Maastricht,Near Maastricht
+2578245,66501202,"Maastricht, P&R Noord Perron B",50.872012,5.716337,0,stoparea:418502,,1,B,,Maastricht,Near Maastricht
+2578246,66501203,"Maastricht, P&R Noord Perron B",50.872012,5.716337,0,stoparea:418502,,0,B,,Maastricht,Near Maastricht
+2578249,66501670,"Maastricht, Old Hickoryplein",50.854676,5.708744,0,stoparea:418499,,0,,,Maastricht,Central Maastricht
+2578250,66501680,"Maastricht, Old Hickoryplein",50.854597,5.708275,0,stoparea:418499,,0,,,Maastricht,Central Maastricht
+2578251,66501690,"Maastricht, Geusseltbad",50.85748,5.721658,0,stoparea:418402,,1,,,Maastricht,Near Maastricht
+2578256,66502690,"Maastricht, Geusseltbad",50.857534,5.721616,0,stoparea:418402,,1,,,Maastricht,Near Maastricht
+2578252,66501810,"Maastricht, W. Alexanderweg/Balijeweg",50.86729,5.704513,0,stoparea:418393,,0,,,Maastricht,Near Maastricht
+2578253,66501820,"Maastricht, W. Alexanderweg/Balijeweg",50.867327,5.704301,0,stoparea:418393,,0,,,Maastricht,Near Maastricht
+2578257,66503630,"Maastricht, Meerssenerweg",50.861546,5.710979,0,stoparea:418486,,0,,,Maastricht,Central Maastricht
+2578258,66503640,"Maastricht, Meerssenerweg",50.860919,5.710279,0,stoparea:418486,,0,,,Maastricht,Central Maastricht
+2578292,66580170,"Maastricht, Bieslanderweg",50.839999,5.677595,0,stoparea:418411,,1,,,Maastricht,Central Maastricht
+2578293,66580180,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.853992,5.671335,0,stoparea:418417,,0,,,Maastricht,Central Maastricht
+2578294,66580190,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.854297,5.671507,0,stoparea:418417,,0,,,Maastricht,Central Maastricht
+2578295,66580200,"Maastricht, Nekummerweg",50.828288,5.66956,0,stoparea:418494,,0,,,Maastricht,Near Maastricht
+2578296,66580210,"Maastricht, Nekummerweg",50.828108,5.669885,0,stoparea:418494,,0,,,Maastricht,Near Maastricht
+2578297,66580220,"Maastricht, Jezuïetenberg",50.823315,5.666932,0,stoparea:418462,,0,,,Maastricht,Near Maastricht
+2578298,66580230,"Maastricht, Jezuïetenberg",50.822793,5.667241,0,stoparea:418462,,0,,,Maastricht,Near Maastricht
+2578299,66580320,"Maastricht, Cannerweg/Gerlachus",50.840632,5.676208,0,stoparea:418419,,1,,,Maastricht,Central Maastricht
+2578300,66580350,"Maastricht, Capitoolhof",50.841348,5.647166,0,stoparea:418420,,1,,,Maastricht,Near Maastricht
+2578301,66580360,"Maastricht, Capitoolhof",50.841303,5.646939,0,stoparea:418420,,0,,,Maastricht,Near Maastricht
+2578302,66580430,"Maastricht, Fagotstraat",50.856186,5.670994,0,stoparea:418444,,0,,,Maastricht,Central Maastricht
+2578303,66580440,"Maastricht, Fagotstraat",50.856288,5.670028,0,stoparea:418444,,0,,,Maastricht,Central Maastricht
+2578304,66580470,"Maastricht, Gentelaan",50.856066,5.665128,0,stoparea:418447,,0,,,Maastricht,Central Maastricht
+2578305,66580480,"Maastricht, Gentelaan",50.855921,5.66551,0,stoparea:418447,,0,,,Maastricht,Central Maastricht
+2578306,66580490,"Maastricht, Gewantmakersdreef-Noord",50.848243,5.658578,0,stoparea:418448,,0,,,Maastricht,Near Maastricht
+2578307,66580500,"Maastricht, Gewantmakersdreef-Noord",50.848351,5.658706,0,stoparea:418448,,0,,,Maastricht,Near Maastricht
+2578308,66580510,"Maastricht, Herculeshof",50.839291,5.650377,0,stoparea:418455,,1,,,Maastricht,Near Maastricht
+2578309,66580520,"Maastricht, Herculeshof",50.839156,5.650475,0,stoparea:418455,,1,,,Maastricht,Near Maastricht
+2399075,32536,"Maastricht, Keurmeestersdreef Oost",50.847497,5.662478,0,,,0,,,Maastricht,Near Maastricht
+2578310,66580540,"Maastricht, Keurmeestersdreef oost",50.84756,5.662478,0,stoparea:418467,,0,,,Maastricht,Near Maastricht
+2398299,32535,"Maastricht, Keurmeestersdreef Oost",50.848392,5.664159,0,,,0,,,Maastricht,Central Maastricht
+2578311,66580550,"Maastricht, Keurmeestersdreef oost",50.848418,5.664187,0,stoparea:418467,,0,,,Maastricht,Central Maastricht
+2578312,66580560,"Maastricht, Keurmeestersdreef west",50.844861,5.655477,0,stoparea:418468,,1,,,Maastricht,Near Maastricht
+2578313,66580570,"Maastricht, Keurmeestersdreef west",50.84471,5.654866,0,stoparea:418468,,1,,,Maastricht,Near Maastricht
+2578315,66580581,"Maastricht, Laathofruwe",50.866268,5.653542,0,stoparea:418475,,1,,,Maastricht,Near Maastricht
+2578314,66580580,"Maastricht, Laathofruwe",50.866268,5.653542,0,stoparea:418476,,1,,,Maastricht,Near Maastricht
+2578336,66580841,"Maastricht, Laathofruwe",50.86626,5.653371,0,stoparea:418475,,1,,,Maastricht,Near Maastricht
+2578335,66580840,"Maastricht, Laathofruwe",50.86626,5.653371,0,stoparea:418476,,1,,,Maastricht,Near Maastricht
+2578316,66580610,"Maastricht, Malbergplein",50.862999,5.65642,0,stoparea:418492,,1,,,Maastricht,Near Maastricht
+2578317,66580620,"Maastricht, Malbergplein",50.863341,5.656223,0,stoparea:418492,,1,,,Maastricht,Near Maastricht
+2578318,66580630,"Maastricht, Malbergsingel",50.860431,5.65909,0,stoparea:418483,,1,,,Maastricht,Near Maastricht
+2578319,66580640,"Maastricht, Malbergsingel",50.860628,5.659076,0,stoparea:418483,,1,,,Maastricht,Near Maastricht
+2578320,66580650,"Maastricht, Arrestruwe",50.865197,5.658194,0,stoparea:418399,,1,,,Maastricht,Near Maastricht
+2578321,66580660,"Maastricht, Arrestruwe",50.865438,5.658991,0,stoparea:418399,,0,,,Maastricht,Near Maastricht
+2578322,66580670,"Maastricht, Malpertuisplein",50.857419,5.663034,0,stoparea:418481,,1,,,Maastricht,Near Maastricht
+2578323,66580680,"Maastricht, Malpertuisplein",50.857401,5.66319,0,stoparea:418481,,1,,,Maastricht,Near Maastricht
+2578324,66580690,"Maastricht, Medoclaan/Campagne",50.839161,5.66761,0,stoparea:418422,,1,,,Maastricht,Near Maastricht
+2578325,66580700,"Maastricht, Medoclaan/Campagne",50.838363,5.666654,0,stoparea:418422,,1,,,Maastricht,Near Maastricht
+2578326,66580710,"Maastricht, Medoclaan/Emilionlaan",50.836604,5.661817,0,stoparea:418441,,0,,,Maastricht,Near Maastricht
+2578327,66580720,"Maastricht, Medoclaan/Emilionlaan",50.836631,5.661675,0,stoparea:418441,,0,,,Maastricht,Near Maastricht
+2578329,66580740,"Maastricht, Mgr. Vranckenplein",50.834419,5.65438,0,stoparea:418487,,1,,,Maastricht,Near Maastricht
+2578328,66580730,"Maastricht, Mgr. Vranckenplein",50.834419,5.65438,0,stoparea:418487,,1,,,Maastricht,Near Maastricht
+2578330,66580750,"Maastricht, Papyrussingel",50.86415,5.663671,0,stoparea:418504,,1,,,Maastricht,Near Maastricht
+2578331,66580760,"Maastricht, Pergamijndonk",50.864782,5.66643,0,stoparea:418506,,1,,,Maastricht,Near Maastricht
+2578357,66581810,"Maastricht, Planetenhof",50.840963,5.654205,0,stoparea:418511,,1,,,Maastricht,Near Maastricht
+2578332,66580810,"Maastricht, Planetenhof",50.840963,5.654205,0,stoparea:418511,,1,,,Maastricht,Near Maastricht
+2578333,66580820,"Maastricht, Potteriestraat",50.851733,5.65776,0,stoparea:418512,,1,,,Maastricht,Near Maastricht
+2578334,66580830,"Maastricht, Potteriestraat",50.851849,5.65796,0,stoparea:418512,,1,,,Maastricht,Near Maastricht
+2578338,66580871,"Maastricht, Vendelplein",50.864274,5.648971,0,stoparea:418538,,0,,,Maastricht,Near Maastricht
+2578337,66580870,"Maastricht, Vendelplein",50.864274,5.648971,0,stoparea:418538,,0,,,Maastricht,Near Maastricht
+2578339,66580880,"Maastricht, Vezeldonk",50.86685,5.66211,0,stoparea:418540,,0,,,Maastricht,Near Maastricht
+2578340,66580890,"Maastricht, Winkelcentrum/Belfort",50.846085,5.659062,0,stoparea:418550,,0,,,Maastricht,Near Maastricht
+2578341,66580900,"Maastricht, Winkelcentrum/Belfort",50.846157,5.658835,0,stoparea:418550,,1,,,Maastricht,Near Maastricht
+2398817,32479,"Maastricht, Dr.Bakstraat",50.850198,5.66789,0,,,1,,,Maastricht,Central Maastricht
+2578372,66590220,"Maastricht, Dr. Bakstr/Brusselse Poort",50.850216,5.667847,0,stoparea:418416,,1,,,Maastricht,Central Maastricht
+2578373,66590230,"Maastricht, Drijversstraat",50.864054,5.687717,0,stoparea:418436,,0,,,Maastricht,Central Maastricht
+2578374,66590240,"Maastricht, Duitsepoort",50.845395,5.707231,0,stoparea:418439,,0,,,Maastricht,Central Maastricht
+2578375,66590250,"Maastricht, Duitsepoort",50.845854,5.707121,0,stoparea:418439,,0,,,Maastricht,Central Maastricht
+2399043,32540,"Maastricht, Frontensingel/Maagdendries",50.854499,5.684431,0,,,1,,,Maastricht,Central Maastricht
+2578376,66590260,"Maastricht, Statensingel",50.854525,5.684488,0,stoparea:418446,,1,,,Maastricht,Central Maastricht
+2398230,134591,"Maastricht, Frontensingel/Maagdendries",50.8546,5.68348,0,,,1,,,Maastricht,Central Maastricht
+2578399,66590580,"Maastricht, Statensingel",50.854582,5.683551,0,stoparea:418446,,1,,,Maastricht,Central Maastricht
+2398211,134592,"Maastricht, Frontensingel/Maagdendries",50.853791,5.683248,0,,,1,,,Maastricht,Central Maastricht
+2578400,66590590,"Maastricht, Statensingel",50.854016,5.683363,0,stoparea:418446,,1,,,Maastricht,Central Maastricht
+2578377,66590280,"Maastricht, Helmstraat",50.850352,5.688991,0,stoparea:418454,,0,,,Maastricht,Central Maastricht
+2578378,66590290,"Maastricht, Tongerseplein",50.845312,5.680951,0,stoparea:418456,,0,,,Maastricht,Central Maastricht
+2578423,66592290,"Maastricht, Tongerseplein",50.844033,5.681823,0,stoparea:418456,,0,,,Maastricht,Central Maastricht
+2578379,66590310,"Maastricht, Kommel",50.84862,5.684535,0,stoparea:418470,,1,,,Maastricht,Central Maastricht
+2578380,66590320,"Maastricht, Koningin Emmaplein",50.849562,5.678195,0,stoparea:418442,,0,,,Maastricht,Central Maastricht
+2398294,44162,"Maastricht, Koningin Emmaplein",50.849492,5.677271,0,,,1,,,Maastricht,Central Maastricht
+2578381,66590330,"Maastricht, Koningin Emmaplein",50.849627,5.677087,0,stoparea:418442,,1,,,Maastricht,Central Maastricht
+2578420,66591330,"Maastricht, Koningin Emmaplein",50.849582,5.677314,0,stoparea:418442,,0,,,Maastricht,Central Maastricht
+2578382,66590340,"Maastricht, Koningsplein",50.848064,5.71053,0,stoparea:418472,,0,,,Maastricht,Central Maastricht
+2578383,66590350,"Maastricht, Koningsplein",50.84837,5.710432,0,stoparea:418472,,0,,,Maastricht,Central Maastricht
+2578384,66590370,"Maastricht, Markt",50.851383,5.69002,0,stoparea:418493,,0,,,Maastricht,Central Maastricht
+2578385,66590380,"Maastricht, Markt",50.851553,5.690106,0,stoparea:418493,,0,,,Maastricht,Central Maastricht
+2578386,66590410,"Maastricht, Mergelweg/Sportpark",50.836581,5.682173,0,stoparea:418531,,0,,,Maastricht,Central Maastricht
+2578387,66590420,"Maastricht, Sint Pietersberg",50.838637,5.686359,0,stoparea:418529,,0,,,Maastricht,Central Maastricht
+2578388,66590430,"Maastricht, Meutestraat",50.864757,5.69069,0,stoparea:418485,,0,,,Maastricht,Central Maastricht
+2398700,132785,"Maastricht, Mosae Forum/Centrum",50.852694,5.694076,0,,,1,,,Maastricht,Central Maastricht
+2578389,66590440,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933,0,stoparea:418427,,1,,,Maastricht,Central Maastricht
+2578404,66590740,"Maastricht, Via Regia/St. Annadal",50.8483,5.672337,0,stoparea:418395,,0,,,Maastricht,Central Maastricht
+2398953,32493,"Maastricht, Via Regia/Brusselsepoort",50.850194,5.669707,0,,,1,,,Maastricht,Central Maastricht
+2398462,32482,"Maastricht, Dr.Bakstraat",50.849795,5.667419,0,,,0,,,Maastricht,Central Maastricht
+2578405,66590750,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665,0,stoparea:418415,,1,,,Maastricht,Central Maastricht
+2578406,66590760,"Maastricht, Via Regia/Dr. v. Kleefstraat",50.850994,5.669627,0,stoparea:418541,,1,,,Maastricht,Central Maastricht
+2578407,66590770,"Maastricht, Vrijthof",50.849552,5.689043,0,stoparea:418543,,0,,,Maastricht,Central Maastricht
+2578408,66590780,"Maastricht, Waldeckpark",50.842645,5.683262,0,stoparea:418545,,0,,,Maastricht,Central Maastricht
+2578409,66590790,"Maastricht, Wijngaardstraat",50.840833,5.682086,0,stoparea:418548,,0,,,Maastricht,Central Maastricht
+2578410,66590800,"Maastricht, Wilhelminasingel",50.849139,5.702075,0,stoparea:418549,,1,,,Maastricht,Central Maastricht
+2578411,66590810,"Maastricht, Wilhelminasingel",50.849409,5.702162,0,stoparea:418549,,1,,,Maastricht,Central Maastricht
+2578419,66591290,"Maastricht, Prins Bisschopsingel",50.841868,5.688254,0,stoparea:418513,,0,,,Maastricht,Central Maastricht
+2578425,66593290,"Maastricht, Prins Bisschopsingel",50.84176,5.688282,0,stoparea:418513,,0,,,Maastricht,Central Maastricht
+2398416,32567,"Maastricht, Bosscherweg/Van Eyckstraat",50.860797,5.688846,0,,,0,,,Maastricht,Central Maastricht
+2578421,66591410,"Maastricht, Bosscherweg/v. Eijckstraat",50.860896,5.68879,0,stoparea:418440,,0,,,Maastricht,Central Maastricht
+2398543,32566,"Maastricht, Bosscherweg/Van Eyckstraat",50.860995,5.688918,0,,,0,,,Maastricht,Central Maastricht
+2578424,66592410,"Maastricht, Bosscherweg/v. Eijckstraat",50.861094,5.688834,0,stoparea:418440,,0,,,Maastricht,Central Maastricht
+2578422,66591510,"Maastricht, Glacisweg",50.839681,5.689589,0,stoparea:418449,,0,,,Maastricht,Central Maastricht
+2578350,66581710,"Maastricht, Clavecymbelstraat",50.859682,5.667876,0,stoparea:418428,,0,,,Maastricht,Central Maastricht
+2578349,66581700,"Maastricht, Clavecymbelstraat",50.859753,5.667877,0,stoparea:418428,,0,,,Maastricht,Central Maastricht
+2578342,66581620,"Maastricht, Clavecymbelstr/Prestantstr",50.86061,5.670637,0,stoparea:418514,,1,,,Maastricht,Central Maastricht
+2578343,66581630,"Maastricht, Clavecymbelstr/Prestantstr",50.860537,5.670892,0,stoparea:418514,,1,,,Maastricht,Central Maastricht
+2578344,66581640,"Maastricht, Cabergerweg",50.858208,5.678703,0,stoparea:418426,,0,,,Maastricht,Central Maastricht
+2578345,66581660,"Maastricht, Peter Huijssenslaan",50.86075,5.675637,0,stoparea:418507,,0,,,Maastricht,Central Maastricht
+2578139,66490630,"Maastricht, Langendaal",50.831074,5.723554,0,stoparea:418497,,0,,,Maastricht,Near Maastricht
+2578171,66491620,"Maastricht, Langendaal",50.830658,5.724616,0,stoparea:418497,,0,,,Maastricht,Near Maastricht
+2578140,66490640,"Maastricht, Langendaal/Varensdaal",50.823432,5.724208,0,stoparea:418537,,0,,,Maastricht,Near Maastricht
+2578141,66490770,"Maastricht, Kapittellaan",50.831926,5.708387,0,stoparea:418463,,0,,,Maastricht,Near Maastricht
+2578142,66490780,"Maastricht, Kapittellaan",50.832071,5.708275,0,stoparea:418463,,0,,,Maastricht,Near Maastricht
+2578143,66490790,"Maastricht, Oeslingerbaan",50.831272,5.726763,0,stoparea:418498,,0,,,Maastricht,Near Maastricht
+2578144,66490800,"Maastricht, Molensingel",50.831194,5.713109,0,stoparea:418496,,0,,,Maastricht,Near Maastricht
+2578145,66490810,"Maastricht, Termileslaan",50.826282,5.708064,0,stoparea:418534,,1,,,Maastricht,Near Maastricht
+2578146,66490811,"Maastricht, Oude Maasstraat",50.826445,5.707881,0,stoparea:418501,,0,,,Maastricht,Near Maastricht
+2578147,66490820,"Maastricht, Randwycksingel",50.837804,5.708641,0,stoparea:418438,,0,,,Maastricht,Central Maastricht
+2578168,66491180,"Maastricht, Balsemienbeemd",50.823655,5.709111,0,stoparea:418401,,0,,,Maastricht,Near Maastricht
+2578169,66491280,"Maastricht, Balsemienbeemd",50.823806,5.709481,0,stoparea:418401,,0,,,Maastricht,Near Maastricht
+2578170,66491480,"Maastricht, Beemdenplein/Maasveld",50.822841,5.707445,0,stoparea:418407,,1,,,Maastricht,Near Maastricht
+2578173,66491910,"Maastricht, Molensingel/Slagmolen",50.821679,5.711594,0,stoparea:418527,,0,,,Maastricht,Near Maastricht
+2578174,66491920,"Maastricht, Molensingel/Slagmolen",50.821634,5.711651,0,stoparea:418527,,0,,,Maastricht,Near Maastricht
+2578179,66498040,"Maastricht, Molensingel/Graanmolen",50.829902,5.712163,0,stoparea:418490,,0,,,Maastricht,Near Maastricht
+2578180,66498050,"Maastricht, Molensingel/Graanmolen",50.829948,5.712035,0,stoparea:418490,,0,,,Maastricht,Near Maastricht
+2578181,66498060,"Maastricht, Molensingel/Malvabeemd",50.823969,5.712334,0,stoparea:418480,,0,,,Maastricht,Near Maastricht
+2578182,66498061,"Maastricht, Molensingel/Malvabeemd",50.82493,5.712795,0,stoparea:418480,,1,,,Maastricht,Near Maastricht
+2578183,66498070,"Maastricht, Schorsmolen",50.815564,5.709267,0,stoparea:418528,,1,,,Maastricht,Near Maastricht
+2578184,66498090,"Maastricht, Schorsmolen",50.816122,5.709229,0,stoparea:418528,,1,,,Maastricht,Near Maastricht
+2578185,66500100,"Borgharen, Adam van Harenstraat",50.879174,5.687573,0,stoparea:416612,,0,,,Borgharen,Near Maastricht
+2578186,66500110,"Borgharen, Adam van Harenstraat",50.879219,5.687474,0,stoparea:416612,,0,,,Borgharen,Near Maastricht
+2578187,66500120,"Borgharen, Middenstraat",50.875731,5.687423,0,stoparea:416613,,1,,,Borgharen,Near Maastricht
+2578188,66500130,"Borgharen, Middenstraat",50.875696,5.687267,0,stoparea:416613,,0,,,Borgharen,Near Maastricht
+2578189,66500140,"Borgharen, Sluisdijk/Stuw",50.870136,5.699177,0,stoparea:416614,,0,,,Borgharen,Near Maastricht
+2578190,66500150,"Borgharen, Sluisdijk/Stuw",50.869626,5.698535,0,stoparea:416614,,0,,,Borgharen,Near Maastricht
+2578191,66500160,"Borgharen, Trichtervoogdenstraat",50.87958,5.690489,0,stoparea:416615,,0,,,Borgharen,Near Maastricht
+2578192,66500170,"Borgharen, Trichtervoogdenstraat",50.879688,5.690404,0,stoparea:416615,,0,,,Borgharen,Near Maastricht
+2578193,66500190,"Borgharen, Wiegershof",50.882706,5.694474,0,stoparea:416616,,0,,,Borgharen,Near Maastricht
+2578210,66500470,"Maastricht, Franciscus Romanusweg",50.857274,5.698977,0,stoparea:418518,,0,,,Maastricht,Central Maastricht
+2578211,66500480,"Maastricht, Franciscus Romanusweg",50.856321,5.699013,0,stoparea:418518,,0,,,Maastricht,Central Maastricht
+2578212,66500490,"Maastricht, Balijeweg/Ankerkade",50.869089,5.700974,0,stoparea:418396,,0,,,Maastricht,Near Maastricht
+2578213,66500500,"Maastricht, Balijeweg/Ankerkade",50.86916,5.701046,0,stoparea:418396,,0,,,Maastricht,Near Maastricht
+2578214,66500510,"Maastricht, Gravenstraat",50.860872,5.729608,0,stoparea:418452,,0,,,Maastricht,Near Maastricht
+2578215,66500520,"Maastricht, Gravenstraat",50.860711,5.729507,0,stoparea:418452,,1,,,Maastricht,Near Maastricht
+2578216,66500530,"Maastricht, Kasteel Erensteinstraat",50.863445,5.716787,0,stoparea:418464,,0,,,Maastricht,Near Maastricht
+2578217,66500550,"Maastricht, Kemenadeplein",50.863887,5.712813,0,stoparea:418465,,1,,,Maastricht,Near Maastricht
+2578247,66501530,"Maastricht, Kemenadeplein",50.86256,5.711654,0,stoparea:418465,,0,,,Maastricht,Central Maastricht
+2578218,66500560,"Maastricht, Koning Clovisstraat",50.851548,5.718364,0,stoparea:418471,,1,,,Maastricht,Central Maastricht
+2578220,66500581,"Maastricht, Lindenplein",50.866638,5.734395,0,stoparea:418478,,1,,,Maastricht,Near Maastricht
+2578219,66500580,"Maastricht, Lindenplein",50.866638,5.734395,0,stoparea:418478,,1,,,Maastricht,Near Maastricht
+2578221,66500630,"Maastricht, Meerssenerweg/Miradorplein",50.86596,5.714305,0,stoparea:418489,,0,,,Maastricht,Near Maastricht
+2578248,66501660,"Maastricht, Miradorplein",50.865558,5.716433,0,stoparea:418488,,1,,,Maastricht,Near Maastricht
+2578222,66500660,"Maastricht, Miradorplein",50.865558,5.716433,0,stoparea:418488,,1,,,Maastricht,Near Maastricht
+2578223,66500670,"Maastricht, Meerssenerweg/Mosa",50.858416,5.708514,0,stoparea:418484,,0,,,Maastricht,Central Maastricht
+2578224,66500680,"Maastricht, Meerssenerweg/Mosa",50.857573,5.707784,0,stoparea:418484,,0,,,Maastricht,Central Maastricht
+2578225,66500690,"Maastricht, De Geusselt",50.856313,5.718071,0,stoparea:418500,,0,,,Maastricht,Central Maastricht
+2578226,66500700,"Maastricht, De Geusselt",50.856429,5.7182,0,stoparea:418500,,0,,,Maastricht,Central Maastricht
+2578227,66500710,"Maastricht, Voltastraat",50.852117,5.710899,0,stoparea:418451,,0,,,Maastricht,Central Maastricht
+2578228,66500720,"Maastricht, Voltastraat",50.85193,5.7105,0,stoparea:418451,,0,,,Maastricht,Central Maastricht
+2578229,66500740,"Maastricht, Peutgensweg",50.856885,5.734563,0,stoparea:418508,,0,,,Maastricht,Near Maastricht
+2578230,66500750,"Maastricht, Peutgensweg",50.856813,5.734506,0,stoparea:418508,,0,,,Maastricht,Near Maastricht
+2578231,66500760,"Maastricht, Wagenlaan",50.859888,5.73433,0,stoparea:418544,,0,,,Maastricht,Near Maastricht
+2578232,66500770,"Maastricht, Wagenlaan",50.85978,5.734358,0,stoparea:418544,,0,,,Maastricht,Near Maastricht
+2578286,66580100,"Maastricht, Appiushof",50.843446,5.64962,0,stoparea:418397,,0,,,Maastricht,Near Maastricht
+2578287,66580110,"Maastricht, Appiushof",50.84375,5.650274,0,stoparea:418397,,0,,,Maastricht,Near Maastricht
+2578288,66580120,"Maastricht, Aramislaan",50.839135,5.674254,0,stoparea:418398,,0,,,Maastricht,Central Maastricht
+2578289,66580130,"Maastricht, Aramislaan",50.83938,5.673559,0,stoparea:418398,,0,,,Maastricht,Central Maastricht
+2578699,67200240,"Beek, Kennedylaan",50.946275,5.801186,0,stoparea:416543,,1,,,Beek,Maastricht Outskirts
+2578290,66580140,"Maastricht, Jekermolenweg",50.835536,5.672116,0,stoparea:418460,,0,,,Maastricht,Near Maastricht
+2578291,66580150,"Maastricht, Jekermolenweg",50.835401,5.672456,0,stoparea:418460,,0,,,Maastricht,Near Maastricht
+2578347,66581680,"Maastricht, Cantecleerstraat",50.858649,5.663723,0,stoparea:418425,,0,,,Maastricht,Near Maastricht
+2578348,66581690,"Maastricht, Cantecleerstraat",50.858478,5.663623,0,stoparea:418425,,0,,,Maastricht,Near Maastricht
+2578351,66581720,"Maastricht, Schepelruwe",50.861858,5.652011,0,stoparea:418523,,0,,,Maastricht,Near Maastricht
+2578352,66581730,"Maastricht, Schepelruwe",50.861751,5.651939,0,stoparea:418523,,0,,,Maastricht,Near Maastricht
+2578353,66581740,"Maastricht, Pierebolruwe",50.860664,5.6477,0,stoparea:418509,,0,,,Maastricht,Near Maastricht
+2578354,66581750,"Maastricht, Pierebolruwe",50.860789,5.64773,0,stoparea:418509,,0,,,Maastricht,Near Maastricht
+2398709,32570,"Maastricht, Dousberg",50.856295,5.655714,0,,,0,,,Maastricht,Near Maastricht
+2578355,66581760,"Maastricht, Dousbergweg/Via Regia",50.856348,5.655884,0,stoparea:418433,,0,,,Maastricht,Near Maastricht
+2398458,32571,"Maastricht, Dousberg",50.856998,5.654866,0,,,0,,,Maastricht,Near Maastricht
+2578356,66581770,"Maastricht, Dousbergweg/Via Regia",50.857007,5.654965,0,stoparea:418433,,0,,,Maastricht,Near Maastricht
+2578358,66581820,"Maastricht, Bankastraat",50.84294,5.669762,0,stoparea:418403,,0,,,Maastricht,Central Maastricht
+2578359,66581840,"Maastricht, Madoerastraat",50.84255,5.667205,0,stoparea:418479,,0,,,Maastricht,Central Maastricht
+2578360,66581850,"Maastricht, Madoerastraat",50.84263,5.667617,0,stoparea:418479,,0,,,Maastricht,Central Maastricht
+2398084,32532,"Maastricht, Javastraat",50.841394,5.665892,0,,,0,,,Maastricht,Near Maastricht
+2578361,66581860,"Maastricht, Javastraat",50.841421,5.665948,0,stoparea:418459,,0,,,Maastricht,Near Maastricht
+2578362,66590100,"Maastricht, Centre Céramique",50.845257,5.701963,0,stoparea:418530,,1,,,Maastricht,Central Maastricht
+2578363,66590110,"Maastricht, Centre Céramique",50.846262,5.702538,0,stoparea:418530,,1,,,Maastricht,Central Maastricht
+2399039,132800,"Maastricht, Boschstraat/Maagdendries",50.854296,5.689897,0,,,1,,,Maastricht,Central Maastricht
+2578364,66590120,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885,0,stoparea:418414,,1,,,Maastricht,Central Maastricht
+2578365,66590121,"Maastricht, Boschstraat/Maagdendries",50.854547,5.690027,0,stoparea:418414,,0,,,Maastricht,Central Maastricht
+2578366,66590130,"Maastricht, Boschstraat/Markt",50.852614,5.69,0,stoparea:418482,,0,,,Maastricht,Central Maastricht
+2578367,66590160,"Maastricht, Calvariestraat",50.847532,5.680894,0,stoparea:418421,,1,,,Maastricht,Central Maastricht
+2578368,66590170,"Maastricht, Cannerplein",50.843726,5.67901,0,stoparea:418423,,0,,,Maastricht,Central Maastricht
+2578369,66590180,"Maastricht, Cannerplein",50.844406,5.680207,0,stoparea:418423,,0,,,Maastricht,Central Maastricht
+2578370,66590190,"Maastricht, Cannerweg/Cannerplein",50.843329,5.679348,0,stoparea:418424,,0,,,Maastricht,Central Maastricht
+2578371,66590210,"Maastricht, Dr. Bakstr/Brusselse Poort",50.849866,5.667575,0,stoparea:418416,,0,,,Maastricht,Central Maastricht
+2578390,66590490,"Maastricht, Bouillonstraat",50.846976,5.687492,0,stoparea:418515,,0,,,Maastricht,Central Maastricht
+2578391,66590500,"Maastricht, Parkweg",50.840401,5.696024,0,stoparea:418505,,0,,,Maastricht,Central Maastricht
+2578392,66590510,"Maastricht, Pastoor Moormanstraat",50.863503,5.688636,0,stoparea:418491,,0,,,Maastricht,Central Maastricht
+2578393,66590520,"Maastricht, Ruttensingel zuid",50.844121,5.675534,0,stoparea:418520,,0,,,Maastricht,Central Maastricht
+2578394,66590530,"Maastricht, Ruttensingel zuid",50.843796,5.675901,0,stoparea:418520,,0,,,Maastricht,Central Maastricht
+2578395,66590540,"Maastricht, Ruttensingel/Asterstraat",50.845715,5.674252,0,stoparea:418400,,0,,,Maastricht,Central Maastricht
+2578396,66590550,"Maastricht, Ruttensingel/Asterstraat",50.845922,5.67421,0,stoparea:418400,,0,,,Maastricht,Central Maastricht
+2578397,66590560,"Maastricht, St. Annalaan",50.849055,5.67237,0,stoparea:418526,,1,,,Maastricht,Central Maastricht
+2578398,66590570,"Maastricht, St. Lambertuslaan",50.840136,5.69422,0,stoparea:418477,,0,,,Maastricht,Central Maastricht
+2578401,66590610,"Maastricht, St. Pieterskade",50.842976,5.694494,0,stoparea:418510,,0,,,Maastricht,Central Maastricht
+2578412,66590910,"Maastricht, Station Perron A",50.850652,5.704527,0,stoparea:418533,,1,A,,Maastricht,Central Maastricht
+2578414,66590921,"Maastricht, Station Perron B",50.85085,5.704301,0,stoparea:418532,,0,B,,Maastricht,Central Maastricht
+2578413,66590920,"Maastricht, Station Perron B",50.85085,5.704316,0,stoparea:418533,,0,B,,Maastricht,Central Maastricht
+2578415,66590930,"Maastricht, Station Perron C",50.851048,5.704203,0,stoparea:418533,,0,C,,Maastricht,Central Maastricht
+2398028,132790,"Maastricht, Station perron D",50.851291,5.704006,0,,,0,D,,Maastricht,Central Maastricht
+2578416,66590960,"Maastricht, Station Perron F",50.851444,5.704192,0,stoparea:418533,,0,F,,Maastricht,Central Maastricht
+2578417,66590980,"Maastricht, Station Perron G",50.851273,5.704276,0,stoparea:418533,,0,G,,Maastricht,Central Maastricht
+2578418,66590990,"Maastricht, Station Perron H",50.85112,5.704317,0,stoparea:418533,,0,H,,Maastricht,Central Maastricht
+2578402,66590720,"Maastricht, Tongersestraat",50.845527,5.684842,0,stoparea:418536,,0,,,Maastricht,Central Maastricht
+2398307,110428,"Maastricht, Via Regia/Sint-Annadal",50.848895,5.671616,0,,,0,,,Maastricht,Central Maastricht
+2578403,66590730,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489,0,stoparea:418395,,0,,,Maastricht,Central Maastricht
+2578346,66581670,"Maastricht, Peter Huijssenslaan",50.860616,5.675494,0,stoparea:418507,,0,,,Maastricht,Central Maastricht
+2578553,67100280,"Geleen, Europalaan",50.95125,5.827087,0,stoparea:417328,,0,,,Geleen,Maastricht Outskirts
+2578554,67100290,"Geleen, Europalaan",50.95108,5.826801,0,stoparea:417328,,0,,,Geleen,Maastricht Outskirts
+2578690,67200120,"Beek, Bedrijvenpark",50.924875,5.777158,0,stoparea:416539,,0,,,Beek,Maastricht Outskirts
+2578691,67200130,"Beek, Bedrijvenpark",50.925659,5.776596,0,stoparea:416539,,0,,,Beek,Maastricht Outskirts
+2578692,67200140,"Beek, Centrum",50.941327,5.794981,0,stoparea:416540,,0,,,Beek,Maastricht Outskirts
+2578693,67200150,"Beek, Centrum",50.941829,5.795299,0,stoparea:416540,,1,,,Beek,Maastricht Outskirts
+2578695,67200180,"Beek, Maastricht-Aachen Airport",50.915924,5.768636,0,stoparea:416538,,0,,,Beek,Maastricht Outskirts
+2578696,67200190,"Beek, Maastricht-Aachen Airport",50.915941,5.768849,0,stoparea:416538,,0,,,Beek,Maastricht Outskirts
+2578697,67200220,"Beek, Makado",50.950194,5.79634,0,stoparea:416542,,0,,,Beek,Maastricht Outskirts
+2578698,67200230,"Beek, Makado",50.950283,5.796469,0,stoparea:416542,,0,,,Beek,Maastricht Outskirts
+2578700,67200250,"Beek, Kennedylaan",50.946419,5.801287,0,stoparea:416543,,1,,,Beek,Maastricht Outskirts
+2578701,67200260,"Beek-Elsloo, Station Arriva",50.946662,5.78578,0,stoparea:416544,,0,,,Beek-Elsloo,Maastricht Outskirts
+2578702,67200270,"Beek-Elsloo, Station Arriva",50.946859,5.786037,0,stoparea:416544,,0,,,Beek-Elsloo,Maastricht Outskirts
+2578703,67200280,"Beek, Viaduct",50.933108,5.78286,0,stoparea:416545,,0,,,Beek,Maastricht Outskirts
+2578704,67200290,"Beek, Viaduct",50.933171,5.782804,0,stoparea:416545,,0,,,Beek,Maastricht Outskirts
+2578705,67200300,"Beek, Prof. Spronckpark",50.938156,5.791781,0,stoparea:416546,,1,,,Beek,Maastricht Outskirts
+2578744,67220140,"Schimmert, Weg naar Genhout",50.919587,5.835191,0,stoparea:419211,,0,,,Schimmert,Maastricht Outskirts
+2578745,67220150,"Schimmert, Weg naar Genhout",50.918788,5.834841,0,stoparea:419211,,0,,,Schimmert,Maastricht Outskirts
+2578748,67220180,"Spaubeek, Op het Broek",50.930373,5.839875,0,stoparea:419057,,0,,,Spaubeek,Maastricht Outskirts
+2578749,67220190,"Spaubeek, Op het Broek",50.929934,5.839601,0,stoparea:419057,,0,,,Spaubeek,Maastricht Outskirts
+2578750,67220200,"Spaubeek, Centrum",50.937281,5.840924,0,stoparea:419059,,0,,,Spaubeek,Maastricht Outskirts
+2578752,67220220,"Spaubeek, Zandstraat",50.943205,5.84094,0,stoparea:419060,,1,,,Spaubeek,Maastricht Outskirts
+2578753,67220230,"Spaubeek, Zandstraat",50.943736,5.840732,0,stoparea:419060,,1,,,Spaubeek,Maastricht Outskirts
+2578800,67300200,"Hussenberg, Bejaardencentrum",50.928344,5.758213,0,stoparea:417820,,0,,,Hussenberg,Maastricht Outskirts
+2578801,67300210,"Hussenberg, Bejaardencentrum",50.928128,5.758297,0,stoparea:417820,,0,,,Hussenberg,Maastricht Outskirts
+2578802,67300220,"Hussenberg, Broekhoven",50.928426,5.749523,0,stoparea:417821,,0,,,Hussenberg,Maastricht Outskirts
+2578803,67300230,"Hussenberg, Broekhoven",50.929597,5.748764,0,stoparea:417821,,0,,,Hussenberg,Maastricht Outskirts
+2578830,67320250,"Schimmert, Watertoren",50.897972,5.824733,0,stoparea:419210,,0,,,Schimmert,Maastricht Outskirts
+2578832,67321180,"Schimmert, Op De Bies",50.912782,5.828157,0,stoparea:419203,,0,,,Schimmert,Maastricht Outskirts
+2578833,67321190,"Schimmert, Op De Bies",50.913277,5.828105,0,stoparea:419203,,0,,,Schimmert,Maastricht Outskirts
+2578842,67400100,"Bunde, Beukenlaan",50.892823,5.731337,0,stoparea:416505,,0,,,Bunde,Maastricht Outskirts
+2578843,67400110,"Bunde, Beukenlaan",50.892416,5.732101,0,stoparea:416505,,0,,,Bunde,Maastricht Outskirts
+2578844,67400140,"Bunde, Kastanjelaan",50.893742,5.736474,0,stoparea:416507,,0,,,Bunde,Maastricht Outskirts
+2578845,67400150,"Bunde, Kastanjelaan",50.893044,5.735474,0,stoparea:416507,,0,,,Bunde,Maastricht Outskirts
+2578847,67400170,"Bunde, Station Arriva",50.896637,5.736283,0,stoparea:416509,,1,,,Bunde,Maastricht Outskirts
+2578846,67400160,"Bunde, Station Arriva",50.896637,5.736283,0,stoparea:416509,,1,,,Bunde,Maastricht Outskirts
+2578848,67400180,"Bunde, Geuloord",50.900982,5.732165,0,stoparea:416506,,0,,,Bunde,Maastricht Outskirts
+2578849,67400190,"Bunde, Geuloord",50.900982,5.732037,0,stoparea:416506,,0,,,Bunde,Maastricht Outskirts
+2578850,67400200,"Meerssen, Bunderstraat",50.886468,5.746068,0,stoparea:418369,,0,,,Meerssen,Maastricht Outskirts
+2578851,67400210,"Meerssen, Bunderstraat",50.886079,5.746691,0,stoparea:418369,,0,,,Meerssen,Maastricht Outskirts
+2578852,67400240,"Meerssen, Montfortlaan",50.885157,5.751188,0,stoparea:418370,,0,,,Meerssen,Maastricht Outskirts
+2578853,67400250,"Meerssen, Montfortlaan",50.885176,5.751032,0,stoparea:418370,,0,,,Meerssen,Maastricht Outskirts
+2578578,67100530,"Geleen, van Akenstraat/Europalaan",50.951355,5.82531,0,stoparea:417321,,0,,,Geleen,Maastricht Outskirts
+2578706,67200310,"Beek, Prof. Spronckpark",50.937362,5.790052,0,stoparea:416546,,0,,,Beek,Maastricht Outskirts
+2578711,67201100,"Elsloo, Steinderweg-Zuid",50.948562,5.782224,0,stoparea:417102,,0,,,Elsloo,Maastricht Outskirts
+2578712,67201200,"Elsloo, Steinderweg-Zuid",50.948714,5.782411,0,stoparea:417102,,1,,,Elsloo,Maastricht Outskirts
+2578804,67300240,"Hussenberg, Kapelletje",50.925765,5.760852,0,stoparea:417822,,0,,,Hussenberg,Maastricht Outskirts
+2578805,67300250,"Hussenberg, Kapelletje",50.925945,5.760853,0,stoparea:417822,,0,,,Hussenberg,Maastricht Outskirts
+2578806,67300260,"Geulle, Brommelen",50.911439,5.737291,0,stoparea:417301,,0,,,Geulle,Maastricht Outskirts
+2578807,67300270,"Geulle, Brommelen",50.910434,5.736657,0,stoparea:417301,,0,,,Geulle,Maastricht Outskirts
+2578808,67300280,"Geulle, Harmoniezaal",50.922487,5.748766,0,stoparea:417303,,0,,,Geulle,Maastricht Outskirts
+2578809,67300290,"Geulle, Harmoniezaal",50.922296,5.749276,0,stoparea:417303,,0,,,Geulle,Maastricht Outskirts
+2578810,67300300,"Geulle, Westbroek",50.918576,5.740089,0,stoparea:417312,,0,,,Geulle,Maastricht Outskirts
+2578811,67300310,"Geulle, Westbroek",50.918361,5.739846,0,stoparea:417312,,0,,,Geulle,Maastricht Outskirts
+2578812,67300320,"Geulle, Kanaalbrug",50.923076,5.74129,0,stoparea:417305,,0,,,Geulle,Maastricht Outskirts
+2578813,67300330,"Geulle, Kanaalbrug",50.923175,5.741319,0,stoparea:417305,,0,,,Geulle,Maastricht Outskirts
+2578814,67300340,"Geulle, Processieweg",50.925358,5.750296,0,stoparea:417308,,0,,,Geulle,Maastricht Outskirts
+2578815,67300350,"Geulle, Processieweg",50.925134,5.750265,0,stoparea:417308,,0,,,Geulle,Maastricht Outskirts
+2578816,67320100,"Schimmert, Mareweg",50.908801,5.825404,0,stoparea:419204,,0,,,Schimmert,Maastricht Outskirts
+2578817,67320110,"Schimmert, Mareweg",50.908936,5.825505,0,stoparea:419204,,0,,,Schimmert,Maastricht Outskirts
+2578818,67320120,"Schimmert, Kerk",50.906255,5.826034,0,stoparea:419206,,0,,,Schimmert,Maastricht Outskirts
+2578819,67320130,"Schimmert, Kerk",50.906543,5.826079,0,stoparea:419206,,0,,,Schimmert,Maastricht Outskirts
+2578820,67320140,"Schimmert, Langstraat",50.908025,5.819056,0,stoparea:419207,,0,,,Schimmert,Maastricht Outskirts
+2578821,67320150,"Schimmert, Langstraat",50.908138,5.817763,0,stoparea:419207,,0,,,Schimmert,Maastricht Outskirts
+2578822,67320160,"Schimmert, Oensel",50.909693,5.810356,0,stoparea:419208,,0,,,Schimmert,Maastricht Outskirts
+2578823,67320170,"Schimmert, Oensel",50.909949,5.809292,0,stoparea:419208,,1,,,Schimmert,Maastricht Outskirts
+2578826,67320200,"Schimmert, Kampweg",50.916191,5.832299,0,stoparea:419205,,0,,,Schimmert,Maastricht Outskirts
+2578831,67321170,"Schimmert, Kampweg",50.915323,5.831239,0,stoparea:419205,,0,,,Schimmert,Maastricht Outskirts
+2578827,67320220,"Schimmert, Oranjeplein",50.90081,5.823153,0,stoparea:419209,,1,,,Schimmert,Maastricht Outskirts
+2578828,67320230,"Schimmert, Oranjeplein",50.900443,5.822738,0,stoparea:419209,,0,,,Schimmert,Maastricht Outskirts
+2578829,67320240,"Schimmert, Watertoren",50.897724,5.826209,0,stoparea:419210,,0,,,Schimmert,Maastricht Outskirts
+2578854,67400260,"Meerssen, Op de Beukel",50.889316,5.757815,0,stoparea:418368,,1,,,Meerssen,Maastricht Outskirts
+2578855,67400270,"Meerssen, Op de Beukel",50.889415,5.757887,0,stoparea:418368,,0,,,Meerssen,Maastricht Outskirts
+2578857,67400310,"Meerssen, Station Arriva",50.88292,5.750886,0,stoparea:418371,,1,,,Meerssen,Maastricht Outskirts
+2578856,67400300,"Meerssen, Station Arriva",50.88292,5.750886,0,stoparea:418371,,1,,,Meerssen,Maastricht Outskirts
+2578858,67400320,"Meerssen, Molenveldweg",50.88099,5.750175,0,stoparea:418373,,1,,,Meerssen,Maastricht Outskirts
+2578859,67400330,"Meerssen, Molenveldweg",50.88151,5.750619,0,stoparea:418373,,0,,,Meerssen,Maastricht Outskirts
+2578860,67400340,"Meerssen, Stella Maris",50.881669,5.757185,0,stoparea:418372,,0,,,Meerssen,Maastricht Outskirts
+2578861,67400350,"Meerssen, Stella Maris",50.881668,5.757384,0,stoparea:418372,,1,,,Meerssen,Maastricht Outskirts
+2578862,67400360,"Meerssen, Viaduct",50.889139,5.742764,0,stoparea:418374,,0,,,Meerssen,Maastricht Outskirts
+2578863,67400370,"Meerssen, Viaduct",50.890085,5.74179,0,stoparea:418374,,0,,,Meerssen,Maastricht Outskirts
+2578864,67400380,"Rothem, Ambyerweg",50.87664,5.735351,0,stoparea:418871,,1,,,Rothem,Near Maastricht
+2578865,67400390,"Rothem, Ambyerweg",50.876834,5.73646,0,stoparea:418871,,0,,,Rothem,Near Maastricht
+2578866,67400400,"Rothem, Tussen de Bruggen",50.879252,5.745401,0,stoparea:418873,,0,,,Rothem,Near Maastricht
+2578867,67400410,"Rothem, Tussen de Bruggen",50.879395,5.745431,0,stoparea:418873,,1,,,Rothem,Near Maastricht
+2578868,67400420,"Ulestraten, Groot Berghem",50.904018,5.778119,0,stoparea:419523,,0,,,Ulestraten,Maastricht Outskirts
+2578869,67400430,"Ulestraten, Groot Berghem",50.904035,5.778347,0,stoparea:419523,,0,,,Ulestraten,Maastricht Outskirts
+2578825,67320190,"Ulestraten, Kerk",50.906961,5.784982,0,stoparea:419524,,1,,,Ulestraten,Maastricht Outskirts
+2578824,67320180,"Ulestraten, Kerk",50.906862,5.785081,0,stoparea:419524,,1,,,Ulestraten,Maastricht Outskirts
+2578870,67400460,"Ulestraten, Putstraat",50.899311,5.768996,0,stoparea:419525,,0,,,Ulestraten,Maastricht Outskirts
+2578871,67400470,"Ulestraten, Putstraat",50.899553,5.769283,0,stoparea:419525,,0,,,Ulestraten,Maastricht Outskirts
+2578872,67400480,"Ulestraten, Vliek",50.902709,5.774583,0,stoparea:419526,,1,,,Ulestraten,Maastricht Outskirts
+2578873,67400490,"Ulestraten, Vliek",50.902726,5.774753,0,stoparea:419526,,0,,,Ulestraten,Maastricht Outskirts
+2578874,67400500,"Bunde, Sint Agnesplein",50.896971,5.73286,0,stoparea:416504,,,,,Bunde,Maastricht Outskirts
+2578875,67400510,"Bunde, Sint Agnesplein",50.896908,5.732988,0,stoparea:416504,,,,,Bunde,Maastricht Outskirts
+2470256,135314,"Maastricht, Cabergerweg",50.858199,5.678618,0,,,0,,,Maastricht,Central Maastricht
+2399081,135312,"Maastricht, Peter Huijssenslaan",50.860598,5.675438,0,,,0,,,Maastricht,Central Maastricht
+2398303,135313,"Maastricht, Peter Huijssenslaan",50.860696,5.675609,0,,,0,,,Maastricht,Central Maastricht
+2398243,136957,"Maastricht, Boschstraat/Maagdendries",50.854394,5.690068,0,,,0,,,Maastricht,Central Maastricht
+stoparea:232428,sgl,Houthem-St. Gerlach,50.873503516,5.79657554626,1,,Europe/Amsterdam,0,,,Houthem-St,Maastricht Outskirts
+stoparea:30382,mtn,Maastricht Noord,50.870688,5.717336,1,,Europe/Amsterdam,0,,,Maastricht Noord,Near Maastricht
+stoparea:17812,mes,Meerssen,50.8827304764,5.7506775856,1,,Europe/Amsterdam,0,,,Meerssen,Maastricht Outskirts
+stoparea:17821,bde,Bunde,50.8968973776,5.73650747538,1,,Europe/Amsterdam,0,,,Bunde,Maastricht Outskirts
+stoparea:17910,bk,Beek-Elsloo,50.9469199343,5.78601032495,1,,Europe/Amsterdam,0,,,Beek-Elsloo,Maastricht Outskirts
+stoparea:17937,edn,Eijsden,50.7720763187,5.70982217789,1,,Europe/Amsterdam,0,,,Eijsden,Maastricht Outskirts
+stoparea:17938,mtr,Maastricht Randwyck,50.8374514504,5.71757376194,1,,Europe/Amsterdam,0,,,Maastricht Randwyck,Near Maastricht
+stoparea:17969,mt,Maastricht,50.8497439807,5.70544481277,1,,Europe/Amsterdam,0,,,Maastricht,Central Maastricht
+stoparea:18282,vk,Valkenburg,50.8692041981,5.83277463913,1,,Europe/Amsterdam,0,,,Valkenburg,Maastricht Outskirts

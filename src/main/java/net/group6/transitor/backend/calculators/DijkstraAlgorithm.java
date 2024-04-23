@@ -3,10 +3,6 @@ package net.group6.transitor.backend.calculators;
 import com.graphhopper.util.EdgeIterator;
 import com.graphhopper.storage.Graph;
 
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Collections;
-
 /**
  * Dijkstra's algorithm implementation for finding the shortest path in a graph.
  * This class extends {@link RoutingAlgorithm} and provides methods to compute
@@ -62,26 +58,5 @@ public class DijkstraAlgorithm extends RoutingAlgorithm {
                 }
             }
         }
-    }
-
-    /**
-     * Retrieves the shortest path to a given target node.
-     * 
-     * @param target the index of the target node to find the path to
-     * @return a list of node indices representing the path from the nearest found
-     *         source to the target,
-     *         or an empty list if no path is found.
-     */
-    public List<Integer> getPath(int target) {
-        List<Integer> path = new ArrayList<>();
-        if (distTo[target] == Double.POSITIVE_INFINITY) {
-            return path; // Return empty path if target is unreachable
-        }
-        for (int at = target; at != source; at = edgeTo[at].getBaseNode()) {
-            path.add(at);
-        }
-        path.add(source); // Add the source node explicitly at the end
-        Collections.reverse(path);
-        return path;
     }
 }
