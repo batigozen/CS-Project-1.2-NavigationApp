@@ -30,6 +30,12 @@ public class AStarAlgorithm extends RoutingAlgorithm {
         super(graph);
     }
 
+    // TODO -> choose admissible heuristic of A* algorithm. Heuristic never has to
+    // overestimate the true cost. Analyze difference between different heuristics
+    // -> REPORT
+    // True cost would be the actual shortest distance from the current node to the
+    // target node.
+
     /**
      * Estimates the heuristic cost from a vertex to the target using a simple
      * Manhattan distance formula.
@@ -39,6 +45,7 @@ public class AStarAlgorithm extends RoutingAlgorithm {
      */
     private double heuristic(int v) {
         // Assuming a method to estimate geographic distance; implement accordingly.
+        // TODO change his to Harvesine formula
         return Math.abs(graph.getNodeAccess().getLat(v) - graph.getNodeAccess().getLat(target))
                 + Math.abs(graph.getNodeAccess().getLon(v) - graph.getNodeAccess().getLon(target));
     }
