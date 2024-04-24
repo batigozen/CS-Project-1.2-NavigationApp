@@ -12,7 +12,7 @@ public class RouteConfig {
      * @attribute AERIAL The aerial distance
      * @attribute ACTUAL The actual distance
      */
-    public enum DistType {
+    public enum DistanceType {
         AERIAL, ACTUAL
     }
 
@@ -25,7 +25,7 @@ public class RouteConfig {
      * @attribute WALK Walking
      * @attribute BUS Bus
      */
-    public enum TransportationType {
+    public enum TransportType {
         BIKE, WALK, BUS
     }
 
@@ -43,15 +43,16 @@ public class RouteConfig {
 
     public PostCode from;
     public PostCode to;
-    public TransportationType type;
-    public DistType distType;
+    public TransportType transportType;
+    public DistanceType distanceType;
     public RouteType routeType;
 
-    public RouteConfig(PostCode from, PostCode to, TransportationType type, DistType distType, RouteType routeType) {
-        this.type = type;
-        this.distType = distType;
+    public RouteConfig(PostCode from, PostCode to, TransportType transportType, DistanceType distanceType,
+            RouteType routeType) {
         this.from = from;
         this.to = to;
+        this.transportType = transportType;
+        this.distanceType = distanceType;
         this.routeType = routeType;
     }
 }

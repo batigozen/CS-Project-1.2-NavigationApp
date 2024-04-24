@@ -29,6 +29,7 @@ import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.errors.ServiceDownException;
 import net.group6.transitor.backend.logic.HopperController;
+import net.group6.transitor.backend.logic.Router;
 import net.group6.transitor.frontend.handlers.RouteList;
 import net.group6.transitor.frontend.handlers.StyleHandler;
 import net.group6.transitor.frontend.uielements.MapView;
@@ -36,10 +37,11 @@ import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
 import net.group6.transitor.backend.models.postcode.PostCode;
 import net.group6.transitor.backend.models.routing.Path;
+import net.group6.transitor.backend.models.routing.Route;
 import net.group6.transitor.backend.models.routing.RouteConfig;
-import net.group6.transitor.backend.models.routing.RouteConfig.DistType;
+import net.group6.transitor.backend.models.routing.RouteConfig.DistanceType;
 import net.group6.transitor.backend.models.routing.RouteConfig.RouteType;
-import net.group6.transitor.backend.models.routing.RouteConfig.TransportationType;
+import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 
 /**
  * Controller
@@ -55,8 +57,8 @@ import net.group6.transitor.backend.models.routing.RouteConfig.TransportationTyp
 public class Controller implements Initializable {
     // Global Variables
     // ========================================================================================================================
-    private TransportationType selectedTransportationType = TransportationType.BIKE;
-    private DistType selectedDistanceType = DistType.AERIAL;
+    private TransportType selectedTransportationType = TransportType.BIKE;
+    private DistanceType selectedDistanceType = DistanceType.AERIAL;
     private DataFacade database;
     private Config config;
 
@@ -122,17 +124,6 @@ public class Controller implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         // Initialize Config
-        ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
-        try (InputStream is = Thread.currentThread().getContextClassLoader()
-                .getResourceAsStream("net/group6/transitor/config.yaml")) {
-            if (is == null) {
-                throw new FileNotFoundException("Resource not found: net/group6/transitor/frontend/config.yaml");
-            }
-            config = mapper.readValue(is, Config.class);
-        } catch (Exception e) {
-            config = null;
-            Logger.printStackTrace(e);
-        }
 
         // Initiate logger setting global log level from config
         new Logger(config.loggingLevel);
@@ -146,7 +137,7 @@ public class Controller implements Initializable {
         if (config != null) {
             // Initialize Database
             try {
-                database = new DataFacade(config);
+                database = new DataFacade();
             } catch (Exception e) {
                 // Show error message on GUI
                 showError(e.getMessage());
@@ -179,7 +170,7 @@ public class Controller implements Initializable {
      */
     @FXML
     private void BikeButtonClick(ActionEvent event) {
-        selectedTransportationType = TransportationType.BIKE;
+        selectedTransportationType = TransportType.BIKE;
         updateButtondStyle();
     }
 
@@ -190,7 +181,7 @@ public class Controller implements Initializable {
      */
     @FXML
     private void WalkButtonClick(ActionEvent event) {
-        selectedTransportationType = TransportationType.WALK;
+        selectedTransportationType = TransportType.WALK;
         updateButtondStyle();
     }
 
@@ -201,7 +192,7 @@ public class Controller implements Initializable {
      */
     @FXML
     private void BusButtonClick(ActionEvent event) {
-        selectedTransportationType = TransportationType.BUS;
+        selectedTransportationType = TransportType.BUS;
         updateButtondStyle();
     }
 
@@ -212,7 +203,7 @@ public class Controller implements Initializable {
      */
     @FXML
     private void AerialDistanceButtonClick(ActionEvent event) {
-        selectedDistanceType = DistType.AERIAL;
+        selectedDistanceType = DistanceType.AERIAL;
         updateButtondStyle();
     }
 
@@ -223,7 +214,7 @@ public class Controller implements Initializable {
      */
     @FXML
     private void RoutedDistanceButtonClick(ActionEvent event) {
-        selectedDistanceType = DistType.ACTUAL;
+        selectedDistanceType = DistanceType.ACTUAL;
         updateButtondStyle();
     }
 
@@ -248,11 +239,11 @@ public class Controller implements Initializable {
      * Update the button style
      */
     private void updateButtondStyle() {
-        StyleHandler.ChangeButtonSelection(BikeButton, selectedTransportationType == TransportationType.BIKE);
-        StyleHandler.ChangeButtonSelection(WalkButton, selectedTransportationType == TransportationType.WALK);
-        StyleHandler.ChangeButtonSelection(BusButton, selectedTransportationType == TransportationType.BUS);
-        StyleHandler.ChangeButtonSelection(AerialDistanceButton, selectedDistanceType == DistType.AERIAL);
-        StyleHandler.ChangeButtonSelection(RoutedDistanceButton, selectedDistanceType == DistType.ACTUAL);
+        StyleHandler.ChangeButtonSelection(BikeButton, selectedTransportationType == TransportType.BIKE);
+        StyleHandler.ChangeButtonSelection(WalkButton, selectedTransportationType == TransportType.WALK);
+        StyleHandler.ChangeButtonSelection(BusButton, selectedTransportationType == TransportType.BUS);
+        StyleHandler.ChangeButtonSelection(AerialDistanceButton, selectedDistanceType == DistanceType.AERIAL);
+        StyleHandler.ChangeButtonSelection(RoutedDistanceButton, selectedDistanceType == DistanceType.ACTUAL);
     }
 
     /**
@@ -268,9 +259,9 @@ public class Controller implements Initializable {
 
         RoutesPane.setVisible(true);
 
-        Task<Path> routeCalculationTask = new Task<Path>() {
+        Task<Route> routeCalculationTask = new Task<Route>() {
             @Override
-            protected Path call() throws Exception {
+            protected Route call() throws Exception {
                 PostCode from = handlePostcodeRetrieval(FromTextField);
                 PostCode to = handlePostcodeRetrieval(ToTextField);
 
@@ -280,13 +271,18 @@ public class Controller implements Initializable {
 
                 RouteConfig routeConfig = new RouteConfig(from, to, selectedTransportationType, selectedDistanceType,
                         RouteType.DIRECT);
-                return new Path(routeConfig, config);
+
+                // Calculate Route
+                Router router = new Router();
+                Route route = router.computeRoute(routeConfig);
+
+                return route;
             }
         };
 
         // Set up handlers for success or failure
         routeCalculationTask.setOnSucceeded(event -> {
-            Path route = routeCalculationTask.getValue();
+            Route route = routeCalculationTask.getValue();
             if (route != null) {
                 routeList.add(route);
                 RoutesPane.setVisible(true);
