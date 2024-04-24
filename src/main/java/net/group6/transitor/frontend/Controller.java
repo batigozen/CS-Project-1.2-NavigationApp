@@ -6,7 +6,6 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
-import com.graphhopper.GraphHopper;
 
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
@@ -61,7 +60,6 @@ public class Controller implements Initializable {
     private DistType selectedDistanceType = DistType.AERIAL;
     private DataFacade database;
     private Config config;
-    private GraphHopper hopper;
 
     MapView map;
     RouteList routeList;
@@ -157,9 +155,9 @@ public class Controller implements Initializable {
                 ;
             }
 
-            // Initialize Graph Hopper -> TODO: Move this to a separate thread
+            // Initialize Graph Hopper
             try {
-                hopper = HopperController.getHopper(config);
+                HopperController.getHopper(config);
             } catch (Exception e) {
                 showError("Error in starting map enginge.");
                 Logger.printStackTrace(e);
