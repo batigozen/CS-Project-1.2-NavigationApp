@@ -6,6 +6,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
+import com.graphhopper.GraphHopper;
 
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
@@ -28,6 +29,7 @@ import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.errors.ServiceDownException;
+import net.group6.transitor.backend.logic.HopperController;
 import net.group6.transitor.backend.models.PostCode;
 import net.group6.transitor.backend.models.Route;
 import net.group6.transitor.backend.models.RouteConfig;
@@ -59,6 +61,7 @@ public class Controller implements Initializable {
     private DistType selectedDistanceType = DistType.AERIAL;
     private DataFacade database;
     private Config config;
+    private GraphHopper hopper;
 
     MapView map;
     RouteList routeList;
@@ -153,6 +156,15 @@ public class Controller implements Initializable {
                 Logger.printStackTrace(e);
                 ;
             }
+
+            // Initialize Graph Hopper -> TODO: Move this to a separate thread
+            try {
+                hopper = HopperController.getHopper(config);
+            } catch (Exception e) {
+                showError("Error in starting map enginge.");
+                Logger.printStackTrace(e);
+            }
+
         } else {
             // Show error message on GUI
             showError("Config file not configured properly");
@@ -255,7 +267,7 @@ public class Controller implements Initializable {
     private void GoButtonClick() {
         // WarningSymbol.setVisible(false);
 
-        //disableControls(true);
+        // disableControls(true);
 
         RoutesPane.setVisible(true);
 
@@ -264,16 +276,17 @@ public class Controller implements Initializable {
             protected Route call() throws Exception {
                 PostCode from = handlePostcodeRetrieval(FromTextField);
                 PostCode to = handlePostcodeRetrieval(ToTextField);
-    
+
                 if (from == null || to == null) {
                     return null;
                 }
-    
-                RouteConfig routeConfig = new RouteConfig(from, to, selectedTransportationType, selectedDistanceType, RouteType.DIRECT);
+
+                RouteConfig routeConfig = new RouteConfig(from, to, selectedTransportationType, selectedDistanceType,
+                        RouteType.DIRECT);
                 return new Route(routeConfig, config);
             }
         };
-    
+
         // Set up handlers for success or failure
         routeCalculationTask.setOnSucceeded(event -> {
             Route route = routeCalculationTask.getValue();
@@ -281,22 +294,24 @@ public class Controller implements Initializable {
                 routeList.add(route);
                 RoutesPane.setVisible(true);
             }
-            //disableControls(false);
+            // disableControls(false);
         });
-    
+
         routeCalculationTask.setOnFailed(event -> {
             Platform.runLater(() -> {
-                Throwable exception = routeCalculationTask.getException();
-                if (exception instanceof NoRouteFoundException) {
+                Throwable e = routeCalculationTask.getException();
+                if (e instanceof NoRouteFoundException) {
+                    Logger.printStackTrace(e);
                     showError("No route found.");
                 } else {
+                    Logger.printStackTrace(e);
                     showError("Error when calculating route.");
-                    exception.printStackTrace();
+
                 }
-                //disableControls(false);
+                // disableControls(false);
             });
         });
-    
+
         new Thread(routeCalculationTask).start();
     }
 
@@ -389,7 +404,7 @@ public class Controller implements Initializable {
         Platform.runLater(() -> {
             ErrorLabel.setText("Error: " + errormsg);
             ErrorPopUp.setVisible(true);
-    
+
             FadeTransition ft = new FadeTransition(Duration.millis(9000), ErrorPopUp);
             ft.setFromValue(1.0);
             ft.setToValue(0);

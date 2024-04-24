@@ -1,26 +1,23 @@
 package net.group6.transitor.backend.calculators;
 
 import com.graphhopper.GraphHopper;
-import com.graphhopper.config.Profile;
 import com.graphhopper.routing.util.EdgeFilter;
 import com.graphhopper.storage.BaseGraph;
 import com.graphhopper.storage.NodeAccess;
 import com.graphhopper.storage.index.LocationIndex;
 import com.graphhopper.storage.index.Snap;
-import com.graphhopper.util.CustomModel;
 import com.graphhopper.util.shapes.GHPoint;
 
 import net.group6.transitor.backend.errors.NoRouteFoundException;
+import net.group6.transitor.backend.logic.HopperController;
 import net.group6.transitor.backend.models.Coordinate;
 import net.group6.transitor.backend.models.RouteConfig;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.UUID;
 
 /**
  * Provides calculation methods for distances and routes using Dijkstra's
@@ -70,10 +67,9 @@ public class ActualCalculator extends DistanceCalculator {
      */
     @Override
     public LinkedList<Coordinate> getRoute(Coordinate coord1, Coordinate coord2) throws NoRouteFoundException {
-        GraphHopper hopper = createGraphHopperInstance(this.config.datasets.mapdata);
+        GraphHopper hopper = getHopperInstance();
         List<GHPoint> route = getRouteWithDijkstra(hopper, coord1, coord2);
         Logger.debug("Route calculated: " + route);
-        hopper.close();
 
         if (route.isEmpty()) {
             throw new NoRouteFoundException("No route found between the two points.");
@@ -83,18 +79,6 @@ public class ActualCalculator extends DistanceCalculator {
         for (GHPoint point : route) {
             coordinates.add(new Coordinate(point.getLat(), point.getLon()));
         }
-
-        // Remove graphopper cache
-        File graphFolder = new File(hopper.getGraphHopperLocation());
-        if (graphFolder.exists()) {
-            Logger.debug("Deleting old graph cache...");
-            for (File file : graphFolder.listFiles()) {
-                if (!file.isDirectory()) {
-                    file.delete();
-                }
-            }
-            graphFolder.delete();
-        }
         return coordinates;
     }
 
@@ -102,43 +86,13 @@ public class ActualCalculator extends DistanceCalculator {
      * Creates and configures a GraphHopper instance with data from a specified OSM
      * file.
      *
-     * @param osmFile The path to the OpenStreetMap (.osm) file.
      * @return A configured {@link GraphHopper} instance ready for routing.
      */
-    private GraphHopper createGraphHopperInstance(String osmFile) {
+    private GraphHopper getHopperInstance() {
+        // Retrieve previously initialized GraphHopper instance
+        GraphHopper hopper = HopperController.getHopper(config);
 
-        String randomHexString = UUID.randomUUID().toString();
-        GraphHopper hopper = new GraphHopper();
-        hopper.setOSMFile(osmFile);
-        hopper.setGraphHopperLocation("target/routing-graph-cache/" + randomHexString);
-
-        // Create a new custom model
-        CustomModel customModel = new CustomModel();
-
-        Profile profile = null;
-        switch (this.routeConfig.type) {
-            case BIKE:
-                profile = new Profile("foot")
-                        .setVehicle("foot")
-                        .setWeighting("custom")
-                        .setCustomModel(customModel);
-                break;
-            case WALK:
-                profile = new Profile("bike")
-                        .setVehicle("bike")
-                        .setWeighting("custom")
-                        .setCustomModel(customModel);
-                break;
-            default:
-                profile = new Profile("car")
-                        .setVehicle("car")
-                        .setWeighting("custom")
-                        .setCustomModel(customModel);
-                break;
-        }
-
-        hopper.setProfiles(profile);
-        hopper.importOrLoad();
+        // Set current profile
         return hopper;
     }
 

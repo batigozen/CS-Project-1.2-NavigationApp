@@ -45,7 +45,7 @@ public class API {
      */
     public API(Config config) {
         this.config = config;
-        this.rateLimiter = RateLimitManager.getRateLimiter(config);
+        this.rateLimiter = RateLimitController.getRateLimiter(config);
     }
 
     /**

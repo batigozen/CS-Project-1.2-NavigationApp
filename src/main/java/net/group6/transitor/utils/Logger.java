@@ -27,7 +27,7 @@ public class Logger {
     }
 
     // Method to log an exception's stack trace as ERROR
-    public static void printStackTrace(Exception e) {
+    public static void printStackTrace(Throwable e) {
         // First log the exception message
         error("Exception: " + e.toString());
 

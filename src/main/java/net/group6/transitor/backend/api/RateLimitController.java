@@ -9,12 +9,12 @@ import net.group6.transitor.utils.Config;
  * 
  * @attribute rateLimiter The rate limiter object
  */
-public class RateLimitManager {
+public class RateLimitController {
     private static RateLimiter rateLimiter;
 
     public static RateLimiter getRateLimiter(Config config) {
         if (rateLimiter == null) {
-            synchronized (RateLimitManager.class) {
+            synchronized (RateLimitController.class) {
                 if (rateLimiter == null) {
                     rateLimiter = new RateLimiter(config.rateLimit.dailyCapacity, config.rateLimit.hourlyCapacity,
                             config.rateLimit.minuteCapacity, config.rateLimit.fiveSecondCapacity);
