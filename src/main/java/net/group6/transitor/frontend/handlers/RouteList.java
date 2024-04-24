@@ -94,7 +94,7 @@ public class RouteList {
      * @param route The route to add
      */
     private void addLine(Path route) {
-        RouteLine routeLine = new RouteLine(route, new CoordinateTranslator(map, config));
+        RouteLine routeLine = new RouteLine(route, new CoordinateTranslator(map));
         map.getChildren().add(routeLine);
         routeLines.add(routeLine);
         EventHandler.initRouteLineEvent(routeLine, this);
