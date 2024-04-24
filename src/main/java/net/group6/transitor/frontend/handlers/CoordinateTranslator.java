@@ -1,5 +1,6 @@
 package net.group6.transitor.frontend.handlers;
 
+import net.group6.transitor.backend.logic.ConfigController;
 import net.group6.transitor.backend.models.routing.Coordinate;
 import net.group6.transitor.frontend.uielements.MapView;
 import net.group6.transitor.utils.Config;
@@ -27,17 +28,16 @@ public class CoordinateTranslator {
 
     private double latConstant;
     private double longConstant;
-    private Config config;
 
     /**
      * Create a new CoordinateTranslator instance
      * 
      * @param map The map to translate coordinates for
      */
-    public CoordinateTranslator(MapView map, Config config) {
+    public CoordinateTranslator(MapView map) {
+        Config config = ConfigController.getConfig();
         this.mapWidth = map.getRealWidth();
         this.mapHeight = map.getRealHeight();
-        this.config = config;
 
         this.START_LONGITUDE = config.map.coordinates.start.longitude;
         this.END_LONGITUDE = config.map.coordinates.end.longitude;
