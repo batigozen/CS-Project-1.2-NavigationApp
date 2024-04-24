@@ -6,6 +6,17 @@ import com.graphhopper.util.CustomModel;
 
 import net.group6.transitor.utils.Config;
 
+/**
+ * HopperController
+ * 
+ * The HopperController class is used to manage the {@link GraphHopper} object
+ * This class implements the Singleton pattern using double-checked locking.
+ * See {@link HopperController#getHopper()} for details on the
+ * singleton instance.
+ *
+ * @see <a href="https://refactoring.guru/design-patterns/singleton">Singleton
+ *      Pattern on refactoring.guru</a>
+ */
 public class HopperController {
     private static GraphHopper hopper;
 
@@ -36,6 +47,7 @@ public class HopperController {
         // Create a new custom model
         CustomModel customModel = new CustomModel();
 
+        // Define the profiles
         Profile[] profiles = new Profile[] {
                 new Profile("foot")
                         .setVehicle("foot")

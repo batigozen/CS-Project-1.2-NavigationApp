@@ -1,0 +1,179 @@
+.
+├── .DS_Store
+├── .gitignore
+├── .idea
+│   ├── .gitignore
+│   ├── compiler.xml
+│   ├── gradle.xml
+│   ├── jarRepositories.xml
+│   ├── misc.xml
+│   ├── modules
+│   │   └── transitor.main.iml
+│   ├── modules.xml
+│   ├── vcs.xml
+│   └── workspace.xml
+├── .vscode
+│   ├── extensions.json
+│   └── settings.json
+├── README.md
+├── Transitor.png
+├── build.gradle
+├── database
+│   ├── development.sqlite
+│   └── production.sqlite
+├── datasets
+│   ├── .DS_Store
+│   ├── analysis
+│   │   └── Maastricht_Bus_Stops_Categorized.csv
+│   ├── demographics
+│   │   └── CBS_2021_Maastricht_PostalCode_demographics.csv
+│   ├── gtfs
+│   │   ├── .DS_Store
+│   │   ├── agency.txt
+│   │   ├── calendar_dates.txt
+│   │   ├── feed_info.txt
+│   │   ├── routes.txt
+│   │   ├── shapes.txt
+│   │   ├── stop_times.txt
+│   │   ├── stops.txt
+│   │   ├── transfers.txt
+│   │   └── trips.txt
+│   ├── mapdata
+│   │   └── Maastricht.osm.pbf
+│   └── postcodes
+│       ├── Areas in Maastricht-Table 1.csv
+│       ├── Wijk 00 Centrum-Table 1.csv
+│       ├── Wijk 01 Buitenwijk Zuidwest-Table 1.csv
+│       ├── Wijk 02 Buitenwijk West-Table 1.csv
+│       ├── Wijk 03 Buitenwijk Noordwest-Table 1.csv
+│       ├── Wijk 04 Buitenwijk Oost-Table 1.csv
+│       ├── Wijk 05 Buitenwijk Noordoost-Table 1.csv
+│       ├── Wijk 06 Buitenwijk Zuidoost-Table 1.csv
+│       └── export_dataframe.csv-Table 1.csv
+├── diagrams
+│   ├── backendClassDiagram.plantuml
+│   ├── calculatorsClassDiagram.plantuml
+│   ├── neighbourhoodClassDiagram.plantuml
+│   ├── packageDiagram.plantuml
+│   └── sqlSchemaDiagram.plantuml
+├── frutiger fonts.zip
+├── gradlew
+├── gradlew.bat
+├── img
+│   └── UIScreenshot.png
+├── project_structure.txt
+├── settings.gradle
+├── src
+│   ├── .DS_Store
+│   ├── main
+│   │   ├── .DS_Store
+│   │   ├── java
+│   │   │   ├── .DS_Store
+│   │   │   └── net
+│   │   │       ├── .DS_Store
+│   │   │       └── group6
+│   │   │           └── transitor
+│   │   │               ├── Main.java
+│   │   │               ├── backend
+│   │   │               │   ├── api
+│   │   │               │   │   ├── API.java
+│   │   │               │   │   └── RateLimiter.java
+│   │   │               │   ├── calculators
+│   │   │               │   │   ├── AStarAlgorithm.java
+│   │   │               │   │   ├── ActualCalculator.java
+│   │   │               │   │   ├── AerialCalculator.java
+│   │   │               │   │   ├── DijkstraAlgorithm.java
+│   │   │               │   │   ├── DistanceCalculator.java
+│   │   │               │   │   └── RoutingAlgorithm.java
+│   │   │               │   ├── database
+│   │   │               │   │   ├── CSVInterface.java
+│   │   │               │   │   ├── DataFacade.java
+│   │   │               │   │   ├── DataSourceFactory.java
+│   │   │               │   │   └── SQLInterface.java
+│   │   │               │   ├── errors
+│   │   │               │   │   ├── InvalidPostCodeException.java
+│   │   │               │   │   ├── NoRouteFoundException.java
+│   │   │               │   │   ├── PostcodeNotFoundException.java
+│   │   │               │   │   ├── RateLimitExcededException.java
+│   │   │               │   │   └── ServiceDownException.java
+│   │   │               │   ├── logic
+│   │   │               │   │   ├── HopperController.java
+│   │   │               │   │   ├── RateLimitController.java
+│   │   │               │   │   └── Router.java
+│   │   │               │   └── models
+│   │   │               │       ├── bus
+│   │   │               │       │   ├── Agency.java
+│   │   │               │       │   ├── BusRoute.java
+│   │   │               │       │   ├── Shape.java
+│   │   │               │       │   ├── Stop.java
+│   │   │               │       │   ├── StopTime.java
+│   │   │               │       │   ├── Transfer.java
+│   │   │               │       │   └── Trip.java
+│   │   │               │       ├── postcode
+│   │   │               │       │   ├── District.java
+│   │   │               │       │   ├── Neighbourhood.java
+│   │   │               │       │   └── PostCode.java
+│   │   │               │       └── routing
+│   │   │               │           ├── Coordinate.java
+│   │   │               │           ├── Path.java
+│   │   │               │           ├── Route.java
+│   │   │               │           └── RouteConfig.java
+│   │   │               ├── frontend
+│   │   │               │   ├── Controller.java
+│   │   │               │   ├── handlers
+│   │   │               │   │   ├── CoordinateTranslator.java
+│   │   │               │   │   ├── EventHandler.java
+│   │   │               │   │   ├── RouteColor.java
+│   │   │               │   │   ├── RouteList.java
+│   │   │               │   │   └── StyleHandler.java
+│   │   │               │   └── uielements
+│   │   │               │       ├── MapView.java
+│   │   │               │       ├── RouteCard.java
+│   │   │               │       ├── RouteLine.java
+│   │   │               │       └── RouteLineLabel.java
+│   │   │               └── utils
+│   │   │                   ├── Config.java
+│   │   │                   ├── Logger.java
+│   │   │                   └── Utils.java
+│   │   └── resources
+│   │       ├── .DS_Store
+│   │       └── net
+│   │           ├── .DS_Store
+│   │           └── group6
+│   │               ├── .DS_Store
+│   │               └── transitor
+│   │                   ├── config.yaml
+│   │                   ├── frontend
+│   │                   │   └── uielements
+│   │                   │       ├── map.jpg
+│   │                   │       ├── map.svg
+│   │                   │       ├── map2.jpg
+│   │                   │       ├── map3.jpg
+│   │                   │       └── map4.jpg
+│   │                   ├── frontend.fxml
+│   │                   └── icon.png
+│   └── test
+│       └── java
+│           └── net
+│               └── group6
+│                   └── transitor
+│                       └── backend
+│                           ├── calculators
+│                           │   ├── ArealCalculatorTest.java
+│                           │   └── DistanceCalculatorTest.java
+│                           ├── database
+│                           ├── models
+│                           │   ├── CoordinateTest.java
+│                           │   ├── DistrictTest.java
+│                           │   ├── NeighbourhoodTest.java
+│                           │   ├── PostCodeTest.java
+│                           │   ├── PostalCodeMapTest.java
+│                           │   ├── RouteConfigTest.java
+│                           │   └── RouteTest.java
+│                           └── utils
+│                               ├── ConfigTest.java
+│                               ├── LoggerTest.java
+│                               └── UtilsTest.java
+└── transitor.iml
+
+49 directories, 128 files

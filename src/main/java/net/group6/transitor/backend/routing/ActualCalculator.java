@@ -1,4 +1,4 @@
-package net.group6.transitor.backend.calculators;
+package net.group6.transitor.backend.routing;
 
 import com.graphhopper.GraphHopper;
 import com.graphhopper.routing.util.EdgeFilter;
@@ -27,8 +27,8 @@ import java.util.List;
  */
 public class ActualCalculator extends DistanceCalculator {
 
-    public ActualCalculator(RouteConfig routeConfig, Config config) {
-        super(routeConfig, config);
+    public ActualCalculator(RouteConfig routeConfig) {
+        super(routeConfig);
     }
 
     /**

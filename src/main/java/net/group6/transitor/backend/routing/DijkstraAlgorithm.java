@@ -1,4 +1,4 @@
-package net.group6.transitor.backend.calculators;
+package net.group6.transitor.backend.routing;
 
 import com.graphhopper.util.EdgeIterator;
 import com.graphhopper.storage.Graph;

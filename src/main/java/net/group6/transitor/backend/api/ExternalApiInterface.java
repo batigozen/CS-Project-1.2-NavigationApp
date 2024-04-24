@@ -15,6 +15,8 @@ import java.util.regex.Pattern;
 import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.errors.ServiceDownException;
+import net.group6.transitor.backend.logic.ConfigController;
+import net.group6.transitor.backend.logic.RateLimitController;
 import net.group6.transitor.backend.models.postcode.PostCode;
 import net.group6.transitor.backend.models.routing.Coordinate;
 import net.group6.transitor.utils.Config;
@@ -34,18 +36,18 @@ import java.net.UnknownHostException;
  * @attribute API_URL The URL of the API
  * @attribute rateLimiter The rate limiter object
  */
-public class API {
-    public final RateLimiter rateLimiter;
-    private final Config config;
+public class ExternalApiInterface {
+    protected final RateLimiter rateLimiter;
+    protected Config config;
 
     /**
      * Constructor
      * 
      * @param config The configuration object
      */
-    public API(Config config) {
-        this.config = config;
-        this.rateLimiter = RateLimitController.getRateLimiter(config);
+    public ExternalApiInterface() {
+        this.config = ConfigController.getConfig();
+        this.rateLimiter = RateLimitController.getRateLimiter();
     }
 
     /**

@@ -384,6 +384,16 @@ private double heuristic(int v) {
 
 This A* implementation efficiently guides the search towards the target using the heuristic, which predicts the remaining distance to the target, thereby exploring paths that are both cost-effective and likely closer to the goal. This dual consideration (actual cost and estimated cost) typically allows A* to find the shortest path faster than algorithms like Dijkstra's, which do not use heuristics.
 
+## Project Structure
+
+You can generate the project structure overview with this command:
+
+```
+tree -a -I '.git|target|build|.gradle|gradle|out' > project_structure.txt
+```
+
+The resulting project structure can be found in [project_structure.txt](/project_structure.txt)
+
 ## Usage
 
 - Clone or download the repository to your local machine.

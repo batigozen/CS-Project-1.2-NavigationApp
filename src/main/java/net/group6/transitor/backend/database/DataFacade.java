@@ -8,11 +8,12 @@ import java.util.List;
 
 import com.zaxxer.hikari.HikariDataSource;
 
-import net.group6.transitor.backend.api.API;
+import net.group6.transitor.backend.api.ExternalApiInterface;
 import net.group6.transitor.backend.errors.InvalidPostCodeException;
 import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.errors.ServiceDownException;
+import net.group6.transitor.backend.logic.ConfigController;
 import net.group6.transitor.backend.models.postcode.District;
 import net.group6.transitor.backend.models.postcode.Neighbourhood;
 import net.group6.transitor.backend.models.postcode.PostCode;
@@ -35,8 +36,8 @@ import net.group6.transitor.utils.Utils;
  * @method openAndReadCSV Take the zip code file and turn it into an array
  */
 public class DataFacade {
-    private Config config;
-    private API api;
+    private Config config = ConfigController.getConfig();
+    private ExternalApiInterface api;
 
     // Database datafactory and datasource
     private final DataSourceFactory dataSourceFactory;
@@ -47,10 +48,9 @@ public class DataFacade {
      * 
      * @param config The configuration object
      */
-    public DataFacade(Config config) throws SQLException, IOException {
+    public DataFacade() throws SQLException, IOException {
         // Set configuration
-        this.config = config;
-        this.api = new API(config);
+        this.api = new ExternalApiInterface();
 
         // Create SQL Database and connections based on the environment (dev/prod)
         String dataSourceString = "jdbc:sqlite:"
@@ -117,7 +117,7 @@ public class DataFacade {
     }
 
     /**
-     * Retrieve the postal code from the database
+     * Retrieve the postal code from the database or API
      * 
      * @param zip The zip code that will be retrieved
      * @return Returns the postal code that has the same zip code

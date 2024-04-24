@@ -1,8 +1,9 @@
-package net.group6.transitor.backend.calculators;
+package net.group6.transitor.backend.routing;
 
 import java.util.LinkedList;
 
 import net.group6.transitor.backend.errors.NoRouteFoundException;
+import net.group6.transitor.backend.logic.ConfigController;
 import net.group6.transitor.backend.models.routing.Coordinate;
 import net.group6.transitor.backend.models.routing.RouteConfig;
 import net.group6.transitor.utils.Config;
@@ -23,11 +24,10 @@ import net.group6.transitor.utils.Config;
  */
 public abstract class DistanceCalculator {
     protected RouteConfig routeConfig;
-    protected Config config;
+    protected Config config = ConfigController.getConfig();
 
-    public DistanceCalculator(RouteConfig routeConfig, Config config) {
+    public DistanceCalculator(RouteConfig routeConfig) {
         this.routeConfig = routeConfig;
-        this.config = config;
     }
 
     /**
