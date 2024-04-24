@@ -68,7 +68,7 @@ public class ActualCalculator extends DistanceCalculator {
     @Override
     public LinkedList<Coordinate> getRoute(Coordinate coord1, Coordinate coord2) throws NoRouteFoundException {
         GraphHopper hopper = getHopperInstance();
-        List<GHPoint> route = getRouteWithDijkstra(hopper, coord1, coord2);
+        List<GHPoint> route = calculateRouting(hopper, coord1, coord2);
         Logger.debug("Route calculated: " + route);
 
         if (route.isEmpty()) {
@@ -104,7 +104,7 @@ public class ActualCalculator extends DistanceCalculator {
      * @param end    The ending {@link Coordinate}.
      * @return A list of {@link GHPoint} representing the route from start to end.
      */
-    private List<GHPoint> getRouteWithDijkstra(GraphHopper hopper, Coordinate start, Coordinate end) {
+    private List<GHPoint> calculateRouting(GraphHopper hopper, Coordinate start, Coordinate end) {
         LocationIndex locationIndex = hopper.getLocationIndex();
         Snap snapStart = locationIndex.findClosest(start.getLatitude(), start.getLongitude(), EdgeFilter.ALL_EDGES);
         Snap snapEnd = locationIndex.findClosest(end.getLatitude(), end.getLongitude(), EdgeFilter.ALL_EDGES);
