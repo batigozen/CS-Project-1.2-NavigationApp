@@ -6,12 +6,12 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.shape.StrokeType;
-import net.group6.transitor.backend.models.Coordinate;
-import net.group6.transitor.backend.models.PostCode;
-import net.group6.transitor.backend.models.Route;
 import net.group6.transitor.frontend.handlers.CoordinateTranslator;
 import net.group6.transitor.frontend.handlers.RouteColor;
-import net.group6.transitor.backend.models.RouteConfig.TransportationType;
+import net.group6.transitor.backend.models.postcode.PostCode;
+import net.group6.transitor.backend.models.routing.Coordinate;
+import net.group6.transitor.backend.models.routing.Path;
+import net.group6.transitor.backend.models.routing.RouteConfig.TransportationType;
 
 /**
  * Display a route line on the map
@@ -19,7 +19,7 @@ import net.group6.transitor.backend.models.RouteConfig.TransportationType;
  * @attribute route The route to display
  * @attribute trans The coordinate translator
  * 
- * @see Route
+ * @see Path
  * @see CoordinateTranslator
  * @see Group
  */
@@ -30,7 +30,7 @@ public class RouteLine extends Group {
     private static final double LABEL_OFFSET_X = -57;
     private static final double LABEL_OFFSET_Y = -9;
 
-    private Route route;
+    private Path route;
     private CoordinateTranslator trans;
     private boolean dashed;
 
@@ -43,7 +43,7 @@ public class RouteLine extends Group {
      * @param route The route to display
      * @param trans The coordinate translator
      */
-    public RouteLine(Route route, CoordinateTranslator trans) {
+    public RouteLine(Path route, CoordinateTranslator trans) {
         super();
         this.route = route;
         this.trans = trans;
@@ -124,7 +124,7 @@ public class RouteLine extends Group {
         return group;
     }
 
-    public Route getRoute() {
+    public Path getRoute() {
         return route;
     }
 
@@ -133,7 +133,7 @@ public class RouteLine extends Group {
         endLabel.setVisible(enabled);
     }
 
-    public void setLineScale(double scaleFactor){
+    public void setLineScale(double scaleFactor) {
         for (Node node : this.getChildren()) {
             if (node instanceof Line) {
                 ((Line) node).setStrokeWidth(LINE_WIDTH * scaleFactor);
@@ -141,8 +141,9 @@ public class RouteLine extends Group {
         }
     }
 
-    public void setDotScale(double scaleFactor){
-        if (scaleFactor<0.4) scaleFactor = 0.4;
+    public void setDotScale(double scaleFactor) {
+        if (scaleFactor < 0.4)
+            scaleFactor = 0.4;
         for (Node node : this.getChildren()) {
             if (node instanceof Group) {
                 for (Node groupNode : ((Group) node).getChildren()) {

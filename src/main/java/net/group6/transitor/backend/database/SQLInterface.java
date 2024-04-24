@@ -14,11 +14,11 @@ import java.util.Map;
 import com.zaxxer.hikari.HikariDataSource;
 
 import net.group6.transitor.backend.errors.PostcodeNotFoundException;
-import net.group6.transitor.backend.models.Coordinate;
-import net.group6.transitor.backend.models.District;
-import net.group6.transitor.backend.models.PostCode;
+import net.group6.transitor.backend.models.postcode.District;
+import net.group6.transitor.backend.models.postcode.Neighbourhood;
+import net.group6.transitor.backend.models.postcode.PostCode;
+import net.group6.transitor.backend.models.routing.Coordinate;
 import net.group6.transitor.utils.Logger;
-import net.group6.transitor.backend.models.Neighbourhood;
 
 /**
  * The SQLInterface interface provides methods for interacting with an SQL

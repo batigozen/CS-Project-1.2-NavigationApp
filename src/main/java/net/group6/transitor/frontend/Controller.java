@@ -29,18 +29,17 @@ import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.errors.ServiceDownException;
 import net.group6.transitor.backend.logic.HopperController;
-import net.group6.transitor.backend.models.PostCode;
-import net.group6.transitor.backend.models.Route;
-import net.group6.transitor.backend.models.RouteConfig;
 import net.group6.transitor.frontend.handlers.RouteList;
 import net.group6.transitor.frontend.handlers.StyleHandler;
 import net.group6.transitor.frontend.uielements.MapView;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
-
-import net.group6.transitor.backend.models.RouteConfig.TransportationType;
-import net.group6.transitor.backend.models.RouteConfig.DistType;
-import net.group6.transitor.backend.models.RouteConfig.RouteType;
+import net.group6.transitor.backend.models.postcode.PostCode;
+import net.group6.transitor.backend.models.routing.Path;
+import net.group6.transitor.backend.models.routing.RouteConfig;
+import net.group6.transitor.backend.models.routing.RouteConfig.DistType;
+import net.group6.transitor.backend.models.routing.RouteConfig.RouteType;
+import net.group6.transitor.backend.models.routing.RouteConfig.TransportationType;
 
 /**
  * Controller
@@ -269,9 +268,9 @@ public class Controller implements Initializable {
 
         RoutesPane.setVisible(true);
 
-        Task<Route> routeCalculationTask = new Task<Route>() {
+        Task<Path> routeCalculationTask = new Task<Path>() {
             @Override
-            protected Route call() throws Exception {
+            protected Path call() throws Exception {
                 PostCode from = handlePostcodeRetrieval(FromTextField);
                 PostCode to = handlePostcodeRetrieval(ToTextField);
 
@@ -281,13 +280,13 @@ public class Controller implements Initializable {
 
                 RouteConfig routeConfig = new RouteConfig(from, to, selectedTransportationType, selectedDistanceType,
                         RouteType.DIRECT);
-                return new Route(routeConfig, config);
+                return new Path(routeConfig, config);
             }
         };
 
         // Set up handlers for success or failure
         routeCalculationTask.setOnSucceeded(event -> {
-            Route route = routeCalculationTask.getValue();
+            Path route = routeCalculationTask.getValue();
             if (route != null) {
                 routeList.add(route);
                 RoutesPane.setVisible(true);

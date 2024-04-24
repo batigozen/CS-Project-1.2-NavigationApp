@@ -3,6 +3,9 @@ package net.group6.transitor.backend.models;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
+import net.group6.transitor.backend.models.postcode.PostCode;
+import net.group6.transitor.backend.models.routing.Coordinate;
+
 class PostCodeTest {
 
     @Test
@@ -31,7 +34,7 @@ class PostCodeTest {
         Coordinate coordinate = new Coordinate(52.379189, 4.899431);
         PostCode postCode = new PostCode("1234AB", 1234, coordinate);
 
-        String[] expectedArray = {"1234AB", "52.379189", "4.899431"};
+        String[] expectedArray = { "1234AB", "52.379189", "4.899431" };
         assertArrayEquals(expectedArray, postCode.getDataArray());
     }
 

@@ -3,6 +3,8 @@ package net.group6.transitor.backend.models;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
+import net.group6.transitor.backend.models.postcode.District;
+
 class DistrictTest {
     @Test
     void testDistrictInitialization() {

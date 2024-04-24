@@ -13,10 +13,9 @@ import net.group6.transitor.backend.errors.InvalidPostCodeException;
 import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.errors.ServiceDownException;
-import net.group6.transitor.backend.models.District;
-import net.group6.transitor.backend.models.Neighbourhood;
-import net.group6.transitor.backend.models.PostCode;
-import net.group6.transitor.backend.models.PostalCodeMap;
+import net.group6.transitor.backend.models.postcode.District;
+import net.group6.transitor.backend.models.postcode.Neighbourhood;
+import net.group6.transitor.backend.models.postcode.PostCode;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
 import net.group6.transitor.utils.Utils;
@@ -38,9 +37,6 @@ import net.group6.transitor.utils.Utils;
 public class DataFacade {
     private Config config;
     private API api;
-
-    // PostalCode HashMap
-    private PostalCodeMap coordinates;
 
     // Database datafactory and datasource
     private final DataSourceFactory dataSourceFactory;
@@ -166,14 +162,5 @@ public class DataFacade {
             }
         }
         return postcode;
-    }
-
-    /**
-     * Get the postal code map
-     * 
-     * @return Returns the postal code map
-     */
-    public PostalCodeMap getPostalCodeMap() {
-        return coordinates;
     }
 }

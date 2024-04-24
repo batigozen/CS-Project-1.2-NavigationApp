@@ -1,4 +1,4 @@
-package net.group6.transitor.backend.models;
+package net.group6.transitor.backend.models.postcode;
 
 /**
  * District

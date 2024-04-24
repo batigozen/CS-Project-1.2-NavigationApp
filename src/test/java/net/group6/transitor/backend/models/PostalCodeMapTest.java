@@ -1,8 +1,12 @@
 package net.group6.transitor.backend.models;
+
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
+
+import net.group6.transitor.backend.models.postcode.PostCode;
+import net.group6.transitor.backend.models.routing.Coordinate;
 
 class PostalCodeMapTest {
 
@@ -52,13 +56,13 @@ class PostalCodeMapTest {
     @Test
     void testIsEmpty() {
         PostalCodeMap postalCodeMap = new PostalCodeMap();
-        
+
         assertTrue(postalCodeMap.isEmpty()); // Test when empty
-        
+
         Coordinate coordinate = new Coordinate(52.379189, 4.899431);
         PostCode postCode = new PostCode("1234AB", 1234, coordinate);
         postalCodeMap.addPostCode(postCode);
-        
+
         assertFalse(postalCodeMap.isEmpty()); // Test when not empty
     }
 

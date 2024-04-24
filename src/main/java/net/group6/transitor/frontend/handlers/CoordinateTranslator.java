@@ -1,6 +1,6 @@
 package net.group6.transitor.frontend.handlers;
 
-import net.group6.transitor.backend.models.Coordinate;
+import net.group6.transitor.backend.models.routing.Coordinate;
 import net.group6.transitor.frontend.uielements.MapView;
 import net.group6.transitor.utils.Config;
 

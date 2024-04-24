@@ -10,8 +10,8 @@ import com.graphhopper.util.shapes.GHPoint;
 
 import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.logic.HopperController;
-import net.group6.transitor.backend.models.Coordinate;
-import net.group6.transitor.backend.models.RouteConfig;
+import net.group6.transitor.backend.models.routing.Coordinate;
+import net.group6.transitor.backend.models.routing.RouteConfig;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
 

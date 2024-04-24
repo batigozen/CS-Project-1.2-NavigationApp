@@ -7,10 +7,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import net.group6.transitor.backend.models.Coordinate;
-import net.group6.transitor.backend.models.District;
-import net.group6.transitor.backend.models.Neighbourhood;
-import net.group6.transitor.backend.models.PostCode;
+import net.group6.transitor.backend.models.postcode.District;
+import net.group6.transitor.backend.models.postcode.Neighbourhood;
+import net.group6.transitor.backend.models.postcode.PostCode;
+import net.group6.transitor.backend.models.routing.Coordinate;
 import net.group6.transitor.utils.Utils;
 
 public class CSVInterface {

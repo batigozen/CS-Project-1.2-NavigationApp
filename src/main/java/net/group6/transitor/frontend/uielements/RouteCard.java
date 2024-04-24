@@ -9,13 +9,12 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Font;
 import net.group6.transitor.backend.calculators.DistanceCalculator;
-import net.group6.transitor.backend.models.PostCode;
-import net.group6.transitor.backend.models.Route;
 import net.group6.transitor.frontend.handlers.RouteColor;
-
-import net.group6.transitor.backend.models.RouteConfig.TransportationType;
-import net.group6.transitor.backend.models.RouteConfig.DistType;
-import net.group6.transitor.backend.models.RouteConfig.RouteType;
+import net.group6.transitor.backend.models.postcode.PostCode;
+import net.group6.transitor.backend.models.routing.Path;
+import net.group6.transitor.backend.models.routing.RouteConfig.DistType;
+import net.group6.transitor.backend.models.routing.RouteConfig.RouteType;
+import net.group6.transitor.backend.models.routing.RouteConfig.TransportationType;
 
 /**
  * RouteCard
@@ -25,15 +24,16 @@ import net.group6.transitor.backend.models.RouteConfig.RouteType;
  * 
  * @attribute route The route to display
  */
-public class RouteCard extends Pane{
+public class RouteCard extends Pane {
 
-    private Route route;
+    private Path route;
+
     /**
      * Constructor for RouteCard
      * 
      * @param route Route object
      */
-    public RouteCard(Route route) {
+    public RouteCard(Path route) {
         super();
         this.route = route;
         setCardStyle();
@@ -47,7 +47,7 @@ public class RouteCard extends Pane{
         } else if (route.getType().equals(TransportationType.WALK)) {
             Node walkIcon = createWalkIcon();
             this.getChildren().add(walkIcon);
-        } else if (route.getType().equals(TransportationType.BUS)){
+        } else if (route.getType().equals(TransportationType.BUS)) {
             Node busIcon = createBusIcon();
             this.getChildren().add(busIcon);
         }
@@ -76,7 +76,7 @@ public class RouteCard extends Pane{
 
     }
 
-    private String getFormatedPostCode(Route route){
+    private String getFormatedPostCode(Path route) {
         PostCode from = route.getFromCode();
         PostCode to = route.getToCode();
         String fromStr = from.getPostalCode();
@@ -96,6 +96,7 @@ public class RouteCard extends Pane{
 
     /**
      * Method for creating the distance type label on the route card
+     * 
      * @param text Distance type as a string
      * @return Formated label node
      */
@@ -111,6 +112,7 @@ public class RouteCard extends Pane{
 
     /**
      * Method for creating the minutes label on the route card
+     * 
      * @param seconds Seconds as a double
      * @return Formated label node
      */
@@ -124,15 +126,17 @@ public class RouteCard extends Pane{
         label.setText(minutes);
         return label;
     }
+
     /**
      * Method for creating the kilometer label on the route card
+     * 
      * @param km Kilometers as a double
      * @return Formated label node
      */
     private Label createKMLabel(double km) {
-        km = km*100;
+        km = km * 100;
         km = Math.round(km);
-        km = km/100;
+        km = km / 100;
         Label label = new Label();
         label.setTextFill(Color.BLACK);
         label.setFont(new Font("Frutiger", 18.0));
@@ -144,8 +148,9 @@ public class RouteCard extends Pane{
 
     /**
      * Method for creating the dot with the assigned color for the route
+     * 
      * @param color Color code of the desired color
-     * @return  Formated circle node
+     * @return Formated circle node
      */
     private Pane createCircle(String color) {
         Pane circle = new Pane();
@@ -161,6 +166,7 @@ public class RouteCard extends Pane{
 
     /**
      * Method for creating the bike icon on the card
+     * 
      * @return Formatted group node with the svg paths
      */
     private Group createBikeIcon() {
@@ -206,6 +212,7 @@ public class RouteCard extends Pane{
 
     /**
      * Method for creating the walk icon on the card
+     * 
      * @return Formatted group node with the svg paths
      */
     private Group createWalkIcon() {
@@ -234,12 +241,13 @@ public class RouteCard extends Pane{
         return group;
     }
 
-    private Group createBusIcon(){
+    private Group createBusIcon() {
         Group group = new Group();
         SVGPath bus = new SVGPath();
 
-        bus.setContent("M367.524,92.122c-4.208-21.045-17.678-29.463-37.882-37.882c-19.918-8.299-67.648-18.229-102.872-18.507    C191.548,36.012,143.819,45.941,123.9,54.24c-20.204,8.418-33.673,16.836-37.882,37.882L70.866,208.794V369.56h26.096v25.211    c0,30.739,44.984,30.739,44.984,0V369.56h83.048h0.263h86.341v25.211c0,30.739,44.983,30.739,44.983,0V369.56h26.096V208.794    L367.524,92.122z M162.625,65.184h62.631h65.662c12.628,0,12.628,18.941,0,18.941h-65.815h-62.478    C149.997,84.125,149.997,65.184,162.625,65.184z M119.472,319.162c-11.918,0-21.58-9.662-21.58-21.58s9.662-21.579,21.58-21.579    s21.58,9.661,21.58,21.579S131.39,319.162,119.472,319.162z M225.256,221.09H110.797c-11.206,0-13.552-8.051-12.452-16.162    l11.793-84.621c1.62-10.281,5.105-17.059,18.444-17.059h96.521h99.857c13.34,0,16.824,6.778,18.443,17.059l11.795,84.621    c1.1,8.111-1.246,16.162-12.452,16.162H225.256z M334.07,319.162c-11.918,0-21.579-9.662-21.579-21.58    s9.661-21.579,21.579-21.579s21.579,9.661,21.579,21.579S345.988,319.162,334.07,319.162z");
-        
+        bus.setContent(
+                "M367.524,92.122c-4.208-21.045-17.678-29.463-37.882-37.882c-19.918-8.299-67.648-18.229-102.872-18.507    C191.548,36.012,143.819,45.941,123.9,54.24c-20.204,8.418-33.673,16.836-37.882,37.882L70.866,208.794V369.56h26.096v25.211    c0,30.739,44.984,30.739,44.984,0V369.56h83.048h0.263h86.341v25.211c0,30.739,44.983,30.739,44.983,0V369.56h26.096V208.794    L367.524,92.122z M162.625,65.184h62.631h65.662c12.628,0,12.628,18.941,0,18.941h-65.815h-62.478    C149.997,84.125,149.997,65.184,162.625,65.184z M119.472,319.162c-11.918,0-21.58-9.662-21.58-21.58s9.662-21.579,21.58-21.579    s21.58,9.661,21.58,21.579S131.39,319.162,119.472,319.162z M225.256,221.09H110.797c-11.206,0-13.552-8.051-12.452-16.162    l11.793-84.621c1.62-10.281,5.105-17.059,18.444-17.059h96.521h99.857c13.34,0,16.824,6.778,18.443,17.059l11.795,84.621    c1.1,8.111-1.246,16.162-12.452,16.162H225.256z M334.07,319.162c-11.918,0-21.579-9.662-21.579-21.58    s9.661-21.579,21.579-21.579s21.579,9.661,21.579,21.579S345.988,319.162,334.07,319.162z");
+
         bus.setScaleX(0.1);
         bus.setScaleY(0.1);
 
@@ -251,7 +259,7 @@ public class RouteCard extends Pane{
         return group;
     }
 
-    private Label createRouteTypeLabel(String text){
+    private Label createRouteTypeLabel(String text) {
         Label label = new Label();
         label.setTextFill(Color.BLACK);
         label.setFont(new Font("Frutiger", 11.0));
@@ -263,7 +271,7 @@ public class RouteCard extends Pane{
         return label;
     }
 
-    private Label createPostCodeLabel(String text){
+    private Label createPostCodeLabel(String text) {
         Label label = new Label();
         label.setTextFill(Color.BLACK);
         label.setFont(new Font("Frutiger", 11.0));
@@ -275,7 +283,7 @@ public class RouteCard extends Pane{
         return label;
     }
 
-    public Route getRoute(){
+    public Path getRoute() {
         return route;
     }
 }

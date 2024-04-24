@@ -1,4 +1,6 @@
-package net.group6.transitor.backend.models;
+package net.group6.transitor.backend.models.routing;
+
+import net.group6.transitor.backend.models.postcode.PostCode;
 
 public class RouteConfig {
 

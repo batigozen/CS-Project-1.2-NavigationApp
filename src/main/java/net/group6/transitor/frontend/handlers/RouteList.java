@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 import javafx.scene.Node;
 import javafx.scene.layout.Pane;
-import net.group6.transitor.backend.models.Route;
+import net.group6.transitor.backend.models.routing.Path;
 import net.group6.transitor.frontend.uielements.MapView;
 import net.group6.transitor.frontend.uielements.RouteCard;
 import net.group6.transitor.frontend.uielements.RouteLine;
@@ -22,7 +22,7 @@ import net.group6.transitor.utils.Config;
  * @attribute map The map to display the route lines
  */
 public class RouteList {
-    private ArrayList<Route> routeList = new ArrayList<>();
+    private ArrayList<Path> routeList = new ArrayList<>();
     private ArrayList<RouteCard> routeCards = new ArrayList<>();
     private ArrayList<RouteLine> routeLines = new ArrayList<>();
     private Pane routePane;
@@ -32,10 +32,10 @@ public class RouteList {
     /**
      * Create a new RouteList instance
      * 
-     * @param map The map to display the route lines
+     * @param map       The map to display the route lines
      * @param routePane The pane to display the route cards
      */
-    public RouteList(MapView map, Pane routePane, Config config){
+    public RouteList(MapView map, Pane routePane, Config config) {
         this.routePane = routePane;
         this.map = map;
         this.config = config;
@@ -46,9 +46,9 @@ public class RouteList {
      * 
      * @param route The route to add
      */
-    public void add(Route route){
+    public void add(Path route) {
 
-        if(routeList.contains(route))
+        if (routeList.contains(route))
             return;
 
         routeList.add(route);
@@ -59,13 +59,13 @@ public class RouteList {
     /**
      * Clear the route list and remove all route cards and lines
      */
-    public void clear(){
+    public void clear() {
         for (Node node : routeCards) {
-                routePane.getChildren().remove(node);
+            routePane.getChildren().remove(node);
         }
 
         for (Node node : routeLines) {
-                map.getChildren().remove(node);
+            map.getChildren().remove(node);
         }
 
         routeList.clear();
@@ -77,10 +77,10 @@ public class RouteList {
      * 
      * @param route The route to add
      */
-    private void addCard(Route route){
+    private void addCard(Path route) {
         RouteCard card = new RouteCard(route);
         routeList.size();
-        double yCoord = ((routeList.size() - 1)*80) + 240;
+        double yCoord = ((routeList.size() - 1) * 80) + 240;
         card.setLayoutY(yCoord);
         card.setLayoutX(10);
         routePane.getChildren().add(card);
@@ -93,7 +93,7 @@ public class RouteList {
      * 
      * @param route The route to add
      */
-    private void addLine(Route route){
+    private void addLine(Path route) {
         RouteLine routeLine = new RouteLine(route, new CoordinateTranslator(map, config));
         map.getChildren().add(routeLine);
         routeLines.add(routeLine);
@@ -105,15 +105,15 @@ public class RouteList {
      * 
      * @return The list of routes
      */
-    public ArrayList<Route> getRouteList(){
+    public ArrayList<Path> getRouteList() {
         return routeList;
     }
 
-    public ArrayList<RouteLine> getLineList(){
+    public ArrayList<RouteLine> getLineList() {
         return routeLines;
     }
 
-    public ArrayList<RouteCard> getCardList(){
+    public ArrayList<RouteCard> getCardList() {
         return routeCards;
     }
 }

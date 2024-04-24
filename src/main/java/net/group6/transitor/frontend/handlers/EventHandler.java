@@ -1,41 +1,41 @@
 package net.group6.transitor.frontend.handlers;
 
-import net.group6.transitor.backend.models.Route;
+import net.group6.transitor.backend.models.routing.Path;
 import net.group6.transitor.frontend.uielements.RouteCard;
 import net.group6.transitor.frontend.uielements.RouteLine;
 
 public class EventHandler {
-    
-    public static void initRouteCardEvent(RouteCard card, RouteList list){
-        
-        card.setOnMouseEntered(event -> { 
+
+    public static void initRouteCardEvent(RouteCard card, RouteList list) {
+
+        card.setOnMouseEntered(event -> {
             setOpacityCard(card, list, 0.5, true);
         });
 
-        card.setOnMouseExited(event -> { 
+        card.setOnMouseExited(event -> {
             setOpacityCard(card, list, 1, false);
         });
 
-        card.setOnMousePressed(event -> { 
+        card.setOnMousePressed(event -> {
             setOpacityCard(card, list, 0, true);
         });
     }
 
-    private static void setOpacityCard(RouteCard card, RouteList list, double opacity, boolean showLabel){
+    private static void setOpacityCard(RouteCard card, RouteList list, double opacity, boolean showLabel) {
 
-        Route cardRoute = card.getRoute();
+        Path cardRoute = card.getRoute();
         for (RouteCard c : list.getCardList()) {
-            Route lineRoute = c.getRoute();
-            
-            if(!cardRoute.equals(lineRoute)){
+            Path lineRoute = c.getRoute();
+
+            if (!cardRoute.equals(lineRoute)) {
                 c.setOpacity(opacity);
             }
         }
 
         for (RouteLine l : list.getLineList()) {
-            Route lineRoute = l.getRoute();
-            
-            if(!cardRoute.equals(lineRoute)){
+            Path lineRoute = l.getRoute();
+
+            if (!cardRoute.equals(lineRoute)) {
                 l.setOpacity(opacity);
             } else {
                 l.showLabel(showLabel);
@@ -43,42 +43,41 @@ public class EventHandler {
         }
     }
 
-    public static void initRouteLineEvent(RouteLine card, RouteList list){
-        
-        card.setOnMouseEntered(event -> { 
+    public static void initRouteLineEvent(RouteLine card, RouteList list) {
+
+        card.setOnMouseEntered(event -> {
             setOpacityLine(card, list, 0.5, true);
         });
 
-        card.setOnMouseExited(event -> { 
+        card.setOnMouseExited(event -> {
             setOpacityLine(card, list, 1, false);
         });
 
-        card.setOnMousePressed(event -> { 
+        card.setOnMousePressed(event -> {
             setOpacityLine(card, list, 0, true);
         });
     }
 
-    private static void setOpacityLine(RouteLine line, RouteList list, double opacity, boolean showLabel){
+    private static void setOpacityLine(RouteLine line, RouteList list, double opacity, boolean showLabel) {
 
-        Route cardRoute = line.getRoute();
+        Path cardRoute = line.getRoute();
         for (RouteCard c : list.getCardList()) {
-            Route lineRoute = c.getRoute();
-            
-            if(!cardRoute.equals(lineRoute)){
+            Path lineRoute = c.getRoute();
+
+            if (!cardRoute.equals(lineRoute)) {
                 c.setOpacity(opacity);
             }
         }
 
         for (RouteLine l : list.getLineList()) {
-            Route lineRoute = l.getRoute();
-            
-            if(!cardRoute.equals(lineRoute)){
+            Path lineRoute = l.getRoute();
+
+            if (!cardRoute.equals(lineRoute)) {
                 l.setOpacity(opacity);
             } else {
                 l.showLabel(showLabel);
             }
         }
     }
-
 
 }

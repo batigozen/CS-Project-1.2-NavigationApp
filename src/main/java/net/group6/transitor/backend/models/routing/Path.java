@@ -1,4 +1,4 @@
-package net.group6.transitor.backend.models;
+package net.group6.transitor.backend.models.routing;
 
 import java.util.LinkedList;
 
@@ -6,9 +6,10 @@ import net.group6.transitor.backend.calculators.ActualCalculator;
 import net.group6.transitor.backend.calculators.AerialCalculator;
 import net.group6.transitor.backend.calculators.DistanceCalculator;
 import net.group6.transitor.backend.errors.NoRouteFoundException;
-import net.group6.transitor.backend.models.RouteConfig.DistType;
-import net.group6.transitor.backend.models.RouteConfig.RouteType;
-import net.group6.transitor.backend.models.RouteConfig.TransportationType;
+import net.group6.transitor.backend.models.postcode.PostCode;
+import net.group6.transitor.backend.models.routing.RouteConfig.DistType;
+import net.group6.transitor.backend.models.routing.RouteConfig.RouteType;
+import net.group6.transitor.backend.models.routing.RouteConfig.TransportationType;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
 
@@ -25,7 +26,7 @@ import net.group6.transitor.utils.Logger;
  * 
  * @see Coordinate
  */
-public class Route extends LinkedList<Coordinate> {
+public class Path extends LinkedList<Coordinate> {
     private static final long serialVersionUID = 1L;
 
     private RouteConfig routeConfig;
@@ -42,7 +43,7 @@ public class Route extends LinkedList<Coordinate> {
      * @param from The starting point of the route
      * @param to   The ending point of the route
      */
-    public Route(RouteConfig routeConfig, Config config)
+    public Path(RouteConfig routeConfig, Config config)
             throws IllegalArgumentException, NoRouteFoundException {
         super();
         this.routeConfig = routeConfig;
@@ -170,7 +171,7 @@ public class Route extends LinkedList<Coordinate> {
         this.clear();
     }
 
-    public void setRoute(Route route) {
+    public void setRoute(Path route) {
         this.clear();
         this.addAll(route);
     }
@@ -183,9 +184,9 @@ public class Route extends LinkedList<Coordinate> {
 
     @Override
     public boolean equals(Object object) {
-        if (!(object instanceof Route))
+        if (!(object instanceof Path))
             return false;
-        Route route = (Route) object;
+        Path route = (Path) object;
 
         return this.routeConfig.type.equals(route.getType()) && this.duration == route.getDuration()
                 && this.distance == route.getDistance();

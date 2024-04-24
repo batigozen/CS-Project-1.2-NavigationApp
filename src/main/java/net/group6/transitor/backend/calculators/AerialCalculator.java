@@ -2,8 +2,8 @@ package net.group6.transitor.backend.calculators;
 
 import java.util.LinkedList;
 
-import net.group6.transitor.backend.models.Coordinate;
-import net.group6.transitor.backend.models.RouteConfig;
+import net.group6.transitor.backend.models.routing.Coordinate;
+import net.group6.transitor.backend.models.routing.RouteConfig;
 import net.group6.transitor.utils.Config;
 
 /**

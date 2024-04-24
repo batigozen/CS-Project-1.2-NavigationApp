@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-import net.group6.transitor.backend.models.Coordinate;
+import net.group6.transitor.backend.models.routing.Coordinate;
 
 class AerialCalculatorTest {
     // @Test

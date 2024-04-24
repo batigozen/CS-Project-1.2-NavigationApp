@@ -1,4 +1,6 @@
-package net.group6.transitor.backend.models;
+package net.group6.transitor.backend.models.postcode;
+
+import net.group6.transitor.backend.models.routing.Coordinate;
 
 /**
  * PostCode
