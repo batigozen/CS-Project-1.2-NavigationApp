@@ -71,24 +71,8 @@ public class RouteLine extends Group {
         startLabel = new RouteLineLabel(from.getPostalCode());
         endLabel = new RouteLineLabel(to.getPostalCode());
 
-        // Define and draw starting and ending dots
-        Group startDot = createDot(trans.getXPosition(start), trans.getYPosition(start), startLabel);
-        Group endDot = createDot(trans.getXPosition(end), trans.getYPosition(end), endLabel);
-        this.getChildren().addAll(startDot, endDot);
-
         // Draw out each path in the route
         for (Path path : route) {
-            // Find starting and ending coordinates of the path
-            Coordinate endPath = path.getLast();
-
-            // TODO Draw step-circle at the end of the path (unless the path is the last
-            // one)
-            if (!endPath.equals(end)) {
-                // TODO Step label? Maybe indicating bus stop name?
-                // RouteLineLabel stepLabel = new RouteLineLabel(path.getTo().getPostalCode());
-                // Group stepDot = create();
-
-            }
 
             // Draw line between the starting and ending coordinates
             Coordinate pathStart = path.getFirst();
@@ -102,7 +86,24 @@ public class RouteLine extends Group {
                 this.getChildren().add(line);
                 pathStart = coordinate;
             }
+
+            // Find starting and ending coordinates of the path
+            Coordinate endPath = path.getLast();
+
+            // TODO Draw step-circle at the end of the path (unless the path is the last
+            // one)
+            if (!endPath.equals(end)) {
+                // TODO Step label? Maybe indicating bus stop name?
+                // RouteLineLabel stepLabel = new RouteLineLabel(path.getTo().getPostalCode());
+                // Group stepDot = create();
+
+            }
         }
+
+        // Define and draw starting and ending dots
+        Group startDot = createDot(trans.getXPosition(start), trans.getYPosition(start), startLabel);
+        Group endDot = createDot(trans.getXPosition(end), trans.getYPosition(end), endLabel);
+        this.getChildren().addAll(startDot, endDot);
 
     }
 
