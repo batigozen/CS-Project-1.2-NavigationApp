@@ -24,6 +24,7 @@ import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.errors.ServiceDownException;
+import net.group6.transitor.backend.logic.ConfigController;
 import net.group6.transitor.backend.logic.HopperController;
 import net.group6.transitor.backend.logic.Router;
 import net.group6.transitor.frontend.handlers.RouteList;
@@ -55,7 +56,6 @@ public class Controller implements Initializable {
     private TransportType selectedTransportationType = TransportType.BIKE;
     private DistanceType selectedDistanceType = DistanceType.AERIAL;
     private DataFacade database;
-    private Config config;
 
     MapView map;
     RouteList routeList;
@@ -119,6 +119,13 @@ public class Controller implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         // Initialize Config
+        Config config = null;
+        try {
+            config = ConfigController.getConfig();
+        } catch (Exception e) {
+            Logger.printStackTrace(e);
+            config = null;
+        }
 
         // Initiate logger setting global log level from config
         new Logger(config.loggingLevel);
@@ -147,10 +154,8 @@ public class Controller implements Initializable {
                 showError("Error in starting map enginge.");
                 Logger.printStackTrace(e);
             }
-
         } else {
-            // Show error message on GUI
-            showError("Config file not configured properly");
+            showError("Error in loading config.");
         }
     }
 

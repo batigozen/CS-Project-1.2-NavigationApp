@@ -39,7 +39,7 @@ public class RouteLine extends Group {
     private RouteLineLabel endLabel;
 
     /**
-     * Create a new RouteLine instance
+     * Create a new RouteLine instance and draws it on the map
      * 
      * @param route The route to display
      * @param trans The coordinate translator
@@ -49,6 +49,8 @@ public class RouteLine extends Group {
         this.route = route;
         this.trans = trans;
         this.dashed = (route.getTransportType() == TransportType.WALK);
+
+        // Call initialization method
         createRoute();
     }
 
@@ -57,26 +59,51 @@ public class RouteLine extends Group {
      */
     private void createRoute() {
 
-        Coordinate start = route.getFirst();
+        // Define start and end points
+        Coordinate start = route.getFirst().getFirst();
+        Coordinate end = route.getLast().getLast();
 
+        // Define starting and ending postcodes
         PostCode from = route.getFromCode();
         PostCode to = route.getToCode();
 
+        // Define route line labels
         startLabel = new RouteLineLabel(from.getPostalCode());
         endLabel = new RouteLineLabel(to.getPostalCode());
 
+        // Define and draw starting and ending dots
         Group startDot = createDot(trans.getXPosition(start), trans.getYPosition(start), startLabel);
-
-        for (Coordinate coordinate : route) {
-            Line line = createLine(trans.getXPosition(start), trans.getYPosition(start), trans.getXPosition(coordinate),
-                    trans.getYPosition(coordinate));
-            this.getChildren().add(line);
-            start = coordinate;
-        }
-
-        Coordinate end = route.getLast();
         Group endDot = createDot(trans.getXPosition(end), trans.getYPosition(end), endLabel);
         this.getChildren().addAll(startDot, endDot);
+
+        // Draw out each path in the route
+        for (Path path : route) {
+            // Find starting and ending coordinates of the path
+            Coordinate endPath = path.getLast();
+
+            // TODO Draw step-circle at the end of the path (unless the path is the last
+            // one)
+            if (!endPath.equals(end)) {
+                // TODO Step label? Maybe indicating bus stop name?
+                // RouteLineLabel stepLabel = new RouteLineLabel(path.getTo().getPostalCode());
+                // Group stepDot = create();
+
+            }
+
+            // Draw line between the starting and ending coordinates
+            Coordinate pathStart = path.getFirst();
+            for (Coordinate coordinate : path) {
+                Line line = createLine(trans.getXPosition(
+                        pathStart),
+                        trans.getYPosition(
+                                pathStart),
+                        trans.getXPosition(coordinate),
+                        trans.getYPosition(coordinate));
+                this.getChildren().add(line);
+                pathStart = coordinate;
+            }
+        }
+
     }
 
     /**
@@ -89,13 +116,21 @@ public class RouteLine extends Group {
      * @return The line
      */
     private Line createLine(double startX, double startY, double endX, double endY) {
+        // Define line
         Line line = new Line(startX, startY, endX, endY);
+
+        // Set line stroke
         line.setStrokeWidth(LINE_WIDTH);
-        line.setStroke(javafx.scene.paint.Color.web(RouteColor.getColorByID(route.getId())));
+
+        // Set line color
+        line.setStroke(javafx.scene.paint.Color.web(RouteColor.getColorByID(route.getRouteId())));
         line.setStrokeType(StrokeType.CENTERED);
         line.setStrokeLineCap(StrokeLineCap.ROUND);
-        // if (dashed)
-        // line.getStrokeDashArray().addAll(7d);
+
+        // Set line style (dashed / solid)
+        // TODO Fix this to have it work with the new route type
+        if (dashed)
+            line.getStrokeDashArray().addAll(7d);
 
         return line;
     }
@@ -125,7 +160,7 @@ public class RouteLine extends Group {
         return group;
     }
 
-    public Path getRoute() {
+    public Route getRoute() {
         return route;
     }
 

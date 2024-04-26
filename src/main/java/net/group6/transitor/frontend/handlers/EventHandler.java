@@ -26,7 +26,7 @@ public class EventHandler {
 
         Route cardRoute = card.getRoute();
         for (RouteCard c : list.getCardList()) {
-            Path lineRoute = c.getRoute();
+            Route lineRoute = c.getRoute();
 
             if (!cardRoute.equals(lineRoute)) {
                 c.setOpacity(opacity);
@@ -34,7 +34,7 @@ public class EventHandler {
         }
 
         for (RouteLine l : list.getLineList()) {
-            Path lineRoute = l.getRoute();
+            Route lineRoute = l.getRoute();
 
             if (!cardRoute.equals(lineRoute)) {
                 l.setOpacity(opacity);
@@ -61,9 +61,9 @@ public class EventHandler {
 
     private static void setOpacityLine(RouteLine line, RouteList list, double opacity, boolean showLabel) {
 
-        Path cardRoute = line.getRoute();
+        Route cardRoute = line.getRoute();
         for (RouteCard c : list.getCardList()) {
-            Path lineRoute = c.getRoute();
+            Route lineRoute = c.getRoute();
 
             if (!cardRoute.equals(lineRoute)) {
                 c.setOpacity(opacity);
@@ -71,7 +71,7 @@ public class EventHandler {
         }
 
         for (RouteLine l : list.getLineList()) {
-            Path lineRoute = l.getRoute();
+            Route lineRoute = l.getRoute();
 
             if (!cardRoute.equals(lineRoute)) {
                 l.setOpacity(opacity);

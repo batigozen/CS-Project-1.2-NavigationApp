@@ -29,14 +29,19 @@ public class ConfigController {
             synchronized (RateLimitController.class) {
                 if (config == null) {
                     // Initialize config
-                    loadConfig();
+                    try {
+                        loadConfig();
+                    } catch (Exception e) {
+                        config = null;
+                        Logger.error("Failed to load config: " + e.getMessage());
+                    }
                 }
             }
         }
         return config;
     }
 
-    public static void loadConfig() {
+    public static void loadConfig() throws Exception {
         ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
         try (InputStream is = Thread.currentThread().getContextClassLoader()
                 .getResourceAsStream("net/group6/transitor/config.yaml")) {
@@ -46,7 +51,7 @@ public class ConfigController {
             config = mapper.readValue(is, Config.class);
         } catch (Exception e) {
             config = null;
-            Logger.printStackTrace(e);
+            throw e;
         }
     }
 }
