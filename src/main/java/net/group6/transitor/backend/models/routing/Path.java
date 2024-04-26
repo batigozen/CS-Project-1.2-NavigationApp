@@ -2,7 +2,6 @@ package net.group6.transitor.backend.models.routing;
 
 import java.util.LinkedList;
 
-import net.group6.transitor.backend.models.postcode.PostCode;
 import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 
 /**
