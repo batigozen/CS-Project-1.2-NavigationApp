@@ -27,6 +27,8 @@ import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 public class RouteLine extends Group {
     private static final double LINE_WIDTH = 6;
     private static final double DOT_RADIUS = 7;
+    private static final double DOT_RADIUS_SMALL = 4;
+
     private static final double DOT_STROKE_WIDTH = 3;
     private static final double LABEL_OFFSET_X = -57;
     private static final double LABEL_OFFSET_Y = -9;
@@ -90,12 +92,11 @@ public class RouteLine extends Group {
             // Find starting and ending coordinates of the path
             Coordinate endPath = path.getLast();
 
-            // TODO Draw step-circle at the end of the path (unless the path is the last
-            // one)
             if (!endPath.equals(end)) {
                 // TODO Step label? Maybe indicating bus stop name?
                 // RouteLineLabel stepLabel = new RouteLineLabel(path.getTo().getPostalCode());
-                // Group stepDot = create();
+                Group stepDot = createIntermediateDot(trans.getXPosition(endPath), trans.getYPosition(endPath));
+                this.getChildren().add(stepDot);
 
             }
         }
@@ -158,6 +159,30 @@ public class RouteLine extends Group {
         group.setLayoutX(posX);
         group.setLayoutY(posY);
         group.getChildren().addAll(circle, label);
+        return group;
+    }
+
+    /**
+     * Create a dot at a given position
+     * 
+     * @param posX The x position of the dot
+     * @param posY The y position of the dot
+     * @return The dot
+     */
+    private Group createIntermediateDot(double posX, double posY) { // TODO RouteLineLabel label
+        Group group = new Group();
+
+        Circle circle = new Circle(DOT_RADIUS_SMALL);
+        circle.setFill(javafx.scene.paint.Color.BLACK);
+
+        // TODO Stop Label
+        // label.setLayoutX(LABEL_OFFSET_X);
+        // label.setLayoutY(LABEL_OFFSET_Y);
+        // label.setVisible(false);
+
+        group.setLayoutX(posX);
+        group.setLayoutY(posY);
+        group.getChildren().addAll(circle); // TODO add "label"
         return group;
     }
 

@@ -69,7 +69,7 @@ public class ActualCalculator extends DistanceCalculator {
     public LinkedList<Coordinate> getRoute(Coordinate coord1, Coordinate coord2) throws NoRouteFoundException {
         GraphHopper hopper = getHopperInstance();
         List<GHPoint> route = calculateRouting(hopper, coord1, coord2);
-        Logger.debug("Route calculated: " + route);
+        Logger.debug("Route calculated: " + route.size() + " coordinates.");
 
         if (route.isEmpty()) {
             throw new NoRouteFoundException("No route found between the two points.");
