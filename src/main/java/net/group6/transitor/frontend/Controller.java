@@ -127,35 +127,32 @@ public class Controller implements Initializable {
             config = null;
         }
 
-        // Initiate logger setting global log level from config
-        new Logger(config.loggingLevel);
+        // Check if config is loaded
+        if (config == null) {
+            showError("Error in loading config.");
+            return;
+        }
 
         // Initialize Map
         map = new MapView(config.map.img);
         routeList = new RouteList(map, RoutesPane);
         UIPane.getChildren().add(map);
 
-        // Check if config is loaded
-        if (config != null) {
-            // Initialize Database
-            try {
-                database = new DataFacade();
-            } catch (Exception e) {
-                // Show error message on GUI
-                showError(e.getMessage());
-                Logger.printStackTrace(e);
-                ;
-            }
+        // Initialize Database
+        try {
+            database = new DataFacade();
+        } catch (Exception e) {
+            // Show error message on GUI
+            showError(e.getMessage());
+            Logger.printStackTrace(e);
+        }
 
-            // Initialize Graph Hopper
-            try {
-                HopperController.getHopper(config);
-            } catch (Exception e) {
-                showError("Error in starting map enginge.");
-                Logger.printStackTrace(e);
-            }
-        } else {
-            showError("Error in loading config.");
+        // Initialize Graph Hopper
+        try {
+            HopperController.getHopper(config);
+        } catch (Exception e) {
+            showError("Error in starting map enginge.");
+            Logger.printStackTrace(e);
         }
     }
 
