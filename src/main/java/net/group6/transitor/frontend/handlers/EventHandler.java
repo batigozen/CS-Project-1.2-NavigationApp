@@ -1,6 +1,5 @@
 package net.group6.transitor.frontend.handlers;
 
-import net.group6.transitor.backend.models.routing.Path;
 import net.group6.transitor.backend.models.routing.Route;
 import net.group6.transitor.frontend.uielements.RouteCard;
 import net.group6.transitor.frontend.uielements.RouteLine;
