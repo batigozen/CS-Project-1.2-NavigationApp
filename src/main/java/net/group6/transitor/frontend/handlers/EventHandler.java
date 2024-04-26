@@ -1,6 +1,7 @@
 package net.group6.transitor.frontend.handlers;
 
 import net.group6.transitor.backend.models.routing.Path;
+import net.group6.transitor.backend.models.routing.Route;
 import net.group6.transitor.frontend.uielements.RouteCard;
 import net.group6.transitor.frontend.uielements.RouteLine;
 
@@ -23,7 +24,7 @@ public class EventHandler {
 
     private static void setOpacityCard(RouteCard card, RouteList list, double opacity, boolean showLabel) {
 
-        Path cardRoute = card.getRoute();
+        Route cardRoute = card.getRoute();
         for (RouteCard c : list.getCardList()) {
             Path lineRoute = c.getRoute();
 

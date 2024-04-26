@@ -11,7 +11,8 @@ import net.group6.transitor.frontend.handlers.RouteColor;
 import net.group6.transitor.backend.models.postcode.PostCode;
 import net.group6.transitor.backend.models.routing.Coordinate;
 import net.group6.transitor.backend.models.routing.Path;
-import net.group6.transitor.backend.models.routing.RouteConfig.TransportationType;
+import net.group6.transitor.backend.models.routing.Route;
+import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 
 /**
  * Display a route line on the map
@@ -30,7 +31,7 @@ public class RouteLine extends Group {
     private static final double LABEL_OFFSET_X = -57;
     private static final double LABEL_OFFSET_Y = -9;
 
-    private Path route;
+    private Route route;
     private CoordinateTranslator trans;
     private boolean dashed;
 
@@ -43,11 +44,11 @@ public class RouteLine extends Group {
      * @param route The route to display
      * @param trans The coordinate translator
      */
-    public RouteLine(Path route, CoordinateTranslator trans) {
+    public RouteLine(Route route, CoordinateTranslator trans) {
         super();
         this.route = route;
         this.trans = trans;
-        this.dashed = (route.getType() == TransportationType.WALK);
+        this.dashed = (route.getTransportType() == TransportType.WALK);
         createRoute();
     }
 

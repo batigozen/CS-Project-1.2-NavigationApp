@@ -1,11 +1,7 @@
 package net.group6.transitor.frontend;
 
-import java.io.InputStream;
-import java.io.FileNotFoundException;
 import java.net.URL;
 import java.util.ResourceBundle;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
@@ -36,7 +32,6 @@ import net.group6.transitor.frontend.uielements.MapView;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
 import net.group6.transitor.backend.models.postcode.PostCode;
-import net.group6.transitor.backend.models.routing.Path;
 import net.group6.transitor.backend.models.routing.Route;
 import net.group6.transitor.backend.models.routing.RouteConfig;
 import net.group6.transitor.backend.models.routing.RouteConfig.DistanceType;
@@ -130,7 +125,7 @@ public class Controller implements Initializable {
 
         // Initialize Map
         map = new MapView(config.map.img);
-        routeList = new RouteList(map, RoutesPane, config);
+        routeList = new RouteList(map, RoutesPane);
         UIPane.getChildren().add(map);
 
         // Check if config is loaded

@@ -8,13 +8,13 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Font;
-import net.group6.transitor.backend.calculators.DistanceCalculator;
+import net.group6.transitor.backend.routing.DistanceCalculator;
 import net.group6.transitor.frontend.handlers.RouteColor;
 import net.group6.transitor.backend.models.postcode.PostCode;
-import net.group6.transitor.backend.models.routing.Path;
-import net.group6.transitor.backend.models.routing.RouteConfig.DistType;
+import net.group6.transitor.backend.models.routing.Route;
+import net.group6.transitor.backend.models.routing.RouteConfig.DistanceType;
 import net.group6.transitor.backend.models.routing.RouteConfig.RouteType;
-import net.group6.transitor.backend.models.routing.RouteConfig.TransportationType;
+import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 
 /**
  * RouteCard
@@ -26,36 +26,36 @@ import net.group6.transitor.backend.models.routing.RouteConfig.TransportationTyp
  */
 public class RouteCard extends Pane {
 
-    private Path route;
+    private Route route;
 
     /**
      * Constructor for RouteCard
      * 
      * @param route Route object
      */
-    public RouteCard(Path route) {
+    public RouteCard(Route route) {
         super();
         this.route = route;
         setCardStyle();
-        String color = RouteColor.getColorByID(route.getId());
+        String color = RouteColor.getColorByID(route.getRouteId());
 
         Node circle = createCircle(color);
 
-        if (route.getType().equals(TransportationType.BIKE)) {
+        if (route.getTransportType().equals(TransportType.BIKE)) {
             Node bikeIcon = createBikeIcon();
             this.getChildren().add(bikeIcon);
-        } else if (route.getType().equals(TransportationType.WALK)) {
+        } else if (route.getTransportType().equals(TransportType.WALK)) {
             Node walkIcon = createWalkIcon();
             this.getChildren().add(walkIcon);
-        } else if (route.getType().equals(TransportationType.BUS)) {
+        } else if (route.getTransportType().equals(TransportType.BUS)) {
             Node busIcon = createBusIcon();
             this.getChildren().add(busIcon);
         }
 
-        if (route.getDistType() == DistType.AERIAL) {
+        if (route.getDistanceType() == DistanceType.AERIAL) {
             Label label = createDistanceTypeLabel("Aerial Distance");
             this.getChildren().add(label);
-        } else if (route.getDistType() == DistType.ACTUAL) {
+        } else if (route.getDistanceType() == DistanceType.ACTUAL) {
             Label label = createDistanceTypeLabel("Routed Distance");
             this.getChildren().add(label);
         }
@@ -76,7 +76,7 @@ public class RouteCard extends Pane {
 
     }
 
-    private String getFormatedPostCode(Path route) {
+    private String getFormatedPostCode(Route route) {
         PostCode from = route.getFromCode();
         PostCode to = route.getToCode();
         String fromStr = from.getPostalCode();
@@ -283,7 +283,7 @@ public class RouteCard extends Pane {
         return label;
     }
 
-    public Path getRoute() {
+    public Route getRoute() {
         return route;
     }
 }

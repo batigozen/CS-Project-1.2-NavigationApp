@@ -4,11 +4,10 @@ import java.util.ArrayList;
 
 import javafx.scene.Node;
 import javafx.scene.layout.Pane;
-import net.group6.transitor.backend.models.routing.Path;
+import net.group6.transitor.backend.models.routing.Route;
 import net.group6.transitor.frontend.uielements.MapView;
 import net.group6.transitor.frontend.uielements.RouteCard;
 import net.group6.transitor.frontend.uielements.RouteLine;
-import net.group6.transitor.utils.Config;
 
 /**
  * RouteList
@@ -22,12 +21,11 @@ import net.group6.transitor.utils.Config;
  * @attribute map The map to display the route lines
  */
 public class RouteList {
-    private ArrayList<Path> routeList = new ArrayList<>();
+    private ArrayList<Route> routeList = new ArrayList<>();
     private ArrayList<RouteCard> routeCards = new ArrayList<>();
     private ArrayList<RouteLine> routeLines = new ArrayList<>();
     private Pane routePane;
     private MapView map;
-    private Config config;
 
     /**
      * Create a new RouteList instance
@@ -35,10 +33,9 @@ public class RouteList {
      * @param map       The map to display the route lines
      * @param routePane The pane to display the route cards
      */
-    public RouteList(MapView map, Pane routePane, Config config) {
+    public RouteList(MapView map, Pane routePane) {
         this.routePane = routePane;
         this.map = map;
-        this.config = config;
     }
 
     /**
@@ -46,14 +43,14 @@ public class RouteList {
      * 
      * @param route The route to add
      */
-    public void add(Path route) {
+    public void add(Route route) {
 
         if (routeList.contains(route))
             return;
 
         routeList.add(route);
         addCard(route);
-        addLine(route);
+        addLine(route); // TODO Refactor
     }
 
     /**
@@ -77,7 +74,7 @@ public class RouteList {
      * 
      * @param route The route to add
      */
-    private void addCard(Path route) {
+    private void addCard(Route route) {
         RouteCard card = new RouteCard(route);
         routeList.size();
         double yCoord = ((routeList.size() - 1) * 80) + 240;
@@ -93,7 +90,7 @@ public class RouteList {
      * 
      * @param route The route to add
      */
-    private void addLine(Path route) {
+    private void addLine(Route route) {
         RouteLine routeLine = new RouteLine(route, new CoordinateTranslator(map));
         map.getChildren().add(routeLine);
         routeLines.add(routeLine);
@@ -105,7 +102,7 @@ public class RouteList {
      * 
      * @return The list of routes
      */
-    public ArrayList<Path> getRouteList() {
+    public ArrayList<Route> getRouteList() {
         return routeList;
     }
 

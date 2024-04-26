@@ -69,8 +69,16 @@ public class Route extends LinkedList<Path> {
         return routeConfig.routeType;
     }
 
-    public PostCode getFromCode() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getFromCode'");
+    public PostCode getToCode() {
+        return this.routeConfig.to;
     }
+
+    public PostCode getFromCode() {
+        return this.routeConfig.from;
+    }
+
+    public RouteConfig getRouteConfig() {
+        return routeConfig;
+    }
+
 }
