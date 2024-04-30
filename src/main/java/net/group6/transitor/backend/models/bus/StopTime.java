@@ -106,4 +106,13 @@ public class StopTime {
     public void setFareUnitsTraveled(double fareUnitsTraveled) {
         this.fareUnitsTraveled = fareUnitsTraveled;
     }
+
+    @Override
+    public String toString() {
+        return "StopTime{" + "tripId=" + tripId + ", stopId=" + stopId + ", arrivalTime='" + arrivalTime + '\''
+                + ", departureTime='" + departureTime + '\'' + ", stopSequence=" + stopSequence + ", pickupType="
+                + pickupType + ", dropOffType=" + dropOffType + ", timepoint=" + timepoint + ", shapeDistTraveled="
+                + shapeDistTraveled + ", fareUnitsTraveled=" + fareUnitsTraveled + '}';
+    }
+
 }

@@ -55,4 +55,12 @@ public class Agency {
     public void setAgencyPhone(String agencyPhone) {
         this.agencyPhone = agencyPhone;
     }
+
+    @Override
+    public String toString() {
+        return "Agency{" +
+                "agencyId='" + agencyId + '\'' + ", agencyName='" + agencyName + '\'' + ", agencyUrl='" + agencyUrl
+                + '\'' + ", agencyTimezone='" + agencyTimezone + '\'' + ", agencyPhone='" + agencyPhone + '\'' + '}';
+    }
+
 }

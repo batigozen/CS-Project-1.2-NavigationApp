@@ -45,4 +45,14 @@ public class Transfer {
     public void setMinTransferTime(int minTransferTime) {
         this.minTransferTime = minTransferTime;
     }
+
+    @Override
+    public String toString() {
+        return "Transfer{" +
+                "fromStopId=" + fromStopId +
+                ", toStopId=" + toStopId +
+                ", transferType=" + transferType +
+                ", minTransferTime=" + minTransferTime +
+                '}';
+    }
 }

@@ -56,4 +56,10 @@ public class BusRoute {
     public void setRouteType(int routeType) {
         this.routeType = routeType;
     }
+
+    @Override
+    public String toString() {
+        return "BusRoute{" + "routeId=" + routeId + ", agencyId='" + agencyId + '\'' + ", routeShortName='"
+                + routeShortName + '\'' + ", routeLongName='" + routeLongName + '\'' + ", routeType=" + routeType + '}';
+    }
 }

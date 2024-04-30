@@ -45,4 +45,14 @@ public class Stop {
     public void setStopLon(double stopLon) {
         this.stopLon = stopLon;
     }
+
+    @Override
+    public String toString() {
+        return "Stop{" +
+                "stopId=" + stopId +
+                ", stopName='" + stopName + '\'' +
+                ", stopLat=" + stopLat +
+                ", stopLon=" + stopLon +
+                '}';
+    }
 }

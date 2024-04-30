@@ -74,7 +74,7 @@ public class Config {
 
     public static class Datasets {
         public String demographics;
-        public Gfts gfts;
+        public Gfts gtfs;
         public String mapdata;
         public Postcodes postcodes;
     }

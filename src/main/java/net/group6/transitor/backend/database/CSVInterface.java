@@ -7,10 +7,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import kotlin.NotImplementedError;
 import net.group6.transitor.backend.models.routing.Coordinate;
 import net.group6.transitor.backend.models.postcode.*;
 import net.group6.transitor.backend.models.bus.*;
+import net.group6.transitor.utils.Logger;
 import net.group6.transitor.utils.Utils;
 
 public class CSVInterface {
@@ -100,6 +100,7 @@ public class CSVInterface {
         List<Agency> agencies = new ArrayList<>();
         for (String[] row : data) {
             Agency agency = new Agency(row[0], row[1], row[2], row[3], row[4]);
+            Logger.debug("Agency: %s".formatted(agency));
             agencies.add(agency);
         }
         return agencies;
@@ -110,6 +111,7 @@ public class CSVInterface {
         List<BusRoute> routes = new ArrayList<>();
         for (String[] row : data) {
             BusRoute route = new BusRoute(Integer.parseInt(row[0]), row[1], row[2], row[3], Integer.parseInt(row[4]));
+            Logger.debug("BusRoute: %s".formatted(route));
             routes.add(route);
         }
         return routes;
@@ -121,6 +123,7 @@ public class CSVInterface {
         for (String[] row : data) {
             Shape shape = new Shape(Integer.parseInt(row[0]), Integer.parseInt(row[1]), Double.parseDouble(row[2]),
                     Double.parseDouble(row[3]), Double.parseDouble(row[4]));
+            Logger.debug("Shape: %s".formatted(shape));
             shapes.add(shape);
         }
         return shapes;
@@ -132,6 +135,7 @@ public class CSVInterface {
         for (String[] row : data) {
             Stop stop = new Stop(Integer.parseInt(row[0]), row[1], Double.parseDouble(row[2]),
                     Double.parseDouble(row[3]));
+            Logger.debug("Stop: %s".formatted(stop));
             stops.add(stop);
         }
         return stops;
@@ -145,6 +149,7 @@ public class CSVInterface {
                     Integer.parseInt(row[0]), Integer.parseInt(row[1]), row[2], row[3],
                     Integer.parseInt(row[4]), Integer.parseInt(row[5]), Integer.parseInt(row[6]),
                     Integer.parseInt(row[7]), Double.parseDouble(row[8]), Double.parseDouble(row[9]));
+            Logger.debug("StopTime: %s".formatted(stopTime));
             stopTimes.add(stopTime);
         }
         return stopTimes;
@@ -156,6 +161,7 @@ public class CSVInterface {
         for (String[] row : data) {
             Transfer transfer = new Transfer(Integer.parseInt(row[0]), Integer.parseInt(row[1]),
                     Integer.parseInt(row[2]), Integer.parseInt(row[3]));
+            Logger.debug("Transfer: %s".formatted(transfer));
             transfers.add(transfer);
         }
         return transfers;
@@ -167,6 +173,7 @@ public class CSVInterface {
         for (String[] row : data) {
             Trip trip = new Trip(Integer.parseInt(row[0]), Integer.parseInt(row[1]), Integer.parseInt(row[2]), row[3],
                     Integer.parseInt(row[4]));
+            Logger.debug("Trip: %s".formatted(trip));
             trips.add(trip);
         }
         return trips;

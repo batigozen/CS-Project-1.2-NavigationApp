@@ -38,16 +38,16 @@ connectionTimeout:
 # NOT INCLUDED IN SETTINGS PAGE:
 datasets:
   demographics: "datasets/demographics/CBS_2021_Maastricht_PostalCode_demographics"
-  gfts:
-    agency: "datasets/gfts/agency.txt"
-    calendarDates: "datasets/gfts/calendar_dates.txt"
-    feed_info: "datasets/gfts/feed_info.txt"
-    routes: "datasets/gfts/routes.txt"
-    shapes: "datasets/gfts/shapes.txt"
-    stopTimes: "datasets/gfts/stop_times.txt"
-    stops: "datasets/gfts/stops.txt"
-    transfers: "datasets/gfts/transfers.txt"
-    trips: "datasets/gfts/trips.txt"
+  gtfs:
+    agency: "datasets/gtfs/agency.txt"
+    calendarDates: "datasets/gtfs/calendar_dates.txt"
+    feed_info: "datasets/gtfs/feed_info.txt"
+    routes: "datasets/gtfs/routes.txt"
+    shapes: "datasets/gtfs/shapes.txt"
+    stopTimes: "datasets/gtfs/stop_times.txt"
+    stops: "datasets/gtfs/stops.txt"
+    transfers: "datasets/gtfs/transfers.txt"
+    trips: "datasets/gtfs/trips.txt"
   mapdata: "datasets/mapdata/Maastricht.osm.pbf"
   postcodes:
     generalDistrictPath: "datasets/postcodes/Wijk 0{districtNumber} {districtName}-Table 1.csv"

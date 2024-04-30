@@ -14,9 +14,8 @@ import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.errors.ServiceDownException;
 import net.group6.transitor.backend.logic.ConfigController;
-import net.group6.transitor.backend.models.postcode.District;
-import net.group6.transitor.backend.models.postcode.Neighbourhood;
-import net.group6.transitor.backend.models.postcode.PostCode;
+import net.group6.transitor.backend.models.postcode.*;
+import net.group6.transitor.backend.models.bus.*;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
 import net.group6.transitor.utils.Utils;
@@ -68,9 +67,16 @@ public class DataFacade {
         int neighborhoodsCount = SQLInterface.getNeighborhoodCount(postcodesDataSource);
         int districtCount = SQLInterface.getDistrictCount(postcodesDataSource);
 
+        // Check if postcode dataset has been loaded
         if (codesCount < 2780 || districtCount < 7 || neighborhoodsCount < 44) {
             // Load dataset
             loadCSVDataset();
+        }
+
+        // Check i f bus route dataset has been loaded
+        if (true) {
+            // Load dataset
+            loadBusRouteDataset();
         }
     }
 
@@ -113,6 +119,73 @@ public class DataFacade {
         for (Neighbourhood neighbourhood : neighbourhoods) {
             SQLInterface.insertNeighborhood(postcodesDataSource, neighbourhood);
 
+        }
+    }
+
+    /**
+     * Load the text datasets for bus routes into the database.
+     * Should run only once.
+     */
+    public void loadBusRouteDataset() throws IOException, SQLException {
+        // Configuration paths for datasets
+        Config config = ConfigController.getConfig();
+
+        // Load Bus Agencies
+        List<Agency> agencies = CSVInterface.readBusAgencies(config.datasets.gtfs.agency);
+        Logger.info("Loaded %d agencies".formatted(agencies.size()));
+
+        // Load Bus Routes
+        List<BusRoute> gtfs = CSVInterface.readBusRoutes(config.datasets.gtfs.routes);
+        Logger.info("Loaded %d bus routes".formatted(gtfs.size()));
+
+        // Load Shapes
+        List<Shape> shapes = CSVInterface.readShapes(config.datasets.gtfs.shapes);
+        Logger.info("Loaded %d shapes".formatted(shapes.size()));
+
+        // Load Stops
+        List<Stop> stops = CSVInterface.readStops(config.datasets.gtfs.stops);
+        Logger.info("Loaded %d stops".formatted(stops.size()));
+
+        // Load Stop Times
+        List<StopTime> stopTimes = CSVInterface.readStopTimes(config.datasets.gtfs.stopTimes);
+        Logger.info("Loaded %d stop times".formatted(stopTimes.size()));
+
+        // Load Transfers
+        List<Transfer> transfers = CSVInterface.readTransfers(config.datasets.gtfs.transfers);
+        Logger.info("Loaded %d transfers".formatted(transfers.size()));
+
+        // Load Trips
+        List<Trip> trips = CSVInterface.readTrips(config.datasets.gtfs.trips);
+        Logger.info("Loaded %d trips".formatted(trips.size()));
+
+        // Assuming SQLInterface class has methods to insert these entities into a
+        // database
+        for (Agency agency : agencies) {
+            // SQLInterface.insertAgency(gtfsDataSource, agency);
+        }
+
+        for (BusRoute route : gtfs) {
+            // SQLInterface.insertBusRoute(gtfsDataSource, route);
+        }
+
+        for (Shape shape : shapes) {
+            // SQLInterface.insertShape(gtfsDataSource, shape);
+        }
+
+        for (Stop stop : stops) {
+            // SQLInterface.insertStop(gtfsDataSource, stop);
+        }
+
+        for (StopTime stopTime : stopTimes) {
+            // SQLInterface.insertStopTime(gtfsDataSource, stopTime);
+        }
+
+        for (Transfer transfer : transfers) {
+            // SQLInterface.insertTransfer(gtfsDataSource, transfer);
+        }
+
+        for (Trip trip : trips) {
+            // SQLInterface.insertTrip(gtfsDataSource, trip);
         }
     }
 

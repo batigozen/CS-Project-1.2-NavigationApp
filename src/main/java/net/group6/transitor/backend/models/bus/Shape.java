@@ -55,4 +55,15 @@ public class Shape {
     public void setShapeDistTraveled(double shapeDistTraveled) {
         this.shapeDistTraveled = shapeDistTraveled;
     }
+
+    @Override
+    public String toString() {
+        return "Shape{" +
+                "shapeId=" + shapeId +
+                ", shapePtSequence=" + shapePtSequence +
+                ", shapePtLat=" + shapePtLat +
+                ", shapePtLon=" + shapePtLon +
+                ", shapeDistTraveled=" + shapeDistTraveled +
+                '}';
+    }
 }

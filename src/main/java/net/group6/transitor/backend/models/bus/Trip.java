@@ -55,4 +55,15 @@ public class Trip {
     public void setDirectionId(int directionId) {
         this.directionId = directionId;
     }
+
+    @Override
+    public String toString() {
+        return "Trip{" +
+                "tripId=" + tripId +
+                ", routeId=" + routeId +
+                ", serviceId=" + serviceId +
+                ", tripHeadsign='" + tripHeadsign + '\'' +
+                ", directionId=" + directionId +
+                '}';
+    }
 }
