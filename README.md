@@ -119,22 +119,19 @@ CREATE TABLE stops (
     stop_lon REAL
 );
 
--- Index for stop_id in the 'stops' table
 CREATE INDEX idx_stops_stop_id ON stops (stop_id);
 
--- Create the 'routes' table
 CREATE TABLE routes (
     route_id INTEGER PRIMARY KEY,
     agency_id TEXT,
     route_short_name TEXT,
     route_long_name TEXT,
-    route_type INTEGER
+    route_type INTEGER,
+    FOREIGN KEY (agency_id) REFERENCES agencies (agency_id)
 );
 
--- Index for route_id in the 'routes' table
 CREATE INDEX idx_routes_route_id ON routes (route_id);
 
--- Create the 'trips' table
 CREATE TABLE trips (
     trip_id INTEGER PRIMARY KEY,
     route_id INTEGER,
@@ -144,11 +141,9 @@ CREATE TABLE trips (
     FOREIGN KEY (route_id) REFERENCES routes (route_id)
 );
 
--- Indexes for route_id and trip_id in the 'trips' table
 CREATE INDEX idx_trips_route_id ON trips (route_id);
 CREATE INDEX idx_trips_trip_id ON trips (trip_id);
 
--- Create the 'stop_times' table
 CREATE TABLE stop_times (
     trip_id INTEGER,
     stop_id INTEGER,
@@ -165,11 +160,9 @@ CREATE TABLE stop_times (
     FOREIGN KEY (stop_id) REFERENCES stops (stop_id)
 );
 
--- Indexes for trip_id and stop_id in the 'stop_times' table
 CREATE INDEX idx_stop_times_trip_id ON stop_times (trip_id);
 CREATE INDEX idx_stop_times_stop_id ON stop_times (stop_id);
 
--- Create the 'transfers' table
 CREATE TABLE transfers (
     from_stop_id INTEGER,
     to_stop_id INTEGER,
@@ -180,9 +173,26 @@ CREATE TABLE transfers (
     FOREIGN KEY (to_stop_id) REFERENCES stops (stop_id)
 );
 
--- Indexes for from_stop_id and to_stop_id in the 'transfers' table
 CREATE INDEX idx_transfers_from_stop_id ON transfers (from_stop_id);
 CREATE INDEX idx_transfers_to_stop_id ON transfers (to_stop_id);
+
+CREATE TABLE agencies (
+    agency_id TEXT PRIMARY KEY,
+    agency_name TEXT NOT NULL,
+    agency_url TEXT NOT NULL,
+    agency_timezone TEXT NOT NULL,
+    agency_phone TEXT
+);
+
+CREATE TABLE shapes (
+    shape_id INTEGER,
+    shape_pt_sequence INTEGER,
+    shape_pt_lat REAL,
+    shape_pt_lon REAL,
+    shape_dist_traveled REAL,
+    PRIMARY KEY (shape_id, shape_pt_sequence)
+);
+
 ```
 
 ## Routing Algorithms
