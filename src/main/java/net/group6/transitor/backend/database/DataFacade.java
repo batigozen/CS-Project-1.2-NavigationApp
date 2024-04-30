@@ -5,9 +5,6 @@ import java.net.URISyntaxException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.BiConsumer;
-
-import javax.sql.DataSource;
 
 import com.zaxxer.hikari.HikariDataSource;
 

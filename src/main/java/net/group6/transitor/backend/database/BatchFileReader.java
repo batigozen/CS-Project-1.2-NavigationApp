@@ -17,10 +17,8 @@ public class BatchFileReader<T> {
     private Class<T> type;
     private int lastReadLineIndex = 0;
     private int columnCount;
-    private String filePath;
 
     public BatchFileReader(String filePath, Class<T> type) throws IOException {
-        this.filePath = filePath;
         this.type = type;
         this.reader = new BufferedReader(new FileReader(filePath));
 
