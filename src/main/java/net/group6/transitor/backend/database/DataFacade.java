@@ -135,21 +135,13 @@ public class DataFacade {
      * Should run only once.
      */
     public void loadBusRouteDataset() throws IOException, SQLException {
-        try {
-            loadAndProcess(config.datasets.gtfs.agency, Agency.class, SQLInterface::insertAgency);
-            loadAndProcess(config.datasets.gtfs.routes, BusRoute.class, SQLInterface::insertBusRoute);
-            loadAndProcess(config.datasets.gtfs.shapes, Shape.class, SQLInterface::insertShape);
-            loadAndProcess(config.datasets.gtfs.stops, Stop.class, SQLInterface::insertStop);
-            loadAndProcess(config.datasets.gtfs.stopTimes, StopTime.class, SQLInterface::insertStopTime);
-            loadAndProcess(config.datasets.gtfs.transfers, Transfer.class, SQLInterface::insertTransfer);
-            loadAndProcess(config.datasets.gtfs.trips, Trip.class, SQLInterface::insertTrip);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            throw e;
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw e;
-        }
+        loadAndProcess(config.datasets.gtfs.agency, Agency.class, SQLInterface::insertAgency);
+        loadAndProcess(config.datasets.gtfs.routes, BusRoute.class, SQLInterface::insertBusRoute);
+        loadAndProcess(config.datasets.gtfs.shapes, Shape.class, SQLInterface::insertShape);
+        loadAndProcess(config.datasets.gtfs.stops, Stop.class, SQLInterface::insertStop);
+        loadAndProcess(config.datasets.gtfs.stopTimes, StopTime.class, SQLInterface::insertStopTime);
+        loadAndProcess(config.datasets.gtfs.transfers, Transfer.class, SQLInterface::insertTransfer);
+        loadAndProcess(config.datasets.gtfs.trips, Trip.class, SQLInterface::insertTrip);
     }
 
     /**
