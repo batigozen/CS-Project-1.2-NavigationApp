@@ -54,25 +54,6 @@ Transitor is a JavaFX application designed to calculate the distance between two
 #### Postal Codes Schema
 
 ```sql
--- Create the 'agency' table
-CREATE TABLE agency (
-    agency_id TEXT PRIMARY KEY,
-    agency_name TEXT NOT NULL,
-    agency_url TEXT NOT NULL,
-    agency_timezone TEXT NOT NULL,
-    agency_phone TEXT
-);
-
--- Create the 'shapes' table
-CREATE TABLE shapes (
-    shape_id TEXT,
-    shape_pt_sequence INTEGER,
-    shape_pt_lat REAL,
-    shape_pt_lon REAL,
-    shape_dist_traveled REAL,
-    PRIMARY KEY (shape_id, shape_pt_sequence)
-);
-
 -- Creating the district table
 CREATE TABLE IF NOT EXISTS district (
     key INTEGER PRIMARY KEY,
@@ -112,7 +93,7 @@ CREATE TABLE IF NOT EXISTS neighborhood (
 
 ```sql
 -- Create the 'agencies' table
-CREATE TABLE agencies (
+CREATE TABLE IF NOT EXISTS agencies (
     agency_id TEXT PRIMARY KEY,
     agency_name TEXT NOT NULL,
     agency_url TEXT NOT NULL,
@@ -121,7 +102,7 @@ CREATE TABLE agencies (
 );
 
 -- Create the 'busroutes' table
-CREATE TABLE busroutes (
+CREATE TABLE IF NOT EXISTS  busroutes (
     route_id INTEGER PRIMARY KEY,
     agency_id TEXT NOT NULL,
     route_short_name TEXT,
@@ -135,7 +116,7 @@ CREATE TABLE busroutes (
 );
 
 -- Create the 'shapes' table
-CREATE TABLE shapes (
+CREATE TABLE  IF NOT EXISTS shapes (
     shape_id INTEGER,
     shape_pt_sequence INTEGER,
     shape_pt_lat REAL,
@@ -145,7 +126,7 @@ CREATE TABLE shapes (
 );
 
 -- Create the 'stops' table
-CREATE TABLE stops (
+CREATE TABLE  IF NOT EXISTS stops (
     stop_id INTEGER PRIMARY KEY,
     stop_code INTEGER,
     stop_name TEXT NOT NULL,
@@ -160,7 +141,7 @@ CREATE TABLE stops (
 );
 
 -- Create the 'stoptimes' table
-CREATE TABLE stoptimes (
+CREATE TABLE  IF NOT EXISTS stoptimes (
     trip_id INTEGER,
     stop_id INTEGER,
     arrival_time TEXT,
@@ -177,7 +158,7 @@ CREATE TABLE stoptimes (
 );
 
 -- Create the 'transfers' table
-CREATE TABLE transfers (
+CREATE TABLE  IF NOT EXISTS transfers (
     from_stop_id INTEGER,
     to_stop_id INTEGER,
     from_route_id INTEGER,
@@ -196,7 +177,7 @@ CREATE TABLE transfers (
 );
 
 -- Create the 'trips' table
-CREATE TABLE trips (
+CREATE TABLE  IF NOT EXISTS trips (
     trip_id INTEGER PRIMARY KEY,
     route_id INTEGER NOT NULL,
     service_id INTEGER,

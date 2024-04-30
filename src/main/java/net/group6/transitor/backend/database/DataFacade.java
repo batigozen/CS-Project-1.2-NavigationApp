@@ -174,7 +174,6 @@ public class DataFacade {
                 inserter.accept(postcodesDataSource, item);
             }
             counter += items.size();
-            Logger.debug("Loaded %d %s".formatted(counter, type.getSimpleName()));
         }
         reader.close();
         Logger.info(String.format("Loaded %d %s", counter, type.getSimpleName()));

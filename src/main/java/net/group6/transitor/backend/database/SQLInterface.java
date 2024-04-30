@@ -76,6 +76,108 @@ public class SQLInterface {
                 + " FOREIGN KEY (end_postcode) REFERENCES postcodes(key)\n"
                 + ");";
 
+        // SQL statement for creating the agencies table
+        String sqlAgencies = "CREATE TABLE IF NOT EXISTS agencies (\n"
+                + " agency_id TEXT PRIMARY KEY,\n"
+                + " agency_name TEXT NOT NULL,\n"
+                + " agency_url TEXT NOT NULL,\n"
+                + " agency_timezone TEXT NOT NULL,\n"
+                + " agency_phone TEXT\n"
+                + ");";
+
+        // SQL statement for creating the busroutes table
+        String sqlBusroutes = "CREATE TABLE IF NOT EXISTS busroutes (\n"
+                + " route_id INTEGER PRIMARY KEY,\n"
+                + " agency_id TEXT NOT NULL,\n"
+                + " route_short_name TEXT,\n"
+                + " route_long_name TEXT,\n"
+                + " route_desc TEXT,\n"
+                + " route_type INTEGER,\n"
+                + " route_color TEXT,\n"
+                + " route_text_color TEXT,\n"
+                + " route_url TEXT,\n"
+                + " FOREIGN KEY (agency_id) REFERENCES agencies(agency_id)\n"
+                + ");";
+
+        // SQL statement for creating the shapes table
+        String sqlShapes = "CREATE TABLE IF NOT EXISTS shapes (\n"
+                + " shape_id INTEGER,\n"
+                + " shape_pt_sequence INTEGER,\n"
+                + " shape_pt_lat REAL,\n"
+                + " shape_pt_lon REAL,\n"
+                + " shape_dist_traveled REAL,\n"
+                + " PRIMARY KEY (shape_id, shape_pt_sequence)\n"
+                + ");";
+
+        // SQL statement for creating the stops table
+        String sqlStops = "CREATE TABLE IF NOT EXISTS stops (\n"
+                + " stop_id INTEGER PRIMARY KEY,\n"
+                + " stop_code INTEGER,\n"
+                + " stop_name TEXT NOT NULL,\n"
+                + " stop_lat REAL,\n"
+                + " stop_lon REAL,\n"
+                + " location_type INTEGER,\n"
+                + " parent_station TEXT,\n"
+                + " stop_timezone TEXT,\n"
+                + " wheelchair_boarding INTEGER,\n"
+                + " platform_code TEXT,\n"
+                + " zone_id TEXT\n"
+                + ");";
+
+        // SQL statement for creating the stoptimes table
+        String sqlStoptimes = "CREATE TABLE IF NOT EXISTS stoptimes (\n"
+                + " trip_id INTEGER,\n"
+                + " stop_id INTEGER,\n"
+                + " arrival_time TEXT,\n"
+                + " departure_time TEXT,\n"
+                + " stop_sequence INTEGER,\n"
+                + " pickup_type INTEGER,\n"
+                + " drop_off_type INTEGER,\n"
+                + " timepoint INTEGER,\n"
+                + " shape_dist_traveled REAL,\n"
+                + " fare_units_traveled REAL,\n"
+                + " PRIMARY KEY (trip_id, stop_id, stop_sequence),\n"
+                + " FOREIGN KEY (trip_id) REFERENCES trips(trip_id),\n"
+                + " FOREIGN KEY (stop_id) REFERENCES stops(stop_id)\n"
+                + ");";
+
+        // SQL statement for creating the transfers table
+        String sqlTransfers = "CREATE TABLE IF NOT EXISTS transfers (\n"
+                + " from_stop_id INTEGER,\n"
+                + " to_stop_id INTEGER,\n"
+                + " from_route_id INTEGER,\n"
+                + " to_route_id INTEGER,\n"
+                + " from_trip_id INTEGER,\n"
+                + " to_trip_id INTEGER,\n"
+                + " transfer_type INTEGER,\n"
+                + " min_transfer_time INTEGER,\n"
+                + " PRIMARY KEY (from_stop_id, to_stop_id, transfer_type),\n"
+                + " FOREIGN KEY (from_stop_id) REFERENCES stops(stop_id),\n"
+                + " FOREIGN KEY (to_stop_id) REFERENCES stops(stop_id),\n"
+                + " FOREIGN KEY (from_route_id) REFERENCES busroutes(route_id),\n"
+                + " FOREIGN KEY (to_route_id) REFERENCES busroutes(route_id),\n"
+                + " FOREIGN KEY (from_trip_id) REFERENCES trips(trip_id),\n"
+                + " FOREIGN KEY (to_trip_id) REFERENCES trips(trip_id)\n"
+                + ");";
+
+        // SQL statement for creating the trips table
+        String sqlTrips = "CREATE TABLE IF NOT EXISTS trips (\n"
+                + " trip_id INTEGER PRIMARY KEY,\n"
+                + " route_id INTEGER NOT NULL,\n"
+                + " service_id INTEGER,\n"
+                + " realtime_trip_id TEXT,\n"
+                + " trip_headsign TEXT,\n"
+                + " trip_short_name TEXT,\n"
+                + " trip_long_name TEXT,\n"
+                + " direction_id INTEGER,\n"
+                + " block_id TEXT,\n"
+                + " shape_id INTEGER,\n"
+                + " wheelchair_accessible INTEGER,\n"
+                + " bikes_allowed INTEGER,\n"
+                + " FOREIGN KEY (route_id) REFERENCES busroutes(route_id),\n"
+                + " FOREIGN KEY (shape_id) REFERENCES shapes(shape_id)\n"
+                + ");";
+
         try (Connection connection = datasource.getConnection()) {
             // Use the connection for your operation
             Statement stmt = connection.createStatement();
@@ -84,6 +186,13 @@ public class SQLInterface {
             stmt.execute(sqlDistrictPostalCodes);
             stmt.execute(sqlPostcodes);
             stmt.execute(sqlNeighborhood);
+            stmt.execute(sqlAgencies);
+            stmt.execute(sqlBusroutes);
+            stmt.execute(sqlShapes);
+            stmt.execute(sqlStops);
+            stmt.execute(sqlStoptimes);
+            stmt.execute(sqlTransfers);
+            stmt.execute(sqlTrips);
             Logger.info("Tables have been created.");
         } catch (Exception e) {
             // Handle the exception
