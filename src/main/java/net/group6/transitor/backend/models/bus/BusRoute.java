@@ -7,28 +7,14 @@ public class BusRoute {
     private String routeShortName;
     private String routeLongName;
     private int routeType;
-    private Agency agency; // Add a reference to the Agency object for richer OOP.
 
-    public BusRoute(int routeId, String agencyId, String routeShortName, String routeLongName, int routeType,
-            Agency agency) {
+    public BusRoute(int routeId, String agencyId, String routeShortName, String routeLongName, int routeType) {
         this.routeId = routeId;
         this.agencyId = agencyId;
         this.routeShortName = routeShortName;
         this.routeLongName = routeLongName;
         this.routeType = routeType;
-        this.agency = agency;
     }
-
-    // Additional getter and setter for the agency
-    public Agency getAgency() {
-        return agency;
-    }
-
-    public void setAgency(Agency agency) {
-        this.agency = agency;
-    }
-
-    // Existing getters and setters remain unchanged
 
     // Getters and setters
     public int getRouteId() {
