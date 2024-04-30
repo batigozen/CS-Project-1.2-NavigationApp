@@ -1,13 +1,14 @@
 package net.group6.transitor.backend.models.bus;
 
 public class Shape {
-    private int shapeId;
-    private int shapePtSequence;
+    private Integer shapeId;
+    private Integer shapePtSequence;
     private double shapePtLat;
     private double shapePtLon;
     private double shapeDistTraveled;
 
-    public Shape(int shapeId, int shapePtSequence, double shapePtLat, double shapePtLon, double shapeDistTraveled) {
+    public Shape(Integer shapeId, Integer shapePtSequence, double shapePtLat, double shapePtLon,
+            double shapeDistTraveled) {
         this.shapeId = shapeId;
         this.shapePtSequence = shapePtSequence;
         this.shapePtLat = shapePtLat;
@@ -16,19 +17,19 @@ public class Shape {
     }
 
     // Getters and setters
-    public int getShapeId() {
+    public Integer getShapeId() {
         return shapeId;
     }
 
-    public void setShapeId(int shapeId) {
+    public void setShapeId(Integer shapeId) {
         this.shapeId = shapeId;
     }
 
-    public int getShapePtSequence() {
+    public Integer getShapePtSequence() {
         return shapePtSequence;
     }
 
-    public void setShapePtSequence(int shapePtSequence) {
+    public void setShapePtSequence(Integer shapePtSequence) {
         this.shapePtSequence = shapePtSequence;
     }
 

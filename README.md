@@ -111,40 +111,56 @@ CREATE TABLE IF NOT EXISTS neighborhood (
 #### Bus routes Schema
 
 ```sql
+-- Create the 'agencies' table
+CREATE TABLE agencies (
+    agency_id TEXT PRIMARY KEY,
+    agency_name TEXT NOT NULL,
+    agency_url TEXT NOT NULL,
+    agency_timezone TEXT NOT NULL,
+    agency_phone TEXT
+);
+
+-- Create the 'busroutes' table
+CREATE TABLE busroutes (
+    route_id INTEGER PRIMARY KEY,
+    agency_id TEXT NOT NULL,
+    route_short_name TEXT,
+    route_long_name TEXT,
+    route_desc TEXT,
+    route_type INTEGER,
+    route_color TEXT,
+    route_text_color TEXT,
+    route_url TEXT,
+    FOREIGN KEY (agency_id) REFERENCES agencies(agency_id)
+);
+
+-- Create the 'shapes' table
+CREATE TABLE shapes (
+    shape_id INTEGER,
+    shape_pt_sequence INTEGER,
+    shape_pt_lat REAL,
+    shape_pt_lon REAL,
+    shape_dist_traveled REAL,
+    PRIMARY KEY (shape_id, shape_pt_sequence)
+);
+
 -- Create the 'stops' table
 CREATE TABLE stops (
     stop_id INTEGER PRIMARY KEY,
+    stop_code INTEGER,
     stop_name TEXT NOT NULL,
     stop_lat REAL,
-    stop_lon REAL
+    stop_lon REAL,
+    location_type INTEGER,
+    parent_station TEXT,
+    stop_timezone TEXT,
+    wheelchair_boarding INTEGER,
+    platform_code TEXT,
+    zone_id TEXT
 );
 
-CREATE INDEX idx_stops_stop_id ON stops (stop_id);
-
-CREATE TABLE routes (
-    route_id INTEGER PRIMARY KEY,
-    agency_id TEXT,
-    route_short_name TEXT,
-    route_long_name TEXT,
-    route_type INTEGER,
-    FOREIGN KEY (agency_id) REFERENCES agencies (agency_id)
-);
-
-CREATE INDEX idx_routes_route_id ON routes (route_id);
-
-CREATE TABLE trips (
-    trip_id INTEGER PRIMARY KEY,
-    route_id INTEGER,
-    service_id INTEGER,
-    trip_headsign TEXT,
-    direction_id INTEGER,
-    FOREIGN KEY (route_id) REFERENCES routes (route_id)
-);
-
-CREATE INDEX idx_trips_route_id ON trips (route_id);
-CREATE INDEX idx_trips_trip_id ON trips (trip_id);
-
-CREATE TABLE stop_times (
+-- Create the 'stoptimes' table
+CREATE TABLE stoptimes (
     trip_id INTEGER,
     stop_id INTEGER,
     arrival_time TEXT,
@@ -156,41 +172,45 @@ CREATE TABLE stop_times (
     shape_dist_traveled REAL,
     fare_units_traveled REAL,
     PRIMARY KEY (trip_id, stop_id, stop_sequence),
-    FOREIGN KEY (trip_id) REFERENCES trips (trip_id),
-    FOREIGN KEY (stop_id) REFERENCES stops (stop_id)
+    FOREIGN KEY (trip_id) REFERENCES trips(trip_id),
+    FOREIGN KEY (stop_id) REFERENCES stops(stop_id)
 );
 
-CREATE INDEX idx_stop_times_trip_id ON stop_times (trip_id);
-CREATE INDEX idx_stop_times_stop_id ON stop_times (stop_id);
-
+-- Create the 'transfers' table
 CREATE TABLE transfers (
     from_stop_id INTEGER,
     to_stop_id INTEGER,
+    from_route_id INTEGER,
+    to_route_id INTEGER,
+    from_trip_id INTEGER,
+    to_trip_id INTEGER,
     transfer_type INTEGER,
     min_transfer_time INTEGER,
-    PRIMARY KEY (from_stop_id, to_stop_id),
-    FOREIGN KEY (from_stop_id) REFERENCES stops (stop_id),
-    FOREIGN KEY (to_stop_id) REFERENCES stops (stop_id)
+    PRIMARY KEY (from_stop_id, to_stop_id, transfer_type),
+    FOREIGN KEY (from_stop_id) REFERENCES stops(stop_id),
+    FOREIGN KEY (to_stop_id) REFERENCES stops(stop_id),
+    FOREIGN KEY (from_route_id) REFERENCES busroutes(route_id),
+    FOREIGN KEY (to_route_id) REFERENCES busroutes(route_id),
+    FOREIGN KEY (from_trip_id) REFERENCES trips(trip_id),
+    FOREIGN KEY (to_trip_id) REFERENCES trips(trip_id)
 );
 
-CREATE INDEX idx_transfers_from_stop_id ON transfers (from_stop_id);
-CREATE INDEX idx_transfers_to_stop_id ON transfers (to_stop_id);
-
-CREATE TABLE agencies (
-    agency_id TEXT PRIMARY KEY,
-    agency_name TEXT NOT NULL,
-    agency_url TEXT NOT NULL,
-    agency_timezone TEXT NOT NULL,
-    agency_phone TEXT
-);
-
-CREATE TABLE shapes (
+-- Create the 'trips' table
+CREATE TABLE trips (
+    trip_id INTEGER PRIMARY KEY,
+    route_id INTEGER NOT NULL,
+    service_id INTEGER,
+    realtime_trip_id TEXT,
+    trip_headsign TEXT,
+    trip_short_name TEXT,
+    trip_long_name TEXT,
+    direction_id INTEGER,
+    block_id TEXT,
     shape_id INTEGER,
-    shape_pt_sequence INTEGER,
-    shape_pt_lat REAL,
-    shape_pt_lon REAL,
-    shape_dist_traveled REAL,
-    PRIMARY KEY (shape_id, shape_pt_sequence)
+    wheelchair_accessible INTEGER,
+    bikes_allowed INTEGER,
+    FOREIGN KEY (route_id) REFERENCES busroutes(route_id),
+    FOREIGN KEY (shape_id) REFERENCES shapes(shape_id)
 );
 
 ```

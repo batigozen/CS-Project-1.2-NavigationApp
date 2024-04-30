@@ -1,27 +1,35 @@
 package net.group6.transitor.backend.models.bus;
 
 public class BusRoute {
-    private int routeId;
-    private String agencyId; // This remains unchanged but now it should be clear it corresponds to an
-                             // Agency.
+    private Integer routeId;
+    private String agencyId; // Clarified that this corresponds to an Agency.
     private String routeShortName;
     private String routeLongName;
-    private int routeType;
+    private String routeDesc; // Description of the route
+    private Integer routeType;
+    private String routeColor; // Color representing the route, typically in HEX format.
+    private String routeTextColor; // Text color for the route, typically in HEX format.
+    private String routeUrl; // URL to more information about the route.
 
-    public BusRoute(int routeId, String agencyId, String routeShortName, String routeLongName, int routeType) {
+    public BusRoute(Integer routeId, String agencyId, String routeShortName, String routeLongName, String routeDesc,
+            Integer routeType, String routeColor, String routeTextColor, String routeUrl) {
         this.routeId = routeId;
         this.agencyId = agencyId;
         this.routeShortName = routeShortName;
         this.routeLongName = routeLongName;
+        this.routeDesc = routeDesc;
         this.routeType = routeType;
+        this.routeColor = routeColor;
+        this.routeTextColor = routeTextColor;
+        this.routeUrl = routeUrl;
     }
 
     // Getters and setters
-    public int getRouteId() {
+    public Integer getRouteId() {
         return routeId;
     }
 
-    public void setRouteId(int routeId) {
+    public void setRouteId(Integer routeId) {
         this.routeId = routeId;
     }
 
@@ -49,6 +57,14 @@ public class BusRoute {
         this.routeLongName = routeLongName;
     }
 
+    public String getRouteDesc() {
+        return routeDesc;
+    }
+
+    public void setRouteDesc(String routeDesc) {
+        this.routeDesc = routeDesc;
+    }
+
     public int getRouteType() {
         return routeType;
     }
@@ -57,9 +73,42 @@ public class BusRoute {
         this.routeType = routeType;
     }
 
+    public String getRouteColor() {
+        return routeColor;
+    }
+
+    public void setRouteColor(String routeColor) {
+        this.routeColor = routeColor;
+    }
+
+    public String getRouteTextColor() {
+        return routeTextColor;
+    }
+
+    public void setRouteTextColor(String routeTextColor) {
+        this.routeTextColor = routeTextColor;
+    }
+
+    public String getRouteUrl() {
+        return routeUrl;
+    }
+
+    public void setRouteUrl(String routeUrl) {
+        this.routeUrl = routeUrl;
+    }
+
     @Override
     public String toString() {
-        return "BusRoute{" + "routeId=" + routeId + ", agencyId='" + agencyId + '\'' + ", routeShortName='"
-                + routeShortName + '\'' + ", routeLongName='" + routeLongName + '\'' + ", routeType=" + routeType + '}';
+        return "BusRoute{" +
+                "routeId=" + routeId +
+                ", agencyId='" + agencyId + '\'' +
+                ", routeShortName='" + routeShortName + '\'' +
+                ", routeLongName='" + routeLongName + '\'' +
+                ", routeDesc='" + routeDesc + '\'' +
+                ", routeType=" + routeType +
+                ", routeColor='" + routeColor + '\'' +
+                ", routeTextColor='" + routeTextColor + '\'' +
+                ", routeUrl='" + routeUrl + '\'' +
+                '}';
     }
 }

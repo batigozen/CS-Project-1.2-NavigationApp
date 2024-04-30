@@ -1,19 +1,20 @@
 package net.group6.transitor.backend.models.bus;
 
 public class StopTime {
-    private int tripId;
-    private int stopId;
+    private Integer tripId;
+    private Integer stopId;
     private String arrivalTime;
     private String departureTime;
-    private int stopSequence;
-    private int pickupType;
-    private int dropOffType;
-    private int timepoint;
+    private Integer stopSequence;
+    private Integer pickupType;
+    private Integer dropOffType;
+    private Integer timepoint;
     private double shapeDistTraveled;
     private double fareUnitsTraveled;
 
-    public StopTime(int tripId, int stopId, String arrivalTime, String departureTime, int stopSequence, int pickupType,
-            int dropOffType, int timepoint, double shapeDistTraveled, double fareUnitsTraveled) {
+    public StopTime(Integer tripId, Integer stopId, String arrivalTime, String departureTime, Integer stopSequence,
+            Integer pickupType,
+            Integer dropOffType, Integer timepoint, double shapeDistTraveled, double fareUnitsTraveled) {
         this.tripId = tripId;
         this.stopId = stopId;
         this.arrivalTime = arrivalTime;
@@ -27,19 +28,19 @@ public class StopTime {
     }
 
     // Getters and setters
-    public int getTripId() {
+    public Integer getTripId() {
         return tripId;
     }
 
-    public void setTripId(int tripId) {
+    public void setTripId(Integer tripId) {
         this.tripId = tripId;
     }
 
-    public int getStopId() {
+    public Integer getStopId() {
         return stopId;
     }
 
-    public void setStopId(int stopId) {
+    public void setStopId(Integer stopId) {
         this.stopId = stopId;
     }
 
@@ -59,35 +60,35 @@ public class StopTime {
         this.departureTime = departureTime;
     }
 
-    public int getStopSequence() {
+    public Integer getStopSequence() {
         return stopSequence;
     }
 
-    public void setStopSequence(int stopSequence) {
+    public void setStopSequence(Integer stopSequence) {
         this.stopSequence = stopSequence;
     }
 
-    public int getPickupType() {
+    public Integer getPickupType() {
         return pickupType;
     }
 
-    public void setPickupType(int pickupType) {
+    public void setPickupType(Integer pickupType) {
         this.pickupType = pickupType;
     }
 
-    public int getDropOffType() {
+    public Integer getDropOffType() {
         return dropOffType;
     }
 
-    public void setDropOffType(int dropOffType) {
+    public void setDropOffType(Integer dropOffType) {
         this.dropOffType = dropOffType;
     }
 
-    public int getTimepoint() {
+    public Integer getTimepoint() {
         return timepoint;
     }
 
-    public void setTimepoint(int timepoint) {
+    public void setTimepoint(Integer timepoint) {
         this.timepoint = timepoint;
     }
 

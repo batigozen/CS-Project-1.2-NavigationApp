@@ -14,10 +14,9 @@ import java.util.Map;
 import com.zaxxer.hikari.HikariDataSource;
 
 import net.group6.transitor.backend.errors.PostcodeNotFoundException;
-import net.group6.transitor.backend.models.postcode.District;
-import net.group6.transitor.backend.models.postcode.Neighbourhood;
-import net.group6.transitor.backend.models.postcode.PostCode;
-import net.group6.transitor.backend.models.routing.Coordinate;
+import net.group6.transitor.backend.models.bus.*;
+import net.group6.transitor.backend.models.postcode.*;
+import net.group6.transitor.backend.models.routing.*;
 import net.group6.transitor.utils.Logger;
 
 /**
@@ -463,5 +462,33 @@ public class SQLInterface {
             }
         }
         return postCodes;
+    }
+
+    public static void insertAgency(HikariDataSource dataSource, Agency agency) throws SQLException {
+        return;
+    }
+
+    public static void insertBusRoute(HikariDataSource dataSource, BusRoute busRoute) throws SQLException {
+        return;
+    }
+
+    public static void insertShape(HikariDataSource dataSource, Shape shape) throws SQLException {
+        return;
+    }
+
+    public static void insertStop(HikariDataSource dataSource, Stop stop) throws SQLException {
+        return;
+    }
+
+    public static void insertStopTime(HikariDataSource dataSource, StopTime stopTime) throws SQLException {
+        return;
+    }
+
+    public static void insertTransfer(HikariDataSource dataSource, Transfer transfer) throws SQLException {
+        return;
+    }
+
+    public static void insertTrip(HikariDataSource dataSource, Trip trip) throws SQLException {
+        return;
     }
 }

@@ -5,6 +5,9 @@ import java.net.URISyntaxException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BiConsumer;
+
+import javax.sql.DataSource;
 
 import com.zaxxer.hikari.HikariDataSource;
 
@@ -123,70 +126,61 @@ public class DataFacade {
     }
 
     /**
-     * Load the text datasets for bus routes into the database.
+     * Functional interface for inserting data into the database
+     */
+    @FunctionalInterface
+    private interface ThrowingBiConsumer<T, U> {
+        void accept(T t, U u) throws SQLException;
+    }
+
+    /**
+     * Load the GTFS dataset into the database.
      * Should run only once.
      */
     public void loadBusRouteDataset() throws IOException, SQLException {
-        // Configuration paths for datasets
-        Config config = ConfigController.getConfig();
-
-        // Load Bus Agencies
-        List<Agency> agencies = CSVInterface.readBusAgencies(config.datasets.gtfs.agency);
-        Logger.info("Loaded %d agencies".formatted(agencies.size()));
-
-        // Load Bus Routes
-        List<BusRoute> gtfs = CSVInterface.readBusRoutes(config.datasets.gtfs.routes);
-        Logger.info("Loaded %d bus routes".formatted(gtfs.size()));
-
-        // Load Shapes
-        List<Shape> shapes = CSVInterface.readShapes(config.datasets.gtfs.shapes);
-        Logger.info("Loaded %d shapes".formatted(shapes.size()));
-
-        // Load Stops
-        List<Stop> stops = CSVInterface.readStops(config.datasets.gtfs.stops);
-        Logger.info("Loaded %d stops".formatted(stops.size()));
-
-        // Load Stop Times
-        List<StopTime> stopTimes = CSVInterface.readStopTimes(config.datasets.gtfs.stopTimes);
-        Logger.info("Loaded %d stop times".formatted(stopTimes.size()));
-
-        // Load Transfers
-        List<Transfer> transfers = CSVInterface.readTransfers(config.datasets.gtfs.transfers);
-        Logger.info("Loaded %d transfers".formatted(transfers.size()));
-
-        // Load Trips
-        List<Trip> trips = CSVInterface.readTrips(config.datasets.gtfs.trips);
-        Logger.info("Loaded %d trips".formatted(trips.size()));
-
-        // Assuming SQLInterface class has methods to insert these entities into a
-        // database
-        for (Agency agency : agencies) {
-            // SQLInterface.insertAgency(gtfsDataSource, agency);
+        try {
+            loadAndProcess(config.datasets.gtfs.agency, Agency.class, SQLInterface::insertAgency);
+            loadAndProcess(config.datasets.gtfs.routes, BusRoute.class, SQLInterface::insertBusRoute);
+            loadAndProcess(config.datasets.gtfs.shapes, Shape.class, SQLInterface::insertShape);
+            loadAndProcess(config.datasets.gtfs.stops, Stop.class, SQLInterface::insertStop);
+            loadAndProcess(config.datasets.gtfs.stopTimes, StopTime.class, SQLInterface::insertStopTime);
+            loadAndProcess(config.datasets.gtfs.transfers, Transfer.class, SQLInterface::insertTransfer);
+            loadAndProcess(config.datasets.gtfs.trips, Trip.class, SQLInterface::insertTrip);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw e;
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw e;
         }
+    }
 
-        for (BusRoute route : gtfs) {
-            // SQLInterface.insertBusRoute(gtfsDataSource, route);
-        }
+    /**
+     * Load and process a (.txt) dataset from a file
+     * 
+     * @param filePath The path to the file
+     * @param type     The class type of the dataset
+     * @param inserter The inserter function
+     * @throws IOException
+     * @throws SQLException
+     */
+    private <T> void loadAndProcess(String filePath, Class<T> type,
+            ThrowingBiConsumer<HikariDataSource, T> inserter)
+            throws IOException, SQLException {
+        int counter = 0;
+        BatchFileReader<T> reader = new BatchFileReader<>(filePath, type);
 
-        for (Shape shape : shapes) {
-            // SQLInterface.insertShape(gtfsDataSource, shape);
+        while (!reader.isClosed) {
+            List<T> items = reader.readBatch(1000);
+            for (T item : items) {
+                // Insert each item into database
+                inserter.accept(postcodesDataSource, item);
+            }
+            counter += items.size();
+            Logger.debug("Loaded %d %s".formatted(counter, type.getSimpleName()));
         }
-
-        for (Stop stop : stops) {
-            // SQLInterface.insertStop(gtfsDataSource, stop);
-        }
-
-        for (StopTime stopTime : stopTimes) {
-            // SQLInterface.insertStopTime(gtfsDataSource, stopTime);
-        }
-
-        for (Transfer transfer : transfers) {
-            // SQLInterface.insertTransfer(gtfsDataSource, transfer);
-        }
-
-        for (Trip trip : trips) {
-            // SQLInterface.insertTrip(gtfsDataSource, trip);
-        }
+        reader.close();
+        Logger.info(String.format("Loaded %d %s", counter, type.getSimpleName()));
     }
 
     /**
