@@ -32,7 +32,7 @@ public class DataParser {
     private static Agency parseAgency(String[] row) {
         assert row.length == Agency.class.getDeclaredFields().length
                 : String.format("Expected %d elements in the row for Stop parsing but got %d: %s",
-                        Stop.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
+                        Agency.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
 
         return new Agency(row[0], row[1], row[2], row[3], row[4]);
     }
@@ -40,7 +40,7 @@ public class DataParser {
     private static BusRoute parseBusRoute(String[] row) {
         assert row.length >= BusRoute.class.getDeclaredFields().length
                 : String.format("Expected %d elements in the row for Stop parsing but got %d: %s",
-                        Stop.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
+                        BusRoute.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
 
         return new BusRoute(
                 parseIntegerSafely(row[0]), row[1], row[2], row[3],
@@ -50,7 +50,7 @@ public class DataParser {
     private static Shape parseShape(String[] row) {
         assert row.length == Shape.class.getDeclaredFields().length
                 : String.format("Expected %d elements in the row for Stop parsing but got %d: %s",
-                        Stop.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
+                        Shape.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
 
         return new Shape(
                 parseIntegerSafely(row[0]), parseIntegerSafely(row[1]),
@@ -58,13 +58,6 @@ public class DataParser {
     }
 
     private static Stop parseStop(String[] row) {
-        // Ensure that the row has all the required fields for the updated Stop
-        // constructor
-        if (row.length != Stop.class.getDeclaredFields().length) {
-            for (int i = 0; i < row.length; i++) {
-                System.out.println(i + ": " + row[i]);
-            }
-        }
         assert row.length == Stop.class.getDeclaredFields().length
                 : String.format("Expected %d elements in the row for Stop parsing but got %d: %s",
                         Stop.class.getDeclaredFields().length, row.length, Arrays.toString(row));
@@ -88,30 +81,39 @@ public class DataParser {
     private static StopTime parseStopTime(String[] row) {
         assert row.length == StopTime.class.getDeclaredFields().length
                 : String.format("Expected %d elements in the row for Stop parsing but got %d: %s",
-                        Stop.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
+                        StopTime.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
 
         return new StopTime(
-                parseIntegerSafely(row[0]), parseIntegerSafely(row[1]), row[2], row[3],
-                parseIntegerSafely(row[4]), parseIntegerSafely(row[5]), parseIntegerSafely(row[6]),
-                parseIntegerSafely(row[7]), Double.parseDouble(row[8]), Double.parseDouble(row[9]));
+                parseIntegerSafely(row[0]), // tripId
+                parseIntegerSafely(row[1]), // stopSequence
+                parseIntegerSafely(row[2]), // stopId
+                row[3], // stopHeadSign
+                row[4], // arrivalTime
+                row[5], // departureTime
+                parseIntegerSafely(row[6]), // pickupType
+                parseIntegerSafely(row[7]), // dropOffType
+                parseIntegerSafely(row[8]), // timepoint
+                parseDoubleSafely(row[9]), // shapeDistTraveled
+                parseDoubleSafely(row[10]) // fareUnitsTraveled
+        );
     }
 
     private static Transfer parseTransfer(String[] row) {
         assert row.length == Transfer.class.getDeclaredFields().length
                 : String.format("Expected %d elements in the row for Stop parsing but got %d: %s",
-                        Stop.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
+                        Transfer.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
 
         return new Transfer(
                 parseIntegerSafely(row[0]), parseIntegerSafely(row[1]),
                 parseIntegerSafely(row[2]), parseIntegerSafely(row[3]),
                 parseIntegerSafely(row[4]), parseIntegerSafely(row[5]),
-                parseIntegerSafely(row[6]), parseIntegerSafely(row[7]));
+                parseIntegerSafely(row[6]));
     }
 
     private static Trip parseTrip(String[] row) {
         assert row.length >= Trip.class.getDeclaredFields().length
                 : String.format("Expected %d elements in the row for Stop parsing but got %d: %s",
-                        Stop.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
+                        Trip.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
 
         return new Trip(
                 parseIntegerSafely(row[0]), parseIntegerSafely(row[1]),

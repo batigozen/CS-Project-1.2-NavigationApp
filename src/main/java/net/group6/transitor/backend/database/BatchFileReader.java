@@ -5,60 +5,66 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-
+import org.apache.commons.csv.CSVFormat;
+import org.apache.commons.csv.CSVParser;
+import org.apache.commons.csv.CSVRecord;
 import net.group6.transitor.utils.DataParser;
 
 public class BatchFileReader<T> {
-    public boolean isClosed = false;
+    private boolean isClosed = false;
     private BufferedReader reader;
+    private CSVParser parser = null; // Parser can be reused across multiple batch reads
     private Class<T> type;
     private int lastReadLineIndex = 0;
     private int columnCount;
+    private String filePath;
 
     public BatchFileReader(String filePath, Class<T> type) throws IOException {
-        this.reader = new BufferedReader(new FileReader(filePath));
+        this.filePath = filePath;
         this.type = type;
+        this.reader = new BufferedReader(new FileReader(filePath));
 
         // Skip header row
         String firstLine = reader.readLine();
-
         if (firstLine == null) {
-            // Handle empty file scenario, possibly throw an exception or log a warning
             throw new IOException("File is empty");
         } else {
+            // Assuming headers are included in the first line and used for column counting
             columnCount = firstLine.split(",").length;
         }
     }
 
     public List<T> readBatch(int linesToRead) throws IOException {
+        if (isClosed) {
+            throw new IOException("Reader is closed");
+        }
+
         List<T> objects = new ArrayList<>();
-        String line;
+        if (parser == null) {
+            // Initialize the CSVParser on the first call to readBatch
+            CSVFormat format = CSVFormat.DEFAULT.builder()
+                    .setIgnoreEmptyLines(true)
+                    .setTrim(true)
+                    .build();
+            parser = new CSVParser(reader, format);
+        }
+
         int linesRead = 0;
 
-        while (linesRead < linesToRead) {
-            line = reader.readLine();
-            if (line == null) { // Check for end of file inside the loop
-                close(); // Handle closing inside a method to clean up and manage state
-                break;
+        while (linesRead < linesToRead && parser.iterator().hasNext()) {
+            CSVRecord record = parser.iterator().next();
+            String[] rowData = new String[columnCount];
+            for (int i = 0; i < columnCount; i++) {
+                rowData[i] = record.get(i); // Access by index
             }
-            String[] row = line.split(",", -1);
-            if (row.length == (columnCount - 1)) {
-                // Handle invalid row length
-                String[] temp = new String[columnCount];
-                for (int i = 0; i < columnCount; i++) {
-                    if (i < row.length) {
-                        temp[i] = row[i];
-                    } else {
-                        temp[i] = "";
-                    }
-                }
-                row = temp;
-            }
-
-            T object = DataParser.parseGeneral(row, type);
+            T object = DataParser.parseGeneral(rowData, type);
             objects.add(object);
             linesRead++;
             lastReadLineIndex++;
+        }
+
+        if (!parser.iterator().hasNext()) { // Check if all records have been read
+            close(); // Close only after all records are processed
         }
 
         return objects;
@@ -69,10 +75,18 @@ public class BatchFileReader<T> {
     }
 
     public void close() throws IOException {
+        if (parser != null) {
+            parser.close();
+            parser = null;
+        }
         if (reader != null) {
             reader.close();
+            reader = null; // Help garbage collection
             isClosed = true;
-            reader = null; // Help GC
         }
+    }
+
+    public boolean isClosed() {
+        return isClosed;
     }
 }

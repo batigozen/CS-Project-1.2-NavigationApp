@@ -170,7 +170,7 @@ public class DataFacade {
         int counter = 0;
         BatchFileReader<T> reader = new BatchFileReader<>(filePath, type);
 
-        while (!reader.isClosed) {
+        while (!reader.isClosed()) {
             List<T> items = reader.readBatch(1000);
             for (T item : items) {
                 // Insert each item into database

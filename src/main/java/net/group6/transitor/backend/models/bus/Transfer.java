@@ -8,11 +8,10 @@ public class Transfer {
     private Integer fromTripId;
     private Integer toTripId;
     private Integer transferType;
-    private Integer minTransferTime;
 
     public Transfer(Integer fromStopId, Integer toStopId, Integer fromRouteId, Integer toRouteId, Integer fromTripId,
             Integer toTripId,
-            Integer transferType, Integer minTransferTime) {
+            Integer transferType) {
         this.fromStopId = fromStopId;
         this.toStopId = toStopId;
         this.fromRouteId = fromRouteId;
@@ -20,7 +19,6 @@ public class Transfer {
         this.fromTripId = fromTripId;
         this.toTripId = toTripId;
         this.transferType = transferType;
-        this.minTransferTime = minTransferTime;
     }
 
     // Getters and setters
@@ -80,14 +78,6 @@ public class Transfer {
         this.transferType = transferType;
     }
 
-    public Integer getMinTransferTime() {
-        return minTransferTime;
-    }
-
-    public void setMinTransferTime(Integer minTransferTime) {
-        this.minTransferTime = minTransferTime;
-    }
-
     @Override
     public String toString() {
         return "Transfer{" +
@@ -98,7 +88,6 @@ public class Transfer {
                 ", fromTripId=" + fromTripId +
                 ", toTripId=" + toTripId +
                 ", transferType=" + transferType +
-                ", minTransferTime=" + minTransferTime +
                 '}';
     }
 }
