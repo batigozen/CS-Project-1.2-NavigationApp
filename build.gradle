@@ -17,6 +17,7 @@ test {
 run {
     standardOutput = System.out
     errorOutput = System.err
+    jvmArgs '-ea'
 }
 
 tasks.test {

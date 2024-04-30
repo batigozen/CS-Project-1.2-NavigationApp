@@ -1,5 +1,6 @@
 package net.group6.transitor.utils;
 
+import java.util.Arrays;
 import java.util.Optional;
 import java.util.regex.Pattern;
 import net.group6.transitor.backend.models.bus.*;
@@ -29,19 +30,28 @@ public class DataParser {
     // Each parsing function now handles the full set of attributes for its
     // respective class
     private static Agency parseAgency(String[] row) {
-        assert row.length == 5;
+        assert row.length == Agency.class.getDeclaredFields().length
+                : String.format("Expected %d elements in the row for Stop parsing but got %d: %s",
+                        Stop.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
+
         return new Agency(row[0], row[1], row[2], row[3], row[4]);
     }
 
     private static BusRoute parseBusRoute(String[] row) {
-        assert row.length >= 9;
+        assert row.length >= BusRoute.class.getDeclaredFields().length
+                : String.format("Expected %d elements in the row for Stop parsing but got %d: %s",
+                        Stop.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
+
         return new BusRoute(
                 parseIntegerSafely(row[0]), row[1], row[2], row[3],
                 row[4], parseIntegerSafely(row[5]), row[6], row[7], row[8]);
     }
 
     private static Shape parseShape(String[] row) {
-        assert row.length == 5;
+        assert row.length == Shape.class.getDeclaredFields().length
+                : String.format("Expected %d elements in the row for Stop parsing but got %d: %s",
+                        Stop.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
+
         return new Shape(
                 parseIntegerSafely(row[0]), parseIntegerSafely(row[1]),
                 Double.parseDouble(row[2]), Double.parseDouble(row[3]), Double.parseDouble(row[4]));
@@ -50,17 +60,24 @@ public class DataParser {
     private static Stop parseStop(String[] row) {
         // Ensure that the row has all the required fields for the updated Stop
         // constructor
-        assert row.length == 11 : "Expected 11 elements in the row for Stop parsing but got " + row.length;
+        if (row.length != Stop.class.getDeclaredFields().length) {
+            for (int i = 0; i < row.length; i++) {
+                System.out.println(i + ": " + row[i]);
+            }
+        }
+        assert row.length == Stop.class.getDeclaredFields().length
+                : String.format("Expected %d elements in the row for Stop parsing but got %d: %s",
+                        Stop.class.getDeclaredFields().length, row.length, Arrays.toString(row));
 
-        int stopId = parseIntegerSafely(row[0]);
-        int stopCode = parseIntegerSafely(row[1]);
+        Integer stopId = parseIntegerSafely(row[0]);
+        Integer stopCode = parseIntegerSafely(row[1]);
         String stopName = row[2];
         double stopLat = parseDoubleSafely(row[3]);
         double stopLon = parseDoubleSafely(row[4]);
-        int locationType = parseIntegerSafely(row[5]);
+        Integer locationType = parseIntegerSafely(row[5]);
         String parentStation = row[6];
         String stopTimezone = row[7];
-        int wheelchairBoarding = parseIntegerSafely(row[8]);
+        Integer wheelchairBoarding = parseIntegerSafely(row[8]);
         String platformCode = row[9];
         String zoneId = row[10];
 
@@ -69,7 +86,10 @@ public class DataParser {
     }
 
     private static StopTime parseStopTime(String[] row) {
-        assert row.length == 10;
+        assert row.length == StopTime.class.getDeclaredFields().length
+                : String.format("Expected %d elements in the row for Stop parsing but got %d: %s",
+                        Stop.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
+
         return new StopTime(
                 parseIntegerSafely(row[0]), parseIntegerSafely(row[1]), row[2], row[3],
                 parseIntegerSafely(row[4]), parseIntegerSafely(row[5]), parseIntegerSafely(row[6]),
@@ -77,7 +97,10 @@ public class DataParser {
     }
 
     private static Transfer parseTransfer(String[] row) {
-        assert row.length == 8;
+        assert row.length == Transfer.class.getDeclaredFields().length
+                : String.format("Expected %d elements in the row for Stop parsing but got %d: %s",
+                        Stop.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
+
         return new Transfer(
                 parseIntegerSafely(row[0]), parseIntegerSafely(row[1]),
                 parseIntegerSafely(row[2]), parseIntegerSafely(row[3]),
@@ -86,7 +109,10 @@ public class DataParser {
     }
 
     private static Trip parseTrip(String[] row) {
-        assert row.length >= 11;
+        assert row.length >= Trip.class.getDeclaredFields().length
+                : String.format("Expected %d elements in the row for Stop parsing but got %d: %s",
+                        Stop.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
+
         return new Trip(
                 parseIntegerSafely(row[0]), parseIntegerSafely(row[1]),
                 parseIntegerSafely(row[2]), row[3], row[4], row[5],
@@ -103,7 +129,7 @@ public class DataParser {
      *         valid
      *         integer.
      */
-    public static int parseIntegerSafely(String str) {
+    public static Integer parseIntegerSafely(String str) {
         return Optional.ofNullable(str)
                 .filter(s -> Pattern.matches("\\d+", s))
                 .map(Integer::parseInt)

@@ -13,6 +13,7 @@ public class BatchFileReader<T> {
     private BufferedReader reader;
     private Class<T> type;
     private int lastReadLineIndex = 0;
+    private int columnCount;
 
     public BatchFileReader(String filePath, Class<T> type) throws IOException {
         this.reader = new BufferedReader(new FileReader(filePath));
@@ -20,9 +21,12 @@ public class BatchFileReader<T> {
 
         // Skip header row
         String firstLine = reader.readLine();
+
         if (firstLine == null) {
             // Handle empty file scenario, possibly throw an exception or log a warning
             throw new IOException("File is empty");
+        } else {
+            columnCount = firstLine.split(",").length;
         }
     }
 
@@ -37,7 +41,20 @@ public class BatchFileReader<T> {
                 close(); // Handle closing inside a method to clean up and manage state
                 break;
             }
-            String[] row = line.split(",");
+            String[] row = line.split(",", -1);
+            if (row.length == (columnCount - 1)) {
+                // Handle invalid row length
+                String[] temp = new String[columnCount];
+                for (int i = 0; i < columnCount; i++) {
+                    if (i < row.length) {
+                        temp[i] = row[i];
+                    } else {
+                        temp[i] = "";
+                    }
+                }
+                row = temp;
+            }
+
             T object = DataParser.parseGeneral(row, type);
             objects.add(object);
             linesRead++;
