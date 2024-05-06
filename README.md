@@ -116,13 +116,12 @@ CREATE TABLE IF NOT EXISTS  busroutes (
 );
 
 -- Create the 'shapes' table
-CREATE TABLE  IF NOT EXISTS shapes (
-    shape_id INTEGER,
+CREATE TABLE IF NOT EXISTS shapes (
+    shape_id INTEGER PRIMARY KEY,
     shape_pt_sequence INTEGER,
     shape_pt_lat REAL,
     shape_pt_lon REAL,
-    shape_dist_traveled REAL,
-    PRIMARY KEY (shape_id, shape_pt_sequence)
+    shape_dist_traveled REAL
 );
 
 -- Create the 'stops' table
@@ -195,26 +194,26 @@ CREATE TABLE  IF NOT EXISTS trips (
 );
 
 -- Indexes on the 'stops' table for proximity searches
-CREATE INDEX idx_stops_lat_lon ON stops(stop_lat, stop_lon);
+CREATE INDEX IF NOT EXISTS idx_stops_lat_lon ON stops(stop_lat, stop_lon);
 
 -- Indexes on foreign keys in 'busroutes' to improve join performance with 'agencies'
-CREATE INDEX idx_busroutes_agency_id ON busroutes(agency_id);
+CREATE INDEX IF NOT EXISTS idx_busroutes_agency_id ON busroutes(agency_id);
 
 -- Indexes on foreign keys in 'stoptimes' to improve join performance with 'trips' and 'stops'
-CREATE INDEX idx_stoptimes_trip_id ON stoptimes(trip_id);
-CREATE INDEX idx_stoptimes_stop_id ON stoptimes(stop_id);
+CREATE INDEX IF NOT EXISTS idx_stoptimes_trip_id ON stoptimes(trip_id);
+CREATE INDEX IF NOT EXISTS idx_stoptimes_stop_id ON stoptimes(stop_id);
 
 -- Indexes on foreign keys in 'transfers' for quick look-up of stop and route connections
-CREATE INDEX idx_transfers_from_stop_id ON transfers(from_stop_id);
-CREATE INDEX idx_transfers_to_stop_id ON transfers(to_stop_id);
-CREATE INDEX idx_transfers_from_route_id ON transfers(from_route_id);
-CREATE INDEX idx_transfers_to_route_id ON transfers(to_route_id);
-CREATE INDEX idx_transfers_from_trip_id ON transfers(from_trip_id);
-CREATE INDEX idx_transfers_to_trip_id ON transfers(to_trip_id);
+CREATE INDEX IF NOT EXISTS idx_transfers_from_stop_id ON transfers(from_stop_id);
+CREATE INDEX IF NOT EXISTS idx_transfers_to_stop_id ON transfers(to_stop_id);
+CREATE INDEX IF NOT EXISTS idx_transfers_from_route_id ON transfers(from_route_id);
+CREATE INDEX IF NOT EXISTS idx_transfers_to_route_id ON transfers(to_route_id);
+CREATE INDEX IF NOT EXISTS idx_transfers_from_trip_id ON transfers(from_trip_id);
+CREATE INDEX IF NOT EXISTS idx_transfers_to_trip_id ON transfers(to_trip_id);
 
 -- Indexes on 'trips' to improve joins on 'busroutes' and 'shapes'
-CREATE INDEX idx_trips_route_id ON trips(route_id);
-CREATE INDEX idx_trips_shape_id ON trips(shape_id);
+CREATE INDEX IF NOT EXISTS idx_trips_route_id ON trips(route_id);
+CREATE INDEX IF NOT EXISTS idx_trips_shape_id ON trips(shape_id);
 ```
 
 ## Routing Algorithms

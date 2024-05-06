@@ -44,4 +44,10 @@ public class Neighbourhood {
     public int getDistrictKey() {
         return districtKey;
     }
+
+    @Override
+    public String toString() {
+        return "Neighbourhood [id=" + id + ", name=" + name + ", start=" + start + ", end=" + end + ", districtKey="
+                + districtKey + "]";
+    }
 }

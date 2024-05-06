@@ -82,7 +82,9 @@ public class DataFacade {
         }
 
         // Check i f bus route dataset has been loaded
-        if (true) {
+        if (agencyCount < 36 || busRouteCount < 2645 || shapeCount < 3790606 || stopCount < 67485
+                || stopTimeCount < 12005956
+                || transferCount < 90220 || tripCount < 645980) {
             // Load dataset
             loadBusRouteDataset();
         }
@@ -114,19 +116,17 @@ public class DataFacade {
         }
 
         // Dump to database
-        for (PostCode postcode : postcodes) {
-            SQLInterface.insertPostCode(postcodesDataSource, postcode);
-
-        }
-
         for (District district : districts) {
             SQLInterface.insertDistrict(postcodesDataSource, district);
-
         }
 
+        for (PostCode postcode : postcodes) {
+            SQLInterface.insertPostCode(postcodesDataSource, postcode);
+        }
+
+        // Due to CSV data incompleteness, this insertion is tricky
         for (Neighbourhood neighbourhood : neighbourhoods) {
             SQLInterface.insertNeighborhood(postcodesDataSource, neighbourhood);
-
         }
     }
 
@@ -143,13 +143,13 @@ public class DataFacade {
      * Should run only once.
      */
     public void loadBusRouteDataset() throws IOException, SQLException {
-        loadAndProcess(config.datasets.gtfs.agency, Agency.class, SQLInterface::insertAgency);
-        loadAndProcess(config.datasets.gtfs.routes, BusRoute.class, SQLInterface::insertBusRoute);
-        loadAndProcess(config.datasets.gtfs.shapes, Shape.class, SQLInterface::insertShape);
-        loadAndProcess(config.datasets.gtfs.stops, Stop.class, SQLInterface::insertStop);
-        loadAndProcess(config.datasets.gtfs.stopTimes, StopTime.class, SQLInterface::insertStopTime);
-        loadAndProcess(config.datasets.gtfs.transfers, Transfer.class, SQLInterface::insertTransfer);
-        loadAndProcess(config.datasets.gtfs.trips, Trip.class, SQLInterface::insertTrip);
+        loadAndProcess(config.datasets.gtfs.agency, Agency.class, SQLInterface::insertAgencies);
+        loadAndProcess(config.datasets.gtfs.routes, BusRoute.class, SQLInterface::insertBusRoutes);
+        loadAndProcess(config.datasets.gtfs.shapes, Shape.class, SQLInterface::insertShapes);
+        loadAndProcess(config.datasets.gtfs.stops, Stop.class, SQLInterface::insertStops);
+        loadAndProcess(config.datasets.gtfs.trips, Trip.class, SQLInterface::insertTrips);
+        loadAndProcess(config.datasets.gtfs.stopTimes, StopTime.class, SQLInterface::insertStopTimes);
+        loadAndProcess(config.datasets.gtfs.transfers, Transfer.class, SQLInterface::insertTransfers);
     }
 
     /**
@@ -164,18 +164,19 @@ public class DataFacade {
      * @throws SQLException
      */
     private <T> void loadAndProcess(String filePath, Class<T> type,
-            ThrowingBiConsumer<HikariDataSource, T> inserter)
+            ThrowingBiConsumer<HikariDataSource, List<T>> inserter)
             throws IOException, SQLException {
         int counter = 0;
         BatchFileReader<T> reader = new BatchFileReader<>(filePath, type);
 
         while (!reader.isClosed()) {
             List<T> items = reader.readBatch(1000);
-            for (T item : items) {
-                // Insert each item into database
-                inserter.accept(postcodesDataSource, item);
-            }
+            // Insert each item into database
+            inserter.accept(postcodesDataSource, items);
             counter += items.size();
+            if (counter % 10000 == 0) {
+                Logger.debug(String.format("Loaded %d %s and inserted into database", counter, type.getSimpleName()));
+            }
         }
         reader.close();
         Logger.info(String.format("Loaded %d %s and inserted into database", counter, type.getSimpleName()));
