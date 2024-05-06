@@ -117,16 +117,17 @@ CREATE TABLE IF NOT EXISTS  busroutes (
 
 -- Create the 'shapes' table
 CREATE TABLE IF NOT EXISTS shapes (
-    shape_id INTEGER PRIMARY KEY,
+    shape_id INTEGER,
     shape_pt_sequence INTEGER,
     shape_pt_lat REAL,
     shape_pt_lon REAL,
-    shape_dist_traveled REAL
+    shape_dist_traveled REAL,
+    PRIMARY KEY (shape_id, shape_pt_sequence)
 );
 
 -- Create the 'stops' table
 CREATE TABLE  IF NOT EXISTS stops (
-    stop_id INTEGER PRIMARY KEY,
+    stop_id TEXT PRIMARY KEY,
     stop_code INTEGER,
     stop_name TEXT NOT NULL,
     stop_lat REAL,
@@ -142,7 +143,7 @@ CREATE TABLE  IF NOT EXISTS stops (
 -- Create the 'stoptimes' table
 CREATE TABLE  IF NOT EXISTS stoptimes (
     trip_id INTEGER,
-    stop_id INTEGER,
+    stop_id TEXT,
     arrival_time TEXT,
     departure_time TEXT,
     stop_sequence INTEGER,
@@ -158,8 +159,8 @@ CREATE TABLE  IF NOT EXISTS stoptimes (
 
 -- Create the 'transfers' table
 CREATE TABLE  IF NOT EXISTS transfers (
-    from_stop_id INTEGER,
-    to_stop_id INTEGER,
+    from_stop_id TEXT,
+    to_stop_id TEXT,
     from_route_id INTEGER,
     to_route_id INTEGER,
     from_trip_id INTEGER,

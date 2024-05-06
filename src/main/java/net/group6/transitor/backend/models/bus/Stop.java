@@ -1,7 +1,7 @@
 package net.group6.transitor.backend.models.bus;
 
 public class Stop {
-    private Integer stopId;
+    private String stopId;
     private Integer stopCode;
     private String stopName;
     private double stopLat;
@@ -13,7 +13,7 @@ public class Stop {
     private String platformCode;
     private String zoneId;
 
-    public Stop(Integer stopId, Integer stopCode, String stopName, double stopLat, double stopLon, Integer locationType,
+    public Stop(String stopId, Integer stopCode, String stopName, double stopLat, double stopLon, Integer locationType,
             String parentStation, String stopTimezone, Integer wheelchairBoarding, String platformCode, String zoneId) {
         this.stopId = stopId;
         this.stopCode = stopCode;
@@ -29,11 +29,11 @@ public class Stop {
     }
 
     // Getters and setters
-    public Integer getStopId() {
+    public String getStopId() {
         return stopId;
     }
 
-    public void setStopId(Integer stopId) {
+    public void setStopId(String stopId) {
         this.stopId = stopId;
     }
 

@@ -105,12 +105,13 @@ public class SQLInterface {
                 + " shape_pt_sequence INTEGER,\n"
                 + " shape_pt_lat REAL,\n"
                 + " shape_pt_lon REAL,\n"
-                + " shape_dist_traveled REAL\n"
+                + " shape_dist_traveled REAL,\n"
+                + " PRIMARY KEY (shape_id, shape_pt_sequence)\n"
                 + ");";
 
         // SQL statement for creating the stops table
         String sqlStops = "CREATE TABLE IF NOT EXISTS stops (\n"
-                + " stop_id INTEGER PRIMARY KEY,\n"
+                + " stop_id TEXT PRIMARY KEY,\n"
                 + " stop_code INTEGER,\n"
                 + " stop_name TEXT NOT NULL,\n"
                 + " stop_lat REAL,\n"
@@ -126,7 +127,7 @@ public class SQLInterface {
         // SQL statement for creating the stoptimes table
         String sqlStoptimes = "CREATE TABLE IF NOT EXISTS stoptimes (\n"
                 + " trip_id INTEGER,\n"
-                + " stop_id INTEGER,\n"
+                + " stop_id TEXT,\n"
                 + " arrival_time TEXT,\n"
                 + " departure_time TEXT,\n"
                 + " stop_sequence INTEGER,\n"
@@ -142,8 +143,8 @@ public class SQLInterface {
 
         // SQL statement for creating the transfers table
         String sqlTransfers = "CREATE TABLE IF NOT EXISTS transfers (\n"
-                + " from_stop_id INTEGER,\n"
-                + " to_stop_id INTEGER,\n"
+                + " from_stop_id TEXT,\n"
+                + " to_stop_id TEXT,\n"
                 + " from_route_id INTEGER,\n"
                 + " to_route_id INTEGER,\n"
                 + " from_trip_id INTEGER,\n"
@@ -897,7 +898,7 @@ public class SQLInterface {
 
             try (PreparedStatement insertStopStmt = connection.prepareStatement(insertStopSql)) {
                 for (Stop stop : stops) {
-                    insertStopStmt.setInt(1, stop.getStopId());
+                    insertStopStmt.setString(1, stop.getStopId());
                     if (stop.getStopCode() != null) {
                         insertStopStmt.setInt(2, stop.getStopCode());
                     } else {
@@ -956,7 +957,7 @@ public class SQLInterface {
                 for (StopTime stopTime : stopTimes) {
                     insertStopTimeStmt.setInt(1, stopTime.getTripId());
                     insertStopTimeStmt.setInt(2, stopTime.getStopSequence());
-                    insertStopTimeStmt.setInt(3, stopTime.getStopId());
+                    insertStopTimeStmt.setString(3, stopTime.getStopId());
                     insertStopTimeStmt.setString(4, stopTime.getStopHeadSign());
                     insertStopTimeStmt.setString(5, stopTime.getArrivalTime());
                     insertStopTimeStmt.setString(6, stopTime.getDepartureTime());
@@ -1019,8 +1020,8 @@ public class SQLInterface {
 
             try (PreparedStatement insertTransferStmt = connection.prepareStatement(insertTransferSql)) {
                 for (Transfer transfer : transfers) {
-                    insertTransferStmt.setInt(1, transfer.getFromStopId());
-                    insertTransferStmt.setInt(2, transfer.getToStopId());
+                    insertTransferStmt.setString(1, transfer.getFromStopId());
+                    insertTransferStmt.setString(2, transfer.getToStopId());
                     insertTransferStmt.setInt(3, transfer.getFromRouteId());
                     insertTransferStmt.setInt(4, transfer.getToRouteId());
                     insertTransferStmt.setInt(5, transfer.getFromTripId());

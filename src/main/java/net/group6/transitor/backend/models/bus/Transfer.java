@@ -1,8 +1,8 @@
 package net.group6.transitor.backend.models.bus;
 
 public class Transfer {
-    private Integer fromStopId;
-    private Integer toStopId;
+    private String fromStopId;
+    private String toStopId;
     private Integer fromRouteId;
     private Integer toRouteId;
     private Integer fromTripId;
@@ -10,7 +10,7 @@ public class Transfer {
     private Integer transferType;
     private Integer minTransferTime;
 
-    public Transfer(Integer fromStopId, Integer toStopId, Integer fromRouteId, Integer toRouteId, Integer fromTripId,
+    public Transfer(String fromStopId, String toStopId, Integer fromRouteId, Integer toRouteId, Integer fromTripId,
             Integer toTripId,
             Integer transferType, Integer minTransferTime) {
         this.fromStopId = fromStopId;
@@ -24,19 +24,19 @@ public class Transfer {
     }
 
     // Getters and setters
-    public Integer getFromStopId() {
+    public String getFromStopId() {
         return fromStopId;
     }
 
-    public void setFromStopId(Integer fromStopId) {
+    public void setFromStopId(String fromStopId) {
         this.fromStopId = fromStopId;
     }
 
-    public Integer getToStopId() {
+    public String getToStopId() {
         return toStopId;
     }
 
-    public void setToStopId(Integer toStopId) {
+    public void setToStopId(String toStopId) {
         this.toStopId = toStopId;
     }
 

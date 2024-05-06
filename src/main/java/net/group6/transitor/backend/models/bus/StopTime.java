@@ -3,7 +3,7 @@ package net.group6.transitor.backend.models.bus;
 public class StopTime {
     private Integer tripId;
     private Integer stopSequence;
-    private Integer stopId;
+    private String stopId;
     private String stopHeadSign;
     private String arrivalTime;
     private String departureTime;
@@ -13,7 +13,7 @@ public class StopTime {
     private double shapeDistTraveled;
     private double fareUnitsTraveled;
 
-    public StopTime(Integer tripId, Integer stopSequence, Integer stopId, String stopHeadSign, String arrivalTime,
+    public StopTime(Integer tripId, Integer stopSequence, String stopId, String stopHeadSign, String arrivalTime,
             String departureTime,
             Integer pickupType,
             Integer dropOffType, Integer timepoint, double shapeDistTraveled, double fareUnitsTraveled) {
@@ -47,11 +47,11 @@ public class StopTime {
         this.stopHeadSign = stopHeadSign;
     }
 
-    public Integer getStopId() {
+    public String getStopId() {
         return stopId;
     }
 
-    public void setStopId(Integer stopId) {
+    public void setStopId(String stopId) {
         this.stopId = stopId;
     }
 

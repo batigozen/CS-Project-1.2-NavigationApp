@@ -62,7 +62,7 @@ public class DataParser {
                 : String.format("Expected %d elements in the row for Stop parsing but got %d: %s",
                         Stop.class.getDeclaredFields().length, row.length, Arrays.toString(row));
 
-        Integer stopId = parseIntegerSafely(row[0]);
+        String stopId = row[0];
         Integer stopCode = parseIntegerSafely(row[1]);
         String stopName = row[2];
         double stopLat = parseDoubleSafely(row[3]);
@@ -86,7 +86,7 @@ public class DataParser {
         return new StopTime(
                 parseIntegerSafely(row[0]), // tripId
                 parseIntegerSafely(row[1]), // stopSequence
-                parseIntegerSafely(row[2]), // stopId
+                row[2], // stopId
                 row[3], // stopHeadSign
                 row[4], // arrivalTime
                 row[5], // departureTime
@@ -104,7 +104,7 @@ public class DataParser {
                         Transfer.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
 
         return new Transfer(
-                parseIntegerSafely(row[0]), parseIntegerSafely(row[1]),
+                row[0], row[1],
                 parseIntegerSafely(row[2]), parseIntegerSafely(row[3]),
                 parseIntegerSafely(row[4]), parseIntegerSafely(row[5]),
                 parseIntegerSafely(row[6]), parseIntegerSafely(row[7]));

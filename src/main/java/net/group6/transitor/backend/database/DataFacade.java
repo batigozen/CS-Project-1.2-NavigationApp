@@ -143,6 +143,7 @@ public class DataFacade {
      * Should run only once.
      */
     public void loadBusRouteDataset() throws IOException, SQLException {
+        SQLInterface.optimizeDatabaseForBulkInsert(this.postcodesDataSource);
         loadAndProcess(config.datasets.gtfs.agency, Agency.class, SQLInterface::insertAgencies);
         loadAndProcess(config.datasets.gtfs.routes, BusRoute.class, SQLInterface::insertBusRoutes);
         loadAndProcess(config.datasets.gtfs.shapes, Shape.class, SQLInterface::insertShapes);
@@ -150,6 +151,7 @@ public class DataFacade {
         loadAndProcess(config.datasets.gtfs.trips, Trip.class, SQLInterface::insertTrips);
         loadAndProcess(config.datasets.gtfs.stopTimes, StopTime.class, SQLInterface::insertStopTimes);
         loadAndProcess(config.datasets.gtfs.transfers, Transfer.class, SQLInterface::insertTransfers);
+        SQLInterface.resetDatabaseAfterBulkInsert(this.postcodesDataSource);
     }
 
     /**
