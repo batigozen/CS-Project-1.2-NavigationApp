@@ -107,7 +107,7 @@ public class DataParser {
                 parseIntegerSafely(row[0]), parseIntegerSafely(row[1]),
                 parseIntegerSafely(row[2]), parseIntegerSafely(row[3]),
                 parseIntegerSafely(row[4]), parseIntegerSafely(row[5]),
-                parseIntegerSafely(row[6]));
+                parseIntegerSafely(row[6]), parseIntegerSafely(row[7]));
     }
 
     private static Trip parseTrip(String[] row) {

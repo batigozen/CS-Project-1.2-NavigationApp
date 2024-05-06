@@ -898,14 +898,26 @@ public class SQLInterface {
             try (PreparedStatement insertStopStmt = connection.prepareStatement(insertStopSql)) {
                 for (Stop stop : stops) {
                     insertStopStmt.setInt(1, stop.getStopId());
-                    insertStopStmt.setInt(2, stop.getStopCode());
+                    if (stop.getStopCode() != null) {
+                        insertStopStmt.setInt(2, stop.getStopCode());
+                    } else {
+                        insertStopStmt.setNull(2, java.sql.Types.INTEGER);
+                    }
                     insertStopStmt.setString(3, stop.getStopName());
                     insertStopStmt.setDouble(4, stop.getStopLat());
                     insertStopStmt.setDouble(5, stop.getStopLon());
-                    insertStopStmt.setInt(6, stop.getLocationType());
+                    if (stop.getLocationType() == null) {
+                        insertStopStmt.setNull(6, java.sql.Types.INTEGER);
+                    } else {
+                        insertStopStmt.setInt(6, stop.getLocationType());
+                    }
                     insertStopStmt.setString(7, stop.getParentStation());
                     insertStopStmt.setString(8, stop.getStopTimezone());
-                    insertStopStmt.setInt(9, stop.getWheelchairBoarding());
+                    if (stop.getWheelchairBoarding() == null) {
+                        insertStopStmt.setNull(9, java.sql.Types.INTEGER);
+                    } else {
+                        insertStopStmt.setInt(9, stop.getWheelchairBoarding());
+                    }
                     insertStopStmt.setString(10, stop.getPlatformCode());
                     insertStopStmt.setString(11, stop.getZoneId());
                     insertStopStmt.addBatch(); // Add to batch
@@ -948,11 +960,32 @@ public class SQLInterface {
                     insertStopTimeStmt.setString(4, stopTime.getStopHeadSign());
                     insertStopTimeStmt.setString(5, stopTime.getArrivalTime());
                     insertStopTimeStmt.setString(6, stopTime.getDepartureTime());
-                    insertStopTimeStmt.setInt(7, stopTime.getPickupType());
-                    insertStopTimeStmt.setInt(8, stopTime.getDropOffType());
-                    insertStopTimeStmt.setInt(9, stopTime.getTimepoint());
-                    insertStopTimeStmt.setDouble(10, stopTime.getShapeDistTraveled());
-                    insertStopTimeStmt.setDouble(11, stopTime.getFareUnitsTraveled());
+
+                    // Check if the value is null before setting it, or setNull for nullable
+                    // integers
+                    if (stopTime.getPickupType() != null) {
+                        insertStopTimeStmt.setInt(7, stopTime.getPickupType());
+                    } else {
+                        insertStopTimeStmt.setNull(7, java.sql.Types.INTEGER);
+                    }
+
+                    if (stopTime.getDropOffType() != null) {
+                        insertStopTimeStmt.setInt(8, stopTime.getDropOffType());
+                    } else {
+                        insertStopTimeStmt.setNull(8, java.sql.Types.INTEGER);
+                    }
+
+                    if (stopTime.getTimepoint() != null) {
+                        insertStopTimeStmt.setInt(9, stopTime.getTimepoint());
+                    } else {
+                        insertStopTimeStmt.setNull(9, java.sql.Types.INTEGER);
+                    }
+
+                    // Handling doubles which can accept nulls directly since JDBC handles null for
+                    // Double correctly
+                    insertStopTimeStmt.setObject(10, stopTime.getShapeDistTraveled(), java.sql.Types.DOUBLE);
+                    insertStopTimeStmt.setObject(11, stopTime.getFareUnitsTraveled(), java.sql.Types.DOUBLE);
+
                     insertStopTimeStmt.addBatch(); // Add to batch
                 }
                 insertStopTimeStmt.executeBatch(); // Execute all inserts as a single batch
@@ -992,7 +1025,18 @@ public class SQLInterface {
                     insertTransferStmt.setInt(4, transfer.getToRouteId());
                     insertTransferStmt.setInt(5, transfer.getFromTripId());
                     insertTransferStmt.setInt(6, transfer.getToTripId());
-                    insertTransferStmt.setInt(7, transfer.getTransferType());
+
+                    if (transfer.getTransferType() == null) {
+                        insertTransferStmt.setNull(7, java.sql.Types.INTEGER);
+                    } else {
+                        insertTransferStmt.setInt(7, transfer.getTransferType());
+                    }
+
+                    if (transfer.getMinTransferTime() == null) {
+                        insertTransferStmt.setNull(8, java.sql.Types.INTEGER);
+                    } else {
+                        insertTransferStmt.setInt(8, transfer.getMinTransferTime());
+                    }
                     insertTransferStmt.addBatch(); // Add to batch
                 }
                 insertTransferStmt.executeBatch(); // Execute all inserts as a single batch
@@ -1033,11 +1077,25 @@ public class SQLInterface {
                     insertTripStmt.setString(5, trip.getTripHeadsign());
                     insertTripStmt.setString(6, trip.getTripShortName());
                     insertTripStmt.setString(7, trip.getTripLongName());
-                    insertTripStmt.setInt(8, trip.getDirectionId());
+                    if (trip.getDirectionId() == null) {
+                        insertTripStmt.setNull(8, java.sql.Types.INTEGER);
+                    } else {
+                        insertTripStmt.setInt(8, trip.getDirectionId());
+                    }
                     insertTripStmt.setString(9, trip.getBlockId());
                     insertTripStmt.setString(10, trip.getShapeId());
-                    insertTripStmt.setInt(11, trip.getWheelchairAccessible());
-                    insertTripStmt.setInt(12, trip.getBikesAllowed());
+
+                    if (trip.getWheelchairAccessible() == null) {
+                        insertTripStmt.setNull(11, java.sql.Types.INTEGER);
+                    } else {
+                        insertTripStmt.setInt(11, trip.getWheelchairAccessible());
+                    }
+
+                    if (trip.getBikesAllowed() == null) {
+                        insertTripStmt.setNull(12, java.sql.Types.INTEGER);
+                    } else {
+                        insertTripStmt.setInt(12, trip.getBikesAllowed());
+                    }
                     insertTripStmt.addBatch(); // Add to batch
                 }
                 insertTripStmt.executeBatch(); // Execute all inserts as a single batch
