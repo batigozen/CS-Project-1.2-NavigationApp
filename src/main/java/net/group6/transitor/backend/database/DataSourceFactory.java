@@ -18,9 +18,11 @@ public class DataSourceFactory {
         HikariConfig config = new HikariConfig();
         config.setPoolName(name);
         config.setJdbcUrl(jdbcUrl);
-        // Additional configuration can be set here
+        config.addDataSourceProperty("foreign_keys", "true"); // Attempt to enable FKs directly if the driver supports
+        config.setConnectionInitSql("PRAGMA foreign_keys = ON;");
 
         HikariDataSource dataSource = new HikariDataSource(config);
+
         dataSources.put(name, dataSource);
         return dataSource;
     }

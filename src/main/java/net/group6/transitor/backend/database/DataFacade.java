@@ -66,8 +66,16 @@ public class DataFacade {
         int codesCount = SQLInterface.getPostCodeCount(postcodesDataSource);
         int neighborhoodsCount = SQLInterface.getNeighborhoodCount(postcodesDataSource);
         int districtCount = SQLInterface.getDistrictCount(postcodesDataSource);
+        int agencyCount = SQLInterface.getAgencyCount(postcodesDataSource);
+        int busRouteCount = SQLInterface.getBusRouteCount(postcodesDataSource);
+        int shapeCount = SQLInterface.getShapeCount(postcodesDataSource);
+        int stopCount = SQLInterface.getStopCount(postcodesDataSource);
+        int stopTimeCount = SQLInterface.getStopTimeCount(postcodesDataSource);
+        int transferCount = SQLInterface.getTransferCount(postcodesDataSource);
+        int tripCount = SQLInterface.getTripCount(postcodesDataSource);
 
         // Check if postcode dataset has been loaded
+        // TODO Beware of magin numbers!
         if (codesCount < 2780 || districtCount < 7 || neighborhoodsCount < 44) {
             // Load dataset
             loadCSVDataset();
@@ -145,7 +153,9 @@ public class DataFacade {
     }
 
     /**
-     * Load and process a (.txt) dataset from a file
+     * Load and process a (.txt) dataset from a file,
+     * parse it into the specified type and process it with the according inserter
+     * function
      * 
      * @param filePath The path to the file
      * @param type     The class type of the dataset
@@ -168,7 +178,7 @@ public class DataFacade {
             counter += items.size();
         }
         reader.close();
-        Logger.info(String.format("Loaded %d %s", counter, type.getSimpleName()));
+        Logger.info(String.format("Loaded %d %s and inserted into database", counter, type.getSimpleName()));
     }
 
     /**

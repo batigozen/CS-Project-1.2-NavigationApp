@@ -178,6 +178,31 @@ public class SQLInterface {
                 + " FOREIGN KEY (shape_id) REFERENCES shapes(shape_id)\n"
                 + ");";
 
+        // SQL statements for creating indexes for the bus routes tables
+        String sqlIndexes = """
+                -- Indexes on the 'stops' table for proximity searches
+                CREATE INDEX idx_stops_lat_lon ON stops(stop_lat, stop_lon);
+
+                -- Indexes on foreign keys in 'busroutes' to improve join performance with 'agencies'
+                CREATE INDEX idx_busroutes_agency_id ON busroutes(agency_id);
+
+                -- Indexes on foreign keys in 'stoptimes' to improve join performance with 'trips' and 'stops'
+                CREATE INDEX idx_stoptimes_trip_id ON stoptimes(trip_id);
+                CREATE INDEX idx_stoptimes_stop_id ON stoptimes(stop_id);
+
+                -- Indexes on foreign keys in 'transfers' for quick look-up of stop and route connections
+                CREATE INDEX idx_transfers_from_stop_id ON transfers(from_stop_id);
+                CREATE INDEX idx_transfers_to_stop_id ON transfers(to_stop_id);
+                CREATE INDEX idx_transfers_from_route_id ON transfers(from_route_id);
+                CREATE INDEX idx_transfers_to_route_id ON transfers(to_route_id);
+                CREATE INDEX idx_transfers_from_trip_id ON transfers(from_trip_id);
+                CREATE INDEX idx_transfers_to_trip_id ON transfers(to_trip_id);
+
+                -- Indexes on 'trips' to improve joins on 'busroutes' and 'shapes'
+                CREATE INDEX idx_trips_route_id ON trips(route_id);
+                CREATE INDEX idx_trips_shape_id ON trips(shape_id);
+                """;
+
         try (Connection connection = datasource.getConnection()) {
             // Use the connection for your operation
             Statement stmt = connection.createStatement();
@@ -193,6 +218,7 @@ public class SQLInterface {
             stmt.execute(sqlStoptimes);
             stmt.execute(sqlTransfers);
             stmt.execute(sqlTrips);
+            stmt.execute(sqlIndexes);
             Logger.info("Tables have been created.");
         } catch (Exception e) {
             // Handle the exception
@@ -202,60 +228,140 @@ public class SQLInterface {
     }
 
     /**
-     * Return the number of postcodes in the database.
-     *
-     * @param conn the database connection
+     * Return the number of districts in the database.
+     * 
+     * @param dataSource the data source
+     * @return the count
+     * @throws SQLException if an SQL exception occurs
      */
-    public static int getPostCodeCount(HikariDataSource datasource)
-            throws SQLException {
-        String sql = "SELECT COUNT(*) FROM postcodes;";
-        int count = 0;
-        try (Connection connection = datasource.getConnection();
-                PreparedStatement pstmt = connection.prepareStatement(sql)) {
-            try (ResultSet rs = pstmt.executeQuery()) {
-                if (rs.next()) {
-                    count = rs.getInt(1);
-                }
-            }
-        }
-        return count;
+    public static int getDistrictCount(HikariDataSource dataSource) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM district;";
+        return getCount(dataSource, sql);
     }
 
     /**
-     * Return the number of districts in the database.
-     *
-     * @param conn the database connection
+     * Return the number of postcodes in the database.
+     * 
+     * @param dataSource the data source
+     * @return the count
+     * @throws SQLException if an SQL exception occurs
      */
-    public static int getDistrictCount(HikariDataSource datasource)
-            throws SQLException {
-        String sql = "SELECT COUNT(*) FROM district;";
-        int count = 0;
-        try (Connection connection = datasource.getConnection();
-                PreparedStatement pstmt = connection.prepareStatement(sql)) {
-            try (ResultSet rs = pstmt.executeQuery()) {
-                if (rs.next()) {
-                    count = rs.getInt(1);
-                }
-            }
-        }
-        return count;
+    public static int getPostCodeCount(HikariDataSource dataSource) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM postcodes;";
+        return getCount(dataSource, sql);
     }
 
     /**
      * Return the number of neighborhoods in the database.
-     *
-     * @param conn the database connection
+     * 
+     * @param dataSource the data source
+     * @return the count
+     * @throws SQLException if an SQL exception occurs
      */
-    public static int getNeighborhoodCount(HikariDataSource datasource)
-            throws SQLException {
+    public static int getNeighborhoodCount(HikariDataSource dataSource) throws SQLException {
         String sql = "SELECT COUNT(*) FROM neighborhood;";
+        return getCount(dataSource, sql);
+    }
+
+    /**
+     * Return the number of agencies in the database.
+     * 
+     * @param dataSource the data source
+     * @return the count
+     * @throws SQLException if an SQL exception occurs
+     */
+    public static int getAgencyCount(HikariDataSource dataSource) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM agencies;";
+        return getCount(dataSource, sql);
+    }
+
+    /**
+     * Return the number of bus routes in the database.
+     * 
+     * @param dataSource the data source
+     * @return the count
+     * @throws SQLException if an SQL exception occurs
+     */
+    public static int getBusRouteCount(HikariDataSource dataSource) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM busroutes;";
+        return getCount(dataSource, sql);
+    }
+
+    /**
+     * Return the number of shapes in the database.
+     * 
+     * @param dataSource the data source
+     * @return the count
+     * @throws SQLException if an SQL exception occurs
+     */
+    public static int getShapeCount(HikariDataSource dataSource) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM shapes;";
+        return getCount(dataSource, sql);
+    }
+
+    /**
+     * Return the number of stops in the database.
+     * 
+     * @param dataSource the data source
+     * @return the count
+     * @throws SQLException if an SQL exception occurs
+     */
+    public static int getStopCount(HikariDataSource dataSource) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM stops;";
+        return getCount(dataSource, sql);
+    }
+
+    /**
+     * Return the number of stop times in the database.
+     * 
+     * @param dataSource the data source
+     * @return the count
+     * @throws SQLException if an SQL exception occurs
+     */
+    public static int getStopTimeCount(HikariDataSource dataSource) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM stoptimes;";
+        return getCount(dataSource, sql);
+    }
+
+    /**
+     * Return the number of transfers in the database.
+     * 
+     * @param dataSource the data source
+     * @return the count
+     * @throws SQLException if an SQL exception occurs
+     */
+    public static int getTransferCount(HikariDataSource dataSource) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM transfers;";
+        return getCount(dataSource, sql);
+    }
+
+    /**
+     * Return the number of trips in the database.
+     * 
+     * @param dataSource the data source
+     * @return the count
+     * @throws SQLException if an SQL exception occurs
+     */
+    public static int getTripCount(HikariDataSource dataSource) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM trips;";
+        return getCount(dataSource, sql);
+    }
+
+    /**
+     * Helper method to execute a count query and return the result.
+     * 
+     * @param dataSource the data source
+     * @param sql        the SQL query
+     * @return the count
+     * @throws SQLException if an SQL exception occurs
+     */
+    private static int getCount(HikariDataSource dataSource, String sql) throws SQLException {
         int count = 0;
-        try (Connection connection = datasource.getConnection();
-                PreparedStatement pstmt = connection.prepareStatement(sql)) {
-            try (ResultSet rs = pstmt.executeQuery()) {
-                if (rs.next()) {
-                    count = rs.getInt(1);
-                }
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(sql);
+                ResultSet rs = pstmt.executeQuery()) {
+            if (rs.next()) {
+                count = rs.getInt(1);
             }
         }
         return count;
@@ -573,31 +679,284 @@ public class SQLInterface {
         return postCodes;
     }
 
+    /**
+     * Inserts a new agency into the database with transaction management.
+     *
+     * @param dataSource The data source connection pool.
+     * @param agency     The agency object containing the data to be inserted.
+     * @throws SQLException If there is any issue executing the insert operation or
+     *                      if the transaction fails.
+     */
     public static void insertAgency(HikariDataSource dataSource, Agency agency) throws SQLException {
-        return;
+        String insertAgencySql = "INSERT OR REPLACE INTO agencies (agency_id, agency_name, agency_url, agency_timezone, agency_phone) VALUES (?, ?, ?, ?, ?);";
+
+        try (Connection connection = dataSource.getConnection()) {
+            // Start a transaction
+            connection.setAutoCommit(false);
+
+            // Insert the agency
+            try (PreparedStatement insertAgencyStmt = connection.prepareStatement(insertAgencySql)) {
+                insertAgencyStmt.setString(1, agency.getAgencyId());
+                insertAgencyStmt.setString(2, agency.getAgencyName());
+                insertAgencyStmt.setString(3, agency.getAgencyUrl());
+                insertAgencyStmt.setString(4, agency.getAgencyTimezone());
+                insertAgencyStmt.setString(5, agency.getAgencyPhone());
+                insertAgencyStmt.executeUpdate();
+            } catch (SQLException e) {
+                connection.rollback(); // Rollback transaction if the agency insertion fails
+                throw e;
+            }
+
+            // Here, you might include additional operations related to the agency
+            // insertion.
+            // For example, inserting data into related tables or performing other database
+            // modifications.
+
+            // Commit the transaction
+            connection.commit();
+            // Restore the default behavior
+            connection.setAutoCommit(true);
+        }
     }
 
+    /**
+     * Inserts a new bus route and potentially related data into the database with
+     * transaction management.
+     *
+     * @param dataSource The data source connection pool.
+     * @param busRoute   The bus route object containing the data to be inserted.
+     * @throws SQLException If there is any issue executing the insert operation or
+     *                      if transaction fails.
+     */
     public static void insertBusRoute(HikariDataSource dataSource, BusRoute busRoute) throws SQLException {
-        return;
+        String insertBusRouteSql = "INSERT OR REPLACE INTO busroutes (route_id, agency_id, route_short_name, route_long_name, route_desc, route_type, route_color, route_text_color, route_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);";
+
+        try (Connection connection = dataSource.getConnection()) {
+            // Start a transaction
+            connection.setAutoCommit(false);
+
+            // Insert the bus route
+            try (PreparedStatement insertBusRouteStmt = connection.prepareStatement(insertBusRouteSql)) {
+                insertBusRouteStmt.setInt(1, busRoute.getRouteId());
+                insertBusRouteStmt.setString(2, busRoute.getAgencyId());
+                insertBusRouteStmt.setString(3, busRoute.getRouteShortName());
+                insertBusRouteStmt.setString(4, busRoute.getRouteLongName());
+                insertBusRouteStmt.setString(5, busRoute.getRouteDesc());
+                insertBusRouteStmt.setInt(6, busRoute.getRouteType());
+                insertBusRouteStmt.setString(7, busRoute.getRouteColor());
+                insertBusRouteStmt.setString(8, busRoute.getRouteTextColor());
+                insertBusRouteStmt.setString(9, busRoute.getRouteUrl());
+                insertBusRouteStmt.executeUpdate();
+            } catch (SQLException e) {
+                connection.rollback(); // Rollback transaction if the bus route insertion fails
+                throw e;
+            }
+
+            // Here, additional operations related to the bus route can be inserted.
+            // For example, inserting related data into another table might go here.
+
+            // Commit the transaction
+            connection.commit();
+            // Restore the default behavior
+            connection.setAutoCommit(true);
+        }
     }
 
+    /**
+     * Inserts a new shape into the 'shapes' table.
+     *
+     * @param dataSource The data source connection pool.
+     * @param shape      The shape object containing the geographic data to be
+     *                   inserted.
+     * @throws SQLException If there is any issue executing the insert operation or
+     *                      if the transaction fails.
+     */
     public static void insertShape(HikariDataSource dataSource, Shape shape) throws SQLException {
-        return;
+        String insertShapeSql = "INSERT OR REPLACE INTO shapes (shape_id, shape_pt_sequence, shape_pt_lat, shape_pt_lon, shape_dist_traveled) VALUES (?, ?, ?, ?, ?);";
+
+        try (Connection connection = dataSource.getConnection()) {
+            // Start a transaction
+            connection.setAutoCommit(false);
+
+            // Insert the shape
+            try (PreparedStatement insertShapeStmt = connection.prepareStatement(insertShapeSql)) {
+                insertShapeStmt.setInt(1, shape.getShapeId());
+                insertShapeStmt.setInt(2, shape.getShapePtSequence());
+                insertShapeStmt.setDouble(3, shape.getShapePtLat());
+                insertShapeStmt.setDouble(4, shape.getShapePtLon());
+                insertShapeStmt.setDouble(5, shape.getShapeDistTraveled());
+                insertShapeStmt.executeUpdate();
+            } catch (SQLException e) {
+                connection.rollback(); // Rollback transaction if the shape insertion fails
+                throw e;
+            }
+
+            // Commit the transaction
+            connection.commit();
+            // Restore the default behavior
+            connection.setAutoCommit(true);
+        }
     }
 
+    /**
+     * Inserts a new stop into the 'stops' table.
+     *
+     * @param dataSource The data source connection pool.
+     * @param stop       The stop object containing the data to be inserted.
+     * @throws SQLException If there is any issue executing the insert operation or
+     *                      if the transaction fails.
+     */
     public static void insertStop(HikariDataSource dataSource, Stop stop) throws SQLException {
-        return;
+        String insertStopSql = "INSERT OR REPLACE INTO stops (stop_id, stop_code, stop_name, stop_lat, stop_lon, location_type, parent_station, stop_timezone, wheelchair_boarding, platform_code, zone_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+
+        try (Connection connection = dataSource.getConnection()) {
+            // Start a transaction
+            connection.setAutoCommit(false);
+
+            // Insert the stop
+            try (PreparedStatement insertStopStmt = connection.prepareStatement(insertStopSql)) {
+                insertStopStmt.setInt(1, stop.getStopId());
+                insertStopStmt.setInt(2, stop.getStopCode());
+                insertStopStmt.setString(3, stop.getStopName());
+                insertStopStmt.setDouble(4, stop.getStopLat());
+                insertStopStmt.setDouble(5, stop.getStopLon());
+                insertStopStmt.setInt(6, stop.getLocationType());
+                insertStopStmt.setString(7, stop.getParentStation());
+                insertStopStmt.setString(8, stop.getStopTimezone());
+                insertStopStmt.setInt(9, stop.getWheelchairBoarding());
+                insertStopStmt.setString(10, stop.getPlatformCode());
+                insertStopStmt.setString(11, stop.getZoneId());
+                insertStopStmt.executeUpdate();
+            } catch (SQLException e) {
+                connection.rollback(); // Rollback transaction if the stop insertion fails
+                throw e;
+            }
+
+            // Commit the transaction
+            connection.commit();
+            // Restore the default behavior
+            connection.setAutoCommit(true);
+        }
     }
 
+    /**
+     * Inserts a new stop time into the 'stoptimes' table, with transaction
+     * management.
+     *
+     * @param dataSource The data source connection pool.
+     * @param stopTime   The stop time object containing the data to be inserted.
+     * @throws SQLException If there is any issue executing the insert operation or
+     *                      if the transaction fails.
+     */
     public static void insertStopTime(HikariDataSource dataSource, StopTime stopTime) throws SQLException {
-        return;
+        String insertStopTimeSql = "INSERT OR REPLACE INTO stoptimes (trip_id, stop_sequence, stop_id, stop_headsign, arrival_time, departure_time, pickup_type, drop_off_type, timepoint, shape_dist_traveled, fare_units_traveled) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+
+        try (Connection connection = dataSource.getConnection()) {
+            // Start a transaction
+            connection.setAutoCommit(false);
+
+            try (PreparedStatement insertStopTimeStmt = connection.prepareStatement(insertStopTimeSql)) {
+                insertStopTimeStmt.setInt(1, stopTime.getTripId());
+                insertStopTimeStmt.setInt(2, stopTime.getStopSequence());
+                insertStopTimeStmt.setInt(3, stopTime.getStopId());
+                insertStopTimeStmt.setString(4, stopTime.getStopHeadSign());
+                insertStopTimeStmt.setString(5, stopTime.getArrivalTime());
+                insertStopTimeStmt.setString(6, stopTime.getDepartureTime());
+                insertStopTimeStmt.setInt(7, stopTime.getPickupType());
+                insertStopTimeStmt.setInt(8, stopTime.getDropOffType());
+                insertStopTimeStmt.setInt(9, stopTime.getTimepoint());
+                insertStopTimeStmt.setDouble(10, stopTime.getShapeDistTraveled());
+                insertStopTimeStmt.setDouble(11, stopTime.getFareUnitsTraveled());
+                insertStopTimeStmt.executeUpdate();
+            } catch (SQLException e) {
+                connection.rollback(); // Rollback transaction if the stop time insertion fails
+                throw e;
+            }
+
+            // Commit the transaction
+            connection.commit();
+            // Restore the default behavior
+            connection.setAutoCommit(true);
+        }
     }
 
+    /**
+     * Inserts a new transfer into the 'transfers' table, with transaction
+     * management.
+     *
+     * @param dataSource The data source connection pool.
+     * @param transfer   The transfer object containing the data to be inserted.
+     * @throws SQLException If there is any issue executing the insert operation or
+     *                      if the transaction fails.
+     */
     public static void insertTransfer(HikariDataSource dataSource, Transfer transfer) throws SQLException {
-        return;
+        String insertTransferSql = "INSERT OR REPLACE INTO transfers (from_stop_id, to_stop_id, from_route_id, to_route_id, from_trip_id, to_trip_id, transfer_type) VALUES (?, ?, ?, ?, ?, ?, ?);";
+
+        try (Connection connection = dataSource.getConnection()) {
+
+            // Start a transaction
+            connection.setAutoCommit(false);
+
+            try (PreparedStatement insertTransferStmt = connection.prepareStatement(insertTransferSql)) {
+                insertTransferStmt.setInt(1, transfer.getFromStopId());
+                insertTransferStmt.setInt(2, transfer.getToStopId());
+                insertTransferStmt.setInt(3, transfer.getFromRouteId());
+                insertTransferStmt.setInt(4, transfer.getToRouteId());
+                insertTransferStmt.setInt(5, transfer.getFromTripId());
+                insertTransferStmt.setInt(6, transfer.getToTripId());
+                insertTransferStmt.setInt(7, transfer.getTransferType());
+                insertTransferStmt.executeUpdate();
+            } catch (SQLException e) {
+                connection.rollback(); // Rollback transaction if the transfer insertion fails
+                throw e;
+            }
+
+            // Commit the transaction
+            connection.commit();
+            // Restore the default behavior
+            connection.setAutoCommit(true);
+        }
     }
 
+    /**
+     * Inserts a new trip into the 'trips' table, with transaction management.
+     *
+     * @param dataSource The data source connection pool.
+     * @param trip       The trip object containing the data to be inserted.
+     * @throws SQLException If there is any issue executing the insert operation or
+     *                      if the transaction fails.
+     */
     public static void insertTrip(HikariDataSource dataSource, Trip trip) throws SQLException {
-        return;
+        String insertTripSql = "INSERT OR REPLACE INTO trips (trip_id, route_id, service_id, realtime_trip_id, trip_headsign, trip_short_name, trip_long_name, direction_id, block_id, shape_id, wheelchair_accessible, bikes_allowed) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+
+        try (Connection connection = dataSource.getConnection()) {
+
+            // Start a transaction
+            connection.setAutoCommit(false);
+
+            try (PreparedStatement insertTripStmt = connection.prepareStatement(insertTripSql)) {
+                insertTripStmt.setInt(1, trip.getTripId());
+                insertTripStmt.setInt(2, trip.getRouteId());
+                insertTripStmt.setInt(3, trip.getServiceId());
+                insertTripStmt.setString(4, trip.getRealtimeTripId());
+                insertTripStmt.setString(5, trip.getTripHeadsign());
+                insertTripStmt.setString(6, trip.getTripShortName());
+                insertTripStmt.setString(7, trip.getTripLongName());
+                insertTripStmt.setInt(8, trip.getDirectionId());
+                insertTripStmt.setString(9, trip.getBlockId());
+                insertTripStmt.setString(10, trip.getShapeId());
+                insertTripStmt.setInt(11, trip.getWheelchairAccessible());
+                insertTripStmt.setInt(12, trip.getBikesAllowed());
+                insertTripStmt.executeUpdate();
+            } catch (SQLException e) {
+                connection.rollback(); // Rollback transaction if the trip insertion fails
+                throw e;
+            }
+
+            // Commit the transaction
+            connection.commit();
+            // Restore the default behavior
+            connection.setAutoCommit(true);
+        }
     }
 }
