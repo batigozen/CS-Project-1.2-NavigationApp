@@ -3,6 +3,7 @@
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.SVGPath?>
@@ -15,12 +16,31 @@
             <Pane fx:id="UIPane" layoutX="-1.0" layoutY="2.0" prefHeight="800.0" prefWidth="1360.0">
                <children>
                   <Pane layoutX="85.0" layoutY="60.0" prefHeight="16.0" prefWidth="44.0" style="-fx-background-color: ffffffcb; -fx-background-radius: 3px;" visible="false" />
-               </children></Pane>
-            <Pane fx:id="RoutesPane" layoutX="1030.0" prefHeight="799.0" prefWidth="330.0" style="-fx-background-color: #eceaeccc;" visible="false">
-               <children>
-                  <Pane layoutX="10.0" layoutY="210.0" prefHeight="70.0" prefWidth="310.0" style="-fx-background-color: white; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #d1d1d1; -fx-border-radius: 10px;" visible="false">
+                  <Pane fx:id="ControlPane1" layoutX="364.0" layoutY="101.0" prefHeight="437.0" prefWidth="328.0" style="-fx-background-color: white; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #d1d1d1; -fx-border-radius: 10px;">
                      <children>
-                        <Label layoutX="110.0" layoutY="30.0" text="12.5 minutes">
+                        <Label layoutX="90.0" layoutY="113.0" textFill="WHITE">
+                           <font>
+                              <Font name="Helvetica" size="15.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="16.0" layoutY="15.0" text="Settings">
+                           <font>
+                              <Font name="Frutiger Bold" size="16.0" />
+                           </font>
+                        </Label>
+                        <SVGPath content="M620,305.666v-51.333l-31.5-5.25c-2.333-8.75-5.833-16.917-9.917-23.917L597.25,199.5l-36.167-36.75l-26.25,18.083c-7.583-4.083-15.75-7.583-23.916-9.917L505.667,140h-51.334l-5.25,31.5c-8.75,2.333-16.333,5.833-23.916,9.916L399.5,163.333L362.75,199.5l18.667,25.666c-4.083,7.584-7.583,15.75-9.917,24.5l-31.5,4.667v51.333l31.5,5.25c2.333,8.75,5.833,16.334,9.917,23.917l-18.667,26.25l36.167,36.167l26.25-18.667c7.583,4.083,15.75,7.583,24.5,9.917l5.25,30.916h51.333l5.25-31.5c8.167-2.333,16.333-5.833,23.917-9.916l26.25,18.666l36.166-36.166l-18.666-26.25c4.083-7.584,7.583-15.167,9.916-23.917L620,305.666z M480,333.666c-29.75,0-53.667-23.916-53.667-53.666s24.5-53.667,53.667-53.667S533.667,250.25,533.667,280S509.75,333.666,480,333.666z" layoutX="-193.0" layoutY="-261.0" scaleX="0.06" scaleY="0.06">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                        </SVGPath>
+                     </children>
+                  </Pane>
+               </children></Pane>
+            <Pane fx:id="RoutesPane" layoutX="1030.0" prefHeight="799.0" prefWidth="330.0" style="-fx-background-color: #eceaeccc;">
+               <children>
+                  <Pane layoutX="10.0" layoutY="240.0" prefHeight="70.0" prefWidth="310.0" style="-fx-background-color: white; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #d1d1d1; -fx-border-radius: 10px;">
+                     <children>
+                        <Label layoutX="110.0" layoutY="30.0" text="12.5 minutes" visible="false">
                            <font>
                               <Font name="Frutiger" size="15.0" />
                            </font>
@@ -32,7 +52,7 @@
                            </font>
                         </Label>
                         <SVGPath content="M367.524,92.122c-4.208-21.045-17.678-29.463-37.882-37.882c-19.918-8.299-67.648-18.229-102.872-18.507    C191.548,36.012,143.819,45.941,123.9,54.24c-20.204,8.418-33.673,16.836-37.882,37.882L70.866,208.794V369.56h26.096v25.211    c0,30.739,44.984,30.739,44.984,0V369.56h83.048h0.263h86.341v25.211c0,30.739,44.983,30.739,44.983,0V369.56h26.096V208.794    L367.524,92.122z M162.625,65.184h62.631h65.662c12.628,0,12.628,18.941,0,18.941h-65.815h-62.478    C149.997,84.125,149.997,65.184,162.625,65.184z M119.472,319.162c-11.918,0-21.58-9.662-21.58-21.58s9.662-21.579,21.58-21.579    s21.58,9.661,21.58,21.579S131.39,319.162,119.472,319.162z M225.256,221.09H110.797c-11.206,0-13.552-8.051-12.452-16.162    l11.793-84.621c1.62-10.281,5.105-17.059,18.444-17.059h96.521h99.857c13.34,0,16.824,6.778,18.443,17.059l11.795,84.621    c1.1,8.111-1.246,16.162-12.452,16.162H225.256z M334.07,319.162c-11.918,0-21.579-9.662-21.579-21.58    s9.661-21.579,21.579-21.579s21.579,9.661,21.579,21.579S345.988,319.162,334.07,319.162z" layoutX="-152.0" layoutY="-198.0" scaleX="0.1" scaleY="0.1" />
-                        <Label layoutX="245.0" layoutY="20.0" text="5 km">
+                        <Label layoutX="245.0" layoutY="20.0" text="5 km" visible="false">
                            <font>
                               <Font name="Frutiger" size="18.0" />
                            </font>
@@ -42,11 +62,12 @@
                               <Font name="Frutiger" size="11.0" />
                            </font>
                         </Label>
-                        <Label layoutX="268.0" layoutY="51.0" text="DIRECT">
+                        <Label layoutX="268.0" layoutY="51.0" text="DIRECT" visible="false">
                            <font>
                               <Font name="Frutiger" size="11.0" />
                            </font>
                         </Label>
+                        <ProgressIndicator layoutX="280.0" layoutY="8.0" prefHeight="22.0" prefWidth="22.0" style="-fx-progress-color: black;" />
                      </children>
                      <cursor>
                         <Cursor fx:constant="HAND" />
@@ -231,6 +252,11 @@
                   </Button>
                   <SVGPath content="M16.63,105.75c0.01-4.03,2.3-7.97,6.03-12.38L1.09,79.73c-1.36-0.59-1.33-1.42-0.54-2.4l4.57-3.9c0.83-0.51,1.71-0.73,2.66-0.47l26.62,4.5l22.18-24.02L4.8,18.41c-1.31-0.77-1.42-1.64-0.07-2.65l7.47-5.96l67.5,18.97L99.64,7.45c6.69-5.79,13.19-8.38,18.18-7.15c2.75,0.68,3.72,1.5,4.57,4.08c1.65,5.06-0.91,11.86-6.96,18.86L94.11,43.18l18.97,67.5l-5.96,7.47c-1.01,1.34-1.88,1.23-2.65-0.07L69.43,66.31L45.41,88.48l4.5,26.62c0.26,0.94,0.05,1.82-0.47,2.66l-3.9,4.57c-0.97,0.79-1.81,0.82-2.4-0.54l-13.64-21.57c-4.43,3.74-8.37,6.03-12.42,6.03C16.71,106.24,16.63,106.11,16.63,105.75L16.63,105.75z" layoutX="-28.0" layoutY="67.0" scaleX="0.1" scaleY="0.1" />
                   <SVGPath content="M870.4 0a153.6 153.6 0 0 0-153.6 153.6c0 133.632 153.6 307.2 153.6 307.2s153.6-173.568 153.6-307.2a153.6 153.6 0 0 0-153.6-153.6z m0 230.4A76.8 76.8 0 1 1 947.2 153.6 76.8 76.8 0 0 1 870.4 230.4zM256 256a256 256 0 0 0-256 256c0 222.72 256 512 256 512s256-289.28 256-512a256 256 0 0 0-256-256z m0 384A128 128 0 1 1 384 512 128 128 0 0 1 256 640zM669.184 538.624a204.8 204.8 0 0 0-13.312 81.408v14.848h51.2v-13.312a159.232 159.232 0 0 1 9.216-61.44 129.024 129.024 0 0 1 5.632-11.776l-45.056-24.576q-4.096 6.656-7.68 14.848zM713.728 475.648l34.304 37.888a174.08 174.08 0 0 1 79.36-38.912l-11.264-51.2a224.768 224.768 0 0 0-102.4 52.224zM319.488 972.8l4.608 51.2c36.864-3.072 71.68-7.68 102.4-12.8l-8.704-51.2c-29.184 5.632-62.976 9.728-98.304 12.8zM606.72 892.928l-6.656 5.12 30.72 40.96 9.216-7.168a194.56 194.56 0 0 0 59.904-86.016l-48.64-16.896a141.824 141.824 0 0 1-44.544 64zM467.968 950.784l11.264 51.2a530.944 530.944 0 0 0 102.4-33.28l-20.992-47.104a487.424 487.424 0 0 1-92.672 29.184zM658.944 687.104c0 20.48 3.072 41.472 3.072 62.464v35.328l51.2 5.12a403.456 403.456 0 0 0 0-40.448c0-22.016 0-44.544-3.072-66.048z" layoutX="-342.0" layoutY="-384.0" scaleX="0.015" scaleY="0.015" />
+                  <SVGPath content="M620,305.666v-51.333l-31.5-5.25c-2.333-8.75-5.833-16.917-9.917-23.917L597.25,199.5l-36.167-36.75l-26.25,18.083c-7.583-4.083-15.75-7.583-23.916-9.917L505.667,140h-51.334l-5.25,31.5c-8.75,2.333-16.333,5.833-23.916,9.916L399.5,163.333L362.75,199.5l18.667,25.666c-4.083,7.584-7.583,15.75-9.917,24.5l-31.5,4.667v51.333l31.5,5.25c2.333,8.75,5.833,16.334,9.917,23.917l-18.667,26.25l36.167,36.167l26.25-18.667c7.583,4.083,15.75,7.583,24.5,9.917l5.25,30.916h51.333l5.25-31.5c8.167-2.333,16.333-5.833,23.917-9.916l26.25,18.666l36.166-36.166l-18.666-26.25c4.083-7.584,7.583-15.167,9.916-23.917L620,305.666z M480,333.666c-29.75,0-53.667-23.916-53.667-53.666s24.5-53.667,53.667-53.667S533.667,250.25,533.667,280S509.75,333.666,480,333.666z" layoutX="-193.0" layoutY="-261.0" scaleX="0.06" scaleY="0.06">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </SVGPath>
                </children>
             </Pane>
             <Pane fx:id="ErrorPopUp" layoutX="710.0" layoutY="10.0" prefHeight="57.0" prefWidth="310.0" style="-fx-background-color: #f89d93cc; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #ff3636; -fx-border-radius: 10px;" visible="false">
