@@ -14,9 +14,8 @@ import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.errors.ServiceDownException;
 import net.group6.transitor.backend.logic.ConfigController;
-import net.group6.transitor.backend.models.postcode.District;
-import net.group6.transitor.backend.models.postcode.Neighbourhood;
-import net.group6.transitor.backend.models.postcode.PostCode;
+import net.group6.transitor.backend.models.postcode.*;
+import net.group6.transitor.backend.models.bus.*;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
 import net.group6.transitor.utils.Utils;
@@ -67,10 +66,27 @@ public class DataFacade {
         int codesCount = SQLInterface.getPostCodeCount(postcodesDataSource);
         int neighborhoodsCount = SQLInterface.getNeighborhoodCount(postcodesDataSource);
         int districtCount = SQLInterface.getDistrictCount(postcodesDataSource);
+        int agencyCount = SQLInterface.getAgencyCount(postcodesDataSource);
+        int busRouteCount = SQLInterface.getBusRouteCount(postcodesDataSource);
+        int shapeCount = SQLInterface.getShapeCount(postcodesDataSource);
+        int stopCount = SQLInterface.getStopCount(postcodesDataSource);
+        int stopTimeCount = SQLInterface.getStopTimeCount(postcodesDataSource);
+        int transferCount = SQLInterface.getTransferCount(postcodesDataSource);
+        int tripCount = SQLInterface.getTripCount(postcodesDataSource);
 
+        // Check if postcode dataset has been loaded
+        // TODO Beware of magin numbers!
         if (codesCount < 2780 || districtCount < 7 || neighborhoodsCount < 44) {
             // Load dataset
             loadCSVDataset();
+        }
+
+        // Check i f bus route dataset has been loaded
+        if (agencyCount < 36 || busRouteCount < 2645 || shapeCount < 3790606 || stopCount < 67485
+                || stopTimeCount < 12005956
+                || transferCount < 90220 || tripCount < 645980) {
+            // Load dataset
+            loadBusRouteDataset();
         }
     }
 
@@ -100,20 +116,72 @@ public class DataFacade {
         }
 
         // Dump to database
-        for (PostCode postcode : postcodes) {
-            SQLInterface.insertPostCode(postcodesDataSource, postcode);
-
-        }
-
         for (District district : districts) {
             SQLInterface.insertDistrict(postcodesDataSource, district);
-
         }
 
+        for (PostCode postcode : postcodes) {
+            SQLInterface.insertPostCode(postcodesDataSource, postcode);
+        }
+
+        // Due to CSV data incompleteness, this insertion is tricky
         for (Neighbourhood neighbourhood : neighbourhoods) {
             SQLInterface.insertNeighborhood(postcodesDataSource, neighbourhood);
-
         }
+    }
+
+    /**
+     * Functional interface for inserting data into the database
+     */
+    @FunctionalInterface
+    private interface ThrowingBiConsumer<T, U> {
+        void accept(T t, U u) throws SQLException;
+    }
+
+    /**
+     * Load the GTFS dataset into the database.
+     * Should run only once.
+     */
+    public void loadBusRouteDataset() throws IOException, SQLException {
+        SQLInterface.optimizeDatabaseForBulkInsert(this.postcodesDataSource);
+        loadAndProcess(config.datasets.gtfs.agency, Agency.class, SQLInterface::insertAgencies);
+        loadAndProcess(config.datasets.gtfs.routes, BusRoute.class, SQLInterface::insertBusRoutes);
+        loadAndProcess(config.datasets.gtfs.shapes, Shape.class, SQLInterface::insertShapes);
+        loadAndProcess(config.datasets.gtfs.stops, Stop.class, SQLInterface::insertStops);
+        loadAndProcess(config.datasets.gtfs.trips, Trip.class, SQLInterface::insertTrips);
+        loadAndProcess(config.datasets.gtfs.stopTimes, StopTime.class, SQLInterface::insertStopTimes);
+        loadAndProcess(config.datasets.gtfs.transfers, Transfer.class, SQLInterface::insertTransfers);
+        SQLInterface.resetDatabaseAfterBulkInsert(this.postcodesDataSource);
+    }
+
+    /**
+     * Load and process a (.txt) dataset from a file,
+     * parse it into the specified type and process it with the according inserter
+     * function
+     * 
+     * @param filePath The path to the file
+     * @param type     The class type of the dataset
+     * @param inserter The inserter function
+     * @throws IOException
+     * @throws SQLException
+     */
+    private <T> void loadAndProcess(String filePath, Class<T> type,
+            ThrowingBiConsumer<HikariDataSource, List<T>> inserter)
+            throws IOException, SQLException {
+        int counter = 0;
+        BatchFileReader<T> reader = new BatchFileReader<>(filePath, type);
+
+        while (!reader.isClosed()) {
+            List<T> items = reader.readBatch(1000);
+            // Insert each item into database
+            inserter.accept(postcodesDataSource, items);
+            counter += items.size();
+            if (counter % 10000 == 0) {
+                Logger.debug(String.format("Loaded %d %s and inserted into database", counter, type.getSimpleName()));
+            }
+        }
+        reader.close();
+        Logger.info(String.format("Loaded %d %s and inserted into database", counter, type.getSimpleName()));
     }
 
     /**

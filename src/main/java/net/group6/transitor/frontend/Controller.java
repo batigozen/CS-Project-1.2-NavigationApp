@@ -281,7 +281,6 @@ public class Controller implements Initializable {
         routeCalculationTask.setOnSucceeded(event -> {
             Route route = routeCalculationTask.getValue();
             if (route != null) {
-                // TODO RouteList needs to be changed to accept a Route object
                 routeList.add(route);
                 RoutesPane.setVisible(true);
             }

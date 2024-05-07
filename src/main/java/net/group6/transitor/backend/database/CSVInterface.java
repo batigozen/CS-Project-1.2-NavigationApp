@@ -7,10 +7,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import net.group6.transitor.backend.models.postcode.District;
-import net.group6.transitor.backend.models.postcode.Neighbourhood;
-import net.group6.transitor.backend.models.postcode.PostCode;
 import net.group6.transitor.backend.models.routing.Coordinate;
+import net.group6.transitor.backend.models.postcode.*;
 import net.group6.transitor.utils.Utils;
 
 public class CSVInterface {
@@ -64,7 +62,14 @@ public class CSVInterface {
         return districts;
     }
 
-    // Read neighbourhoods per district
+    /**
+     * Read the neighbourhoods from the CSV file
+     * 
+     * @param filePath       Path to the file that contains neighbourhoods
+     * @param districtNumber The number of the district
+     * 
+     * @return Return the list of neighbourhoods
+     */
     public static List<Neighbourhood> readDistrictNeighbourhoods(String filePath, int districtNumber)
             throws IOException {
         List<Neighbourhood> neighborhoods = new ArrayList<>();
@@ -108,7 +113,7 @@ public class CSVInterface {
         }
         reader.close();
 
-        data.remove(0);
+        data.remove(0); // Remove the header row
         String[][] dataArray = data.toArray(new String[0][]); // ArrayList to Array
         return dataArray;
     }

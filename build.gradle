@@ -17,6 +17,7 @@ test {
 run {
     standardOutput = System.out
     errorOutput = System.err
+    jvmArgs '-ea'
 }
 
 tasks.test {
@@ -60,6 +61,7 @@ dependencies {
     implementation 'com.graphhopper:graphhopper-reader-osm:3.0-pre3'
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.0'
     implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.17.0'
+    implementation 'org.apache.commons:commons-csv:1.10.0'
 
 }
 

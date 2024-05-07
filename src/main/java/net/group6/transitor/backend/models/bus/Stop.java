@@ -1,5 +1,124 @@
 package net.group6.transitor.backend.models.bus;
 
 public class Stop {
+    private String stopId;
+    private Integer stopCode;
+    private String stopName;
+    private double stopLat;
+    private double stopLon;
+    private Integer locationType;
+    private String parentStation;
+    private String stopTimezone;
+    private Integer wheelchairBoarding;
+    private String platformCode;
+    private String zoneId;
 
+    public Stop(String stopId, Integer stopCode, String stopName, double stopLat, double stopLon, Integer locationType,
+            String parentStation, String stopTimezone, Integer wheelchairBoarding, String platformCode, String zoneId) {
+        this.stopId = stopId;
+        this.stopCode = stopCode;
+        this.stopName = stopName;
+        this.stopLat = stopLat;
+        this.stopLon = stopLon;
+        this.locationType = locationType;
+        this.parentStation = parentStation;
+        this.stopTimezone = stopTimezone;
+        this.wheelchairBoarding = wheelchairBoarding;
+        this.platformCode = platformCode;
+        this.zoneId = zoneId;
+    }
+
+    // Getters and setters
+    public String getStopId() {
+        return stopId;
+    }
+
+    public void setStopId(String stopId) {
+        this.stopId = stopId;
+    }
+
+    public Integer getStopCode() {
+        return stopCode;
+    }
+
+    public void setStopCode(Integer stopCode) {
+        this.stopCode = stopCode;
+    }
+
+    public String getStopName() {
+        return stopName;
+    }
+
+    public void setStopName(String stopName) {
+        this.stopName = stopName;
+    }
+
+    public double getStopLat() {
+        return stopLat;
+    }
+
+    public void setStopLat(double stopLat) {
+        this.stopLat = stopLat;
+    }
+
+    public double getStopLon() {
+        return stopLon;
+    }
+
+    public void setStopLon(double stopLon) {
+        this.stopLon = stopLon;
+    }
+
+    public Integer getLocationType() {
+        return locationType;
+    }
+
+    public void setLocationType(Integer locationType) {
+        this.locationType = locationType;
+    }
+
+    public String getParentStation() {
+        return parentStation;
+    }
+
+    public void setParentStation(String parentStation) {
+        this.parentStation = parentStation;
+    }
+
+    public String getStopTimezone() {
+        return stopTimezone;
+    }
+
+    public void setStopTimezone(String stopTimezone) {
+        this.stopTimezone = stopTimezone;
+    }
+
+    public Integer getWheelchairBoarding() {
+        return wheelchairBoarding;
+    }
+
+    public void setWheelchairBoarding(Integer wheelchairBoarding) {
+        this.wheelchairBoarding = wheelchairBoarding;
+    }
+
+    public String getPlatformCode() {
+        return platformCode;
+    }
+
+    public void setPlatformCode(String platformCode) {
+        this.platformCode = platformCode;
+    }
+
+    public String getZoneId() {
+        return zoneId;
+    }
+
+    public void setZoneId(String zoneId) {
+        this.zoneId = zoneId;
+    }
+
+    @Override
+    public String toString() {
+        return "Stop{" + "stopId=" + stopId + "}";
+    }
 }
