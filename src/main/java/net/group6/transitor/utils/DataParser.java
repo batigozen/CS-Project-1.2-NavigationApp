@@ -103,11 +103,15 @@ public class DataParser {
                 : String.format("Expected %d elements in the row for Stop parsing but got %d: %s",
                         Transfer.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
 
-        return new Transfer(
-                row[0], row[1],
-                parseIntegerSafely(row[2]), parseIntegerSafely(row[3]),
-                parseIntegerSafely(row[4]), parseIntegerSafely(row[5]),
-                parseIntegerSafely(row[6]), parseIntegerSafely(row[7]));
+        String fromStopId = row[0];
+        String toStopId = row[1];
+        Integer fromRouteId = parseIntegerSafely(row[2]);
+        Integer toRouteId = parseIntegerSafely(row[3]);
+        Integer fromTripId = parseIntegerSafely(row[4]);
+        Integer toTripId = parseIntegerSafely(row[5]);
+        Integer transferType = parseIntegerSafely(row[6]);
+
+        return new Transfer(fromStopId, toStopId, fromRouteId, toRouteId, fromTripId, toTripId, transferType);
     }
 
     private static Trip parseTrip(String[] row) {
@@ -115,11 +119,22 @@ public class DataParser {
                 : String.format("Expected %d elements in the row for Stop parsing but got %d: %s",
                         Trip.class.getDeclaredFields().length, row.length, Arrays.deepToString(row));
 
-        return new Trip(
-                parseIntegerSafely(row[0]), parseIntegerSafely(row[1]),
-                parseIntegerSafely(row[2]), row[3], row[4], row[5],
-                row[6], parseIntegerSafely(row[7]), row[8], row[9],
-                parseIntegerSafely(row[10]), parseIntegerSafely(row[11]));
+        Integer routeId = parseIntegerSafely(row[0]);
+        Integer serviceId = parseIntegerSafely(row[1]);
+        Integer tripId = parseIntegerSafely(row[2]);
+        String realtimeTripId = row[3];
+        String tripHeadsign = row[4];
+        String tripShortName = row[5];
+        String tripLongName = row[6];
+        Integer directionId = parseIntegerSafely(row[7]);
+        String blockId = row[8];
+        Integer shapeId = parseIntegerSafely(row[9]);
+        Integer wheelchairAccessible = parseIntegerSafely(row[10]);
+        Integer bikesAllowed = parseIntegerSafely(row[11]);
+
+        return new Trip(routeId, serviceId, tripId, realtimeTripId, tripHeadsign,
+                tripShortName, tripLongName, directionId, blockId, shapeId,
+                wheelchairAccessible, bikesAllowed);
     }
 
     /**

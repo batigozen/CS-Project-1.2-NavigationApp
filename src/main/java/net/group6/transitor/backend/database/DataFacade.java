@@ -82,7 +82,8 @@ public class DataFacade {
         }
 
         // Check i f bus route dataset has been loaded
-        if (agencyCount < 36 || busRouteCount < 2645 || shapeCount < 3790606 || stopCount < 67485
+        if (agencyCount < 36 || busRouteCount < 2645 || shapeCount < 3790606 ||
+                stopCount < 67485
                 || stopTimeCount < 12005956
                 || transferCount < 90220 || tripCount < 645980) {
             // Load dataset
@@ -172,11 +173,11 @@ public class DataFacade {
         BatchFileReader<T> reader = new BatchFileReader<>(filePath, type);
 
         while (!reader.isClosed()) {
-            List<T> items = reader.readBatch(1000);
+            List<T> items = reader.readBatch(10000);
             // Insert each item into database
             inserter.accept(postcodesDataSource, items);
             counter += items.size();
-            if (counter % 10000 == 0) {
+            if (counter % 100000 == 0) {
                 Logger.debug(String.format("Loaded %d %s and inserted into database", counter, type.getSimpleName()));
             }
         }

@@ -18,11 +18,11 @@ public class StopTime {
             Integer pickupType,
             Integer dropOffType, Integer timepoint, double shapeDistTraveled, double fareUnitsTraveled) {
         this.tripId = tripId;
+        this.stopSequence = stopSequence;
         this.stopId = stopId;
         this.stopHeadSign = stopHeadSign;
         this.arrivalTime = arrivalTime;
         this.departureTime = departureTime;
-        this.stopSequence = stopSequence;
         this.pickupType = pickupType;
         this.dropOffType = dropOffType;
         this.timepoint = timepoint;

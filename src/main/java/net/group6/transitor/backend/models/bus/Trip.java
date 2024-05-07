@@ -1,25 +1,25 @@
 package net.group6.transitor.backend.models.bus;
 
 public class Trip {
-    private Integer tripId;
     private Integer routeId;
     private Integer serviceId;
+    private Integer tripId;
     private String realtimeTripId;
     private String tripHeadsign;
     private String tripShortName;
     private String tripLongName;
     private Integer directionId;
     private String blockId;
-    private String shapeId;
+    private Integer shapeId;
     private Integer wheelchairAccessible;
     private Integer bikesAllowed;
 
-    public Trip(Integer tripId, Integer routeId, Integer serviceId, String realtimeTripId, String tripHeadsign,
+    public Trip(Integer routeId, Integer serviceId, Integer tripId, String realtimeTripId, String tripHeadsign,
             String tripShortName, String tripLongName, Integer directionId, String blockId,
-            String shapeId, Integer wheelchairAccessible, Integer bikesAllowed) {
-        this.tripId = tripId;
+            Integer shapeId, Integer wheelchairAccessible, Integer bikesAllowed) {
         this.routeId = routeId;
         this.serviceId = serviceId;
+        this.tripId = tripId;
         this.realtimeTripId = realtimeTripId;
         this.tripHeadsign = tripHeadsign;
         this.tripShortName = tripShortName;
@@ -104,11 +104,11 @@ public class Trip {
         this.blockId = blockId;
     }
 
-    public String getShapeId() {
+    public Integer getShapeId() {
         return shapeId;
     }
 
-    public void setShapeId(String shapeId) {
+    public void setShapeId(Integer shapeId) {
         this.shapeId = shapeId;
     }
 

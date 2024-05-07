@@ -1,5 +1,5 @@
 environment: "dev" # 'dev' or 'prod'. Other strings will break the program
-loggingLevel: 1 # 0: off, 1: debug, 2: info, 3: warn, 4: error, 5: fatal
+loggingLevel: 1 # 0: off, 1: debug, 2: info, 3: warn, 4: error
 
 dev:
   api:
