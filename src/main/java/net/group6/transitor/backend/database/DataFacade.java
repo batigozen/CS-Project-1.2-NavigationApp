@@ -51,6 +51,9 @@ public class DataFacade {
         // Set configuration
         this.api = new ExternalApiInterface();
 
+        // Create paths if not existent
+        SQLInterface.createPath("database");
+
         // Create SQL Database and connections based on the environment (dev/prod)
         String dataSourceString = "jdbc:sqlite:"
                 + (config.environment.equals("dev") ? config.dev.database.path : config.prod.database.path);
@@ -59,7 +62,6 @@ public class DataFacade {
         this.postcodesDataSource = dataSourceFactory.getDataSource(config.environment);
 
         // Generate Tables if they don't exist
-        SQLInterface.createPath("database");
         SQLInterface.createTables(postcodesDataSource);
 
         // Check if dataset has already been loaded into the database
