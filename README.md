@@ -174,7 +174,7 @@ CREATE TABLE  IF NOT EXISTS transfers (
     from_trip_id INTEGER,
     to_trip_id INTEGER,
     transfer_type INTEGER,
-    PRIMARY KEY (from_stop_id, to_stop_id, transfer_type),
+    PRIMARY KEY (from_stop_id, to_stop_id, from_trip_id, to_trip_id),
     FOREIGN KEY (from_stop_id) REFERENCES stops(stop_id),
     FOREIGN KEY (to_stop_id) REFERENCES stops(stop_id),
     FOREIGN KEY (from_route_id) REFERENCES busroutes(route_id),

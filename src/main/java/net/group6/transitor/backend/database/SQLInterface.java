@@ -139,7 +139,7 @@ public class SQLInterface {
                 "from_trip_id INTEGER," +
                 "to_trip_id INTEGER," +
                 "transfer_type INTEGER," +
-                "PRIMARY KEY (from_stop_id, to_stop_id, transfer_type)," +
+                "PRIMARY KEY (from_stop_id, to_stop_id, from_trip_id, to_trip_id)," +
                 "FOREIGN KEY (from_stop_id) REFERENCES stops(stop_id)," +
                 "FOREIGN KEY (to_stop_id) REFERENCES stops(stop_id)," +
                 "FOREIGN KEY (from_route_id) REFERENCES busroutes(route_id)," +
@@ -357,7 +357,7 @@ public class SQLInterface {
      * @throws SQLException if an SQL exception occurs
      */
     public static int getShapeCount(HikariDataSource dataSource) throws SQLException {
-        String sql = "SELECT COUNT(*) FROM shapes;";
+        String sql = "SELECT COUNT(*) FROM shape_points;";
         return getCount(dataSource, sql);
     }
 
@@ -1029,7 +1029,7 @@ public class SQLInterface {
      *                      if the transaction fails.
      */
     public static void insertTransfers(HikariDataSource dataSource, List<Transfer> transfers) throws SQLException {
-        String insertTransferSql = "INSERT OR IGNORE INTO transfers (from_stop_id, to_stop_id, from_route_id, to_route_id, from_trip_id, to_trip_id, transfer_type) VALUES (?, ?, ?, ?, ?, ?, ?);";
+        String insertTransferSql = "INSERT OR REPLACE INTO transfers (from_stop_id, to_stop_id, from_route_id, to_route_id, from_trip_id, to_trip_id, transfer_type) VALUES (?, ?, ?, ?, ?, ?, ?);";
 
         try (Connection connection = dataSource.getConnection()) {
             // Start a transaction

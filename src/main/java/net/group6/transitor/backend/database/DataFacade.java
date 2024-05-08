@@ -75,6 +75,10 @@ public class DataFacade {
         int stopTimeCount = SQLInterface.getStopTimeCount(postcodesDataSource);
         int transferCount = SQLInterface.getTransferCount(postcodesDataSource);
         int tripCount = SQLInterface.getTripCount(postcodesDataSource);
+        Logger.info(
+                "Found %d postcodes, %d districts, %d neighborhoods, %d agencies, %d bus routes, %d shapes, %d stops, %d stop times, %d transfers, %d trips"
+                        .formatted(codesCount, districtCount, neighborhoodsCount, agencyCount, busRouteCount,
+                                shapeCount, stopCount, stopTimeCount, transferCount, tripCount));
 
         // Check if postcode dataset has been loaded
         // TODO Beware of magin numbers!
