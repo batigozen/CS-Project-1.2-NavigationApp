@@ -51,6 +51,9 @@ public class DataFacade {
         // Set configuration
         this.api = new ExternalApiInterface();
 
+        // Create paths if not existent
+        SQLInterface.createPath("database");
+
         // Create SQL Database and connections based on the environment (dev/prod)
         String dataSourceString = "jdbc:sqlite:"
                 + (config.environment.equals("dev") ? config.dev.database.path : config.prod.database.path);
@@ -59,7 +62,6 @@ public class DataFacade {
         this.postcodesDataSource = dataSourceFactory.getDataSource(config.environment);
 
         // Generate Tables if they don't exist
-        SQLInterface.createPath("database");
         SQLInterface.createTables(postcodesDataSource);
 
         // Check if dataset has already been loaded into the database
@@ -73,6 +75,10 @@ public class DataFacade {
         int stopTimeCount = SQLInterface.getStopTimeCount(postcodesDataSource);
         int transferCount = SQLInterface.getTransferCount(postcodesDataSource);
         int tripCount = SQLInterface.getTripCount(postcodesDataSource);
+        Logger.info(
+                "Found %d postcodes, %d districts, %d neighborhoods, %d agencies, %d bus routes, %d shapes, %d stops, %d stop times, %d transfers, %d trips"
+                        .formatted(codesCount, districtCount, neighborhoodsCount, agencyCount, busRouteCount,
+                                shapeCount, stopCount, stopTimeCount, transferCount, tripCount));
 
         // Check if postcode dataset has been loaded
         // TODO Beware of magin numbers!
@@ -82,7 +88,8 @@ public class DataFacade {
         }
 
         // Check i f bus route dataset has been loaded
-        if (agencyCount < 36 || busRouteCount < 2645 || shapeCount < 3790606 || stopCount < 67485
+        if (agencyCount < 36 || busRouteCount < 2645 || shapeCount < 3790606 ||
+                stopCount < 67485
                 || stopTimeCount < 12005956
                 || transferCount < 90220 || tripCount < 645980) {
             // Load dataset
@@ -172,11 +179,11 @@ public class DataFacade {
         BatchFileReader<T> reader = new BatchFileReader<>(filePath, type);
 
         while (!reader.isClosed()) {
-            List<T> items = reader.readBatch(1000);
+            List<T> items = reader.readBatch(10000);
             // Insert each item into database
             inserter.accept(postcodesDataSource, items);
             counter += items.size();
-            if (counter % 10000 == 0) {
+            if (counter % 100000 == 0) {
                 Logger.debug(String.format("Loaded %d %s and inserted into database", counter, type.getSimpleName()));
             }
         }

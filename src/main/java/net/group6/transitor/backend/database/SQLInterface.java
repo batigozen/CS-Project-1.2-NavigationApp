@@ -8,8 +8,10 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import com.zaxxer.hikari.HikariDataSource;
 
@@ -43,182 +45,167 @@ public class SQLInterface {
      * @param conn the database connection
      */
     public static void createTables(HikariDataSource datasource) throws SQLException {
-        // SQL statement for creating the district table
-        String sqlDistrict = "CREATE TABLE IF NOT EXISTS district (\n"
-                + " key INTEGER PRIMARY KEY,\n"
-                + " name TEXT\n"
-                + ");";
+        String createDistrictTable = "CREATE TABLE IF NOT EXISTS district (" +
+                "key INTEGER PRIMARY KEY," +
+                "name TEXT);";
 
-        String sqlDistrictPostalCodes = "CREATE TABLE IF NOT EXISTS district_postalcodes (" +
-                "district_key INTEGER, " +
-                "postalcode INTEGER CHECK (postalcode >= 1000 AND postalcode <= 9999), " +
-                "PRIMARY KEY (district_key, postalcode), " +
-                "FOREIGN KEY (district_key) REFERENCES district(key) " +
-                ");";
+        String createDistrictPostcodesTable = "CREATE TABLE IF NOT EXISTS district_postalcodes (" +
+                "district_key INTEGER," +
+                "postalcode INTEGER CHECK (postalcode >= 1000 AND postalcode <= 9999)," +
+                "PRIMARY KEY (district_key, postalcode)," +
+                "FOREIGN KEY (district_key) REFERENCES district(key));";
 
-        // SQL statement for creating the postcodes table
-        String sqlPostcodes = "CREATE TABLE IF NOT EXISTS postcodes (\n"
-                + " key TEXT PRIMARY KEY,\n"
-                + " number INTEGER,\n"
-                + " longitude REAL,\n"
-                + " latitude REAL\n"
-                + ");";
+        String createPostcodesTable = "CREATE TABLE IF NOT EXISTS postcodes (" +
+                "key TEXT PRIMARY KEY," +
+                "number INTEGER," +
+                "longitude REAL," +
+                "latitude REAL);";
 
-        // SQL statement for creating the neighborhood table
-        String sqlNeighborhood = "CREATE TABLE IF NOT EXISTS neighborhood (\n"
-                + " key TEXT PRIMARY KEY,\n"
-                + " name TEXT,\n"
-                + " district_key INTEGER,\n"
-                + " start_postcode TEXT,\n"
-                + " end_postcode TEXT,\n"
-                + " FOREIGN KEY (district_key) REFERENCES district(key),\n"
-                + " FOREIGN KEY (start_postcode) REFERENCES postcodes(key),\n"
-                + " FOREIGN KEY (end_postcode) REFERENCES postcodes(key)\n"
-                + ");";
+        String createNeighborhoodTable = "CREATE TABLE IF NOT EXISTS neighborhood (" +
+                "key TEXT PRIMARY KEY," +
+                "name TEXT," +
+                "district_key INTEGER," +
+                "start_postcode TEXT," +
+                "end_postcode TEXT," +
+                "FOREIGN KEY (district_key) REFERENCES district(key)," +
+                "FOREIGN KEY (start_postcode) REFERENCES postcodes(key)," +
+                "FOREIGN KEY (end_postcode) REFERENCES postcodes(key));";
 
-        // SQL statement for creating the agencies table
-        String sqlAgencies = "CREATE TABLE IF NOT EXISTS agencies (\n"
-                + " agency_id TEXT PRIMARY KEY,\n"
-                + " agency_name TEXT NOT NULL,\n"
-                + " agency_url TEXT NOT NULL,\n"
-                + " agency_timezone TEXT NOT NULL,\n"
-                + " agency_phone TEXT\n"
-                + ");";
+        String createAgenciesTable = "CREATE TABLE IF NOT EXISTS agencies (" +
+                "agency_id TEXT PRIMARY KEY," +
+                "agency_name TEXT NOT NULL," +
+                "agency_url TEXT NOT NULL," +
+                "agency_timezone TEXT NOT NULL," +
+                "agency_phone TEXT);";
 
-        // SQL statement for creating the busroutes table
-        String sqlBusroutes = "CREATE TABLE IF NOT EXISTS busroutes (\n"
-                + " route_id INTEGER PRIMARY KEY,\n"
-                + " agency_id TEXT NOT NULL,\n"
-                + " route_short_name TEXT,\n"
-                + " route_long_name TEXT,\n"
-                + " route_desc TEXT,\n"
-                + " route_type INTEGER,\n"
-                + " route_color TEXT,\n"
-                + " route_text_color TEXT,\n"
-                + " route_url TEXT,\n"
-                + " FOREIGN KEY (agency_id) REFERENCES agencies(agency_id)\n"
-                + ");";
+        String createBusroutesTable = "CREATE TABLE IF NOT EXISTS busroutes (" +
+                "route_id INTEGER PRIMARY KEY," +
+                "agency_id TEXT NOT NULL," +
+                "route_short_name TEXT," +
+                "route_long_name TEXT," +
+                "route_desc TEXT," +
+                "route_type INTEGER," +
+                "route_color TEXT," +
+                "route_text_color TEXT," +
+                "route_url TEXT," +
+                "FOREIGN KEY (agency_id) REFERENCES agencies(agency_id));";
 
-        // SQL statement for creating the shapes table
-        String sqlShapes = "CREATE TABLE IF NOT EXISTS shapes (\n"
-                + " shape_id INTEGER,\n"
-                + " shape_pt_sequence INTEGER,\n"
-                + " shape_pt_lat REAL,\n"
-                + " shape_pt_lon REAL,\n"
-                + " shape_dist_traveled REAL,\n"
-                + " PRIMARY KEY (shape_id, shape_pt_sequence)\n"
-                + ");";
+        String createShapesTable = "CREATE TABLE IF NOT EXISTS shapes (" +
+                "shape_id INTEGER PRIMARY KEY);";
 
-        // SQL statement for creating the stops table
-        String sqlStops = "CREATE TABLE IF NOT EXISTS stops (\n"
-                + " stop_id TEXT PRIMARY KEY,\n"
-                + " stop_code INTEGER,\n"
-                + " stop_name TEXT NOT NULL,\n"
-                + " stop_lat REAL,\n"
-                + " stop_lon REAL,\n"
-                + " location_type INTEGER,\n"
-                + " parent_station TEXT,\n"
-                + " stop_timezone TEXT,\n"
-                + " wheelchair_boarding INTEGER,\n"
-                + " platform_code TEXT,\n"
-                + " zone_id TEXT\n"
-                + ");";
+        String createShapePointsTable = "CREATE TABLE IF NOT EXISTS shape_points (" +
+                "shape_id INTEGER," +
+                "shape_pt_sequence INTEGER," +
+                "shape_pt_lat REAL," +
+                "shape_pt_lon REAL," +
+                "shape_dist_traveled REAL," +
+                "PRIMARY KEY (shape_id, shape_pt_sequence)," +
+                "FOREIGN KEY (shape_id) REFERENCES shapes(shape_id));";
 
-        // SQL statement for creating the stoptimes table
-        String sqlStoptimes = "CREATE TABLE IF NOT EXISTS stoptimes (\n"
-                + " trip_id INTEGER,\n"
-                + " stop_id TEXT,\n"
-                + " arrival_time TEXT,\n"
-                + " departure_time TEXT,\n"
-                + " stop_sequence INTEGER,\n"
-                + " pickup_type INTEGER,\n"
-                + " drop_off_type INTEGER,\n"
-                + " timepoint INTEGER,\n"
-                + " shape_dist_traveled REAL,\n"
-                + " fare_units_traveled REAL,\n"
-                + " PRIMARY KEY (trip_id, stop_id, stop_sequence),\n"
-                + " FOREIGN KEY (trip_id) REFERENCES trips(trip_id),\n"
-                + " FOREIGN KEY (stop_id) REFERENCES stops(stop_id)\n"
-                + ");";
+        String createStopsTable = "CREATE TABLE IF NOT EXISTS stops (" +
+                "stop_id TEXT PRIMARY KEY," +
+                "stop_code INTEGER," +
+                "stop_name TEXT NOT NULL," +
+                "stop_lat REAL," +
+                "stop_lon REAL," +
+                "location_type INTEGER," +
+                "parent_station TEXT," +
+                "stop_timezone TEXT," +
+                "wheelchair_boarding INTEGER," +
+                "platform_code TEXT," +
+                "zone_id TEXT);";
 
-        // SQL statement for creating the transfers table
-        String sqlTransfers = "CREATE TABLE IF NOT EXISTS transfers (\n"
-                + " from_stop_id TEXT,\n"
-                + " to_stop_id TEXT,\n"
-                + " from_route_id INTEGER,\n"
-                + " to_route_id INTEGER,\n"
-                + " from_trip_id INTEGER,\n"
-                + " to_trip_id INTEGER,\n"
-                + " transfer_type INTEGER,\n"
-                + " min_transfer_time INTEGER,\n"
-                + " PRIMARY KEY (from_stop_id, to_stop_id, transfer_type),\n"
-                + " FOREIGN KEY (from_stop_id) REFERENCES stops(stop_id),\n"
-                + " FOREIGN KEY (to_stop_id) REFERENCES stops(stop_id),\n"
-                + " FOREIGN KEY (from_route_id) REFERENCES busroutes(route_id),\n"
-                + " FOREIGN KEY (to_route_id) REFERENCES busroutes(route_id),\n"
-                + " FOREIGN KEY (from_trip_id) REFERENCES trips(trip_id),\n"
-                + " FOREIGN KEY (to_trip_id) REFERENCES trips(trip_id)\n"
-                + ");";
+        String createStoptimesTable = "CREATE TABLE IF NOT EXISTS stoptimes (" +
+                "trip_id INTEGER," +
+                "stop_sequence INTEGER," +
+                "stop_id TEXT," +
+                "stop_headsign TEXT," +
+                "arrival_time TEXT," +
+                "departure_time TEXT," +
+                "pickup_type INTEGER," +
+                "drop_off_type INTEGER," +
+                "timepoint INTEGER," +
+                "shape_dist_traveled REAL," +
+                "fare_units_traveled REAL," +
+                "PRIMARY KEY (trip_id, stop_id, stop_sequence)," +
+                "FOREIGN KEY (trip_id) REFERENCES trips(trip_id) DEFERRABLE INITIALLY DEFERRED," +
+                "FOREIGN KEY (stop_id) REFERENCES stops(stop_id) DEFERRABLE INITIALLY DEFERRED);";
 
-        // SQL statement for creating the trips table
-        String sqlTrips = "CREATE TABLE IF NOT EXISTS trips (\n"
-                + " trip_id INTEGER PRIMARY KEY,\n"
-                + " route_id INTEGER NOT NULL,\n"
-                + " service_id INTEGER,\n"
-                + " realtime_trip_id TEXT,\n"
-                + " trip_headsign TEXT,\n"
-                + " trip_short_name TEXT,\n"
-                + " trip_long_name TEXT,\n"
-                + " direction_id INTEGER,\n"
-                + " block_id TEXT,\n"
-                + " shape_id INTEGER,\n"
-                + " wheelchair_accessible INTEGER,\n"
-                + " bikes_allowed INTEGER,\n"
-                + " FOREIGN KEY (route_id) REFERENCES busroutes(route_id),\n"
-                + " FOREIGN KEY (shape_id) REFERENCES shapes(shape_id)\n"
-                + ");";
+        String createTransfersTable = "CREATE TABLE IF NOT EXISTS transfers (" +
+                "from_stop_id TEXT," +
+                "to_stop_id TEXT," +
+                "from_route_id INTEGER," +
+                "to_route_id INTEGER," +
+                "from_trip_id INTEGER," +
+                "to_trip_id INTEGER," +
+                "transfer_type INTEGER," +
+                "PRIMARY KEY (from_stop_id, to_stop_id, from_trip_id, to_trip_id)," +
+                "FOREIGN KEY (from_stop_id) REFERENCES stops(stop_id)," +
+                "FOREIGN KEY (to_stop_id) REFERENCES stops(stop_id)," +
+                "FOREIGN KEY (from_route_id) REFERENCES busroutes(route_id)," +
+                "FOREIGN KEY (to_route_id) REFERENCES busroutes(route_id)," +
+                "FOREIGN KEY (from_trip_id) REFERENCES trips(trip_id)," +
+                "FOREIGN KEY (to_trip_id) REFERENCES trips(trip_id));";
 
-        // SQL statements for creating indexes for the bus routes tables
-        String sqlIndexes = """
-                -- Indexes on the 'stops' table for proximity searches
-                CREATE INDEX IF NOT EXISTS idx_stops_lat_lon ON stops(stop_lat, stop_lon);
+        String createTripsTable = "CREATE TABLE IF NOT EXISTS trips (" +
+                "trip_id INTEGER PRIMARY KEY," +
+                "route_id INTEGER NOT NULL," +
+                "service_id INTEGER," +
+                "realtime_trip_id TEXT," +
+                "trip_headsign TEXT," +
+                "trip_short_name TEXT," +
+                "trip_long_name TEXT," +
+                "direction_id INTEGER," +
+                "block_id TEXT," +
+                "shape_id INTEGER," +
+                "wheelchair_accessible INTEGER," +
+                "bikes_allowed INTEGER," +
+                "FOREIGN KEY (route_id) REFERENCES busroutes(route_id)," +
+                "FOREIGN KEY (shape_id) REFERENCES shapes(shape_id) DEFERRABLE INITIALLY DEFERRED);";
 
-                -- Indexes on foreign keys in 'busroutes' to improve join performance with 'agencies'
-                CREATE INDEX IF NOT EXISTS idx_busroutes_agency_id ON busroutes(agency_id);
+        // Indexes for 'stops', 'busroutes', 'stoptimes', 'transfers', and 'trips'
+        String createIndexesForStopsAndRoutes = "CREATE INDEX IF NOT EXISTS idx_stops_lat_lon ON stops(stop_lat, stop_lon);"
+                +
+                "CREATE INDEX IF NOT EXISTS idx_busroutes_agency_id ON busroutes(agency_id);";
 
-                -- Indexes on foreign keys in 'stoptimes' to improve join performance with 'trips' and 'stops'
-                CREATE INDEX IF NOT EXISTS idx_stoptimes_trip_id ON stoptimes(trip_id);
-                CREATE INDEX IF NOT EXISTS idx_stoptimes_stop_id ON stoptimes(stop_id);
+        String createIndexesForStoptimes = "CREATE INDEX IF NOT EXISTS idx_stoptimes_trip_id ON stoptimes(trip_id);" +
+                "CREATE INDEX IF NOT EXISTS idx_stoptimes_stop_id ON stoptimes(stop_id);";
 
-                -- Indexes on foreign keys in 'transfers' for quick look-up of stop and route connections
-                CREATE INDEX IF NOT EXISTS idx_transfers_from_stop_id ON transfers(from_stop_id);
-                CREATE INDEX IF NOT EXISTS idx_transfers_to_stop_id ON transfers(to_stop_id);
-                CREATE INDEX IF NOT EXISTS idx_transfers_from_route_id ON transfers(from_route_id);
-                CREATE INDEX IF NOT EXISTS idx_transfers_to_route_id ON transfers(to_route_id);
-                CREATE INDEX IF NOT EXISTS idx_transfers_from_trip_id ON transfers(from_trip_id);
-                CREATE INDEX IF NOT EXISTS idx_transfers_to_trip_id ON transfers(to_trip_id);
+        String createIndexesForTransfers = "CREATE INDEX IF NOT EXISTS idx_transfers_from_stop_id ON transfers(from_stop_id);"
+                +
+                "CREATE INDEX IF NOT EXISTS idx_transfers_to_stop_id ON transfers(to_stop_id);" +
+                "CREATE INDEX IF NOT EXISTS idx_transfers_from_route_id ON transfers(from_route_id);" +
+                "CREATE INDEX IF NOT EXISTS idx_transfers_to_route_id ON transfers(to_route_id);" +
+                "CREATE INDEX IF NOT EXISTS idx_transfers_from_trip_id ON transfers(from_trip_id);" +
+                "CREATE INDEX IF NOT EXISTS idx_transfers_to_trip_id ON transfers(to_trip_id);";
 
-                -- Indexes on 'trips' to improve joins on 'busroutes' and 'shapes'
-                CREATE INDEX IF NOT EXISTS idx_trips_route_id ON trips(route_id);
-                CREATE INDEX IF NOT EXISTS idx_trips_shape_id ON trips(shape_id);
-                """;
+        String createIndexesForTrips = "CREATE INDEX IF NOT EXISTS idx_trips_route_id ON trips(route_id);" +
+                "CREATE INDEX IF NOT EXISTS idx_trips_shape_id ON trips(shape_id);";
 
         try (Connection connection = datasource.getConnection()) {
             // Use the connection for your operation
             Statement stmt = connection.createStatement();
             // Create tables
-            stmt.execute(sqlDistrict);
-            stmt.execute(sqlDistrictPostalCodes);
-            stmt.execute(sqlPostcodes);
-            stmt.execute(sqlNeighborhood);
-            stmt.execute(sqlAgencies);
-            stmt.execute(sqlBusroutes);
-            stmt.execute(sqlShapes);
-            stmt.execute(sqlStops);
-            stmt.execute(sqlStoptimes);
-            stmt.execute(sqlTransfers);
-            stmt.execute(sqlTrips);
-            stmt.execute(sqlIndexes);
+            stmt.execute(createDistrictTable);
+            stmt.execute(createDistrictPostcodesTable);
+            stmt.execute(createPostcodesTable);
+            stmt.execute(createNeighborhoodTable);
+            stmt.execute(createAgenciesTable);
+            stmt.execute(createBusroutesTable);
+            stmt.execute(createShapesTable);
+            stmt.execute(createShapePointsTable);
+            stmt.execute(createStopsTable);
+            stmt.execute(createStoptimesTable);
+            stmt.execute(createTransfersTable);
+            stmt.execute(createTripsTable);
+            // Create indexes
+            stmt.execute(createIndexesForStopsAndRoutes);
+            stmt.execute(createIndexesForStoptimes);
+            stmt.execute(createIndexesForTransfers);
+            stmt.execute(createIndexesForTrips);
+            // Close the statement
+            stmt.close();
+            // Log the successful creation of tables
             Logger.info("Tables have been created.");
         } catch (Exception e) {
             // Handle the exception
@@ -370,7 +357,7 @@ public class SQLInterface {
      * @throws SQLException if an SQL exception occurs
      */
     public static int getShapeCount(HikariDataSource dataSource) throws SQLException {
-        String sql = "SELECT COUNT(*) FROM shapes;";
+        String sql = "SELECT COUNT(*) FROM shape_points;";
         return getCount(dataSource, sql);
     }
 
@@ -451,8 +438,8 @@ public class SQLInterface {
      * @throws SQLException if an SQL exception occurs
      */
     public static void insertDistrict(HikariDataSource dataSource, District district) throws SQLException {
-        String insertDistrictSql = "INSERT OR REPLACE INTO district (key, name) VALUES (?, ?);";
-        String insertPostalCodeSql = "INSERT OR REPLACE INTO district_postalcodes (district_key, postalcode) VALUES (?, ?);";
+        String insertDistrictSql = "INSERT OR IGNORE INTO district (key, name) VALUES (?, ?);";
+        String insertPostalCodeSql = "INSERT OR IGNORE INTO district_postalcodes (district_key, postalcode) VALUES (?, ?);";
 
         try (Connection connection = dataSource.getConnection()) {
             // Start a transaction
@@ -497,7 +484,7 @@ public class SQLInterface {
      */
     public static void insertPostCode(HikariDataSource datasource, PostCode postcode)
             throws SQLException {
-        String sql = "INSERT OR REPLACE INTO postcodes(key, number, longitude, latitude) VALUES(?, ?, ?, ?);";
+        String sql = "INSERT OR IGNORE INTO postcodes(key, number, longitude, latitude) VALUES(?, ?, ?, ?);";
 
         try (Connection connection = datasource.getConnection();
                 PreparedStatement pstmt = connection.prepareStatement(sql)) {
@@ -518,7 +505,7 @@ public class SQLInterface {
      */
     public static void insertNeighborhood(HikariDataSource datasource, Neighbourhood neighbourhood)
             throws SQLException {
-        String sql = "INSERT OR REPLACE INTO neighborhood(key, name, district_key, start_postcode, end_postcode) VALUES(?, ?, ?, ?, ?)";
+        String sql = "INSERT OR IGNORE INTO neighborhood(key, name, district_key, start_postcode, end_postcode) VALUES(?, ?, ?, ?, ?)";
 
         // Disable foreign key checks to allow inserting neighborhoods with missing
         // start or end postcodes
@@ -771,7 +758,7 @@ public class SQLInterface {
      *                      if the transaction fails.
      */
     public static void insertAgencies(HikariDataSource dataSource, List<Agency> agencies) throws SQLException {
-        String insertAgencySql = "INSERT OR REPLACE INTO agencies (agency_id, agency_name, agency_url, agency_timezone, agency_phone) VALUES (?, ?, ?, ?, ?);";
+        String insertAgencySql = "INSERT OR IGNORE INTO agencies (agency_id, agency_name, agency_url, agency_timezone, agency_phone) VALUES (?, ?, ?, ?, ?);";
 
         try (Connection connection = dataSource.getConnection()) {
             // Start a transaction
@@ -810,7 +797,7 @@ public class SQLInterface {
      *                      if the transaction fails.
      */
     public static void insertBusRoutes(HikariDataSource dataSource, List<BusRoute> busRoutes) throws SQLException {
-        String insertBusRouteSql = "INSERT OR REPLACE INTO busroutes (route_id, agency_id, route_short_name, route_long_name, route_desc, route_type, route_color, route_text_color, route_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);";
+        String insertBusRouteSql = "INSERT OR IGNORE INTO busroutes (route_id, agency_id, route_short_name, route_long_name, route_desc, route_type, route_color, route_text_color, route_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);";
 
         try (Connection connection = dataSource.getConnection()) {
             // Start a transaction
@@ -852,24 +839,37 @@ public class SQLInterface {
      *                      if the transaction fails.
      */
     public static void insertShapes(HikariDataSource dataSource, List<Shape> shapes) throws SQLException {
-        String insertShapeSql = "INSERT OR REPLACE INTO shapes (shape_id, shape_pt_sequence, shape_pt_lat, shape_pt_lon, shape_dist_traveled) VALUES (?, ?, ?, ?, ?);";
+        String insertShapeSql = "INSERT OR IGNORE INTO shapes (shape_id) VALUES (?);";
+        String insertShapePointSql = "INSERT OR IGNORE INTO shape_points (shape_id, shape_pt_sequence, shape_pt_lat, shape_pt_lon, shape_dist_traveled) VALUES (?, ?, ?, ?, ?);";
 
         Connection connection = dataSource.getConnection();
         try {
             connection.setAutoCommit(false); // Disable auto-commit
 
             PreparedStatement insertShapeStmt = connection.prepareStatement(insertShapeSql);
+            PreparedStatement insertShapePointStmt = connection.prepareStatement(insertShapePointSql);
+
+            // Using a set to track which shape_ids have already been inserted
+            Set<Integer> insertedShapeIds = new HashSet<>();
 
             for (Shape shape : shapes) {
-                insertShapeStmt.setInt(1, shape.getShapeId());
-                insertShapeStmt.setInt(2, shape.getShapePtSequence());
-                insertShapeStmt.setDouble(3, shape.getShapePtLat());
-                insertShapeStmt.setDouble(4, shape.getShapePtLon());
-                insertShapeStmt.setDouble(5, shape.getShapeDistTraveled());
-                insertShapeStmt.addBatch(); // Add to batch
+                // Insert shape_id into the shapes table if not already inserted
+                if (!insertedShapeIds.contains(shape.getShapeId())) {
+                    insertShapeStmt.setInt(1, shape.getShapeId());
+                    insertShapeStmt.executeUpdate();
+                    insertedShapeIds.add(shape.getShapeId());
+                }
+
+                // Insert shape point details into the shape_points table
+                insertShapePointStmt.setInt(1, shape.getShapeId());
+                insertShapePointStmt.setInt(2, shape.getShapePtSequence());
+                insertShapePointStmt.setDouble(3, shape.getShapePtLat());
+                insertShapePointStmt.setDouble(4, shape.getShapePtLon());
+                insertShapePointStmt.setDouble(5, shape.getShapeDistTraveled());
+                insertShapePointStmt.addBatch();
             }
 
-            insertShapeStmt.executeBatch(); // Execute all inserts as a single batch
+            insertShapePointStmt.executeBatch(); // Execute all inserts as a single batch for shape points
             connection.commit(); // Commit the transaction
         } catch (SQLException e) {
             connection.rollback(); // Rollback transaction on error
@@ -890,49 +890,54 @@ public class SQLInterface {
      *                      if the transaction fails.
      */
     public static void insertStops(HikariDataSource dataSource, List<Stop> stops) throws SQLException {
-        String insertStopSql = "INSERT OR REPLACE INTO stops (stop_id, stop_code, stop_name, stop_lat, stop_lon, location_type, parent_station, stop_timezone, wheelchair_boarding, platform_code, zone_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+        String insertStopSql = "INSERT OR IGNORE INTO stops (stop_id, stop_code, stop_name, stop_lat, stop_lon, location_type, parent_station, stop_timezone, wheelchair_boarding, platform_code, zone_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
 
         try (Connection connection = dataSource.getConnection()) {
-            // Start a transaction
             connection.setAutoCommit(false);
-
             try (PreparedStatement insertStopStmt = connection.prepareStatement(insertStopSql)) {
+                // Using a set to keep track of which stop_ids have already been processed or
+                // checked
+                Set<String> processedStopIds = new HashSet<>();
+
                 for (Stop stop : stops) {
-                    insertStopStmt.setString(1, stop.getStopId());
-                    if (stop.getStopCode() != null) {
-                        insertStopStmt.setInt(2, stop.getStopCode());
-                    } else {
-                        insertStopStmt.setNull(2, java.sql.Types.INTEGER);
+                    if (!processedStopIds.contains(stop.getStopId())) {
+                        insertStopStmt.setString(1, stop.getStopId());
+                        if (stop.getStopCode() != null) {
+                            insertStopStmt.setInt(2, stop.getStopCode());
+                        } else {
+                            insertStopStmt.setNull(2, java.sql.Types.INTEGER);
+                        }
+                        insertStopStmt.setString(3, stop.getStopName());
+                        insertStopStmt.setDouble(4, stop.getStopLat());
+                        insertStopStmt.setDouble(5, stop.getStopLon());
+                        if (stop.getLocationType() != null) {
+                            insertStopStmt.setInt(6, stop.getLocationType());
+                        } else {
+                            insertStopStmt.setNull(6, java.sql.Types.INTEGER);
+                        }
+                        insertStopStmt.setString(7, stop.getParentStation());
+                        insertStopStmt.setString(8, stop.getStopTimezone());
+                        if (stop.getWheelchairBoarding() != null) {
+                            insertStopStmt.setInt(9, stop.getWheelchairBoarding());
+                        } else {
+                            insertStopStmt.setNull(9, java.sql.Types.INTEGER);
+                        }
+                        insertStopStmt.setString(10, stop.getPlatformCode());
+                        insertStopStmt.setString(11, stop.getZoneId());
+                        insertStopStmt.addBatch();
+
+                        // Mark this stop_id as processed
+                        processedStopIds.add(stop.getStopId());
                     }
-                    insertStopStmt.setString(3, stop.getStopName());
-                    insertStopStmt.setDouble(4, stop.getStopLat());
-                    insertStopStmt.setDouble(5, stop.getStopLon());
-                    if (stop.getLocationType() == null) {
-                        insertStopStmt.setNull(6, java.sql.Types.INTEGER);
-                    } else {
-                        insertStopStmt.setInt(6, stop.getLocationType());
-                    }
-                    insertStopStmt.setString(7, stop.getParentStation());
-                    insertStopStmt.setString(8, stop.getStopTimezone());
-                    if (stop.getWheelchairBoarding() == null) {
-                        insertStopStmt.setNull(9, java.sql.Types.INTEGER);
-                    } else {
-                        insertStopStmt.setInt(9, stop.getWheelchairBoarding());
-                    }
-                    insertStopStmt.setString(10, stop.getPlatformCode());
-                    insertStopStmt.setString(11, stop.getZoneId());
-                    insertStopStmt.addBatch(); // Add to batch
                 }
                 insertStopStmt.executeBatch(); // Execute all inserts as a single batch
+                connection.commit(); // Commit the transaction
             } catch (SQLException e) {
-                connection.rollback(); // Rollback transaction if the stop insertion fails
+                connection.rollback(); // Rollback transaction on error
                 throw e;
+            } finally {
+                connection.setAutoCommit(true); // Restore auto-commit behavior
             }
-
-            // Commit the transaction
-            connection.commit();
-            // Restore the default behavior
-            connection.setAutoCommit(true);
         }
     }
 
@@ -947,59 +952,71 @@ public class SQLInterface {
      *                      if the transaction fails.
      */
     public static void insertStopTimes(HikariDataSource dataSource, List<StopTime> stopTimes) throws SQLException {
-        String insertStopTimeSql = "INSERT OR REPLACE INTO stoptimes (trip_id, stop_sequence, stop_id, stop_headsign, arrival_time, departure_time, pickup_type, drop_off_type, timepoint, shape_dist_traveled, fare_units_traveled) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+        String insertStopTimeSql = "INSERT OR IGNORE INTO stoptimes (trip_id, stop_sequence, stop_id, stop_headsign, arrival_time, departure_time, pickup_type, drop_off_type, timepoint, shape_dist_traveled, fare_units_traveled) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+        String checkTripIdSql = "SELECT EXISTS (SELECT 1 FROM trips WHERE trip_id = ?);";
+        String checkStopIdSql = "SELECT EXISTS (SELECT 1 FROM stops WHERE stop_id = ?);";
 
         try (Connection connection = dataSource.getConnection()) {
-            // Start a transaction
             connection.setAutoCommit(false);
 
-            try (PreparedStatement insertStopTimeStmt = connection.prepareStatement(insertStopTimeSql)) {
+            try (PreparedStatement insertStopTimeStmt = connection.prepareStatement(insertStopTimeSql);
+                    PreparedStatement checkTripIdStmt = connection.prepareStatement(checkTripIdSql);
+                    PreparedStatement checkStopIdStmt = connection.prepareStatement(checkStopIdSql)) {
+
                 for (StopTime stopTime : stopTimes) {
-                    insertStopTimeStmt.setInt(1, stopTime.getTripId());
-                    insertStopTimeStmt.setInt(2, stopTime.getStopSequence());
-                    insertStopTimeStmt.setString(3, stopTime.getStopId());
-                    insertStopTimeStmt.setString(4, stopTime.getStopHeadSign());
-                    insertStopTimeStmt.setString(5, stopTime.getArrivalTime());
-                    insertStopTimeStmt.setString(6, stopTime.getDepartureTime());
-
-                    // Check if the value is null before setting it, or setNull for nullable
-                    // integers
-                    if (stopTime.getPickupType() != null) {
-                        insertStopTimeStmt.setInt(7, stopTime.getPickupType());
-                    } else {
-                        insertStopTimeStmt.setNull(7, java.sql.Types.INTEGER);
+                    // Check foreign key constraints
+                    boolean tripIdExists = false;
+                    checkTripIdStmt.setInt(1, stopTime.getTripId());
+                    try (ResultSet rs = checkTripIdStmt.executeQuery()) {
+                        tripIdExists = rs.next() && rs.getInt(1) == 1;
                     }
 
-                    if (stopTime.getDropOffType() != null) {
-                        insertStopTimeStmt.setInt(8, stopTime.getDropOffType());
-                    } else {
-                        insertStopTimeStmt.setNull(8, java.sql.Types.INTEGER);
+                    boolean stopIdExists = false;
+                    checkStopIdStmt.setString(1, stopTime.getStopId());
+                    try (ResultSet rs = checkStopIdStmt.executeQuery()) {
+                        stopIdExists = rs.next() && rs.getInt(1) == 1;
                     }
 
-                    if (stopTime.getTimepoint() != null) {
-                        insertStopTimeStmt.setInt(9, stopTime.getTimepoint());
-                    } else {
-                        insertStopTimeStmt.setNull(9, java.sql.Types.INTEGER);
+                    if (!tripIdExists || !stopIdExists) {
+                        // Skip this stop time if the trip_id or stop_id does not exist
+                        if (!tripIdExists) {
+                            Logger.warning("Foreign key constraint failed (tripId not found) for trip_id: "
+                                    + stopTime.getTripId());
+                        }
+                        if (!stopIdExists) {
+                            Logger.warning("Foreign key constraint failed (stopId not found) for stop_id:"
+                                    + stopTime.getStopId());
+                        }
+                        throw new SQLException("Foreign key constraint failed for Trip ID: " +
+                                stopTime.getTripId());
                     }
 
-                    // Handling doubles which can accept nulls directly since JDBC handles null for
-                    // Double correctly
-                    insertStopTimeStmt.setObject(10, stopTime.getShapeDistTraveled(), java.sql.Types.DOUBLE);
-                    insertStopTimeStmt.setObject(11, stopTime.getFareUnitsTraveled(), java.sql.Types.DOUBLE);
-
-                    insertStopTimeStmt.addBatch(); // Add to batch
+                    prepareAndExecuteStopTimeInsert(insertStopTimeStmt, stopTime);
                 }
                 insertStopTimeStmt.executeBatch(); // Execute all inserts as a single batch
+                connection.commit();
             } catch (SQLException e) {
-                connection.rollback(); // Rollback transaction if the stop time insertion fails
+                connection.rollback();
                 throw e;
+            } finally {
+                connection.setAutoCommit(true);
             }
-
-            // Commit the transaction
-            connection.commit();
-            // Restore the default behavior
-            connection.setAutoCommit(true);
         }
+    }
+
+    private static void prepareAndExecuteStopTimeInsert(PreparedStatement stmt, StopTime stopTime) throws SQLException {
+        stmt.setInt(1, stopTime.getTripId());
+        stmt.setInt(2, stopTime.getStopSequence());
+        stmt.setString(3, stopTime.getStopId());
+        stmt.setString(4, stopTime.getStopHeadSign());
+        stmt.setString(5, stopTime.getArrivalTime());
+        stmt.setString(6, stopTime.getDepartureTime());
+        setNullableInt(stmt, 7, stopTime.getPickupType());
+        setNullableInt(stmt, 8, stopTime.getDropOffType());
+        setNullableInt(stmt, 9, stopTime.getTimepoint());
+        stmt.setObject(10, stopTime.getShapeDistTraveled(), java.sql.Types.DOUBLE);
+        stmt.setObject(11, stopTime.getFareUnitsTraveled(), java.sql.Types.DOUBLE);
+        stmt.addBatch();
     }
 
     /**
@@ -1022,22 +1039,11 @@ public class SQLInterface {
                 for (Transfer transfer : transfers) {
                     insertTransferStmt.setString(1, transfer.getFromStopId());
                     insertTransferStmt.setString(2, transfer.getToStopId());
-                    insertTransferStmt.setInt(3, transfer.getFromRouteId());
-                    insertTransferStmt.setInt(4, transfer.getToRouteId());
-                    insertTransferStmt.setInt(5, transfer.getFromTripId());
-                    insertTransferStmt.setInt(6, transfer.getToTripId());
-
-                    if (transfer.getTransferType() == null) {
-                        insertTransferStmt.setNull(7, java.sql.Types.INTEGER);
-                    } else {
-                        insertTransferStmt.setInt(7, transfer.getTransferType());
-                    }
-
-                    if (transfer.getMinTransferTime() == null) {
-                        insertTransferStmt.setNull(8, java.sql.Types.INTEGER);
-                    } else {
-                        insertTransferStmt.setInt(8, transfer.getMinTransferTime());
-                    }
+                    setNullableInt(insertTransferStmt, 3, transfer.getFromRouteId());
+                    setNullableInt(insertTransferStmt, 4, transfer.getToRouteId());
+                    setNullableInt(insertTransferStmt, 5, transfer.getFromTripId());
+                    setNullableInt(insertTransferStmt, 6, transfer.getToTripId());
+                    setNullableInt(insertTransferStmt, 7, transfer.getTransferType());
                     insertTransferStmt.addBatch(); // Add to batch
                 }
                 insertTransferStmt.executeBatch(); // Execute all inserts as a single batch
@@ -1053,62 +1059,63 @@ public class SQLInterface {
         }
     }
 
-    /**
-     * Inserts multiple new trips into the database with transaction management.
-     *
-     * @param dataSource The data source connection pool.
-     * @param trips      The list of trip objects containing the data to be
-     *                   inserted.
-     * @throws SQLException If there is any issue executing the insert operation or
-     *                      if the transaction fails.
-     */
     public static void insertTrips(HikariDataSource dataSource, List<Trip> trips) throws SQLException {
-        String insertTripSql = "INSERT OR REPLACE INTO trips (trip_id, route_id, service_id, realtime_trip_id, trip_headsign, trip_short_name, trip_long_name, direction_id, block_id, shape_id, wheelchair_accessible, bikes_allowed) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+        String insertTripSql = "INSERT OR IGNORE INTO trips (trip_id, route_id, service_id, realtime_trip_id, trip_headsign, trip_short_name, trip_long_name, direction_id, block_id, shape_id, wheelchair_accessible, bikes_allowed) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+        String checkShapeIdSql = "SELECT EXISTS (SELECT 1 FROM shapes WHERE shape_id = ?);";
+        String checkRouteIdSql = "SELECT EXISTS (SELECT 1 FROM busroutes WHERE route_id = ?);";
 
         try (Connection connection = dataSource.getConnection()) {
-            // Start a transaction
             connection.setAutoCommit(false);
-
-            try (PreparedStatement insertTripStmt = connection.prepareStatement(insertTripSql)) {
+            try (PreparedStatement insertTripStmt = connection.prepareStatement(insertTripSql);
+                    PreparedStatement checkShapeStmt = connection.prepareStatement(checkShapeIdSql);
+                    PreparedStatement checkRouteStmt = connection.prepareStatement(checkRouteIdSql)) {
                 for (Trip trip : trips) {
-                    insertTripStmt.setInt(1, trip.getTripId());
-                    insertTripStmt.setInt(2, trip.getRouteId());
-                    insertTripStmt.setInt(3, trip.getServiceId());
-                    insertTripStmt.setString(4, trip.getRealtimeTripId());
-                    insertTripStmt.setString(5, trip.getTripHeadsign());
-                    insertTripStmt.setString(6, trip.getTripShortName());
-                    insertTripStmt.setString(7, trip.getTripLongName());
-                    if (trip.getDirectionId() == null) {
-                        insertTripStmt.setNull(8, java.sql.Types.INTEGER);
-                    } else {
-                        insertTripStmt.setInt(8, trip.getDirectionId());
-                    }
-                    insertTripStmt.setString(9, trip.getBlockId());
-                    insertTripStmt.setString(10, trip.getShapeId());
+                    // if (trip.getShapeId() == null) {
+                    // // No associated Shape
+                    // Logger.warning("Trip ID " + trip.getTripId() + " has no associated shape.");
+                    // }
 
-                    if (trip.getWheelchairAccessible() == null) {
-                        insertTripStmt.setNull(11, java.sql.Types.INTEGER);
-                    } else {
-                        insertTripStmt.setInt(11, trip.getWheelchairAccessible());
-                    }
+                    // if (trip.getRouteId() == null) {
+                    // // No associated Route
+                    // Logger.warning("Trip ID " + trip.getTripId() + " has no associated route.");
+                    // }
 
-                    if (trip.getBikesAllowed() == null) {
-                        insertTripStmt.setNull(12, java.sql.Types.INTEGER);
-                    } else {
-                        insertTripStmt.setInt(12, trip.getBikesAllowed());
-                    }
-                    insertTripStmt.addBatch(); // Add to batch
+                    prepareAndExecuteTripInsert(insertTripStmt, trip);
+
                 }
                 insertTripStmt.executeBatch(); // Execute all inserts as a single batch
+                connection.commit();
             } catch (SQLException e) {
-                connection.rollback(); // Rollback transaction if the trip insertion fails
+                Logger.error("Error during trip insertion: " + e.getMessage());
+                connection.rollback();
                 throw e;
+            } finally {
+                connection.setAutoCommit(true);
             }
+        }
+    }
 
-            // Commit the transaction
-            connection.commit();
-            // Restore the default behavior
-            connection.setAutoCommit(true);
+    private static void prepareAndExecuteTripInsert(PreparedStatement insertTripStmt, Trip trip) throws SQLException {
+        insertTripStmt.setInt(1, trip.getTripId());
+        setNullableInt(insertTripStmt, 2, trip.getRouteId());
+        insertTripStmt.setInt(3, trip.getServiceId());
+        insertTripStmt.setString(4, trip.getRealtimeTripId());
+        insertTripStmt.setString(5, trip.getTripHeadsign());
+        insertTripStmt.setString(6, trip.getTripShortName());
+        insertTripStmt.setString(7, trip.getTripLongName());
+        setNullableInt(insertTripStmt, 8, trip.getDirectionId());
+        insertTripStmt.setString(9, trip.getBlockId());
+        setNullableInt(insertTripStmt, 10, trip.getShapeId());
+        setNullableInt(insertTripStmt, 11, trip.getWheelchairAccessible());
+        setNullableInt(insertTripStmt, 12, trip.getBikesAllowed());
+        insertTripStmt.addBatch();
+    }
+
+    private static void setNullableInt(PreparedStatement stmt, int index, Integer value) throws SQLException {
+        if (value == null) {
+            stmt.setNull(index, java.sql.Types.INTEGER);
+        } else {
+            stmt.setInt(index, value);
         }
     }
 }

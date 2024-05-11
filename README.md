@@ -6,11 +6,11 @@ This JavaFX application calculates and renders the distance between two postal c
 
 - [ ] Implement different heuristic functions for A\*
 - [ ] Implement bus routes
-  - [ ] Implement models for bus routes
-  - [ ] Update CSVInterface to read from Bus route text files
-  - [ ] Update SQLInterface to read/write to bus routes schemas
-  - [ ] Refactor Route model
-- [ ] Implement Java multi-threads
+  - [x] Implement models for bus routes
+  - [x] Update CSVInterface to read from Bus route text files
+  - [x] Update SQLInterface to read/write to bus routes schemas
+  - [x] Refactor Route model
+- [x] Implement Java multi-threads
 - [ ] Begin Report draft
   - [ ] Think about algorithm complexity
   - [ ] Compare time and space complexities for different algorithms, heuristics
@@ -117,12 +117,18 @@ CREATE TABLE IF NOT EXISTS  busroutes (
 
 -- Create the 'shapes' table
 CREATE TABLE IF NOT EXISTS shapes (
+    shape_id INTEGER PRIMARY KEY,
+);
+
+-- Create the 'shappe_points' table
+CREATE TABLE IF NOT EXISTS shape_points (
     shape_id INTEGER,
     shape_pt_sequence INTEGER,
     shape_pt_lat REAL,
     shape_pt_lon REAL,
     shape_dist_traveled REAL,
-    PRIMARY KEY (shape_id, shape_pt_sequence)
+    PRIMARY KEY (shape_id, shape_pt_sequence),
+    FOREIGN KEY (shape_id) REFERENCES shapes(shape_id)
 );
 
 -- Create the 'stops' table
@@ -143,20 +149,22 @@ CREATE TABLE  IF NOT EXISTS stops (
 -- Create the 'stoptimes' table
 CREATE TABLE  IF NOT EXISTS stoptimes (
     trip_id INTEGER,
+    stop_sequence INTEGER,
     stop_id TEXT,
+    stop_headsign TEXT,
     arrival_time TEXT,
     departure_time TEXT,
-    stop_sequence INTEGER,
     pickup_type INTEGER,
     drop_off_type INTEGER,
     timepoint INTEGER,
     shape_dist_traveled REAL,
     fare_units_traveled REAL,
     PRIMARY KEY (trip_id, stop_id, stop_sequence),
-    FOREIGN KEY (trip_id) REFERENCES trips(trip_id),
-    FOREIGN KEY (stop_id) REFERENCES stops(stop_id)
+    FOREIGN KEY (trip_id) REFERENCES trips(trip_id) DEFERRABLE INITIALLY DEFERRED,
+    FOREIGN KEY (stop_id) REFERENCES stops(stop_id) DEFERRABLE INITIALLY DEFERRED
 );
 
+-- from_stop_id,to_stop_id,from_route_id,to_route_id,from_trip_id,to_trip_id,transfer_type
 -- Create the 'transfers' table
 CREATE TABLE  IF NOT EXISTS transfers (
     from_stop_id TEXT,
@@ -166,8 +174,7 @@ CREATE TABLE  IF NOT EXISTS transfers (
     from_trip_id INTEGER,
     to_trip_id INTEGER,
     transfer_type INTEGER,
-    min_transfer_time INTEGER,
-    PRIMARY KEY (from_stop_id, to_stop_id, transfer_type),
+    PRIMARY KEY (from_stop_id, to_stop_id, from_trip_id, to_trip_id),
     FOREIGN KEY (from_stop_id) REFERENCES stops(stop_id),
     FOREIGN KEY (to_stop_id) REFERENCES stops(stop_id),
     FOREIGN KEY (from_route_id) REFERENCES busroutes(route_id),
@@ -191,7 +198,7 @@ CREATE TABLE  IF NOT EXISTS trips (
     wheelchair_accessible INTEGER,
     bikes_allowed INTEGER,
     FOREIGN KEY (route_id) REFERENCES busroutes(route_id),
-    FOREIGN KEY (shape_id) REFERENCES shapes(shape_id)
+    FOREIGN KEY (shape_id) REFERENCES shapes(shape_id) DEFERRABLE INITIALLY DEFERRED
 );
 
 -- Indexes on the 'stops' table for proximity searches
