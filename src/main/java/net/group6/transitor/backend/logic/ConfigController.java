@@ -2,6 +2,7 @@ package net.group6.transitor.backend.logic;
 
 import java.io.FileNotFoundException;
 import java.io.InputStream;
+import java.io.File;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
@@ -53,5 +54,10 @@ public class ConfigController {
             config = null;
             throw e;
         }
+    }
+
+    public static void saveConfig(Config config) throws Exception {
+        ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
+        mapper.writeValue(new File("src/main/resources/net/group6/transitor/config.yaml"), config);
     }
 }

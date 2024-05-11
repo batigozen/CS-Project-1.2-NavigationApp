@@ -5,12 +5,14 @@ import java.util.ResourceBundle;
 
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
+import javafx.collections.FXCollections;
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
@@ -102,10 +104,81 @@ public class Controller implements Initializable {
     private Pane ErrorPopUp;
 
     @FXML
+    private Pane SettingsPane;
+
+    @FXML
     private SVGPath WarningSymbol;
 
     @FXML
     private Label ErrorLabel;
+
+    // Settings UI Elements
+    @FXML
+    private ChoiceBox<String> LoggingLevelSetting;
+
+    @FXML
+    private ChoiceBox<String> EnvironmentSetting;
+
+    @FXML
+    private TextField DevUrlSetting;
+
+    @FXML
+    private TextField DevEndpointSetting;
+
+    @FXML
+    private TextField DevMethodSetting;
+
+    @FXML
+    private TextField DevBodySetting;
+
+    @FXML 
+    private TextField DevDatabaseSetting;
+
+    @FXML
+    private TextField ProdUrlSetting;
+
+    @FXML
+    private TextField ProdEndpointSetting;
+
+    @FXML
+    private TextField ProdMethodSetting;
+
+    @FXML
+    private TextField ProdBodySetting;
+
+    @FXML
+    private TextField ProdDatabaseSetting;
+
+    @FXML
+    private ChoiceBox<String> AlgorithmSetting;
+
+    @FXML
+    private TextField WalkingSpeedSetting;
+
+    @FXML
+    private TextField CyclingSpeedSetting;
+
+    @FXML
+    private TextField BusSpeedSetting;
+
+    @FXML
+    private TextField DailyRateSetting;
+
+    @FXML
+    private TextField HourlyRateSetting;
+
+    @FXML
+    private TextField MinuteRateSetting;
+
+    @FXML
+    private TextField FiveSecondRateSetting;
+
+    @FXML
+    private TextField ConnectionTimeoutSetting;
+
+    @FXML
+    private TextField ReadTimeoutSetting;
+
 
     // Initialisation
     // ========================================================================================================================
@@ -154,6 +227,8 @@ public class Controller implements Initializable {
             showError("Error in starting map enginge.");
             Logger.printStackTrace(e);
         }
+
+        setSettingsPage();
     }
 
     // UI Handlers
@@ -324,11 +399,49 @@ public class Controller implements Initializable {
         StyleHandler.DiplayTextFieldError(ToTextField, false);
         EnterPressed(event);
     }
-
+    
+    /**
+     * Start routing when the enter key is pressed in the text field
+     */
     private void EnterPressed(KeyEvent event) {
         if (event.getCode() == KeyCode.ENTER) {
             GoButtonClick();
         }
+    }
+
+    /**
+     * Handle settings button click
+     */
+    @FXML
+    private void openSettingsPage(){
+        updateSettingsPage();
+        SettingsPane.setVisible(true);
+    }
+
+    /**
+     * Handle close settings button click
+     */
+    @FXML
+    private void closeSettingsPage(){
+        SettingsPane.setVisible(false);
+    }
+
+    /**
+     * Handle save settings button click
+     * 
+     * @param event The event of the button click
+     */
+    @FXML
+    private void saveSettings(ActionEvent event){
+        saveSettings();
+    }
+
+    /**
+     * Handle reset settings button click
+     */
+    @FXML
+    private void resetSettings(){
+        updateSettingsPage();
     }
 
     // Utility functions
@@ -404,6 +517,9 @@ public class Controller implements Initializable {
         });
     }
 
+    /**
+     * Method to disable all the controls
+     */
     private void disableControls(boolean enabled) {
 
         for (Node node : ControlPane.getChildren()) {
@@ -419,4 +535,98 @@ public class Controller implements Initializable {
         }
     }
 
+    /**
+     * Method to set up the settings page
+     */
+    private void setSettingsPage(){
+        String logLevels[] = {"0","1","2","3","4","5"};
+        String envs[] = {"prod", "dev"};
+        String algorithms[] = {"dijkstra", "astar"};
+
+        LoggingLevelSetting.setItems(FXCollections.observableArrayList(logLevels));
+        EnvironmentSetting.setItems(FXCollections.observableArrayList(envs));
+        AlgorithmSetting.setItems(FXCollections.observableArrayList(algorithms));
+
+        updateSettingsPage();
+    }
+
+    /**
+     * Handle updating the settings page from the config
+     */
+    private void updateSettingsPage(){
+        Config config = ConfigController.getConfig();
+
+        LoggingLevelSetting.setValue(Integer.toString(config.loggingLevel));
+        EnvironmentSetting.setValue(config.environment);
+
+        DevUrlSetting.setText(config.dev.api.url);
+        DevEndpointSetting.setText(config.dev.api.endpoint);
+        DevMethodSetting.setText(config.dev.api.method);
+        DevBodySetting.setText(config.dev.api.body);
+
+        DevDatabaseSetting.setText(config.dev.database.path);
+
+        ProdUrlSetting.setText(config.prod.api.url);
+        ProdEndpointSetting.setText(config.prod.api.endpoint);
+        ProdMethodSetting.setText(config.prod.api.method);
+        ProdBodySetting.setText(config.prod.api.body);
+
+        ProdDatabaseSetting.setText(config.prod.database.path);
+
+        AlgorithmSetting.setValue(config.calculator.algorithm);
+        WalkingSpeedSetting.setText(Double.toString(config.calculator.walkingSpeed));
+        CyclingSpeedSetting.setText(Double.toString(config.calculator.cyclingSpeed));
+        BusSpeedSetting.setText(Double.toString(config.calculator.busSpeed));
+
+        DailyRateSetting.setText(Integer.toString(config.rateLimit.dailyCapacity));
+        HourlyRateSetting.setText(Integer.toString(config.rateLimit.hourlyCapacity));
+        MinuteRateSetting.setText(Integer.toString(config.rateLimit.minuteCapacity));
+        FiveSecondRateSetting.setText(Integer.toString(config.rateLimit.fiveSecondCapacity));
+        
+        ConnectionTimeoutSetting.setText(Integer.toString(config.connectionTimeout.connectTimeout));
+        ReadTimeoutSetting.setText(Integer.toString(config.connectionTimeout.readTimeout));
+    }
+
+    /**
+     * Handle saving the settings to the config
+     */
+    private void saveSettings(){
+        Config config = ConfigController.getConfig();
+
+        config.loggingLevel = Integer.parseInt((String)LoggingLevelSetting.getValue());
+        config.environment = (String)EnvironmentSetting.getValue();
+
+        config.dev.api.url = DevUrlSetting.getText();
+        config.dev.api.endpoint = DevEndpointSetting.getText();
+        config.dev.api.method = DevMethodSetting.getText();
+        config.dev.api.body = DevBodySetting.getText();
+
+        config.dev.database.path = DevDatabaseSetting.getText();
+
+        config.prod.api.url = ProdUrlSetting.getText();
+        config.prod.api.endpoint = ProdEndpointSetting.getText();
+        config.prod.api.method = ProdMethodSetting.getText();
+        config.prod.api.body = ProdBodySetting.getText();
+
+        config.prod.database.path = ProdDatabaseSetting.getText();
+
+        config.calculator.algorithm = (String)AlgorithmSetting.getValue();
+        config.calculator.walkingSpeed = Double.parseDouble(WalkingSpeedSetting.getText());
+        config.calculator.cyclingSpeed = Double.parseDouble(CyclingSpeedSetting.getText());
+        config.calculator.busSpeed = Double.parseDouble(BusSpeedSetting.getText());
+
+        config.rateLimit.dailyCapacity = Integer.parseInt(DailyRateSetting.getText());
+        config.rateLimit.minuteCapacity = Integer.parseInt(MinuteRateSetting.getText());
+        config.rateLimit.fiveSecondCapacity = Integer.parseInt(FiveSecondRateSetting.getText());
+
+        config.connectionTimeout.connectTimeout = Integer.parseInt(ConnectionTimeoutSetting.getText());
+        config.connectionTimeout.readTimeout = Integer.parseInt(ReadTimeoutSetting.getText());
+
+        try {
+            ConfigController.saveConfig(config);
+        } catch (Exception e) {
+            showError("Error in saving config.");
+            Logger.printStackTrace(e);
+        }
+    }
 }

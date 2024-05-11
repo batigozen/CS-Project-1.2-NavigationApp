@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.text.Font?>
 
@@ -16,29 +22,10 @@
             <Pane fx:id="UIPane" layoutX="-1.0" layoutY="2.0" prefHeight="800.0" prefWidth="1360.0">
                <children>
                   <Pane layoutX="85.0" layoutY="60.0" prefHeight="16.0" prefWidth="44.0" style="-fx-background-color: ffffffcb; -fx-background-radius: 3px;" visible="false" />
-                  <Pane fx:id="ControlPane1" layoutX="364.0" layoutY="101.0" prefHeight="437.0" prefWidth="328.0" style="-fx-background-color: white; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #d1d1d1; -fx-border-radius: 10px;">
-                     <children>
-                        <Label layoutX="90.0" layoutY="113.0" textFill="WHITE">
-                           <font>
-                              <Font name="Helvetica" size="15.0" />
-                           </font>
-                        </Label>
-                        <Label layoutX="16.0" layoutY="15.0" text="Settings">
-                           <font>
-                              <Font name="Frutiger Bold" size="16.0" />
-                           </font>
-                        </Label>
-                        <SVGPath content="M620,305.666v-51.333l-31.5-5.25c-2.333-8.75-5.833-16.917-9.917-23.917L597.25,199.5l-36.167-36.75l-26.25,18.083c-7.583-4.083-15.75-7.583-23.916-9.917L505.667,140h-51.334l-5.25,31.5c-8.75,2.333-16.333,5.833-23.916,9.916L399.5,163.333L362.75,199.5l18.667,25.666c-4.083,7.584-7.583,15.75-9.917,24.5l-31.5,4.667v51.333l31.5,5.25c2.333,8.75,5.833,16.334,9.917,23.917l-18.667,26.25l36.167,36.167l26.25-18.667c7.583,4.083,15.75,7.583,24.5,9.917l5.25,30.916h51.333l5.25-31.5c8.167-2.333,16.333-5.833,23.917-9.916l26.25,18.666l36.166-36.166l-18.666-26.25c4.083-7.584,7.583-15.167,9.916-23.917L620,305.666z M480,333.666c-29.75,0-53.667-23.916-53.667-53.666s24.5-53.667,53.667-53.667S533.667,250.25,533.667,280S509.75,333.666,480,333.666z" layoutX="-193.0" layoutY="-261.0" scaleX="0.06" scaleY="0.06">
-                           <cursor>
-                              <Cursor fx:constant="HAND" />
-                           </cursor>
-                        </SVGPath>
-                     </children>
-                  </Pane>
                </children></Pane>
-            <Pane fx:id="RoutesPane" layoutX="1030.0" prefHeight="799.0" prefWidth="330.0" style="-fx-background-color: #eceaeccc;">
+            <Pane fx:id="RoutesPane" layoutX="1030.0" prefHeight="799.0" prefWidth="330.0" style="-fx-background-color: #eceaeccc;" visible="false">
                <children>
-                  <Pane layoutX="10.0" layoutY="240.0" prefHeight="70.0" prefWidth="310.0" style="-fx-background-color: white; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #d1d1d1; -fx-border-radius: 10px;">
+                  <Pane layoutX="10.0" layoutY="240.0" prefHeight="70.0" prefWidth="310.0" style="-fx-background-color: white; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #d1d1d1; -fx-border-radius: 10px;" visible="false">
                      <children>
                         <Label layoutX="110.0" layoutY="30.0" text="12.5 minutes" visible="false">
                            <font>
@@ -252,7 +239,7 @@
                   </Button>
                   <SVGPath content="M16.63,105.75c0.01-4.03,2.3-7.97,6.03-12.38L1.09,79.73c-1.36-0.59-1.33-1.42-0.54-2.4l4.57-3.9c0.83-0.51,1.71-0.73,2.66-0.47l26.62,4.5l22.18-24.02L4.8,18.41c-1.31-0.77-1.42-1.64-0.07-2.65l7.47-5.96l67.5,18.97L99.64,7.45c6.69-5.79,13.19-8.38,18.18-7.15c2.75,0.68,3.72,1.5,4.57,4.08c1.65,5.06-0.91,11.86-6.96,18.86L94.11,43.18l18.97,67.5l-5.96,7.47c-1.01,1.34-1.88,1.23-2.65-0.07L69.43,66.31L45.41,88.48l4.5,26.62c0.26,0.94,0.05,1.82-0.47,2.66l-3.9,4.57c-0.97,0.79-1.81,0.82-2.4-0.54l-13.64-21.57c-4.43,3.74-8.37,6.03-12.42,6.03C16.71,106.24,16.63,106.11,16.63,105.75L16.63,105.75z" layoutX="-28.0" layoutY="67.0" scaleX="0.1" scaleY="0.1" />
                   <SVGPath content="M870.4 0a153.6 153.6 0 0 0-153.6 153.6c0 133.632 153.6 307.2 153.6 307.2s153.6-173.568 153.6-307.2a153.6 153.6 0 0 0-153.6-153.6z m0 230.4A76.8 76.8 0 1 1 947.2 153.6 76.8 76.8 0 0 1 870.4 230.4zM256 256a256 256 0 0 0-256 256c0 222.72 256 512 256 512s256-289.28 256-512a256 256 0 0 0-256-256z m0 384A128 128 0 1 1 384 512 128 128 0 0 1 256 640zM669.184 538.624a204.8 204.8 0 0 0-13.312 81.408v14.848h51.2v-13.312a159.232 159.232 0 0 1 9.216-61.44 129.024 129.024 0 0 1 5.632-11.776l-45.056-24.576q-4.096 6.656-7.68 14.848zM713.728 475.648l34.304 37.888a174.08 174.08 0 0 1 79.36-38.912l-11.264-51.2a224.768 224.768 0 0 0-102.4 52.224zM319.488 972.8l4.608 51.2c36.864-3.072 71.68-7.68 102.4-12.8l-8.704-51.2c-29.184 5.632-62.976 9.728-98.304 12.8zM606.72 892.928l-6.656 5.12 30.72 40.96 9.216-7.168a194.56 194.56 0 0 0 59.904-86.016l-48.64-16.896a141.824 141.824 0 0 1-44.544 64zM467.968 950.784l11.264 51.2a530.944 530.944 0 0 0 102.4-33.28l-20.992-47.104a487.424 487.424 0 0 1-92.672 29.184zM658.944 687.104c0 20.48 3.072 41.472 3.072 62.464v35.328l51.2 5.12a403.456 403.456 0 0 0 0-40.448c0-22.016 0-44.544-3.072-66.048z" layoutX="-342.0" layoutY="-384.0" scaleX="0.015" scaleY="0.015" />
-                  <SVGPath content="M620,305.666v-51.333l-31.5-5.25c-2.333-8.75-5.833-16.917-9.917-23.917L597.25,199.5l-36.167-36.75l-26.25,18.083c-7.583-4.083-15.75-7.583-23.916-9.917L505.667,140h-51.334l-5.25,31.5c-8.75,2.333-16.333,5.833-23.916,9.916L399.5,163.333L362.75,199.5l18.667,25.666c-4.083,7.584-7.583,15.75-9.917,24.5l-31.5,4.667v51.333l31.5,5.25c2.333,8.75,5.833,16.334,9.917,23.917l-18.667,26.25l36.167,36.167l26.25-18.667c7.583,4.083,15.75,7.583,24.5,9.917l5.25,30.916h51.333l5.25-31.5c8.167-2.333,16.333-5.833,23.917-9.916l26.25,18.666l36.166-36.166l-18.666-26.25c4.083-7.584,7.583-15.167,9.916-23.917L620,305.666z M480,333.666c-29.75,0-53.667-23.916-53.667-53.666s24.5-53.667,53.667-53.667S533.667,250.25,533.667,280S509.75,333.666,480,333.666z" layoutX="-193.0" layoutY="-261.0" scaleX="0.06" scaleY="0.06">
+                  <SVGPath content="M620,305.666v-51.333l-31.5-5.25c-2.333-8.75-5.833-16.917-9.917-23.917L597.25,199.5l-36.167-36.75l-26.25,18.083c-7.583-4.083-15.75-7.583-23.916-9.917L505.667,140h-51.334l-5.25,31.5c-8.75,2.333-16.333,5.833-23.916,9.916L399.5,163.333L362.75,199.5l18.667,25.666c-4.083,7.584-7.583,15.75-9.917,24.5l-31.5,4.667v51.333l31.5,5.25c2.333,8.75,5.833,16.334,9.917,23.917l-18.667,26.25l36.167,36.167l26.25-18.667c7.583,4.083,15.75,7.583,24.5,9.917l5.25,30.916h51.333l5.25-31.5c8.167-2.333,16.333-5.833,23.917-9.916l26.25,18.666l36.166-36.166l-18.666-26.25c4.083-7.584,7.583-15.167,9.916-23.917L620,305.666z M480,333.666c-29.75,0-53.667-23.916-53.667-53.666s24.5-53.667,53.667-53.667S533.667,250.25,533.667,280S509.75,333.666,480,333.666z" layoutX="-193.0" layoutY="-261.0" onMouseClicked="#openSettingsPage" scaleX="0.06" scaleY="0.06">
                      <cursor>
                         <Cursor fx:constant="HAND" />
                      </cursor>
@@ -266,6 +253,411 @@
                         <Font name="Frutiger Bold" size="16.0" />
                      </font>
                   </Label>
+               </children>
+            </Pane>
+            <Pane fx:id="SettingsPane" layoutX="240.0" layoutY="30.0" prefHeight="750.0" prefWidth="565.0" style="-fx-background-color: white; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #d1d1d1; -fx-border-radius: 10px;" visible="false">
+               <children>
+                  <Label layoutX="90.0" layoutY="113.0" textFill="WHITE">
+                     <font>
+                        <Font name="Helvetica" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="16.0" layoutY="15.0" text="Settings">
+                     <font>
+                        <Font name="Frutiger Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <ScrollPane fx:id="SettingsScrollPane" layoutX="23.5" layoutY="53.0" prefHeight="643.0" prefWidth="520.0" stylesheets="@style.css">
+                     <content>
+                        <GridPane alignment="CENTER" prefHeight="970.0" prefWidth="500.0" vgap="20.0">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="NEVER" maxWidth="120.11154174804688" minWidth="0.0" prefWidth="20.0" />
+                            <ColumnConstraints hgrow="NEVER" maxWidth="285.1489562988281" minWidth="10.0" prefWidth="20.0" />
+                              <ColumnConstraints hgrow="NEVER" maxWidth="277.600341796875" minWidth="10.0" prefWidth="20.0" />
+                              <ColumnConstraints hgrow="NEVER" maxWidth="277.600341796875" minWidth="10.0" prefWidth="20.0" />
+                              <ColumnConstraints hgrow="NEVER" maxWidth="277.600341796875" minWidth="8.12799072265625" prefWidth="168.96707153320312" />
+                              <ColumnConstraints hgrow="SOMETIMES" maxWidth="347.20660400390625" minWidth="10.0" prefWidth="247.342041015625" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="20.0" minHeight="10.0" prefHeight="20.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="20.0" minHeight="10.0" prefHeight="20.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="20.0" minHeight="10.0" prefHeight="20.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="20.0" minHeight="10.0" prefHeight="20.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="20.0" minHeight="10.0" prefHeight="20.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="20.0" minHeight="10.0" prefHeight="20.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="1.618896484375" minHeight="0.0" prefHeight="0.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="1.618896484375" minHeight="0.0" prefHeight="0.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <children>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="124.0" text="Environment" GridPane.columnSpan="5" GridPane.rowIndex="2">
+                                 <font>
+                                    <Font name="Frutiger Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" text="Logging Level" GridPane.columnSpan="5">
+                                 <font>
+                                    <Font name="Frutiger Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Development" GridPane.columnIndex="1" GridPane.columnSpan="5" GridPane.rowIndex="3">
+                                 <font>
+                                    <Font name="Frutiger Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Url" GridPane.columnIndex="3" GridPane.columnSpan="2" GridPane.rowIndex="5">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" layoutX="60.0" layoutY="138.0" prefHeight="19.0" prefWidth="233.0" text="Endpoint" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="6">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" layoutX="60.0" layoutY="167.0" prefHeight="19.0" prefWidth="233.0" text="Method" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="7">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" layoutX="60.0" layoutY="196.0" prefHeight="19.0" prefWidth="233.0" text="Body" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="8">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" layoutX="60.0" layoutY="225.0" prefHeight="19.0" prefWidth="233.0" text="Api" GridPane.columnIndex="2" GridPane.columnSpan="4" GridPane.rowIndex="4">
+                                 <font>
+                                    <Font name="Frutiger Bold" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Database" GridPane.columnIndex="2" GridPane.columnSpan="4" GridPane.rowIndex="9">
+                                 <font>
+                                    <Font name="Frutiger Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Path" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="10">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Production" GridPane.columnIndex="1" GridPane.columnSpan="5" GridPane.rowIndex="11">
+                                 <font>
+                                    <Font name="Frutiger Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Url" GridPane.columnIndex="3" GridPane.columnSpan="2" GridPane.rowIndex="13">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Endpoint" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="14">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Method" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="15">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Body" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="16">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Api" GridPane.columnIndex="2" GridPane.columnSpan="4" GridPane.rowIndex="12">
+                                 <font>
+                                    <Font name="Frutiger Bold" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Database" GridPane.columnIndex="2" GridPane.columnSpan="4" GridPane.rowIndex="17">
+                                 <font>
+                                    <Font name="Frutiger Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Path" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="18">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <TextField fx:id="DevUrlSetting" prefHeight="28.0" prefWidth="270.0" promptText="URL" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="5">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                                 <font>
+                                    <Font name="Frutiger" size="13.0" />
+                                 </font>
+                              </TextField>
+                              <TextField fx:id="DevEndpointSetting" prefHeight="28.0" prefWidth="270.0" promptText="ENDPOINT" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="6">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                                 <font>
+                                    <Font name="Frutiger" size="13.0" />
+                                 </font>
+                              </TextField>
+                              <TextField fx:id="DevMethodSetting" prefHeight="28.0" prefWidth="270.0" promptText="METHOD" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="7">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                                 <font>
+                                    <Font name="Frutiger" size="13.0" />
+                                 </font>
+                              </TextField>
+                              <TextField fx:id="DevBodySetting" prefHeight="28.0" prefWidth="270.0" promptText="BODY" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="8">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                                 <font>
+                                    <Font name="Frutiger" size="13.0" />
+                                 </font>
+                              </TextField>
+                              <TextField fx:id="DevDatabaseSetting" prefHeight="28.0" prefWidth="270.0" promptText="PATH" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="10">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                                 <font>
+                                    <Font name="Frutiger" size="13.0" />
+                                 </font>
+                              </TextField>
+                              <TextField fx:id="ProdUrlSetting" prefHeight="28.0" prefWidth="270.0" promptText="URL" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="13">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                                 <font>
+                                    <Font name="Frutiger" size="13.0" />
+                                 </font>
+                              </TextField>
+                              <TextField fx:id="ProdEndpointSetting" prefHeight="28.0" prefWidth="270.0" promptText="ENDPOINT" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="14">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                                 <font>
+                                    <Font name="Frutiger" size="13.0" />
+                                 </font>
+                              </TextField>
+                              <TextField fx:id="ProdMethodSetting" prefHeight="28.0" prefWidth="270.0" promptText="METHOD" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="15">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                                 <font>
+                                    <Font name="Frutiger" size="13.0" />
+                                 </font>
+                              </TextField>
+                              <TextField fx:id="ProdBodySetting" prefHeight="28.0" prefWidth="270.0" promptText="BODY" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="16">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                                 <font>
+                                    <Font name="Frutiger" size="13.0" />
+                                 </font>
+                              </TextField>
+                              <TextField fx:id="ProdDatabaseSetting" prefHeight="28.0" prefWidth="270.0" promptText="PATH" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="18">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                                 <font>
+                                    <Font name="Frutiger" size="13.0" />
+                                 </font>
+                              </TextField>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="124.0" text="Calculator" GridPane.columnSpan="5" GridPane.rowIndex="19">
+                                 <font>
+                                    <Font name="Frutiger Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Algorithm" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="20">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Walking Speed" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="21">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Cycling Speed" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="22">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Bus Speed" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="23">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="124.0" text="Rate Limit" GridPane.columnSpan="5" GridPane.rowIndex="24">
+                                 <font>
+                                    <Font name="Frutiger Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Url">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Daily Capacity" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="25">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Hourly Capacity" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="26">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Minute Capacity" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="27">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Five Second Capacity" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="28">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="151.0" text="Connection Timeout" GridPane.columnSpan="6" GridPane.rowIndex="29">
+                                 <font>
+                                    <Font name="Frutiger Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Connection Timeout" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="30">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Read Timeout" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="31">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
+                              <TextField fx:id="WalkingSpeedSetting" prefHeight="28.0" prefWidth="270.0" promptText="WALKING SPEED" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="21">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                                 <font>
+                                    <Font name="Frutiger" size="13.0" />
+                                 </font>
+                              </TextField>
+                              <TextField fx:id="CyclingSpeedSetting" prefHeight="28.0" prefWidth="270.0" promptText="CYCLING SPEED" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="22">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                                 <font>
+                                    <Font name="Frutiger" size="13.0" />
+                                 </font>
+                              </TextField>
+                              <TextField fx:id="BusSpeedSetting" prefHeight="28.0" prefWidth="270.0" promptText="BUS SPEED" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="23">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                                 <font>
+                                    <Font name="Frutiger" size="13.0" />
+                                 </font>
+                              </TextField>
+                              <TextField fx:id="DailyRateSetting" prefHeight="28.0" prefWidth="270.0" promptText="DAILY CAPACITY" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="25">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                                 <font>
+                                    <Font name="Frutiger" size="13.0" />
+                                 </font>
+                              </TextField>
+                              <TextField fx:id="HourlyRateSetting" prefHeight="28.0" prefWidth="270.0" promptText="HOURLY CAPACITY" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="26">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                                 <font>
+                                    <Font name="Frutiger" size="13.0" />
+                                 </font>
+                              </TextField>
+                              <TextField fx:id="MinuteRateSetting" prefHeight="28.0" prefWidth="270.0" promptText="MINUTE CAPACITY" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="27">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                                 <font>
+                                    <Font name="Frutiger" size="13.0" />
+                                 </font>
+                              </TextField>
+                              <TextField fx:id="FiveSecondRateSetting" prefHeight="28.0" prefWidth="270.0" promptText="FIVE SECOND CAPACITY" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="28">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                                 <font>
+                                    <Font name="Frutiger" size="13.0" />
+                                 </font>
+                              </TextField>
+                              <TextField fx:id="ConnectionTimeoutSetting" prefHeight="28.0" prefWidth="270.0" promptText="CONNECTION TIMEOUT" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="30">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                                 <font>
+                                    <Font name="Frutiger" size="13.0" />
+                                 </font>
+                              </TextField>
+                              <TextField fx:id="ReadTimeoutSetting" prefHeight="28.0" prefWidth="270.0" promptText="READ TIMEOUT" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="31">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                                 <font>
+                                    <Font name="Frutiger" size="13.0" />
+                                 </font>
+                              </TextField>
+                              <ChoiceBox fx:id="AlgorithmSetting" prefWidth="150.0" style="-fx-background-color: white; -fx-background-radius: 14px; -fx-border-color: black; -fx-border-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="20" />
+                              <ChoiceBox fx:id="EnvironmentSetting" prefWidth="150.0" style="-fx-background-color: white; -fx-background-radius: 14px; -fx-border-color: black; -fx-border-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="2" />
+                              <ChoiceBox fx:id="LoggingLevelSetting" prefWidth="150.0" style="-fx-background-color: white; -fx-background-radius: 14px; -fx-border-color: black; -fx-border-radius: 14px;" GridPane.columnIndex="5" />
+                           </children>
+                           <padding>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="20.0" />
+                           </padding>
+                        </GridPane>
+                     </content>
+                  </ScrollPane>
+                  <Button layoutX="475.0" layoutY="710.0" maxHeight="33.0" minHeight="26.0" mnemonicParsing="false" onAction="#saveSettings" prefHeight="26.0" prefWidth="73.0" style="-fx-background-color: #009fa2; -fx-border-width: 0; -fx-border-radius: 14px; -fx-background-radius: 14px; -fx-background-insets: 0;" text="Save" textFill="WHITE">
+                     <font>
+                        <Font name="Frutiger Bold" size="14.0" />
+                     </font>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <SVGPath content="M19.1 4.9C15.2 1 8.8 1 4.9 4.9S1 15.2 4.9 19.1s10.2 3.9 14.1 0 4-10.3.1-14.2zm-4.3 11.3L12 13.4l-2.8 2.8-1.4-1.4 2.8-2.8-2.8-2.8 1.4-1.4 2.8 2.8 2.8-2.8 1.4 1.4-2.8 2.8 2.8 2.8-1.4 1.4z" layoutX="525.0" layoutY="15.0" onMouseClicked="#closeSettingsPage">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </SVGPath>
+                  <Button layoutX="400.0" layoutY="710.0" mnemonicParsing="false" onAction="#resetSettings" prefHeight="26.0" prefWidth="67.0" style="-fx-background-color: white; -fx-border-color: #d1d1d1; -fx-border-radius: 14px; -fx-background-radius: 14px; -fx-background-insets: 0;" text="Reset">
+                     <font>
+                        <Font name="Frutiger Bold" size="14.0" />
+                     </font>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
                </children>
             </Pane>
          </children>
