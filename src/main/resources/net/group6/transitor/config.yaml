@@ -1,10 +1,5 @@
-<<<<<<< HEAD
 environment: "dev" # 'dev' or 'prod' Other strings will break the program
 loggingLevel: 1 # '0': off, '1': debug, '2': info, '3': warn, '4': error, '5': fatal
-=======
-environment: "dev" # 'dev' or 'prod'. Other strings will break the program
-loggingLevel: 1 # 0: off, 1: debug, 2: info, 3: warn, 4: error
->>>>>>> 1141b93254d6679448ad87d4cd3ccfbf9f365a2e
 
 dev:
   api:
