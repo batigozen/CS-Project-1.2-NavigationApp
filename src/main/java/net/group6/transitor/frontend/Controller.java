@@ -197,7 +197,9 @@ public class Controller implements Initializable {
      */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+
         // Initialize Config
+        showInfo("Initializing config...");
         Config config = null;
         try {
             config = ConfigController.getConfig();
@@ -213,20 +215,39 @@ public class Controller implements Initializable {
         }
 
         // Initialize Map
+        showInfo("Initializing map...");
         map = new MapView(config.map.img);
         routeList = new RouteList(map, RoutesPane);
         UIPane.getChildren().add(map);
 
-        // Initialize Database
-        try {
-            database = new DataFacade();
-        } catch (Exception e) {
-            // Show error message on GUI
-            showError(e.getMessage());
-            Logger.printStackTrace(e);
-        }
+        disableControls(true);
+
+        Task<DataFacade> initDatabase = new Task<DataFacade>() {
+            @Override
+            protected DataFacade call() throws Exception {
+                showInfo("Initializing database...");
+                database = new DataFacade();
+                return database;
+            }
+        };
+
+        // Set up handlers for success or failure
+        initDatabase.setOnSucceeded(event -> {
+            disableControls(false);
+        });
+
+        initDatabase.setOnFailed(event -> {
+            Platform.runLater(() -> {
+                Throwable e = initDatabase.getException();
+                showError(e.getMessage());
+                Logger.printStackTrace(e);
+            });
+        });
+
+        new Thread(initDatabase).start();
 
         // Initialize Graph Hopper
+        showInfo("Initializing routing engine...");
         try {
             HopperController.getHopper(config);
         } catch (Exception e) {

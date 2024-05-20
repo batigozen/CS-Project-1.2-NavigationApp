@@ -21,18 +21,7 @@
    <children>
       <Pane prefHeight="800.0" prefWidth="1360.0" style="-fx-background-radius: 5px; -fx-border-color: rgb(75,75,75); -fx-border-radius: 5px; -fx-border-width: 0.5px;">
          <children>
-            <Pane fx:id="UIPane" layoutX="-3.0" layoutY="2.0" prefHeight="800.0" prefWidth="1360.0">
-               <children>
-                  <Pane fx:id="InfoPopUp" layoutX="17.0" layoutY="731.0" prefHeight="57.0" prefWidth="310.0" style="-fx-background-color: #aaaaaabe; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #727272be; -fx-border-radius: 10px;">
-                     <children>
-                        <Label fx:id="InfoLabel" layoutX="15.0" layoutY="19.0" textFill="#222222">
-                           <font>
-                              <Font name="Frutiger Bold" size="16.0" />
-                           </font>
-                        </Label>
-                     </children>
-                  </Pane>
-               </children></Pane>
+            <Pane fx:id="UIPane" layoutX="-3.0" layoutY="2.0" prefHeight="800.0" prefWidth="1360.0" />
             <Pane fx:id="RoutesPane" layoutX="1030.0" prefHeight="799.0" prefWidth="330.0" style="-fx-background-color: #eceaeccc;" visible="false">
                <children>
                   <Pane layoutX="10.0" layoutY="240.0" prefHeight="70.0" prefWidth="310.0" style="-fx-background-color: white; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #d1d1d1; -fx-border-radius: 10px;" visible="false">
@@ -459,6 +448,15 @@
             <Pane fx:id="ErrorPopUp" layoutX="710.0" layoutY="10.0" prefHeight="57.0" prefWidth="310.0" style="-fx-background-color: #f89d93cc; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #ff3636; -fx-border-radius: 10px;" visible="false">
                <children>
                   <Label fx:id="ErrorLabel" layoutX="15.0" layoutY="19.0" textFill="#a41717">
+                     <font>
+                        <Font name="Frutiger Bold" size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+            </Pane>
+            <Pane fx:id="InfoPopUp" layoutX="15.0" layoutY="730.0" prefHeight="57.0" prefWidth="310.0" style="-fx-background-color: #aaaaaabe; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #727272be; -fx-border-radius: 10px;">
+               <children>
+                  <Label fx:id="InfoLabel" layoutX="15.0" layoutY="19.0" textFill="#222222">
                      <font>
                         <Font name="Frutiger Bold" size="16.0" />
                      </font>
