@@ -1,13 +1,17 @@
 package net.group6.transitor.frontend.handlers;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 
 import javafx.scene.Node;
 import javafx.scene.layout.Pane;
+import net.group6.transitor.backend.models.routing.Coordinate;
+import net.group6.transitor.backend.models.routing.Path;
 import net.group6.transitor.backend.models.routing.Route;
+import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 import net.group6.transitor.frontend.uielements.MapView;
-import net.group6.transitor.frontend.uielements.RouteCard;
-import net.group6.transitor.frontend.uielements.RouteLine;
+import net.group6.transitor.frontend.uielements.RouteCard.RouteCard;
+import net.group6.transitor.frontend.uielements.RouteLine.RouteLine;
 
 /**
  * RouteList
@@ -75,8 +79,14 @@ public class RouteList {
      * @param route The route to add
      */
     private void addCard(Route route) {
+        LinkedList list = new LinkedList<>();
+        Coordinate fakecoord = new Coordinate(50.85105369536339, 5.695968756893518);
+        Coordinate fakecoord2 = new Coordinate(50.85326973847749, 5.696636333606062);
+        list.add(fakecoord);
+        list.add(fakecoord2);
+        Path fakepath = new Path(list,1.0,200.0,TransportType.BUS);
+        route.add(fakepath);
         RouteCard card = new RouteCard(route);
-        routeList.size();
         double yCoord = ((routeList.size() - 1) * 80) + 240;
         card.setLayoutY(yCoord);
         card.setLayoutX(10);

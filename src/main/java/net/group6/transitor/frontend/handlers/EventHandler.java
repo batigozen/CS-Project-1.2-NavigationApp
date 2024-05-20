@@ -1,8 +1,9 @@
 package net.group6.transitor.frontend.handlers;
 
+import javafx.scene.Node;
 import net.group6.transitor.backend.models.routing.Route;
-import net.group6.transitor.frontend.uielements.RouteCard;
-import net.group6.transitor.frontend.uielements.RouteLine;
+import net.group6.transitor.frontend.uielements.RouteCard.RouteCard;
+import net.group6.transitor.frontend.uielements.RouteLine.RouteLine;
 
 public class EventHandler {
 
@@ -17,7 +18,39 @@ public class EventHandler {
         });
 
         card.setOnMousePressed(event -> {
-            setOpacityCard(card, list, 0, true);
+
+            if (card.showInfo()){
+                Route cardRoute = card.getRoute();
+                boolean found = false;
+                for (RouteCard c : list.getCardList()) {
+                    Route lineRoute = c.getRoute();
+                    if (found){
+                        int size = c.getRoute().size();
+                        double newHeight =  35 + (size*45);
+
+                        c.setTranslateY(c.getTranslateY() + newHeight);
+                    }
+                    if (cardRoute.equals(lineRoute)) {
+                        found = true;
+                    }
+                }
+            } else {
+                Route cardRoute = card.getRoute();
+                boolean found = false;
+                for (RouteCard c : list.getCardList()) {
+                    Route lineRoute = c.getRoute();
+                    if (found){
+                        int size = c.getRoute().size();
+                        double newHeight =  35 + (size*45);
+
+                        c.setTranslateY(c.getTranslateY() - newHeight);
+                    }
+                    if (cardRoute.equals(lineRoute)) {
+                        found = true;
+                    }
+                }
+
+            }
         });
     }
 

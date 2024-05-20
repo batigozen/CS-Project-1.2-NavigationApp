@@ -224,7 +224,7 @@ public class Controller implements Initializable {
         try {
             HopperController.getHopper(config);
         } catch (Exception e) {
-            showError("Error in starting map enginge.");
+            showError("Error in starting map engine.");
             Logger.printStackTrace(e);
         }
 
@@ -256,7 +256,6 @@ public class Controller implements Initializable {
         selectedTransportationType = TransportType.WALK;
         updateButtondStyle();
     }
-
     /**
      * Handle the bus button click
      * 
@@ -506,6 +505,14 @@ public class Controller implements Initializable {
     private void showError(String errormsg) {
         Platform.runLater(() -> {
             ErrorLabel.setText("Error: " + errormsg);
+            if(errormsg.length()>32){
+                double width = 10 + 10*errormsg.length();
+                ErrorPopUp.setPrefWidth(width);
+                ErrorPopUp.setTranslateX(310-(width));
+            } else {
+                ErrorPopUp.setTranslateX(0);
+                ErrorPopUp.setPrefWidth(310);
+            }
             ErrorPopUp.setVisible(true);
 
             FadeTransition ft = new FadeTransition(Duration.millis(9000), ErrorPopUp);

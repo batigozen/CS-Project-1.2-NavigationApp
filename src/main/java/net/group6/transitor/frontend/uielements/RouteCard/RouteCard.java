@@ -1,5 +1,9 @@
-package net.group6.transitor.frontend.uielements;
+package net.group6.transitor.frontend.uielements.RouteCard;
 
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.animation.KeyValue;
+import javafx.util.Duration;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.Node;
@@ -27,6 +31,8 @@ import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 public class RouteCard extends Pane {
 
     private Route route;
+    private RouteCardInfo info;
+    private boolean showinfo = false;
 
     /**
      * Constructor for RouteCard
@@ -36,7 +42,7 @@ public class RouteCard extends Pane {
     public RouteCard(Route route) {
         super();
         this.route = route;
-        setCardStyle();
+        setCardStyle(route.size());
         String color = RouteColor.getColorByID(route.getRouteId());
 
         Node circle = createCircle(color);
@@ -72,7 +78,13 @@ public class RouteCard extends Pane {
         Label kmLabel = createKMLabel(route.getDistance());
 
         Label psLabel = createPostCodeLabel(getFormatedPostCode(route));
-        this.getChildren().addAll(circle, minLabel, kmLabel, psLabel);
+
+        RouteCardMiniView miniView = new RouteCardMiniView(route);
+        info = new RouteCardInfo(route);
+        info.setLayoutY(70);
+        info.setVisible(false);
+
+        this.getChildren().addAll(circle, minLabel, kmLabel, psLabel, miniView, info);
 
     }
 
@@ -87,11 +99,11 @@ public class RouteCard extends Pane {
     /**
      * Method for setting the card's style and size
      */
-    private void setCardStyle() {
+    private void setCardStyle(int size) {
         this.setStyle(
                 "-fx-background-color: white; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #d1d1d1; -fx-border-radius: 10px;");
         this.setPrefWidth(310);
-        this.setPrefHeight(70);
+        this.setPrefHeight(70); //70
     }
 
     /**
@@ -264,7 +276,7 @@ public class RouteCard extends Pane {
         label.setTextFill(Color.BLACK);
         label.setFont(new Font("Frutiger", 11.0));
         label.setLayoutX(268);
-        label.setLayoutY(51);
+        label.setLayoutY(6);
         label.setMaxWidth(Double.MAX_VALUE);
         label.setAlignment(Pos.CENTER_RIGHT);
         label.setText(text);
@@ -285,5 +297,48 @@ public class RouteCard extends Pane {
 
     public Route getRoute() {
         return route;
+    }
+
+    public RouteCardInfo getInfo() {
+        return info;
+    }
+
+    public boolean showInfo(){
+
+        if (!showinfo){
+            showinfo = true;
+            Timeline timeline = new Timeline(
+                new KeyFrame(Duration.ZERO, 
+                    new KeyValue(this.prefHeightProperty(), 70),
+                    new KeyValue(info.opacityProperty(), 0)
+                ),
+                new KeyFrame(Duration.seconds(0.05),
+                    new KeyValue(this.prefHeightProperty(), (105 + (route.size() * 45))),
+                    new KeyValue(info.opacityProperty(), 1)
+                )
+            );
+            
+            info.setVisible(true);
+            timeline.play();
+        } else {
+            showinfo = false;
+            Timeline timeline = new Timeline(
+                new KeyFrame(Duration.ZERO, 
+                    new KeyValue(this.prefHeightProperty(), (105 + (route.size() * 45))),
+                    new KeyValue(info.opacityProperty(), 1)
+                ),
+                new KeyFrame(Duration.seconds(0.05),
+                    new KeyValue(this.prefHeightProperty(), 70),
+                    new KeyValue(info.opacityProperty(), 0)
+                )
+            );
+            timeline.setOnFinished(event -> {
+                info.setVisible(false);
+            });
+            timeline.play();
+        }
+
+        return showinfo;
+    
     }
 }

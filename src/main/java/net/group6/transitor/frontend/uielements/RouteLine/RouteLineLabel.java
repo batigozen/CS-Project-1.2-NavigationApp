@@ -1,4 +1,4 @@
-package net.group6.transitor.frontend.uielements;
+package net.group6.transitor.frontend.uielements.RouteLine;
 
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;

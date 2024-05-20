@@ -6,6 +6,7 @@ import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import net.group6.transitor.frontend.uielements.RouteLine.RouteLine;
 
 /**
  * Display a map view

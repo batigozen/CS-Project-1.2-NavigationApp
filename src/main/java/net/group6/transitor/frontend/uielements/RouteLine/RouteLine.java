@@ -1,4 +1,4 @@
-package net.group6.transitor.frontend.uielements;
+package net.group6.transitor.frontend.uielements.RouteLine;
 
 import javafx.scene.Group;
 import javafx.scene.Node;
@@ -75,7 +75,6 @@ public class RouteLine extends Group {
 
         // Draw out each path in the route
         for (Path path : route) {
-
             // Draw line between the starting and ending coordinates
             Coordinate pathStart = path.getFirst();
             for (Coordinate coordinate : path) {
