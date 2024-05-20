@@ -34,7 +34,7 @@ public class RouteCard extends Pane {
     private Route route;
     private RouteCardInfo info;
     private boolean showinfo = false;
-
+    
     /**
      * Constructor for RouteCard
      * 

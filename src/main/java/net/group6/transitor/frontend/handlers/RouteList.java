@@ -30,7 +30,7 @@ public class RouteList {
     private ArrayList<RouteLine> routeLines = new ArrayList<>();
     private Pane routePane;
     private MapView map;
-    private double listLength;
+    private double listLength = 0;
     
     /**
      * Create a new RouteList instance
@@ -101,6 +101,7 @@ public class RouteList {
         routePane.getChildren().add(card);
         routeCards.add(card);
         EventHandler.initRouteCardEvent(card, this);
+        
     }
 
     /**
@@ -136,7 +137,7 @@ public class RouteList {
         if (card.showInfo()){
             Route cardRoute = card.getRoute();
             boolean found = false;
-            for (RouteCard c : this.getCardList()) {
+            for (RouteCard c : routeCards) {
                 Route lineRoute = c.getRoute();
                 if (found){
                     int size = c.getRoute().size();
@@ -152,7 +153,7 @@ public class RouteList {
         } else {
             Route cardRoute = card.getRoute();
             boolean found = false;
-            for (RouteCard c : this.getCardList()) {
+            for (RouteCard c : routeCards) {
                 Route lineRoute = c.getRoute();
                 if (found){
                     int size = c.getRoute().size();
@@ -171,7 +172,7 @@ public class RouteList {
 
     public void setOpacity(RouteCard card, double opacity, boolean showLabel){
         Route cardRoute = card.getRoute();
-        for (RouteCard c : this.getCardList()) {
+        for (RouteCard c : routeCards) {
             Route lineRoute = c.getRoute();
 
             if (!cardRoute.equals(lineRoute)) {
@@ -179,7 +180,7 @@ public class RouteList {
             }
         }
 
-        for (RouteLine l : this.getLineList()) {
+        for (RouteLine l : routeLines) {
             Route lineRoute = l.getRoute();
 
             if (!cardRoute.equals(lineRoute)) {
@@ -193,7 +194,7 @@ public class RouteList {
     public void setOpacity(RouteLine line, double opacity, boolean showLabel){
 
         Route cardRoute = line.getRoute();
-        for (RouteCard c : this.getCardList()) {
+        for (RouteCard c : routeCards) {
             Route lineRoute = c.getRoute();
 
             if (!cardRoute.equals(lineRoute)) {
@@ -201,7 +202,7 @@ public class RouteList {
             }
         }
 
-        for (RouteLine l : this.getLineList()) {
+        for (RouteLine l : routeLines) {
             Route lineRoute = l.getRoute();
 
             if (!cardRoute.equals(lineRoute)) {
@@ -210,5 +211,36 @@ public class RouteList {
                 l.showLabel(showLabel);
             }
         }
+    }
+
+    public void deleteRoute(Route route){
+
+        boolean found = false;
+        double height = 0;
+        for (RouteCard c : routeCards) {
+            Route cardRoute = c.getRoute();
+
+            if (found){
+                c.setTranslateY(c.getTranslateY()-height);
+            }
+
+            if (route.equals(cardRoute)) {
+                height = c.getPrefHeight() + 10;
+                listLength -= height;
+                routePane.getChildren().remove(c);
+                found = true;
+            }
+        }
+
+        for (RouteLine l : routeLines) {
+            Route lineRoute = l.getRoute();
+
+            if (route.equals(lineRoute)) {
+                map.getChildren().remove(l);
+                routeLines.remove(l);
+            }
+        }
+
+        routeList.remove(route);
     }
 }

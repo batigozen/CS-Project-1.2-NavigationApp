@@ -4,6 +4,7 @@ import net.group6.transitor.frontend.uielements.RouteCard.RouteCard;
 import net.group6.transitor.frontend.uielements.RouteLine.RouteLine;
 
 public class EventHandler {
+    private static double dragDeltaX;
 
     public static void initRouteCardEvent(RouteCard card, RouteList list) {
 
@@ -15,8 +16,18 @@ public class EventHandler {
             list.setOpacity(card, 1, false);
         });
 
-        card.setOnMousePressed(event -> {
+        card.setOnMouseClicked(event -> {
             list.openCloseCard(card);
+        });
+
+        card.setOnMousePressed(event -> {
+            dragDeltaX = event.getScreenX();
+        });
+
+        card.setOnMouseDragged(event -> {
+            if(Math.abs(event.getScreenX() - dragDeltaX) > 100){
+                list.deleteRoute(card.getRoute());
+            }
         });
             
     }
