@@ -30,7 +30,8 @@ public class RouteList {
     private ArrayList<RouteLine> routeLines = new ArrayList<>();
     private Pane routePane;
     private MapView map;
-
+    private double listLength;
+    
     /**
      * Create a new RouteList instance
      * 
@@ -55,6 +56,7 @@ public class RouteList {
         routeList.add(route);
         addCard(route);
         addLine(route); // TODO Refactor
+        listLength += 80;
     }
 
     /**
@@ -70,6 +72,7 @@ public class RouteList {
         }
 
         routeList.clear();
+        listLength = 0;
 
     }
 
@@ -79,6 +82,8 @@ public class RouteList {
      * @param route The route to add
      */
     private void addCard(Route route) {
+
+        //FOR TEST PURPOSES ONLY - TODO REMOVE
         LinkedList list = new LinkedList<>();
         Coordinate fakecoord = new Coordinate(50.85105369536339, 5.695968756893518);
         Coordinate fakecoord2 = new Coordinate(50.85326973847749, 5.696636333606062);
@@ -86,8 +91,11 @@ public class RouteList {
         list.add(fakecoord2);
         Path fakepath = new Path(list,1.0,200.0,TransportType.BUS);
         route.add(fakepath);
+        //FOR TEST PURPOSES ONLY - TODO REMOVE
+
+
         RouteCard card = new RouteCard(route);
-        double yCoord = ((routeList.size() - 1) * 80) + 240;
+        double yCoord = listLength + 240;
         card.setLayoutY(yCoord);
         card.setLayoutX(10);
         routePane.getChildren().add(card);
@@ -133,6 +141,7 @@ public class RouteList {
                 if (found){
                     int size = c.getRoute().size();
                     double newHeight =  35 + (size*45);
+                    listLength += newHeight;
 
                     c.setTranslateY(c.getTranslateY() + newHeight);
                 }
@@ -148,6 +157,7 @@ public class RouteList {
                 if (found){
                     int size = c.getRoute().size();
                     double newHeight =  35 + (size*45);
+                    listLength -= newHeight;
 
                     c.setTranslateY(c.getTranslateY() - newHeight);
                 }
