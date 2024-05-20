@@ -5,6 +5,7 @@ import javafx.animation.Timeline;
 import javafx.animation.KeyValue;
 import javafx.util.Duration;
 import javafx.geometry.Pos;
+import javafx.scene.Cursor;
 import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
@@ -102,8 +103,10 @@ public class RouteCard extends Pane {
     private void setCardStyle(int size) {
         this.setStyle(
                 "-fx-background-color: white; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #d1d1d1; -fx-border-radius: 10px;");
+        this.setCursor(Cursor.HAND);
         this.setPrefWidth(310);
-        this.setPrefHeight(70); //70
+        this.setPrefHeight(70);
+        
     }
 
     /**

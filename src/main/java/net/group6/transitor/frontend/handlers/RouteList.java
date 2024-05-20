@@ -123,4 +123,82 @@ public class RouteList {
     public ArrayList<RouteCard> getCardList() {
         return routeCards;
     }
+
+    public void openCloseCard(RouteCard card){
+        if (card.showInfo()){
+            Route cardRoute = card.getRoute();
+            boolean found = false;
+            for (RouteCard c : this.getCardList()) {
+                Route lineRoute = c.getRoute();
+                if (found){
+                    int size = c.getRoute().size();
+                    double newHeight =  35 + (size*45);
+
+                    c.setTranslateY(c.getTranslateY() + newHeight);
+                }
+                if (cardRoute.equals(lineRoute)) {
+                    found = true;
+                }
+            }
+        } else {
+            Route cardRoute = card.getRoute();
+            boolean found = false;
+            for (RouteCard c : this.getCardList()) {
+                Route lineRoute = c.getRoute();
+                if (found){
+                    int size = c.getRoute().size();
+                    double newHeight =  35 + (size*45);
+
+                    c.setTranslateY(c.getTranslateY() - newHeight);
+                }
+                if (cardRoute.equals(lineRoute)) {
+                    found = true;
+                }
+            }
+
+        }
+    }
+
+    public void setOpacity(RouteCard card, double opacity, boolean showLabel){
+        Route cardRoute = card.getRoute();
+        for (RouteCard c : this.getCardList()) {
+            Route lineRoute = c.getRoute();
+
+            if (!cardRoute.equals(lineRoute)) {
+                c.setOpacity(opacity);
+            }
+        }
+
+        for (RouteLine l : this.getLineList()) {
+            Route lineRoute = l.getRoute();
+
+            if (!cardRoute.equals(lineRoute)) {
+                l.setOpacity(opacity);
+            } else {
+                l.showLabel(showLabel);
+            }
+        }
+    }
+
+    public void setOpacity(RouteLine line, double opacity, boolean showLabel){
+
+        Route cardRoute = line.getRoute();
+        for (RouteCard c : this.getCardList()) {
+            Route lineRoute = c.getRoute();
+
+            if (!cardRoute.equals(lineRoute)) {
+                c.setOpacity(opacity);
+            }
+        }
+
+        for (RouteLine l : this.getLineList()) {
+            Route lineRoute = l.getRoute();
+
+            if (!cardRoute.equals(lineRoute)) {
+                l.setOpacity(opacity);
+            } else {
+                l.showLabel(showLabel);
+            }
+        }
+    }
 }

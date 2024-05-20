@@ -104,6 +104,9 @@ public class Controller implements Initializable {
     private Pane ErrorPopUp;
 
     @FXML
+    private Pane InfoPopUp;
+
+    @FXML
     private Pane SettingsPane;
 
     @FXML
@@ -111,6 +114,9 @@ public class Controller implements Initializable {
 
     @FXML
     private Label ErrorLabel;
+
+    @FXML
+    private Label InfoLabel;
 
     // Settings UI Elements
     @FXML
@@ -519,7 +525,27 @@ public class Controller implements Initializable {
             ft.setFromValue(1.0);
             ft.setToValue(0);
             ft.setCycleCount(0);
-            ft.setAutoReverse(true);
+            ft.play();
+        });
+    }
+
+    private void showInfo(String infoMessage) {
+        Platform.runLater(() -> {
+            InfoLabel.setText(infoMessage);
+            if(infoMessage.length()>39){
+                double width = 10 + 10*infoMessage.length();
+                InfoPopUp.setPrefWidth(width);
+                InfoPopUp.setTranslateX(310-(width));
+            } else {
+                InfoPopUp.setTranslateX(0);
+                InfoPopUp.setPrefWidth(310);
+            }
+            InfoPopUp.setVisible(true);
+
+            FadeTransition ft = new FadeTransition(Duration.millis(9000), InfoPopUp);
+            ft.setFromValue(1.0);
+            ft.setToValue(0);
+            ft.setCycleCount(0);
             ft.play();
         });
     }
