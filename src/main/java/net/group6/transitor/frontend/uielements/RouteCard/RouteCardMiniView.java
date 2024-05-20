@@ -11,7 +11,6 @@ import javafx.scene.text.Font;
 import net.group6.transitor.backend.models.routing.Path;
 import net.group6.transitor.backend.models.routing.Route;
 import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
-import net.group6.transitor.utils.Logger;
 
 public class RouteCardMiniView extends Group{
     public RouteCardMiniView(Route route){

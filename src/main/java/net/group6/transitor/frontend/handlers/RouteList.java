@@ -1,6 +1,5 @@
 package net.group6.transitor.frontend.handlers;
 
-import java.util.ArrayList;
 import java.util.LinkedList;
 
 import javafx.scene.Node;
@@ -25,9 +24,9 @@ import net.group6.transitor.frontend.uielements.RouteLine.RouteLine;
  * @attribute map The map to display the route lines
  */
 public class RouteList {
-    private ArrayList<Route> routeList = new ArrayList<>();
-    private ArrayList<RouteCard> routeCards = new ArrayList<>();
-    private ArrayList<RouteLine> routeLines = new ArrayList<>();
+    private LinkedList<Route> routeList = new LinkedList<>();
+    private LinkedList<RouteCard> routeCards = new LinkedList<>();
+    private LinkedList<RouteLine> routeLines = new LinkedList<>();
     private Pane routePane;
     private MapView map;
     private double listLength = 0;
@@ -49,14 +48,12 @@ public class RouteList {
      * @param route The route to add
      */
     public void add(Route route) {
-
         if (routeList.contains(route))
             return;
 
         routeList.add(route);
         addCard(route);
-        addLine(route); // TODO Refactor
-        listLength += 80;
+        addLine(route);
     }
 
     /**
@@ -72,8 +69,10 @@ public class RouteList {
         }
 
         routeList.clear();
-        listLength = 0;
+        routeCards.clear();
+        routeLines.clear();
 
+        listLength = 0;
     }
 
     /**
@@ -82,17 +81,15 @@ public class RouteList {
      * @param route The route to add
      */
     private void addCard(Route route) {
-
-        //FOR TEST PURPOSES ONLY - TODO REMOVE
-        LinkedList list = new LinkedList<>();
+        // FOR TEST PURPOSES ONLY - TODO REMOVE
+        LinkedList<Coordinate> list = new LinkedList<>();
         Coordinate fakecoord = new Coordinate(50.85105369536339, 5.695968756893518);
         Coordinate fakecoord2 = new Coordinate(50.85326973847749, 5.696636333606062);
         list.add(fakecoord);
         list.add(fakecoord2);
-        Path fakepath = new Path(list,1.0,200.0,TransportType.BUS);
+        Path fakepath = new Path(list, 1.0, 200.0, TransportType.BUS);
         route.add(fakepath);
-        //FOR TEST PURPOSES ONLY - TODO REMOVE
-
+        // FOR TEST PURPOSES ONLY - TODO REMOVE
 
         RouteCard card = new RouteCard(route);
         double yCoord = listLength + 240;
@@ -101,7 +98,8 @@ public class RouteList {
         routePane.getChildren().add(card);
         routeCards.add(card);
         EventHandler.initRouteCardEvent(card, this);
-        
+
+        listLength += card.getPrefHeight() + 10;
     }
 
     /**
@@ -121,56 +119,41 @@ public class RouteList {
      * 
      * @return The list of routes
      */
-    public ArrayList<Route> getRouteList() {
+    public LinkedList<Route> getRouteList() {
         return routeList;
     }
 
-    public ArrayList<RouteLine> getLineList() {
+    public LinkedList<RouteLine> getLineList() {
         return routeLines;
     }
 
-    public ArrayList<RouteCard> getCardList() {
+    public LinkedList<RouteCard> getCardList() {
         return routeCards;
     }
 
-    public void openCloseCard(RouteCard card){
-        if (card.showInfo()){
-            Route cardRoute = card.getRoute();
-            boolean found = false;
-            for (RouteCard c : routeCards) {
-                Route lineRoute = c.getRoute();
-                if (found){
-                    int size = c.getRoute().size();
-                    double newHeight =  35 + (size*45);
-                    listLength += newHeight;
-
-                    c.setTranslateY(c.getTranslateY() + newHeight);
-                }
-                if (cardRoute.equals(lineRoute)) {
-                    found = true;
-                }
-            }
+    public void openCloseCard(RouteCard card) {
+        double newHeight = 0;
+        if (card.showInfo()) {
+            int size = card.getRoute().size();
+            newHeight = 35 + (size * 45);
         } else {
-            Route cardRoute = card.getRoute();
-            boolean found = false;
-            for (RouteCard c : routeCards) {
-                Route lineRoute = c.getRoute();
-                if (found){
-                    int size = c.getRoute().size();
-                    double newHeight =  35 + (size*45);
-                    listLength -= newHeight;
-
-                    c.setTranslateY(c.getTranslateY() - newHeight);
-                }
-                if (cardRoute.equals(lineRoute)) {
-                    found = true;
-                }
-            }
-
+            int size = card.getRoute().size();
+            newHeight = -(35 + (size * 45));
         }
+
+        boolean found = false;
+        for (RouteCard c : routeCards) {
+            if (found) {
+                c.setTranslateY(c.getTranslateY() + newHeight);
+            }
+            if (card.equals(c)) {
+                found = true;
+            }
+        }
+        listLength += newHeight;
     }
 
-    public void setOpacity(RouteCard card, double opacity, boolean showLabel){
+    public void setOpacity(RouteCard card, double opacity, boolean showLabel) {
         Route cardRoute = card.getRoute();
         for (RouteCard c : routeCards) {
             Route lineRoute = c.getRoute();
@@ -191,8 +174,7 @@ public class RouteList {
         }
     }
 
-    public void setOpacity(RouteLine line, double opacity, boolean showLabel){
-
+    public void setOpacity(RouteLine line, double opacity, boolean showLabel) {
         Route cardRoute = line.getRoute();
         for (RouteCard c : routeCards) {
             Route lineRoute = c.getRoute();
@@ -213,32 +195,39 @@ public class RouteList {
         }
     }
 
-    public void deleteRoute(Route route){
-
+    public void deleteRoute(Route route) {
         boolean found = false;
         double height = 0;
-        for (RouteCard c : routeCards) {
-            Route cardRoute = c.getRoute();
+        RouteCard cardToRemove = null;
 
-            if (found){
-                c.setTranslateY(c.getTranslateY()-height);
+        for (RouteCard c : routeCards) {
+            if (found) {
+                c.setTranslateY(c.getTranslateY() - height);
             }
 
-            if (route.equals(cardRoute)) {
+            if (route.equals(c.getRoute())) {
                 height = c.getPrefHeight() + 10;
                 listLength -= height;
                 routePane.getChildren().remove(c);
+                cardToRemove = c;
                 found = true;
             }
         }
 
-        for (RouteLine l : routeLines) {
-            Route lineRoute = l.getRoute();
+        if (cardToRemove != null) {
+            routeCards.remove(cardToRemove);
+        }
 
-            if (route.equals(lineRoute)) {
+        RouteLine lineToRemove = null;
+        for (RouteLine l : routeLines) {
+            if (route.equals(l.getRoute())) {
                 map.getChildren().remove(l);
-                routeLines.remove(l);
+                lineToRemove = l;
             }
+        }
+
+        if (lineToRemove != null) {
+            routeLines.remove(lineToRemove);
         }
 
         routeList.remove(route);
