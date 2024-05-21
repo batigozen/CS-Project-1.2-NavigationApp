@@ -1,6 +1,12 @@
 package net.group6.transitor.backend.routing;
 
 import com.graphhopper.util.EdgeIterator;
+import com.graphhopper.util.EdgeIteratorState;
+
+import java.util.LinkedList;
+import java.util.List;
+import java.util.PriorityQueue;
+
 import com.graphhopper.storage.Graph;
 
 /**
@@ -21,6 +27,11 @@ import com.graphhopper.storage.Graph;
  * the shortest distance.
  */
 public class AStarAlgorithm extends RoutingAlgorithm {
+    // Additional data structures for the reverse search from the target
+    protected double[] distToTarget;
+    protected EdgeIteratorState[] edgeToTarget;
+    protected PriorityQueue<Vertex> pqTarget;
+
     /**
      * Initializes a new instance of the AStarAlgorithm.
      * 
@@ -28,6 +39,12 @@ public class AStarAlgorithm extends RoutingAlgorithm {
      */
     public AStarAlgorithm(Graph graph) {
         super(graph);
+        distToTarget = new double[graph.getNodes()];
+        edgeToTarget = new EdgeIteratorState[graph.getNodes()];
+        pqTarget = new PriorityQueue<>();
+        for (int i = 0; i < graph.getNodes(); i++) {
+            distToTarget[i] = Double.POSITIVE_INFINITY;
+        }
     }
 
     // TODO -> choose admissible heuristic of A* algorithm. Heuristic never has to
@@ -43,7 +60,7 @@ public class AStarAlgorithm extends RoutingAlgorithm {
      * @param v The vertex index for which to estimate the heuristic.
      * @return The estimated cost to reach the target from vertex v.
      */
-    private double heuristic(int v) {
+    private double basicHeuristic(int v) {
         // Assuming a method to estimate geographic distance; implement accordingly.
         // TODO change his to Harvesine formula
         return Math.abs(graph.getNodeAccess().getLat(v) - graph.getNodeAccess().getLat(target))
@@ -51,8 +68,142 @@ public class AStarAlgorithm extends RoutingAlgorithm {
     }
 
     /**
+     * Estimates the heuristic cost from a vertex to the target using Chebyshev
+     * distance formula.
+     * 
+     * @param v The vertex index for which to estimate the heuristic.
+     * @return The estimated cost to reach the target from vertex v using Chebyshev
+     *         distance.
+     */
+    private double chebyshevHeuristic(int v) {
+        double dx = Math.abs(graph.getNodeAccess().getLon(v) - graph.getNodeAccess().getLon(target));
+        double dy = Math.abs(graph.getNodeAccess().getLat(v) - graph.getNodeAccess().getLat(target));
+        return Math.max(dx, dy);
+    }
+
+    /**
+     * Executes bidirectional A* from the specified source and target nodes.
+     * 
+     * To use it, basically change the calls to the findRoute with
+     * findBiDirectionalRoute
+     * 
+     * @param source The index of the source node.
+     * @param target The index of the target node.
+     */
+    public void findBiDirectionalRoute(int source, int target) {
+        this.source = source;
+        this.target = target;
+
+        // Initialize source and target in their respective priority queues
+        pq.add(new Vertex(source, basicHeuristic(source)));
+        pqTarget.add(new Vertex(target, basicHeuristic(target)));
+
+        distTo[source] = 0.0;
+        distToTarget[target] = 0.0;
+
+        while (!pq.isEmpty() && !pqTarget.isEmpty()) {
+            if (step(pq, true) && step(pqTarget, false)) {
+                break; // Stop if paths meet
+            }
+        }
+        // Retrieve the complete path by connecting the two halves
+    }
+
+    private boolean step(PriorityQueue<Vertex> pq, boolean searchFromSource) {
+        Vertex current = pq.poll();
+        int currentId = current.id;
+
+        EdgeIterator iter = graph.createEdgeExplorer().setBaseNode(currentId);
+        while (iter.next()) {
+            int adjNode = iter.getAdjNode();
+            double weight = iter.getDistance();
+            double[] distTo = searchFromSource ? this.distTo : this.distToTarget;
+            double newDist = distTo[currentId] + weight;
+
+            if (newDist < distTo[adjNode]) {
+                distTo[adjNode] = newDist;
+                (searchFromSource ? edgeTo : edgeToTarget)[adjNode] = iter;
+                double heuristic = searchFromSource ? basicHeuristic(adjNode) : basicHeuristic(adjNode);
+                pq.add(new Vertex(adjNode, newDist + heuristic));
+
+                // Check if paths have met
+                if (searchFromSource && distToTarget[adjNode] != Double.POSITIVE_INFINITY ||
+                        !searchFromSource && distTo[adjNode] != Double.POSITIVE_INFINITY) {
+                    return false; // Paths have met
+                }
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Executes the Fringe Search algorithm from the specified source node to the
+     * specified target node.
+     * 
+     * To use it, basically change the calls to the findRoute with
+     * findFringeRoute
+     *
+     * @param source The index of the source node.
+     * @param target The index of the target node.
+     */
+    public void findFringeRoute(int source, int target) {
+        this.source = source;
+        this.target = target;
+        List<Integer> fringe = new LinkedList<>();
+        List<Integer> nextFringe = new LinkedList<>();
+        double[] fLimit = new double[] { chebyshevHeuristic(source) };
+        double[] minCost = new double[] { Double.POSITIVE_INFINITY };
+
+        distTo[source] = 0.0;
+        fringe.add(source);
+
+        while (!fringe.isEmpty()) {
+            double fMin = exploreFringe(fringe, nextFringe, fLimit, minCost);
+            if (fMin == -1) { // Path found
+                return;
+            }
+            fringe = new LinkedList<>(nextFringe);
+            nextFringe.clear();
+            fLimit[0] = fMin;
+        }
+    }
+
+    private double exploreFringe(List<Integer> fringe, List<Integer> nextFringe, double[] fLimit, double[] minCost) {
+        double fMin = Double.POSITIVE_INFINITY;
+
+        for (int node : fringe) {
+            if (distTo[node] + basicHeuristic(node) > fLimit[0]) {
+                fMin = Math.min(fMin, distTo[node] + basicHeuristic(node));
+                continue;
+            }
+
+            if (node == target) {
+                return -1; // Found the target
+            }
+
+            EdgeIterator iter = graph.createEdgeExplorer().setBaseNode(node);
+            while (iter.next()) {
+                int adjNode = iter.getAdjNode();
+                double weight = iter.getDistance();
+                double tentativeG = distTo[node] + weight;
+
+                if (tentativeG < distTo[adjNode]) {
+                    distTo[adjNode] = tentativeG;
+                    edgeTo[adjNode] = iter;
+                    if (!nextFringe.contains(adjNode)) {
+                        nextFringe.add(adjNode);
+                    }
+                }
+            }
+        }
+        return fMin;
+    }
+
+    /**
      * Executes the A* algorithm from the specified source node to the specified
      * target node.
+     * 
+     * To change the current heuristic, adjust the lines 80,97
      * 
      * @param source The index of the source node.
      * @param target The index of the target node.
@@ -61,25 +212,25 @@ public class AStarAlgorithm extends RoutingAlgorithm {
         this.source = source;
         this.target = target;
         distTo[source] = 0.0;
-        pq.add(new Vertex(source, heuristic(source)));
+        pq.add(new Vertex(source, chebyshevHeuristic(source)));
 
         while (!pq.isEmpty()) {
-            Vertex v = pq.poll();
-            int vId = v.id;
-            if (vId == target)
+            Vertex current = pq.poll();
+            int currentId = current.id;
+            if (currentId == target)
                 break; // Stop if the target is reached
 
             // Explore all adjacent vertices
-            EdgeIterator iter = graph.createEdgeExplorer().setBaseNode(vId);
+            EdgeIterator iter = graph.createEdgeExplorer().setBaseNode(currentId);
             while (iter.next()) {
-                int w = iter.getAdjNode();
+                int adjNode = iter.getAdjNode();
                 double weight = iter.getDistance();
-                double costThroughV = distTo[vId] + weight;
-                if (distTo[w] > costThroughV) {
-                    distTo[w] = costThroughV;
-                    edgeTo[w] = iter;
-                    double estimatedTotalCost = costThroughV + heuristic(w);
-                    pq.add(new Vertex(w, estimatedTotalCost));
+                double costThroughCurrent = distTo[currentId] + weight;
+                if (distTo[adjNode] > costThroughCurrent) {
+                    distTo[adjNode] = costThroughCurrent;
+                    edgeTo[adjNode] = iter;
+                    double estimatedTotalCost = costThroughCurrent + chebyshevHeuristic(adjNode);
+                    pq.add(new Vertex(adjNode, estimatedTotalCost));
                 }
             }
         }
