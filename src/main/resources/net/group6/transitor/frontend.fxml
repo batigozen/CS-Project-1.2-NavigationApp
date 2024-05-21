@@ -454,7 +454,7 @@
                   </Label>
                </children>
             </Pane>
-            <Pane fx:id="InfoPopUp" layoutX="15.0" layoutY="730.0" prefHeight="57.0" prefWidth="310.0" style="-fx-background-color: #aaaaaabe; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #727272be; -fx-border-radius: 10px;">
+            <Pane fx:id="InfoPopUp" layoutX="15.0" layoutY="730.0" prefHeight="57.0" prefWidth="310.0" style="-fx-background-color: #aaaaaabe; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #727272be; -fx-border-radius: 10px;" visible="false">
                <children>
                   <Label fx:id="InfoLabel" layoutX="15.0" layoutY="19.0" textFill="#222222">
                      <font>
@@ -490,6 +490,7 @@
                             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                               <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                               <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                               <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
@@ -703,22 +704,22 @@
                                     <Font name="Frutiger" size="15.0" />
                                  </font>
                               </Label>
-                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Walking Speed" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="21">
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Walking Speed" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="22">
                                  <font>
                                     <Font name="Frutiger" size="15.0" />
                                  </font>
                               </Label>
-                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Cycling Speed" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="22">
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Cycling Speed" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="23">
                                  <font>
                                     <Font name="Frutiger" size="15.0" />
                                  </font>
                               </Label>
-                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Bus Speed" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="23">
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Bus Speed" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="24">
                                  <font>
                                     <Font name="Frutiger" size="15.0" />
                                  </font>
                               </Label>
-                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="124.0" text="Rate Limit" GridPane.columnSpan="5" GridPane.rowIndex="24">
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="124.0" text="Rate Limit" GridPane.columnSpan="5" GridPane.rowIndex="25">
                                  <font>
                                     <Font name="Frutiger Bold" size="16.0" />
                                  </font>
@@ -728,42 +729,42 @@
                                     <Font name="Frutiger" size="15.0" />
                                  </font>
                               </Label>
-                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Daily Capacity" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="25">
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Daily Capacity" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="26">
                                  <font>
                                     <Font name="Frutiger" size="15.0" />
                                  </font>
                               </Label>
-                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Hourly Capacity" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="26">
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Hourly Capacity" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="27">
                                  <font>
                                     <Font name="Frutiger" size="15.0" />
                                  </font>
                               </Label>
-                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Minute Capacity" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="27">
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Minute Capacity" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="28">
                                  <font>
                                     <Font name="Frutiger" size="15.0" />
                                  </font>
                               </Label>
-                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Five Second Capacity" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="28">
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Five Second Capacity" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="29">
                                  <font>
                                     <Font name="Frutiger" size="15.0" />
                                  </font>
                               </Label>
-                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="151.0" text="Connection Timeout" GridPane.columnSpan="6" GridPane.rowIndex="29">
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="151.0" text="Connection Timeout" GridPane.columnSpan="6" GridPane.rowIndex="30">
                                  <font>
                                     <Font name="Frutiger Bold" size="16.0" />
                                  </font>
                               </Label>
-                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Connection Timeout" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="30">
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Connection Timeout" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="31">
                                  <font>
                                     <Font name="Frutiger" size="15.0" />
                                  </font>
                               </Label>
-                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Read Timeout" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="31">
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Read Timeout" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="32">
                                  <font>
                                     <Font name="Frutiger" size="15.0" />
                                  </font>
                               </Label>
-                              <TextField fx:id="WalkingSpeedSetting" prefHeight="28.0" prefWidth="270.0" promptText="WALKING SPEED" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="21">
+                              <TextField fx:id="WalkingSpeedSetting" prefHeight="28.0" prefWidth="270.0" promptText="WALKING SPEED" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="22">
                                  <cursor>
                                     <Cursor fx:constant="TEXT" />
                                  </cursor>
@@ -771,7 +772,7 @@
                                     <Font name="Frutiger" size="13.0" />
                                  </font>
                               </TextField>
-                              <TextField fx:id="CyclingSpeedSetting" prefHeight="28.0" prefWidth="270.0" promptText="CYCLING SPEED" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="22">
+                              <TextField fx:id="CyclingSpeedSetting" prefHeight="28.0" prefWidth="270.0" promptText="CYCLING SPEED" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="23">
                                  <cursor>
                                     <Cursor fx:constant="TEXT" />
                                  </cursor>
@@ -779,7 +780,7 @@
                                     <Font name="Frutiger" size="13.0" />
                                  </font>
                               </TextField>
-                              <TextField fx:id="BusSpeedSetting" prefHeight="28.0" prefWidth="270.0" promptText="BUS SPEED" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="23">
+                              <TextField fx:id="BusSpeedSetting" prefHeight="28.0" prefWidth="270.0" promptText="BUS SPEED" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="24">
                                  <cursor>
                                     <Cursor fx:constant="TEXT" />
                                  </cursor>
@@ -787,7 +788,7 @@
                                     <Font name="Frutiger" size="13.0" />
                                  </font>
                               </TextField>
-                              <TextField fx:id="DailyRateSetting" prefHeight="28.0" prefWidth="270.0" promptText="DAILY CAPACITY" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="25">
+                              <TextField fx:id="DailyRateSetting" prefHeight="28.0" prefWidth="270.0" promptText="DAILY CAPACITY" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="26">
                                  <cursor>
                                     <Cursor fx:constant="TEXT" />
                                  </cursor>
@@ -795,7 +796,7 @@
                                     <Font name="Frutiger" size="13.0" />
                                  </font>
                               </TextField>
-                              <TextField fx:id="HourlyRateSetting" prefHeight="28.0" prefWidth="270.0" promptText="HOURLY CAPACITY" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="26">
+                              <TextField fx:id="HourlyRateSetting" prefHeight="28.0" prefWidth="270.0" promptText="HOURLY CAPACITY" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="27">
                                  <cursor>
                                     <Cursor fx:constant="TEXT" />
                                  </cursor>
@@ -803,7 +804,7 @@
                                     <Font name="Frutiger" size="13.0" />
                                  </font>
                               </TextField>
-                              <TextField fx:id="MinuteRateSetting" prefHeight="28.0" prefWidth="270.0" promptText="MINUTE CAPACITY" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="27">
+                              <TextField fx:id="MinuteRateSetting" prefHeight="28.0" prefWidth="270.0" promptText="MINUTE CAPACITY" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="28">
                                  <cursor>
                                     <Cursor fx:constant="TEXT" />
                                  </cursor>
@@ -811,7 +812,7 @@
                                     <Font name="Frutiger" size="13.0" />
                                  </font>
                               </TextField>
-                              <TextField fx:id="FiveSecondRateSetting" prefHeight="28.0" prefWidth="270.0" promptText="FIVE SECOND CAPACITY" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="28">
+                              <TextField fx:id="FiveSecondRateSetting" prefHeight="28.0" prefWidth="270.0" promptText="FIVE SECOND CAPACITY" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="29">
                                  <cursor>
                                     <Cursor fx:constant="TEXT" />
                                  </cursor>
@@ -819,7 +820,7 @@
                                     <Font name="Frutiger" size="13.0" />
                                  </font>
                               </TextField>
-                              <TextField fx:id="ConnectionTimeoutSetting" prefHeight="28.0" prefWidth="270.0" promptText="CONNECTION TIMEOUT" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="30">
+                              <TextField fx:id="ConnectionTimeoutSetting" prefHeight="28.0" prefWidth="270.0" promptText="CONNECTION TIMEOUT" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="31">
                                  <cursor>
                                     <Cursor fx:constant="TEXT" />
                                  </cursor>
@@ -827,7 +828,7 @@
                                     <Font name="Frutiger" size="13.0" />
                                  </font>
                               </TextField>
-                              <TextField fx:id="ReadTimeoutSetting" prefHeight="28.0" prefWidth="270.0" promptText="READ TIMEOUT" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="31">
+                              <TextField fx:id="ReadTimeoutSetting" prefHeight="28.0" prefWidth="270.0" promptText="READ TIMEOUT" style="-fx-background-color: white; -fx-border-color: rgb(80,80,80); -fx-text-fill: black; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="32">
                                  <cursor>
                                     <Cursor fx:constant="TEXT" />
                                  </cursor>
@@ -838,6 +839,12 @@
                               <ChoiceBox fx:id="AlgorithmSetting" prefWidth="150.0" style="-fx-background-color: white; -fx-background-radius: 14px; -fx-border-color: black; -fx-border-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="20" />
                               <ChoiceBox fx:id="EnvironmentSetting" prefWidth="150.0" style="-fx-background-color: white; -fx-background-radius: 14px; -fx-border-color: black; -fx-border-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="2" />
                               <ChoiceBox fx:id="LoggingLevelSetting" prefWidth="150.0" style="-fx-background-color: white; -fx-background-radius: 14px; -fx-border-color: black; -fx-border-radius: 14px;" GridPane.columnIndex="5" />
+                              <ChoiceBox fx:id="HeuristicSetting" prefWidth="150.0" style="-fx-background-color: white; -fx-background-radius: 14px; -fx-border-color: black; -fx-border-radius: 14px;" GridPane.columnIndex="5" GridPane.rowIndex="21" />
+                              <Label contentDisplay="CENTER" prefHeight="19.0" prefWidth="233.0" text="Heuristic" GridPane.columnIndex="3" GridPane.columnSpan="3" GridPane.rowIndex="21">
+                                 <font>
+                                    <Font name="Frutiger" size="15.0" />
+                                 </font>
+                              </Label>
                            </children>
                            <padding>
                               <Insets bottom="10.0" left="10.0" right="10.0" top="20.0" />

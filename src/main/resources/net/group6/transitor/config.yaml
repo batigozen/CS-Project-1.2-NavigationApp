@@ -21,6 +21,7 @@ prod:
 
 calculator:
   algorithm: "dijkstra" # 'dijkstra' or 'astar' Other strings will break the program
+  heuristics: "basic" # 'basic', 'chebyshev'
   walkingSpeed: 5.1
   cyclingSpeed: 22
   busSpeed: 27

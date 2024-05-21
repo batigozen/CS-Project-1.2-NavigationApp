@@ -159,6 +159,9 @@ public class Controller implements Initializable {
     private ChoiceBox<String> AlgorithmSetting;
 
     @FXML
+    private ChoiceBox<String> HeuristicSetting;
+
+    @FXML
     private TextField WalkingSpeedSetting;
 
     @FXML
@@ -594,10 +597,12 @@ public class Controller implements Initializable {
         String logLevels[] = {"0","1","2","3","4","5"};
         String envs[] = {"prod", "dev"};
         String algorithms[] = {"dijkstra", "astar"};
+        String heuristics[] = {"basic", "chebyshev"};
 
         LoggingLevelSetting.setItems(FXCollections.observableArrayList(logLevels));
         EnvironmentSetting.setItems(FXCollections.observableArrayList(envs));
         AlgorithmSetting.setItems(FXCollections.observableArrayList(algorithms));
+        HeuristicSetting.setItems(FXCollections.observableArrayList(heuristics));
 
         updateSettingsPage();
     }
@@ -626,6 +631,7 @@ public class Controller implements Initializable {
         ProdDatabaseSetting.setText(config.prod.database.path);
 
         AlgorithmSetting.setValue(config.calculator.algorithm);
+        HeuristicSetting.setValue(config.calculator.heuristic);
         WalkingSpeedSetting.setText(Double.toString(config.calculator.walkingSpeed));
         CyclingSpeedSetting.setText(Double.toString(config.calculator.cyclingSpeed));
         BusSpeedSetting.setText(Double.toString(config.calculator.busSpeed));
@@ -663,6 +669,7 @@ public class Controller implements Initializable {
         config.prod.database.path = ProdDatabaseSetting.getText();
 
         config.calculator.algorithm = (String)AlgorithmSetting.getValue();
+        config.calculator.heuristic = (String)HeuristicSetting.getValue();
         config.calculator.walkingSpeed = Double.parseDouble(WalkingSpeedSetting.getText());
         config.calculator.cyclingSpeed = Double.parseDouble(CyclingSpeedSetting.getText());
         config.calculator.busSpeed = Double.parseDouble(BusSpeedSetting.getText());
