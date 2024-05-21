@@ -1,3 +1,5 @@
+package net.group6.transitor.backend.utils;
+
 import net.group6.transitor.backend.models.bus.*;
 import net.group6.transitor.utils.DataParser;
 import org.junit.jupiter.api.Test;

@@ -1,3 +1,5 @@
+package net.group6.transitor.backend.utils;
+
 import net.group6.transitor.utils.*;
 import net.group6.transitor.utils.Utils;
 import org.junit.jupiter.api.Test;
