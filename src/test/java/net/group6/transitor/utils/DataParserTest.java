@@ -1,7 +1,6 @@
-package net.group6.transitor.backend.utils;
+package net.group6.transitor.utils;
 
 import net.group6.transitor.backend.models.bus.*;
-import net.group6.transitor.utils.DataParser;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import java.lang.reflect.Method;
@@ -10,7 +9,7 @@ public class DataParserTest {
 
     @Test
     void testParseAgency() {
-        String[] row = {"1", "Test Agency", "http://agency.test", "America/New_York", "123-456-7890"};
+        String[] row = { "1", "Test Agency", "http://agency.test", "America/New_York", "123-456-7890" };
         Agency agency = DataParser.parseGeneral(row, Agency.class);
 
         assertNotNull(agency);
@@ -23,7 +22,7 @@ public class DataParserTest {
 
     @Test
     void testParseShape() {
-        String[] row = {"1", "2", "3.0", "4.0", "5.0"};
+        String[] row = { "1", "2", "3.0", "4.0", "5.0" };
         Shape shape = DataParser.parseGeneral(row, Shape.class);
 
         assertNotNull(shape);
@@ -36,7 +35,8 @@ public class DataParserTest {
 
     @Test
     void testParseStop() {
-        String[] row = {"STOP1", "101", "Test Stop", "40.0", "-74.0", "0", "PARENT1", "America/New_York", "1", "Platform 1", "Zone1"};
+        String[] row = { "STOP1", "101", "Test Stop", "40.0", "-74.0", "0", "PARENT1", "America/New_York", "1",
+                "Platform 1", "Zone1" };
         Stop stop = DataParser.parseGeneral(row, Stop.class);
 
         assertNotNull(stop);
@@ -55,7 +55,7 @@ public class DataParserTest {
 
     @Test
     void testParseStopTime() {
-        String[] row = {"1", "2", "STOP1", "HeadSign", "08:00:00", "08:05:00", "1", "1", "1", "10.0", "15.0"};
+        String[] row = { "1", "2", "STOP1", "HeadSign", "08:00:00", "08:05:00", "1", "1", "1", "10.0", "15.0" };
         StopTime stopTime = DataParser.parseGeneral(row, StopTime.class);
 
         assertNotNull(stopTime);
@@ -74,7 +74,7 @@ public class DataParserTest {
 
     @Test
     void testParseTransfer() {
-        String[] row = {"STOP1", "STOP2", "1", "2", "3", "4", "0"};
+        String[] row = { "STOP1", "STOP2", "1", "2", "3", "4", "0" };
         Transfer transfer = DataParser.parseGeneral(row, Transfer.class);
 
         assertNotNull(transfer);
@@ -89,7 +89,7 @@ public class DataParserTest {
 
     @Test
     void testParseTrip() {
-        String[] row = {"1", "2", "3", "RT1", "Headsign", "Short Name", "Long Name", "1", "Block1", "4", "1", "1"};
+        String[] row = { "1", "2", "3", "RT1", "Headsign", "Short Name", "Long Name", "1", "Block1", "4", "1", "1" };
         Trip trip = DataParser.parseGeneral(row, Trip.class);
 
         assertNotNull(trip);
@@ -109,7 +109,7 @@ public class DataParserTest {
 
     @Test
     void testParseGeneralInvalidType() {
-        String[] row = {"1", "Test"};
+        String[] row = { "1", "Test" };
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
             DataParser.parseGeneral(row, String.class);
         });
@@ -142,14 +142,16 @@ public class DataParserTest {
 
     @Test
     void testParseAgencyEdgeCases() {
-        assertThrows(AssertionError.class, () -> DataParser.parseGeneral(new String[]{}, Agency.class));
-        assertThrows(AssertionError.class, () -> DataParser.parseGeneral(new String[]{"1", "Test Agency"}, Agency.class));
+        assertThrows(AssertionError.class, () -> DataParser.parseGeneral(new String[] {}, Agency.class));
+        assertThrows(AssertionError.class,
+                () -> DataParser.parseGeneral(new String[] { "1", "Test Agency" }, Agency.class));
     }
 
     @Test
     void testParseBusRouteEdgeCases() {
-        assertThrows(AssertionError.class, () -> DataParser.parseGeneral(new String[]{}, BusRoute.class));
-        assertThrows(AssertionError.class, () -> DataParser.parseGeneral(new String[]{"1", "Test Route"}, BusRoute.class));
+        assertThrows(AssertionError.class, () -> DataParser.parseGeneral(new String[] {}, BusRoute.class));
+        assertThrows(AssertionError.class,
+                () -> DataParser.parseGeneral(new String[] { "1", "Test Route" }, BusRoute.class));
     }
 
 }

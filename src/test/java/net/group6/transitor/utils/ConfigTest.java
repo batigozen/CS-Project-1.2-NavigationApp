@@ -1,10 +1,8 @@
-package net.group6.transitor.backend.utils;
+package net.group6.transitor.utils;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import net.group6.transitor.utils.*;
-import net.group6.transitor.utils.Config; 
 
 public class ConfigTest {
     private Config config;
