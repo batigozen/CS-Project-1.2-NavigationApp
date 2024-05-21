@@ -631,7 +631,7 @@ public class Controller implements Initializable {
         ProdDatabaseSetting.setText(config.prod.database.path);
 
         AlgorithmSetting.setValue(config.calculator.algorithm);
-        HeuristicSetting.setValue(config.calculator.heuristic);
+        HeuristicSetting.setValue(config.calculator.heuristics);
         WalkingSpeedSetting.setText(Double.toString(config.calculator.walkingSpeed));
         CyclingSpeedSetting.setText(Double.toString(config.calculator.cyclingSpeed));
         BusSpeedSetting.setText(Double.toString(config.calculator.busSpeed));
@@ -669,7 +669,7 @@ public class Controller implements Initializable {
         config.prod.database.path = ProdDatabaseSetting.getText();
 
         config.calculator.algorithm = (String)AlgorithmSetting.getValue();
-        config.calculator.heuristic = (String)HeuristicSetting.getValue();
+        config.calculator.heuristics = (String)HeuristicSetting.getValue();
         config.calculator.walkingSpeed = Double.parseDouble(WalkingSpeedSetting.getText());
         config.calculator.cyclingSpeed = Double.parseDouble(CyclingSpeedSetting.getText());
         config.calculator.busSpeed = Double.parseDouble(BusSpeedSetting.getText());

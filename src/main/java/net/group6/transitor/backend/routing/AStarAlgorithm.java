@@ -54,24 +54,6 @@ public class AStarAlgorithm extends RoutingAlgorithm {
     // target node.
 
     /**
-     * Calculates the Haversine distance between a given node and the target node.
-     * 
-     * @param v The node for which the distance to the target node is to be calculated.
-     * @return The Haversine distance between the node `v` and the target node in kilometers.
-     */
-    private double haversine(int v) {
-        int R = 6371;
-        
-        double dLat = Math.toRadians(graph.getNodeAccess().getLat(target) - graph.getNodeAccess().getLat(v));
-        double dLon = Math.toRadians(graph.getNodeAccess().getLon(target) - graph.getNodeAccess().getLon(v));
-        double a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                   Math.cos(graph.getNodeAccess().getLat(v)) * Math.cos(graph.getNodeAccess().getLat(target)) *
-                   Math.sin(dLon / 2) * Math.sin(dLon / 2);
-        double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-        return R * c;
-    }
-
-    /**
      * Estimates the heuristic cost from a vertex to the target using a simple
      * Manhattan distance formula.
      * 
