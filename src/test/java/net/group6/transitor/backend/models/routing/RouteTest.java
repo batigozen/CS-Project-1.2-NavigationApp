@@ -18,8 +18,8 @@ public class RouteTest {
                 RouteConfig.TransportType.BUS, RouteConfig.DistanceType.ACTUAL, RouteConfig.RouteType.DIRECT);
 
         // Add paths to the list
-        paths.add(new Path(new LinkedList<>(), 10.0, 20.0, RouteConfig.TransportType.BUS));
-        paths.add(new Path(new LinkedList<>(), 15.0, 25.0, RouteConfig.TransportType.BUS));
+        paths.add(new Path(new LinkedList<>(), 10.0, 20.0, RouteConfig.TransportType.BUS, "A", "B"));
+        paths.add(new Path(new LinkedList<>(), 15.0, 25.0, RouteConfig.TransportType.BUS, "A", "B"));
 
         route = new Route(paths, routeConfig);
     }

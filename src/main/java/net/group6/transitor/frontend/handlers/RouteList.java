@@ -7,7 +7,6 @@ import javafx.scene.layout.Pane;
 import net.group6.transitor.backend.models.bus.BusRoute;
 import net.group6.transitor.backend.models.routing.BusPath;
 import net.group6.transitor.backend.models.routing.Coordinate;
-import net.group6.transitor.backend.models.routing.Path;
 import net.group6.transitor.backend.models.routing.Route;
 import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 import net.group6.transitor.frontend.uielements.MapView;

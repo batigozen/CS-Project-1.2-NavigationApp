@@ -15,7 +15,7 @@ public class PathTest {
         coordinates = new LinkedList<>();
         coordinates.add(new Coordinate(50.8503, 4.3517)); // Brussels
         coordinates.add(new Coordinate(51.5074, -0.1278)); // London
-        path = new Path(coordinates, 120.0, 370.0, TransportType.BUS);
+        path = new Path(coordinates, 120.0, 370.0, TransportType.BUS, "6227XB", "6227CD");
     }
 
     @Test
