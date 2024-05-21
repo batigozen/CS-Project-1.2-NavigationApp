@@ -231,7 +231,6 @@ public class Controller implements Initializable {
             }
         };
 
-        // Set up handlers for success or failure
         initDatabase.setOnSucceeded(event -> {
             disableControls(false);
         });
@@ -378,7 +377,6 @@ public class Controller implements Initializable {
             }
         };
 
-        // Set up handlers for success or failure
         routeCalculationTask.setOnSucceeded(event -> {
             Route route = routeCalculationTask.getValue();
             if (route != null) {

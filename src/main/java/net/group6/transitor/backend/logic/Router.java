@@ -66,7 +66,7 @@ public class Router {
         }
 
         // Initialize Path and Paths
-        Path path = new Path(coords, duration, distance, routeConfig.transportType);
+        Path path = new Path(coords, duration, distance, routeConfig.transportType,routeConfig.from.getPostalCode(), routeConfig.to.getPostalCode()); //Placeholder TODO refactor it for multiple paths
         LinkedList<Path> paths = new LinkedList<Path>();
         paths.add(path);
 

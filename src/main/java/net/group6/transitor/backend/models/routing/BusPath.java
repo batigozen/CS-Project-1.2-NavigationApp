@@ -7,7 +7,7 @@ import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 
 public class BusPath extends Path {
 
-    protected BusRoute busRoute;
+    private BusRoute busRoute;
 
     /**
      * Create a new Route instance
@@ -18,10 +18,13 @@ public class BusPath extends Path {
      * @param transportType The type of transport used for the route
      * @param busRoute      The bus route used for the route
      */
-    public BusPath(LinkedList<Coordinate> coordinates, double duration, double distance, TransportType transportType,
-            BusRoute busRoute) {
-        super(coordinates, duration, distance, transportType);
+    public BusPath(LinkedList<Coordinate> coordinates, double duration, double distance, TransportType transportType, String from, String to, BusRoute busRoute) {
+        super(coordinates, duration, distance, transportType, from, to);
         this.busRoute = busRoute;
+    }
+
+    public BusRoute getBusRoute() {
+        return busRoute;
     }
 
 }

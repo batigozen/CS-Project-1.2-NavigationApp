@@ -12,6 +12,8 @@ import javafx.scene.shape.SVGPath;
 import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.shape.StrokeType;
 import javafx.scene.text.Font;
+import net.group6.transitor.backend.models.bus.BusRoute;
+import net.group6.transitor.backend.models.routing.BusPath;
 import net.group6.transitor.backend.models.routing.Path;
 import net.group6.transitor.backend.models.routing.Route;
 import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
@@ -27,7 +29,7 @@ public class RouteCardInfo extends Pane{
          for (Path path : route) {
 
             if(path.equals(route.getFirst())){
-                Label startLabel = createStopLabel("Maastricht, Station");
+                Label startLabel = createStopLabel(path.getFrom());
                 this.getChildren().addAll(startLabel);
             }
 
@@ -58,7 +60,7 @@ public class RouteCardInfo extends Pane{
         
             index+=45;
 
-            Label stopLabel = createStopLabel("Maastricht, Station"); //TODO Add a call to the stop
+            Label stopLabel = createStopLabel(path.getTo());
             stopLabel.setTranslateY(index);
 
             this.getChildren().addAll(line,stopLabel,transportLabel,minLabel);
@@ -68,9 +70,8 @@ public class RouteCardInfo extends Pane{
          for (Path path : route) {
             if(path.equals(route.getFirst())){
                 Circle startDot = createDot();
-                Label startLabel = createStopLabel("Maastricht, Station");
 
-                this.getChildren().addAll(startDot, startLabel);
+                this.getChildren().addAll(startDot);
             }
             index += 45;
 
@@ -103,7 +104,10 @@ public class RouteCardInfo extends Pane{
         } else if (path.getTransportType().equals(TransportType.BIKE)){
             line.setStroke(Color.web("#757575"));
         } else if (path.getTransportType().equals(TransportType.BUS)){
-            line.setStroke(Color.web("#007446")); //TODO Add a call for the bus color
+            if (path instanceof BusPath){
+                BusRoute busRoute = ((BusPath)path).getBusRoute();
+                line.setStroke(Color.web("#" + busRoute.getRouteColor()));
+            }
         }
         return line;
     }
@@ -161,12 +165,15 @@ public class RouteCardInfo extends Pane{
         } else if (path.getTransportType().equals(TransportType.BIKE)){
             transportLabel.setText("Bike");
         } else if (path.getTransportType().equals(TransportType.BUS)){
-            transportLabel.setText("Maastricht Boschpoort - Villapark"); //TODO add call for full bus line name
-            Pane busLabel = createBusLabel("12", "#ffffff", "#007446"); //TODO add call for bus line short name and colors
-            busLabel.setLayoutX(86);
-            busLabel.setLayoutY(29);
-            transportLabel.setTranslateX(5 + calculateBusLabelSize("12")); //TODO add call for bus hort name
-            group.getChildren().add(busLabel);
+            if(path instanceof BusPath){
+                BusRoute busRoute = ((BusPath)path).getBusRoute();
+                transportLabel.setText("Maastricht Boschpoort - Villapark"); //TODO add call for full bus line name
+                Pane busLabel = createBusLabel(busRoute.getRouteShortName(), busRoute.getRouteTextColor(), busRoute.getRouteColor());
+                busLabel.setLayoutX(86);
+                busLabel.setLayoutY(29);
+                transportLabel.setTranslateX(5 + calculateBusLabelSize(busRoute.getRouteShortName()));
+                group.getChildren().add(busLabel);
+            }
         }
         group.getChildren().add(transportLabel);
 
@@ -181,13 +188,13 @@ public class RouteCardInfo extends Pane{
         int width = calculateBusLabelSize(lineName); 
 
         label.setText(lineName);
-        label.setTextFill(Color.web(textColor));
+        label.setTextFill(Color.web("#" + textColor));
         label.setFont(new Font("Frutiger", 11.0));
         label.setPrefHeight(height);
         label.setPrefWidth(width);
         label.setAlignment(Pos.CENTER);
 
-        labelPane.setStyle("-fx-background-radius: 5px; -fx-background-color: " +  lineColor + ";");
+        labelPane.setStyle("-fx-background-radius: 5px; -fx-background-color: #" +  lineColor + ";");
         labelPane.setPrefHeight(height);
         labelPane.setPrefWidth(width);
 

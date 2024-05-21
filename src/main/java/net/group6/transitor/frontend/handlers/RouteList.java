@@ -4,6 +4,8 @@ import java.util.LinkedList;
 
 import javafx.scene.Node;
 import javafx.scene.layout.Pane;
+import net.group6.transitor.backend.models.bus.BusRoute;
+import net.group6.transitor.backend.models.routing.BusPath;
 import net.group6.transitor.backend.models.routing.Coordinate;
 import net.group6.transitor.backend.models.routing.Path;
 import net.group6.transitor.backend.models.routing.Route;
@@ -87,7 +89,8 @@ public class RouteList {
         Coordinate fakecoord2 = new Coordinate(50.85326973847749, 5.696636333606062);
         list.add(fakecoord);
         list.add(fakecoord2);
-        Path fakepath = new Path(list, 1.0, 200.0, TransportType.BUS);
+        BusRoute busRoute= new BusRoute(90796, "ARR", "12", "Maastricht Boschpoort - Villapark", "",3, "007446", "ffffff", "");
+        BusPath fakepath = new BusPath(list, 100.0, 200.0, TransportType.BUS, "Maastricht Station", "Maastricht Station", busRoute);
         route.add(fakepath);
         // FOR TEST PURPOSES ONLY - TODO REMOVE
 

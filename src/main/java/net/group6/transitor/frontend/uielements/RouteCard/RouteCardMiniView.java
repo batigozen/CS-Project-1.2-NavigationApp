@@ -8,6 +8,8 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Font;
+import net.group6.transitor.backend.models.bus.BusRoute;
+import net.group6.transitor.backend.models.routing.BusPath;
 import net.group6.transitor.backend.models.routing.Path;
 import net.group6.transitor.backend.models.routing.Route;
 import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
@@ -32,10 +34,14 @@ public class RouteCardMiniView extends Group{
                 index += 20;
 
             } else if (path.getTransportType().equals(TransportType.BUS)) {
-                Node busIcon = createBusIcon("12", "#ffffff", "#007446");//TODO
-                busIcon.setTranslateX(index);
-                this.getChildren().add(busIcon);
-                index += (23 + calculateBusLabelSize("12")); //TODO
+                if (path instanceof BusPath){
+                    BusRoute busRoute = ((BusPath)path).getBusRoute();
+                    Node busIcon = createBusIcon(busRoute.getRouteShortName(), busRoute.getRouteTextColor(), busRoute.getRouteColor());
+                    busIcon.setTranslateX(index);
+                    this.getChildren().add(busIcon);
+                    index += (23 + calculateBusLabelSize(busRoute.getRouteShortName()));
+                }
+                
             }
 
             if (route.size() != 1 && !(route.getLast().equals(path))){
@@ -145,13 +151,13 @@ public class RouteCardMiniView extends Group{
         int width = calculateBusLabelSize(lineName); 
 
         label.setText(lineName);
-        label.setTextFill(Color.web(textColor));
+        label.setTextFill(Color.web("#" + textColor));
         label.setFont(new Font("Frutiger", 11.0));
         label.setPrefHeight(height);
         label.setPrefWidth(width);
         label.setAlignment(Pos.CENTER);
 
-        labelPane.setStyle("-fx-background-radius: 5px; -fx-background-color: " +  lineColor + ";");
+        labelPane.setStyle("-fx-background-radius: 5px; -fx-background-color: #" +  lineColor + ";");
         labelPane.setPrefHeight(height);
         labelPane.setPrefWidth(width);
 

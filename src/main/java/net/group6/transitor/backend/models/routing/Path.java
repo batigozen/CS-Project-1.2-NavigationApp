@@ -23,6 +23,8 @@ public class Path extends LinkedList<Coordinate> {
     private TransportType transportType;
     private double duration;
     private double distance;
+    private String from;
+    private String to;
 
     /**
      * Create a new Route instance
@@ -30,12 +32,14 @@ public class Path extends LinkedList<Coordinate> {
      * @param from The starting point of the route
      * @param to   The ending point of the route
      */
-    public Path(LinkedList<Coordinate> coordinates, double duration, double distance, TransportType transportType) {
+    public Path(LinkedList<Coordinate> coordinates, double duration, double distance, TransportType transportType, String from, String to) {
         super();
         this.addAll(coordinates);
         this.duration = duration;
         this.distance = distance;
         this.transportType = transportType;
+        this.from = from;
+        this.to = to;
     }
 
     /**
@@ -90,5 +94,21 @@ public class Path extends LinkedList<Coordinate> {
      */
     public LinkedList<Coordinate> getCoordinates() {
         return this;
+    }
+
+    public void setFrom(String from){
+        this.from = from;
+    }
+
+    public void setTo(String to){
+        this.to = to;
+    }
+
+    public String getFrom(){
+        return from;
+    }
+
+    public String getTo(){
+        return to;
     }
 }
