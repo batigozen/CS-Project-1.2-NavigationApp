@@ -37,7 +37,13 @@ public class Shape {
         return shapePtLat;
     }
 
+    // public void setShapePtLat(double shapePtLat) {
+    // this.shapePtLat = shapePtLat;
+    // }
     public void setShapePtLat(double shapePtLat) {
+        if (shapePtLat < -90 || shapePtLat > 90) {
+            throw new IllegalArgumentException("Latitude must be between -90 and 90.");
+        }
         this.shapePtLat = shapePtLat;
     }
 
@@ -45,7 +51,13 @@ public class Shape {
         return shapePtLon;
     }
 
+    // public void setShapePtLon(double shapePtLon) {
+    // this.shapePtLon = shapePtLon;
+    // }
     public void setShapePtLon(double shapePtLon) {
+        if (shapePtLon < -180 || shapePtLon > 180) {
+            throw new IllegalArgumentException("Longitude must be between -180 and 180.");
+        }
         this.shapePtLon = shapePtLon;
     }
 

@@ -1,0 +1,27 @@
+package net.group6.transitor.backend.models.routing;
+
+import java.util.LinkedList;
+
+import net.group6.transitor.backend.models.bus.BusRoute;
+import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
+
+public class BusPath extends Path {
+
+    protected BusRoute busRoute;
+
+    /**
+     * Create a new Route instance
+     * 
+     * @param coordinates   The list of coordinates that make up the route
+     * @param duration      The duration of the route
+     * @param distance      The distance of the route
+     * @param transportType The type of transport used for the route
+     * @param busRoute      The bus route used for the route
+     */
+    public BusPath(LinkedList<Coordinate> coordinates, double duration, double distance, TransportType transportType,
+            BusRoute busRoute) {
+        super(coordinates, duration, distance, transportType);
+        this.busRoute = busRoute;
+    }
+
+}
