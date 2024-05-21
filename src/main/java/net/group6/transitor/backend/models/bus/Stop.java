@@ -15,6 +15,14 @@ public class Stop {
 
     public Stop(String stopId, Integer stopCode, String stopName, double stopLat, double stopLon, Integer locationType,
             String parentStation, String stopTimezone, Integer wheelchairBoarding, String platformCode, String zoneId) {
+
+        if (stopLat > 90.0 || stopLat < -90.0) {
+            throw new IllegalArgumentException("latitude must be between -90 and 90 degrees");
+        }
+        if (stopLon > 180.0 || stopLon < -180.0) {
+            throw new IllegalArgumentException("longitude must be between -180 and 180 degrees");
+        }
+        
         this.stopId = stopId;
         this.stopCode = stopCode;
         this.stopName = stopName;
@@ -58,6 +66,9 @@ public class Stop {
     }
 
     public void setStopLat(double stopLat) {
+        if (stopLat > 90.0 || stopLat < -90.0) {
+            throw new IllegalArgumentException("latitude must be between -90 and 90 degrees");
+        }
         this.stopLat = stopLat;
     }
 
@@ -66,6 +77,9 @@ public class Stop {
     }
 
     public void setStopLon(double stopLon) {
+        if (stopLon > 180.0 || stopLon < -180.0) {
+            throw new IllegalArgumentException("longitude must be between -180 and 180 degrees");
+        }
         this.stopLon = stopLon;
     }
 

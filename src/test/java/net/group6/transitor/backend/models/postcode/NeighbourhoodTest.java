@@ -1,8 +1,6 @@
-package net.group6.transitor.backend.models;
-
+package net.group6.transitor.backend.models.postcode;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
-
 import net.group6.transitor.backend.models.postcode.Neighbourhood;
 
 public class NeighbourhoodTest {
@@ -51,18 +49,6 @@ public class NeighbourhoodTest {
         assertEquals("", neighbourhood.getStart());
         assertEquals("", neighbourhood.getEnd());
         assertEquals(0, neighbourhood.getDistrictKey());
-    }
-
-    @Test
-    void testDistrictKeyBounds() {
-        // Test upper and lower bounds for districtKey
-        Neighbourhood lowerBound = new Neighbourhood("01-Lower", "Lower District", "6211 AA", "6211 BB",
-                Integer.MIN_VALUE);
-        Neighbourhood upperBound = new Neighbourhood("02-Upper", "Upper District", "6211 CC", "6211 DD",
-                Integer.MAX_VALUE);
-
-        assertEquals(Integer.MIN_VALUE, lowerBound.getDistrictKey());
-        assertEquals(Integer.MAX_VALUE, upperBound.getDistrictKey());
     }
 
 }

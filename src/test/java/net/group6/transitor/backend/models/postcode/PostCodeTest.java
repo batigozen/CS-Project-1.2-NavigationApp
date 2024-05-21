@@ -1,8 +1,6 @@
-package net.group6.transitor.backend.models;
-
+package net.group6.transitor.backend.models.postcode;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
-
 import net.group6.transitor.backend.models.postcode.PostCode;
 import net.group6.transitor.backend.models.routing.Coordinate;
 

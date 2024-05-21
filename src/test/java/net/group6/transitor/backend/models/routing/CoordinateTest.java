@@ -1,10 +1,7 @@
-package net.group6.transitor.backend.models;
-
+package net.group6.transitor.backend.models.routing;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-
 import org.junit.jupiter.api.Test;
-
 import net.group6.transitor.backend.models.routing.Coordinate;
 
 class CoordinateTest {
