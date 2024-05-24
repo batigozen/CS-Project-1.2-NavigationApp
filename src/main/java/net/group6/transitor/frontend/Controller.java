@@ -40,6 +40,7 @@ import net.group6.transitor.backend.models.routing.RouteConfig;
 import net.group6.transitor.backend.models.routing.RouteConfig.DistanceType;
 import net.group6.transitor.backend.models.routing.RouteConfig.RouteType;
 import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
+import net.group6.transitor.backend.routing.Experiments;
 
 /**
  * Controller
@@ -258,6 +259,9 @@ public class Controller implements Initializable {
         }
 
         setSettingsPage();
+
+        System.out.println(new Experiments(100, "dijkstra").runExperiment());
+        System.out.println(new Experiments(100, "astar").runExperiment());
     }
 
     // UI Handlers
