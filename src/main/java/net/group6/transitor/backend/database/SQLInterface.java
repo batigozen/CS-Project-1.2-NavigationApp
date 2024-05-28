@@ -1296,23 +1296,23 @@ public class SQLInterface {
      * Get all the bus stops within the specified radius.
      *
      * @param dataSource the data source
-     * @param latitude   the latitude of the center point
-     * @param longitude  the longitude of the center point
+     * @param from       the starting coordinate
      * @param radius     the radius in kilometers
      *
      * @return a List of bus stops within the specified radius
      */
-    private static List<Stop> getStopsWithinRadius(HikariDataSource dataSource, Coordinate from,
-            double radius) {
+    private static List<Stop> getStopsWithinRadius(HikariDataSource dataSource, Coordinate from, int radius)
+            throws SQLException {
         List<Stop> stops = new ArrayList<>();
 
+        // Convert the radius from meters to degrees
+        double radiusInKm = radius / 1000.0;
+
         String sql = "SELECT stop_id, stop_code, stop_name, stop_lat, stop_lon, location_type, parent_station, stop_timezone, wheelchair_boarding, platform_code, zone_id, "
-                +
-                "(6371 * acos(cos(radians(?)) * cos(radians(stop_lat)) * cos(radians(stop_lon) - radians(?)) + sin(radians(?)) * sin(radians(stop_lat)))) AS distance "
-                +
-                "FROM stops " +
-                "HAVING distance < ? " +
-                "ORDER BY distance";
+                + "(6371 * acos(cos(radians(?)) * cos(radians(stop_lat)) * cos(radians(stop_lon) - radians(?)) + sin(radians(?)) * sin(radians(stop_lat)))) AS distance "
+                + "FROM stops "
+                + "WHERE (6371 * acos(cos(radians(?)) * cos(radians(stop_lat)) * cos(radians(stop_lon) - radians(?)) + sin(radians(?)) * sin(radians(stop_lat)))) < ? "
+                + "ORDER BY distance";
 
         try (Connection conn = dataSource.getConnection();
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -1321,7 +1321,10 @@ public class SQLInterface {
             pstmt.setDouble(1, from.getLatitude());
             pstmt.setDouble(2, from.getLongitude());
             pstmt.setDouble(3, from.getLatitude());
-            pstmt.setDouble(4, radius);
+            pstmt.setDouble(4, from.getLatitude());
+            pstmt.setDouble(5, from.getLongitude());
+            pstmt.setDouble(6, from.getLatitude());
+            pstmt.setDouble(7, radiusInKm); // Use kilometers directly for distance comparison
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
@@ -1344,8 +1347,7 @@ public class SQLInterface {
                 }
             }
         } catch (SQLException e) {
-            e.printStackTrace();
-            // Handle exceptions appropriately for your application
+            throw e;
         }
 
         return stops;
