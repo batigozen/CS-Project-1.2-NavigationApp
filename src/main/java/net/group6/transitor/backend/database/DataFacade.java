@@ -2,10 +2,6 @@ package net.group6.transitor.backend.database;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Time;
 import java.util.ArrayList;
@@ -21,7 +17,6 @@ import net.group6.transitor.backend.errors.ServiceDownException;
 import net.group6.transitor.backend.logic.ConfigController;
 import net.group6.transitor.backend.models.postcode.*;
 import net.group6.transitor.backend.models.routing.BusConnection;
-import net.group6.transitor.backend.models.routing.Coordinate;
 import net.group6.transitor.backend.models.bus.*;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
