@@ -1,5 +1,7 @@
 package net.group6.transitor.backend.models.routing;
 
+import java.time.LocalTime;
+
 import net.group6.transitor.backend.models.postcode.PostCode;
 
 public class RouteConfig {
@@ -46,13 +48,15 @@ public class RouteConfig {
     public TransportType transportType;
     public DistanceType distanceType;
     public RouteType routeType;
+    public LocalTime startTime;
 
     public RouteConfig(PostCode from, PostCode to, TransportType transportType, DistanceType distanceType,
-            RouteType routeType) {
+            RouteType routeType, LocalTime startTime) {
         this.from = from;
         this.to = to;
         this.transportType = transportType;
         this.distanceType = distanceType;
         this.routeType = routeType;
+        this.startTime = startTime;
     }
 }

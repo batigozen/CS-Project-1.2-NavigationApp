@@ -1,6 +1,7 @@
 package net.group6.transitor.frontend;
 
 import java.net.URL;
+import java.time.LocalTime;
 import java.util.ResourceBundle;
 
 import javafx.animation.FadeTransition;
@@ -138,7 +139,7 @@ public class Controller implements Initializable {
     @FXML
     private TextField DevBodySetting;
 
-    @FXML 
+    @FXML
     private TextField DevDatabaseSetting;
 
     @FXML
@@ -188,7 +189,6 @@ public class Controller implements Initializable {
 
     @FXML
     private TextField ReadTimeoutSetting;
-
 
     // Initialisation
     // ========================================================================================================================
@@ -260,8 +260,8 @@ public class Controller implements Initializable {
 
         setSettingsPage();
 
-        System.out.println(new Experiments(100, "dijkstra").runExperiment());
-        System.out.println(new Experiments(100, "astar").runExperiment());
+        // System.out.println(new Experiments(100, "dijkstra").runExperiment());
+        // System.out.println(new Experiments(100, "astar").runExperiment());
     }
 
     // UI Handlers
@@ -289,6 +289,7 @@ public class Controller implements Initializable {
         selectedTransportationType = TransportType.WALK;
         updateButtondStyle();
     }
+
     /**
      * Handle the bus button click
      * 
@@ -373,8 +374,11 @@ public class Controller implements Initializable {
                     return null;
                 }
 
+                // Start Time
+                LocalTime startTime = LocalTime.now();
+
                 RouteConfig routeConfig = new RouteConfig(from, to, selectedTransportationType, selectedDistanceType,
-                        RouteType.DIRECT);
+                        RouteType.DIRECT, startTime);
 
                 // Calculate Route
                 Router router = new Router();
@@ -430,7 +434,7 @@ public class Controller implements Initializable {
         StyleHandler.DiplayTextFieldError(ToTextField, false);
         EnterPressed(event);
     }
-    
+
     /**
      * Start routing when the enter key is pressed in the text field
      */
@@ -444,7 +448,7 @@ public class Controller implements Initializable {
      * Handle settings button click
      */
     @FXML
-    private void openSettingsPage(){
+    private void openSettingsPage() {
         updateSettingsPage();
         SettingsPane.setVisible(true);
     }
@@ -453,7 +457,7 @@ public class Controller implements Initializable {
      * Handle close settings button click
      */
     @FXML
-    private void closeSettingsPage(){
+    private void closeSettingsPage() {
         SettingsPane.setVisible(false);
     }
 
@@ -463,7 +467,7 @@ public class Controller implements Initializable {
      * @param event The event of the button click
      */
     @FXML
-    private void saveSettings(ActionEvent event){
+    private void saveSettings(ActionEvent event) {
         saveSettings();
     }
 
@@ -471,7 +475,7 @@ public class Controller implements Initializable {
      * Handle reset settings button click
      */
     @FXML
-    private void resetSettings(){
+    private void resetSettings() {
         updateSettingsPage();
     }
 
@@ -537,10 +541,10 @@ public class Controller implements Initializable {
     private void showError(String errormsg) {
         Platform.runLater(() -> {
             ErrorLabel.setText("Error: " + errormsg);
-            if(errormsg.length()>32){
-                double width = 10 + 10*errormsg.length();
+            if (errormsg.length() > 32) {
+                double width = 10 + 10 * errormsg.length();
                 ErrorPopUp.setPrefWidth(width);
-                ErrorPopUp.setTranslateX(310-(width));
+                ErrorPopUp.setTranslateX(310 - (width));
             } else {
                 ErrorPopUp.setTranslateX(0);
                 ErrorPopUp.setPrefWidth(310);
@@ -558,10 +562,10 @@ public class Controller implements Initializable {
     private void showInfo(String infoMessage) {
         Platform.runLater(() -> {
             InfoLabel.setText(infoMessage);
-            if(infoMessage.length()>39){
-                double width = 10 + 10*infoMessage.length();
+            if (infoMessage.length() > 39) {
+                double width = 10 + 10 * infoMessage.length();
                 InfoPopUp.setPrefWidth(width);
-                InfoPopUp.setTranslateX(310-(width));
+                InfoPopUp.setTranslateX(310 - (width));
             } else {
                 InfoPopUp.setTranslateX(0);
                 InfoPopUp.setPrefWidth(310);
@@ -597,11 +601,11 @@ public class Controller implements Initializable {
     /**
      * Method to set up the settings page
      */
-    private void setSettingsPage(){
-        String logLevels[] = {"0","1","2","3","4","5"};
-        String envs[] = {"prod", "dev"};
-        String algorithms[] = {"dijkstra", "astar"};
-        String heuristics[] = {"basic", "chebyshev"};
+    private void setSettingsPage() {
+        String logLevels[] = { "0", "1", "2", "3", "4", "5" };
+        String envs[] = { "prod", "dev" };
+        String algorithms[] = { "dijkstra", "astar" };
+        String heuristics[] = { "basic", "chebyshev" };
 
         LoggingLevelSetting.setItems(FXCollections.observableArrayList(logLevels));
         EnvironmentSetting.setItems(FXCollections.observableArrayList(envs));
@@ -614,7 +618,7 @@ public class Controller implements Initializable {
     /**
      * Handle updating the settings page from the config
      */
-    private void updateSettingsPage(){
+    private void updateSettingsPage() {
         Config config = ConfigController.getConfig();
 
         LoggingLevelSetting.setValue(Integer.toString(config.loggingLevel));
@@ -644,7 +648,7 @@ public class Controller implements Initializable {
         HourlyRateSetting.setText(Integer.toString(config.rateLimit.hourlyCapacity));
         MinuteRateSetting.setText(Integer.toString(config.rateLimit.minuteCapacity));
         FiveSecondRateSetting.setText(Integer.toString(config.rateLimit.fiveSecondCapacity));
-        
+
         ConnectionTimeoutSetting.setText(Integer.toString(config.connectionTimeout.connectTimeout));
         ReadTimeoutSetting.setText(Integer.toString(config.connectionTimeout.readTimeout));
     }
@@ -652,11 +656,11 @@ public class Controller implements Initializable {
     /**
      * Handle saving the settings to the config
      */
-    private void saveSettings(){
+    private void saveSettings() {
         Config config = ConfigController.getConfig();
 
-        config.loggingLevel = Integer.parseInt((String)LoggingLevelSetting.getValue());
-        config.environment = (String)EnvironmentSetting.getValue();
+        config.loggingLevel = Integer.parseInt((String) LoggingLevelSetting.getValue());
+        config.environment = (String) EnvironmentSetting.getValue();
 
         config.dev.api.url = DevUrlSetting.getText();
         config.dev.api.endpoint = DevEndpointSetting.getText();
@@ -672,8 +676,8 @@ public class Controller implements Initializable {
 
         config.prod.database.path = ProdDatabaseSetting.getText();
 
-        config.calculator.algorithm = (String)AlgorithmSetting.getValue();
-        config.calculator.heuristic = (String)HeuristicSetting.getValue();
+        config.calculator.algorithm = (String) AlgorithmSetting.getValue();
+        config.calculator.heuristic = (String) HeuristicSetting.getValue();
         config.calculator.walkingSpeed = Double.parseDouble(WalkingSpeedSetting.getText());
         config.calculator.cyclingSpeed = Double.parseDouble(CyclingSpeedSetting.getText());
         config.calculator.busSpeed = Double.parseDouble(BusSpeedSetting.getText());

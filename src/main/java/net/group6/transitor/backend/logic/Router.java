@@ -1,29 +1,81 @@
 package net.group6.transitor.backend.logic;
 
-import java.util.LinkedList;
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.*;
 
+import net.group6.transitor.backend.models.routing.*;
+import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
+import net.group6.transitor.backend.database.DataFacade;
 import net.group6.transitor.backend.errors.NoRouteFoundException;
-import net.group6.transitor.backend.models.routing.Coordinate;
-import net.group6.transitor.backend.models.routing.Path;
-import net.group6.transitor.backend.models.routing.Route;
-import net.group6.transitor.backend.models.routing.RouteConfig;
-import net.group6.transitor.backend.routing.ActualCalculator;
-import net.group6.transitor.backend.routing.AerialCalculator;
-import net.group6.transitor.backend.routing.DistanceCalculator;
-import net.group6.transitor.utils.Logger;
+import net.group6.transitor.backend.routing.*;
 
 public class Router {
-    /**
-     * Computes a route based on the given route configuration.
-     * TODO: This needs to be fundamentally changed to implement bus routes
-     * 
-     * @param routeConfig The route configuration object containing the route
-     *                    parameters.
-     * @return A Route object containing the calculated route.
-     * @throws NoRouteFoundException If no route is found between the given
-     *                               coordinates.
-     */
-    public Route computeRoute(RouteConfig routeConfig) throws NoRouteFoundException {
+
+    public Route computeRoute(RouteConfig routeConfig) throws NoRouteFoundException, IOException, SQLException {
+        if (routeConfig.transportType == TransportType.BUS) {
+            return computeBusRoute(routeConfig);
+        } else {
+            return computeOtherRoute(routeConfig);
+        }
+    }
+
+    private Route computeBusRoute(RouteConfig routeConfig) throws IOException, SQLException, NoRouteFoundException {
+        DataFacade database = new DataFacade();
+        List<Connection> connections = database.getConnections();
+        connections.sort(Comparator.comparing(Connection::getDepartureTime));
+
+        Map<String, ArrivalTime> earliestArrivals = new HashMap<>();
+        earliestArrivals.put(routeConfig.from.getPostalCode(),
+                new ArrivalTime(routeConfig.startTime.toSecondOfDay(), null));
+
+        for (Connection connection : connections) {
+            if (canImproveArrival(connection, earliestArrivals)) {
+                updateArrival(connection, earliestArrivals);
+            }
+        }
+
+        return buildRouteFromArrivals(earliestArrivals, routeConfig);
+    }
+
+    private boolean canImproveArrival(Connection connection, Map<String, ArrivalTime> arrivals) {
+        ArrivalTime currentArrival = arrivals.getOrDefault(connection.getStopId(),
+                new ArrivalTime(Integer.MAX_VALUE, null));
+        return connection.getArrivalTime().toLocalTime().toSecondOfDay() < currentArrival.getTime();
+    }
+
+    private void updateArrival(Connection connection, Map<String, ArrivalTime> arrivals) {
+        ArrivalTime departureArrival = arrivals.get(connection.getStopId());
+        if (departureArrival != null
+                && departureArrival.getTime() <= connection.getDepartureTime().toLocalTime().toSecondOfDay()) {
+            arrivals.put(connection.getStopId(),
+                    new ArrivalTime(connection.getArrivalTime().toLocalTime().toSecondOfDay(), connection));
+        }
+    }
+
+    private Route buildRouteFromArrivals(Map<String, ArrivalTime> arrivals, RouteConfig routeConfig)
+            throws NoRouteFoundException {
+        LinkedList<Path> paths = new LinkedList<>();
+        ArrivalTime arrival = arrivals.get(routeConfig.to.getPostalCode());
+        while (arrival != null && arrival.getConnection() != null) {
+            Connection connection = arrival.getConnection();
+            Path path = new Path(
+                    new LinkedList<>(
+                            Arrays.asList(new Coordinate(connection.getShapePtLat(), connection.getShapePtLon()))),
+                    arrival.getTime(), connection.getShapeDistTraveled(), routeConfig.transportType,
+                    routeConfig.from.getPostalCode(), routeConfig.to.getPostalCode());
+            paths.addFirst(path);
+            arrival = arrivals.get(connection.getStopId());
+        }
+
+        if (paths.isEmpty()) {
+            throw new NoRouteFoundException("No route could be found using the provided criteria.");
+        }
+
+        return new Route(paths, routeConfig);
+    }
+
+    private Route computeOtherRoute(RouteConfig routeConfig) throws NoRouteFoundException {
         DistanceCalculator calculator;
         switch (routeConfig.distanceType) {
             case AERIAL:
@@ -33,46 +85,35 @@ public class Router {
                 calculator = new ActualCalculator(routeConfig);
                 break;
             default:
-                throw new IllegalArgumentException("Invalid distType");
+                throw new IllegalArgumentException("Invalid distance type");
         }
 
-        // Calculate route. Add all coordinates to the route.
-        LinkedList<Coordinate> coords = null;
-        coords = calculator.getRoute(routeConfig.from.getCoordinate(),
+        LinkedList<Coordinate> coords = calculator.getRoute(routeConfig.from.getCoordinate(),
                 routeConfig.to.getCoordinate());
 
-        // If route is null, throw exception
         if (coords == null) {
-            throw new IllegalArgumentException("Invalid coordinates");
+            throw new NoRouteFoundException("Invalid coordinates or no path found.");
         }
 
-        // Calculate distance in kilometers
         double distance = calculator.getDistance(coords);
+        double duration = calculateDuration(calculator, distance, routeConfig.transportType);
 
-        // Calculate duration based on type
-        double duration = 0;
-        switch (routeConfig.transportType) {
-            case WALK:
-                duration = calculator.calcWalkingTime(distance);
-                break;
-            case BIKE:
-                duration = calculator.calcCyclingTime(distance);
-                break;
-            case BUS:
-                duration = calculator.calcBusTime(distance);
-                break;
-            default:
-                throw new IllegalArgumentException("Invalid type");
-        }
-
-        // Initialize Path and Paths
-        Path path = new Path(coords, duration, distance, routeConfig.transportType,routeConfig.from.getPostalCode(), routeConfig.to.getPostalCode()); //Placeholder TODO refactor it for multiple paths
-        LinkedList<Path> paths = new LinkedList<Path>();
+        Path path = new Path(coords, duration, distance, routeConfig.transportType, routeConfig.from.getPostalCode(),
+                routeConfig.to.getPostalCode());
+        LinkedList<Path> paths = new LinkedList<>();
         paths.add(path);
 
-        // Initialize Route
-        Route route = new Route(paths, routeConfig);
-        Logger.info("Route created: " + this);
-        return route;
+        return new Route(paths, routeConfig);
+    }
+
+    private double calculateDuration(DistanceCalculator calculator, double distance, TransportType transportType) {
+        switch (transportType) {
+            case WALK:
+                return calculator.calcWalkingTime(distance);
+            case BIKE:
+                return calculator.calcCyclingTime(distance);
+            default:
+                return calculator.calcBusTime(distance);
+        }
     }
 }

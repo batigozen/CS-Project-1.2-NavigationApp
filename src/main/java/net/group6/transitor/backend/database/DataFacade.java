@@ -2,7 +2,12 @@ package net.group6.transitor.backend.database;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Time;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -238,4 +243,15 @@ public class DataFacade {
         }
         return postcode;
     }
+
+    /**
+     * Get all connections from the database
+     * 
+     * @return List of connections
+     * @throws SQLException Throws an exception if the SQL query fails
+     */
+    public List<net.group6.transitor.backend.models.routing.Connection> getConnections() throws SQLException {
+        return SQLInterface.loadConnections(postcodesDataSource);
+    }
+
 }

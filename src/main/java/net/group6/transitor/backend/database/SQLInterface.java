@@ -2,10 +2,12 @@ package net.group6.transitor.backend.database;
 
 import java.io.File;
 import java.sql.Connection;
+import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.Time;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -1117,5 +1119,52 @@ public class SQLInterface {
         } else {
             stmt.setInt(index, value);
         }
+    }
+
+    /**
+     * Load the connections from the database
+     * 
+     * @param dataSource The data source connection pool
+     * @return Returns the list of connections
+     */
+    public static List<net.group6.transitor.backend.models.routing.Connection> loadConnections(
+            HikariDataSource dataSource) {
+        List<net.group6.transitor.backend.models.routing.Connection> connections = new ArrayList<>();
+        // SQL query to fetch required data for connections
+        String sql = "SELECT st.trip_id, st.arrival_time, st.departure_time, s.stop_id, s.stop_lat, s.stop_lon, " +
+                "sp.shape_pt_lat, sp.shape_pt_lon, sp.shape_dist_traveled " +
+                "FROM stoptimes st " +
+                "JOIN stops s ON st.stop_id = s.stop_id " +
+                "JOIN trips t ON st.trip_id = t.trip_id " +
+                "JOIN shape_points sp ON t.shape_id = sp.shape_id " +
+                "ORDER BY st.departure_time ASC";
+
+        try (Connection conn = dataSource.getConnection();
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            ResultSet rs = pstmt.executeQuery();
+
+            while (rs.next()) {
+                int tripId = rs.getInt("trip_id");
+                Time arrivalTime = rs.getTime("arrival_time");
+                Time departureTime = rs.getTime("departure_time");
+                String stopId = rs.getString("stop_id");
+                double stopLat = rs.getDouble("stop_lat");
+                double stopLon = rs.getDouble("stop_lon");
+                double shapePtLat = rs.getDouble("shape_pt_lat");
+                double shapePtLon = rs.getDouble("shape_pt_lon");
+                double shapeDistTraveled = rs.getDouble("shape_dist_traveled");
+
+                net.group6.transitor.backend.models.routing.Connection connection = new net.group6.transitor.backend.models.routing.Connection(
+                        tripId, stopId, arrivalTime, departureTime,
+                        stopLat, stopLon, shapePtLat, shapePtLon,
+                        shapeDistTraveled);
+                connections.add(connection);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return connections;
     }
 }
