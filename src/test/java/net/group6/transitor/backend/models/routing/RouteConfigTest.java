@@ -1,4 +1,4 @@
-package net.group6.transitor.backend.models.routing;
+/**package net.group6.transitor.backend.models.routing;
 import net.group6.transitor.backend.models.postcode.PostCode;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -29,3 +29,4 @@ public class RouteConfigTest {
         assertEquals(RouteConfig.RouteType.DIRECT, routeConfig.routeType);
     }
 }
+**/

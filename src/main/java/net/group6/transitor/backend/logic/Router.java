@@ -2,6 +2,7 @@ package net.group6.transitor.backend.logic;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.sql.Time;
 import java.util.*;
 
 import net.group6.transitor.backend.models.routing.*;
@@ -9,8 +10,16 @@ import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 import net.group6.transitor.backend.database.DataFacade;
 import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.routing.*;
+import net.group6.transitor.utils.Logger;
+import net.group6.transitor.utils.Utils;
+import net.group6.transitor.backend.models.bus.Stop;
 
 public class Router {
+    protected DataFacade data;
+
+    public Router(DataFacade data) {
+        this.data = data;
+    }
 
     public Route computeRoute(RouteConfig routeConfig) throws NoRouteFoundException, IOException, SQLException {
         if (routeConfig.transportType == TransportType.BUS) {
@@ -21,34 +30,72 @@ public class Router {
     }
 
     private Route computeBusRoute(RouteConfig routeConfig) throws IOException, SQLException, NoRouteFoundException {
-        DataFacade database = new DataFacade();
-        List<Connection> connections = database.getConnections();
-        connections.sort(Comparator.comparing(Connection::getDepartureTime));
+        Logger.info("Computing bus route");
+
+        double radius = Utils.kilometersToDegrees(10); // TODO Add to Config
+
+        List<Stop> startStops = data.getStopsNearLocation(
+                routeConfig.from.getCoordinate().getLatitude(),
+                routeConfig.from.getCoordinate().getLongitude(),
+                radius);
+
+        List<Stop> endStops = data.getStopsNearLocation(
+                routeConfig.to.getCoordinate().getLatitude(),
+                routeConfig.to.getCoordinate().getLongitude(),
+                radius);
+
+        if (startStops.isEmpty() || endStops.isEmpty()) {
+            throw new NoRouteFoundException("No stops found near the provided coordinates.");
+        }
 
         Map<String, ArrivalTime> earliestArrivals = new HashMap<>();
         earliestArrivals.put(routeConfig.from.getPostalCode(),
                 new ArrivalTime(routeConfig.startTime.toSecondOfDay(), null));
 
-        for (Connection connection : connections) {
-            if (canImproveArrival(connection, earliestArrivals)) {
-                updateArrival(connection, earliestArrivals);
+        boolean moreData = true;
+        int offset = 0;
+        int batchSize = 1000;
+
+        while (moreData) {
+            List<BusConnection> connections = data.getConnectionsBatch(offset, batchSize, startStops, endStops,
+                    Time.valueOf(routeConfig.startTime));
+            if (connections.isEmpty()) {
+                moreData = false;
+            } else {
+                connections.sort(Comparator.comparing(BusConnection::getDepartureTime));
+                for (BusConnection connection : connections) {
+                    if (canImproveArrival(connection, earliestArrivals)) {
+                        updateArrival(connection, earliestArrivals);
+                    }
+                }
+                offset += batchSize;
             }
         }
+
+        Logger.debug("Found earliest arrivals");
 
         return buildRouteFromArrivals(earliestArrivals, routeConfig);
     }
 
-    private boolean canImproveArrival(Connection connection, Map<String, ArrivalTime> arrivals) {
-        ArrivalTime currentArrival = arrivals.getOrDefault(connection.getStopId(),
-                new ArrivalTime(Integer.MAX_VALUE, null));
-        return connection.getArrivalTime().toLocalTime().toSecondOfDay() < currentArrival.getTime();
+    private boolean canImproveArrival(BusConnection connection, Map<String, ArrivalTime> arrivals) {
+        ArrivalTime departureArrival = arrivals.get(connection.getDepartureStopId());
+        if (departureArrival == null) {
+            return false;
+        }
+
+        int currentArrivalTime = arrivals.getOrDefault(connection.getArrivalStopId(),
+                new ArrivalTime(Integer.MAX_VALUE, null)).getTime();
+
+        int newArrivalTime = connection.getArrivalTime().toLocalTime().toSecondOfDay();
+        return newArrivalTime < currentArrivalTime &&
+                departureArrival.getTime() <= connection.getDepartureTime().toLocalTime().toSecondOfDay();
     }
 
-    private void updateArrival(Connection connection, Map<String, ArrivalTime> arrivals) {
-        ArrivalTime departureArrival = arrivals.get(connection.getStopId());
+    private void updateArrival(BusConnection connection, Map<String, ArrivalTime> arrivals) {
+        ArrivalTime departureArrival = arrivals.get(connection.getDepartureStopId());
         if (departureArrival != null
                 && departureArrival.getTime() <= connection.getDepartureTime().toLocalTime().toSecondOfDay()) {
-            arrivals.put(connection.getStopId(),
+            arrivals.put(connection.getArrivalStopId(),
                     new ArrivalTime(connection.getArrivalTime().toLocalTime().toSecondOfDay(), connection));
         }
     }
@@ -56,22 +103,25 @@ public class Router {
     private Route buildRouteFromArrivals(Map<String, ArrivalTime> arrivals, RouteConfig routeConfig)
             throws NoRouteFoundException {
         LinkedList<Path> paths = new LinkedList<>();
+
+        Logger.info("Attempting to build route from arrivals...");
         ArrivalTime arrival = arrivals.get(routeConfig.to.getPostalCode());
         while (arrival != null && arrival.getConnection() != null) {
-            Connection connection = arrival.getConnection();
+            BusConnection connection = arrival.getConnection();
             Path path = new Path(
                     new LinkedList<>(
                             Arrays.asList(new Coordinate(connection.getShapePtLat(), connection.getShapePtLon()))),
                     arrival.getTime(), connection.getShapeDistTraveled(), routeConfig.transportType,
                     routeConfig.from.getPostalCode(), routeConfig.to.getPostalCode());
             paths.addFirst(path);
-            arrival = arrivals.get(connection.getStopId());
+            arrival = arrivals.get(connection.getDepartureStopId());
         }
 
         if (paths.isEmpty()) {
             throw new NoRouteFoundException("No route could be found using the provided criteria.");
         }
 
+        Logger.info("Built bus route");
         return new Route(paths, routeConfig);
     }
 

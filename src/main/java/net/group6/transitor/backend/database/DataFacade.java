@@ -2,10 +2,6 @@ package net.group6.transitor.backend.database;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Time;
 import java.util.ArrayList;
@@ -20,6 +16,7 @@ import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.errors.ServiceDownException;
 import net.group6.transitor.backend.logic.ConfigController;
 import net.group6.transitor.backend.models.postcode.*;
+import net.group6.transitor.backend.models.routing.BusConnection;
 import net.group6.transitor.backend.models.bus.*;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
@@ -244,14 +241,21 @@ public class DataFacade {
         return postcode;
     }
 
+    public List<Stop> getStopsNearLocation(double lat, double lon, double radius)
+            throws SQLException {
+        return SQLInterface.getStopsNearLocation(postcodesDataSource, lat, lon, radius);
+    }
+
     /**
      * Get all connections from the database
      * 
      * @return List of connections
      * @throws SQLException Throws an exception if the SQL query fails
      */
-    public List<net.group6.transitor.backend.models.routing.Connection> getConnections() throws SQLException {
-        return SQLInterface.loadConnections(postcodesDataSource);
+    public List<BusConnection> getConnectionsBatch(int offset, int batchSize,
+            List<Stop> startStops, List<Stop> endStops,
+            Time startTime) throws SQLException {
+        return SQLInterface.getConnectionsBatch(postcodesDataSource, offset, batchSize, startStops, endStops,
+                startTime);
     }
-
 }

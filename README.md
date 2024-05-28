@@ -222,6 +222,12 @@ CREATE INDEX IF NOT EXISTS idx_transfers_to_trip_id ON transfers(to_trip_id);
 -- Indexes on 'trips' to improve joins on 'busroutes' and 'shapes'
 CREATE INDEX IF NOT EXISTS idx_trips_route_id ON trips(route_id);
 CREATE INDEX IF NOT EXISTS idx_trips_shape_id ON trips(shape_id);
+
+-- More indexes for bus routes
+CREATE INDEX IF NOT EXISTS idx_stoptimes_departure_time ON stoptimes(departure_time);
+CREATE INDEX IF NOT EXISTS idx_stops_stop_id ON stops(stop_id);
+CREATE INDEX IF NOT EXISTS idx_trips_trip_id ON trips(trip_id);
+CREATE INDEX IF NOT EXISTS idx_shape_points_shape_id ON shape_points(shape_id);
 ```
 
 ## Routing Algorithms

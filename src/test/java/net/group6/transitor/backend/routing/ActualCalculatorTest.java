@@ -35,11 +35,12 @@ public class ActualCalculatorTest {
         Coordinate coordinateTo = new Coordinate(50.8334819642857, 5.70383815714285);
         PostCode from = new PostCode("6229EA", 6229, coordinateFrom);
         PostCode to = new PostCode("6229HS", 6229, coordinateTo);
+        
         TransportType transportType = TransportType.WALK;
         DistanceType distanceType = DistanceType.ACTUAL;
         RouteType routeType = RouteType.DIRECT;
 
-        routeConfig = new RouteConfig(from, to, transportType, distanceType, routeType);
+        routeConfig = new RouteConfig(from,to,TransportType.WALK,DistanceType.ACTUAL,RouteType.DIRECT,null);
         calculator = new ActualCalculator(routeConfig);
     }
 

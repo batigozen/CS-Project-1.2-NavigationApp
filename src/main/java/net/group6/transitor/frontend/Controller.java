@@ -41,7 +41,7 @@ import net.group6.transitor.backend.models.routing.RouteConfig;
 import net.group6.transitor.backend.models.routing.RouteConfig.DistanceType;
 import net.group6.transitor.backend.models.routing.RouteConfig.RouteType;
 import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
-import net.group6.transitor.backend.routing.Experiments;
+// import net.group6.transitor.backend.routing.Experiments;
 
 /**
  * Controller
@@ -381,7 +381,7 @@ public class Controller implements Initializable {
                         RouteType.DIRECT, startTime);
 
                 // Calculate Route
-                Router router = new Router();
+                Router router = new Router(database);
                 Route route = router.computeRoute(routeConfig);
 
                 return route;
