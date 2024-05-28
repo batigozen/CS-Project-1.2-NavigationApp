@@ -350,6 +350,11 @@
                         <Cursor fx:constant="HAND" />
                      </cursor>
                   </Pane>
+                  <Label layoutX="79.0" layoutY="772.0" opacity="0.5" text="Press and drag to the side to delete">
+                     <font>
+                        <Font name="Frutiger" size="11.0" />
+                     </font>
+                  </Label>
                </children>
             </Pane>
             <Pane fx:id="ControlPane" layoutX="1040.0" layoutY="10.0" prefHeight="190.0" prefWidth="310.0" style="-fx-background-color: white; -fx-background-radius: 10px; -fx-border-width: 1px; -fx-border-color: #d1d1d1; -fx-border-radius: 10px;">

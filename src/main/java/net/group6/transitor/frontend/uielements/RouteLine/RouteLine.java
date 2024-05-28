@@ -130,8 +130,8 @@ public class RouteLine extends Group {
 
         // Set line style (dashed / solid)
         // TODO Fix this to have it work with the new route type
-        if (dashed)
-            line.getStrokeDashArray().addAll(7d);
+        // if (dashed)
+        //     line.getStrokeDashArray().addAll(7d);
 
         return line;
     }
