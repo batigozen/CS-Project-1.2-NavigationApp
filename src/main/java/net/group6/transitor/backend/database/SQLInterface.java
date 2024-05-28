@@ -8,6 +8,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Time;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -184,6 +186,12 @@ public class SQLInterface {
         String createIndexesForTrips = "CREATE INDEX IF NOT EXISTS idx_trips_route_id ON trips(route_id);" +
                 "CREATE INDEX IF NOT EXISTS idx_trips_shape_id ON trips(shape_id);";
 
+        String createIndexesForBusRoutes = "CREATE INDEX IF NOT EXISTS idx_stoptimes_departure_time ON stoptimes(departure_time); "
+                +
+                "CREATE INDEX IF NOT EXISTS idx_stops_stop_id ON stops(stop_id); " +
+                "CREATE INDEX IF NOT EXISTS idx_trips_trip_id ON trips(trip_id); " +
+                "CREATE INDEX IF NOT EXISTS idx_shape_points_shape_id ON shape_points(shape_id);";
+
         try (Connection connection = datasource.getConnection()) {
             // Use the connection for your operation
             Statement stmt = connection.createStatement();
@@ -205,6 +213,7 @@ public class SQLInterface {
             stmt.execute(createIndexesForStoptimes);
             stmt.execute(createIndexesForTransfers);
             stmt.execute(createIndexesForTrips);
+            stmt.execute(createIndexesForBusRoutes);
             // Close the statement
             stmt.close();
             // Log the successful creation of tables
@@ -1127,27 +1136,38 @@ public class SQLInterface {
      * @param dataSource The data source connection pool
      * @return Returns the list of connections
      */
-    public static List<net.group6.transitor.backend.models.routing.Connection> loadConnections(
-            HikariDataSource dataSource) {
-        List<net.group6.transitor.backend.models.routing.Connection> connections = new ArrayList<>();
-        // SQL query to fetch required data for connections
+    public static List<BusConnection> getConnectionsBatch(HikariDataSource dataSource, int offset, int batchSize)
+            throws SQLException {
+        List<BusConnection> connections = new ArrayList<>();
         String sql = "SELECT st.trip_id, st.arrival_time, st.departure_time, s.stop_id, s.stop_lat, s.stop_lon, " +
                 "sp.shape_pt_lat, sp.shape_pt_lon, sp.shape_dist_traveled " +
                 "FROM stoptimes st " +
                 "JOIN stops s ON st.stop_id = s.stop_id " +
                 "JOIN trips t ON st.trip_id = t.trip_id " +
                 "JOIN shape_points sp ON t.shape_id = sp.shape_id " +
-                "ORDER BY st.departure_time ASC";
+                "ORDER BY st.departure_time ASC " +
+                "LIMIT ? OFFSET ?";
+
+        DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 
         try (Connection conn = dataSource.getConnection();
-                PreparedStatement pstmt = conn.prepareStatement(sql)) {
+                PreparedStatement pstmt = conn.prepareStatement(sql, ResultSet.TYPE_FORWARD_ONLY,
+                        ResultSet.CONCUR_READ_ONLY)) {
 
+            Logger.debug("Fetching connections from the database...");
+            pstmt.setInt(1, batchSize);
+            pstmt.setInt(2, offset);
+            pstmt.setFetchSize(batchSize); // Adjust fetch size as needed
             ResultSet rs = pstmt.executeQuery();
 
             while (rs.next()) {
                 int tripId = rs.getInt("trip_id");
-                Time arrivalTime = rs.getTime("arrival_time");
-                Time departureTime = rs.getTime("departure_time");
+                String arrivalTimeString = rs.getString("arrival_time");
+                String departureTimeString = rs.getString("departure_time");
+
+                LocalTime arrivalTime = LocalTime.parse(arrivalTimeString, timeFormatter);
+                LocalTime departureTime = LocalTime.parse(departureTimeString, timeFormatter);
+
                 String stopId = rs.getString("stop_id");
                 double stopLat = rs.getDouble("stop_lat");
                 double stopLon = rs.getDouble("stop_lon");
@@ -1155,16 +1175,15 @@ public class SQLInterface {
                 double shapePtLon = rs.getDouble("shape_pt_lon");
                 double shapeDistTraveled = rs.getDouble("shape_dist_traveled");
 
-                net.group6.transitor.backend.models.routing.Connection connection = new net.group6.transitor.backend.models.routing.Connection(
-                        tripId, stopId, arrivalTime, departureTime,
+                BusConnection connection = new BusConnection(
+                        tripId, stopId, Time.valueOf(arrivalTime), Time.valueOf(departureTime),
                         stopLat, stopLon, shapePtLat, shapePtLon,
                         shapeDistTraveled);
                 connections.add(connection);
             }
-        } catch (SQLException e) {
-            e.printStackTrace();
         }
 
         return connections;
     }
+
 }

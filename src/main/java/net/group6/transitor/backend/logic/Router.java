@@ -9,8 +9,14 @@ import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 import net.group6.transitor.backend.database.DataFacade;
 import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.routing.*;
+import net.group6.transitor.utils.Logger;
 
 public class Router {
+    protected DataFacade data;
+
+    public Router(DataFacade data) {
+        this.data = data;
+    }
 
     public Route computeRoute(RouteConfig routeConfig) throws NoRouteFoundException, IOException, SQLException {
         if (routeConfig.transportType == TransportType.BUS) {
@@ -21,30 +27,43 @@ public class Router {
     }
 
     private Route computeBusRoute(RouteConfig routeConfig) throws IOException, SQLException, NoRouteFoundException {
-        DataFacade database = new DataFacade();
-        List<Connection> connections = database.getConnections();
-        connections.sort(Comparator.comparing(Connection::getDepartureTime));
+        Logger.info("Computing bus route");
 
         Map<String, ArrivalTime> earliestArrivals = new HashMap<>();
         earliestArrivals.put(routeConfig.from.getPostalCode(),
                 new ArrivalTime(routeConfig.startTime.toSecondOfDay(), null));
 
-        for (Connection connection : connections) {
-            if (canImproveArrival(connection, earliestArrivals)) {
-                updateArrival(connection, earliestArrivals);
+        boolean moreData = true;
+        int offset = 0;
+        int batchSize = 1000;
+
+        while (moreData) {
+            List<BusConnection> connections = data.getConnectionsBatch(offset, batchSize);
+            if (connections.isEmpty()) {
+                moreData = false;
+            } else {
+                connections.sort(Comparator.comparing(BusConnection::getDepartureTime));
+                for (BusConnection connection : connections) {
+                    if (canImproveArrival(connection, earliestArrivals)) {
+                        updateArrival(connection, earliestArrivals);
+                    }
+                }
+                offset += batchSize;
             }
         }
+
+        Logger.debug("Found earliest arrivals");
 
         return buildRouteFromArrivals(earliestArrivals, routeConfig);
     }
 
-    private boolean canImproveArrival(Connection connection, Map<String, ArrivalTime> arrivals) {
+    private boolean canImproveArrival(BusConnection connection, Map<String, ArrivalTime> arrivals) {
         ArrivalTime currentArrival = arrivals.getOrDefault(connection.getStopId(),
                 new ArrivalTime(Integer.MAX_VALUE, null));
         return connection.getArrivalTime().toLocalTime().toSecondOfDay() < currentArrival.getTime();
     }
 
-    private void updateArrival(Connection connection, Map<String, ArrivalTime> arrivals) {
+    private void updateArrival(BusConnection connection, Map<String, ArrivalTime> arrivals) {
         ArrivalTime departureArrival = arrivals.get(connection.getStopId());
         if (departureArrival != null
                 && departureArrival.getTime() <= connection.getDepartureTime().toLocalTime().toSecondOfDay()) {
@@ -58,7 +77,7 @@ public class Router {
         LinkedList<Path> paths = new LinkedList<>();
         ArrivalTime arrival = arrivals.get(routeConfig.to.getPostalCode());
         while (arrival != null && arrival.getConnection() != null) {
-            Connection connection = arrival.getConnection();
+            BusConnection connection = arrival.getConnection();
             Path path = new Path(
                     new LinkedList<>(
                             Arrays.asList(new Coordinate(connection.getShapePtLat(), connection.getShapePtLon()))),
@@ -72,6 +91,7 @@ public class Router {
             throw new NoRouteFoundException("No route could be found using the provided criteria.");
         }
 
+        Logger.info("Built bus route");
         return new Route(paths, routeConfig);
     }
 

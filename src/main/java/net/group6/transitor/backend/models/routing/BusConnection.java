@@ -2,7 +2,7 @@ package net.group6.transitor.backend.models.routing;
 
 import java.sql.Time;
 
-public class Connection {
+public class BusConnection {
     private final int tripId;
     private final String stopId;
     private final Time arrivalTime;
@@ -13,7 +13,7 @@ public class Connection {
     private final double shapePtLon;
     private final double shapeDistTraveled;
 
-    public Connection(int tripId, String stopId, Time arrivalTime, Time departureTime,
+    public BusConnection(int tripId, String stopId, Time arrivalTime, Time departureTime,
             double stopLat, double stopLon, double shapePtLat, double shapePtLon,
             double shapeDistTraveled) {
         this.tripId = tripId;

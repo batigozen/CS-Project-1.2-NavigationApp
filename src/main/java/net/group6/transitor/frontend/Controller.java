@@ -381,7 +381,7 @@ public class Controller implements Initializable {
                         RouteType.DIRECT, startTime);
 
                 // Calculate Route
-                Router router = new Router();
+                Router router = new Router(database);
                 Route route = router.computeRoute(routeConfig);
 
                 return route;

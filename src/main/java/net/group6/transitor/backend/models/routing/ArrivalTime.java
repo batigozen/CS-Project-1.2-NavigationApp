@@ -2,14 +2,14 @@ package net.group6.transitor.backend.models.routing;
 
 public class ArrivalTime {
     private int time;
-    private Connection connection;
+    private BusConnection connection;
 
     public ArrivalTime(int time) {
         this.time = time;
         this.connection = null;
     }
 
-    public ArrivalTime(int time, Connection connection) {
+    public ArrivalTime(int time, BusConnection connection) {
         this.time = time;
         this.connection = connection;
     }
@@ -23,11 +23,11 @@ public class ArrivalTime {
         this.time = time;
     }
 
-    public Connection getConnection() {
+    public BusConnection getConnection() {
         return connection;
     }
 
-    public void setConnection(Connection connection) {
+    public void setConnection(BusConnection connection) {
         this.connection = connection;
     }
 }
