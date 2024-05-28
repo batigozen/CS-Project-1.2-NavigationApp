@@ -32,21 +32,7 @@ public class Router {
     private Route computeBusRoute(RouteConfig routeConfig) throws IOException, SQLException, NoRouteFoundException {
         Logger.info("Computing bus route");
 
-        double radius = Utils.kilometersToDegrees(10); // TODO Add to Config
-
-        List<Stop> startStops = data.getStopsNearLocation(
-                routeConfig.from.getCoordinate().getLatitude(),
-                routeConfig.from.getCoordinate().getLongitude(),
-                radius);
-
-        List<Stop> endStops = data.getStopsNearLocation(
-                routeConfig.to.getCoordinate().getLatitude(),
-                routeConfig.to.getCoordinate().getLongitude(),
-                radius);
-
-        if (startStops.isEmpty() || endStops.isEmpty()) {
-            throw new NoRouteFoundException("No stops found near the provided coordinates.");
-        }
+        int maxRadius = 4000; // radius in meters
 
         Map<String, ArrivalTime> earliestArrivals = new HashMap<>();
         earliestArrivals.put(routeConfig.from.getPostalCode(),
@@ -57,14 +43,19 @@ public class Router {
         int batchSize = 1000;
 
         while (moreData) {
-            List<BusConnection> connections = data.getConnectionsBatch(offset, batchSize, startStops, endStops,
-                    Time.valueOf(routeConfig.startTime));
+            List<BusConnection> connections = data.getConnectionsBatch(offset, batchSize,
+                    Time.valueOf(routeConfig.startTime), routeConfig.from.getCoordinate(), maxRadius);
+            Logger.debug("Connections batch: " + connections.size() + " items");
+
             if (connections.isEmpty()) {
                 moreData = false;
             } else {
                 connections.sort(Comparator.comparing(BusConnection::getDepartureTime));
+
+                Logger.debug("Checking connections...");
                 for (BusConnection connection : connections) {
                     if (canImproveArrival(connection, earliestArrivals)) {
+                        Logger.debug("Updating arrival for connection: " + connection);
                         updateArrival(connection, earliestArrivals);
                     }
                 }
@@ -107,6 +98,7 @@ public class Router {
         Logger.info("Attempting to build route from arrivals...");
         ArrivalTime arrival = arrivals.get(routeConfig.to.getPostalCode());
         while (arrival != null && arrival.getConnection() != null) {
+            Logger.debug("Current arrival: " + arrival);
             BusConnection connection = arrival.getConnection();
             Path path = new Path(
                     new LinkedList<>(

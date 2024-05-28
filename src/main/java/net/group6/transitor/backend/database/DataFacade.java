@@ -17,6 +17,7 @@ import net.group6.transitor.backend.errors.ServiceDownException;
 import net.group6.transitor.backend.logic.ConfigController;
 import net.group6.transitor.backend.models.postcode.*;
 import net.group6.transitor.backend.models.routing.BusConnection;
+import net.group6.transitor.backend.models.routing.Coordinate;
 import net.group6.transitor.backend.models.bus.*;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
@@ -252,10 +253,8 @@ public class DataFacade {
      * @return List of connections
      * @throws SQLException Throws an exception if the SQL query fails
      */
-    public List<BusConnection> getConnectionsBatch(int offset, int batchSize,
-            List<Stop> startStops, List<Stop> endStops,
-            Time startTime) throws SQLException {
-        return SQLInterface.getConnectionsBatch(postcodesDataSource, offset, batchSize, startStops, endStops,
-                startTime);
+    public List<BusConnection> getConnectionsBatch(int offset, int batchSize, Time startTime,
+            Coordinate from, int maxRadius) throws SQLException {
+        return SQLInterface.getConnectionsBatch(postcodesDataSource, offset, batchSize, startTime, from, maxRadius);
     }
 }
