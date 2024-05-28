@@ -1167,18 +1167,20 @@ public class SQLInterface {
     }
 
     public static List<BusConnection> getConnectionsBatch(HikariDataSource dataSource, int offset, int batchSize,
-            List<Stop> startStops,
-            List<Stop> endStops) throws SQLException {
+            List<Stop> startStops, List<Stop> endStops,
+            Time startTime) throws SQLException {
         List<BusConnection> connections = new ArrayList<>();
-        String sql = "SELECT st.trip_id, st.arrival_time, st.departure_time, s.stop_id, s.stop_lat, s.stop_lon, " +
-                "sp.shape_pt_lat, sp.shape_pt_lon, sp.shape_dist_traveled " +
-                "FROM stoptimes st " +
-                "JOIN stops s ON st.stop_id = s.stop_id " +
-                "JOIN trips t ON st.trip_id = t.trip_id " +
-                "JOIN shape_points sp ON t.shape_id = sp.shape_id " +
-                "WHERE s.stop_id IN (?) AND s.stop_id IN (?) " +
-                "ORDER BY st.departure_time ASC " +
-                "LIMIT ? OFFSET ?";
+        String sql = "SELECT st1.trip_id, st1.departure_time, st2.arrival_time, st1.stop_id as departure_stop_id, st2.stop_id as arrival_stop_id, "
+                + "s.stop_lat, s.stop_lon, sp.shape_pt_lat, sp.shape_pt_lon, sp.shape_dist_traveled "
+                + "FROM stoptimes st1 "
+                + "JOIN stoptimes st2 ON st1.trip_id = st2.trip_id AND st1.stop_sequence = st2.stop_sequence - 1 "
+                + "JOIN stops s ON st2.stop_id = s.stop_id "
+                + "JOIN trips t ON st1.trip_id = t.trip_id "
+                + "JOIN shape_points sp ON t.shape_id = sp.shape_id "
+                + "WHERE st1.stop_id IN (?) AND st2.stop_id IN (?) "
+                + "AND st1.departure_time BETWEEN ? AND ? "
+                + "ORDER BY st1.departure_time ASC "
+                + "LIMIT ? OFFSET ?";
 
         DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 
@@ -1188,10 +1190,16 @@ public class SQLInterface {
 
             Logger.debug("Fetching connections from the database...");
 
+            // Calculate the time range
+            LocalTime start = startTime.toLocalTime().minusMinutes(15);
+            LocalTime end = startTime.toLocalTime().plusMinutes(15);
+
             pstmt.setString(1, String.join(",", startStops.stream().map(Stop::getStopId).toArray(String[]::new)));
             pstmt.setString(2, String.join(",", endStops.stream().map(Stop::getStopId).toArray(String[]::new)));
-            pstmt.setInt(3, batchSize);
-            pstmt.setInt(4, offset);
+            pstmt.setTime(3, Time.valueOf(start));
+            pstmt.setTime(4, Time.valueOf(end));
+            pstmt.setInt(5, batchSize);
+            pstmt.setInt(6, offset);
             pstmt.setFetchSize(batchSize); // Adjust fetch size as needed
 
             ResultSet rs = pstmt.executeQuery();
@@ -1203,7 +1211,8 @@ public class SQLInterface {
                 LocalTime arrivalTime = LocalTime.parse(arrivalTimeString, timeFormatter);
                 LocalTime departureTime = LocalTime.parse(departureTimeString, timeFormatter);
 
-                String stopId = rs.getString("stop_id");
+                String departureStopId = rs.getString("departure_stop_id");
+                String arrivalStopId = rs.getString("arrival_stop_id");
                 double stopLat = rs.getDouble("stop_lat");
                 double stopLon = rs.getDouble("stop_lon");
                 double shapePtLat = rs.getDouble("shape_pt_lat");
@@ -1211,9 +1220,8 @@ public class SQLInterface {
                 double shapeDistTraveled = rs.getDouble("shape_dist_traveled");
 
                 BusConnection connection = new BusConnection(
-                        tripId, stopId, Time.valueOf(arrivalTime), Time.valueOf(departureTime),
-                        stopLat, stopLon, shapePtLat, shapePtLon,
-                        shapeDistTraveled);
+                        tripId, departureStopId, arrivalStopId, Time.valueOf(arrivalTime), Time.valueOf(departureTime),
+                        stopLat, stopLon, shapePtLat, shapePtLon, shapeDistTraveled);
                 connections.add(connection);
             }
         }

@@ -258,8 +258,9 @@ public class DataFacade {
      * @throws SQLException Throws an exception if the SQL query fails
      */
     public List<BusConnection> getConnectionsBatch(int offset, int batchSize,
-            List<Stop> startStops,
-            List<Stop> endStops) throws SQLException {
-        return SQLInterface.getConnectionsBatch(postcodesDataSource, offset, batchSize, startStops, endStops);
+            List<Stop> startStops, List<Stop> endStops,
+            Time startTime) throws SQLException {
+        return SQLInterface.getConnectionsBatch(postcodesDataSource, offset, batchSize, startStops, endStops,
+                startTime);
     }
 }

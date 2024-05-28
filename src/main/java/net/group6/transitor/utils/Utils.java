@@ -51,4 +51,14 @@ public class Utils {
         int number = getPostalCodeNumber(postcode);
         return number >= 6200 && number <= 6299;
     }
+
+    /**
+     * Convert kilometers to degrees
+     * 
+     * @param kilometers Kilometers to convert
+     * @return Return the degrees
+     */
+    public static double kilometersToDegrees(double kilometers) {
+        return kilometers / 111.0;
+    }
 }

@@ -2,6 +2,7 @@ package net.group6.transitor.backend.logic;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.sql.Time;
 import java.util.*;
 
 import net.group6.transitor.backend.models.routing.*;
@@ -10,6 +11,7 @@ import net.group6.transitor.backend.database.DataFacade;
 import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.routing.*;
 import net.group6.transitor.utils.Logger;
+import net.group6.transitor.utils.Utils;
 import net.group6.transitor.backend.models.bus.Stop;
 
 public class Router {
@@ -30,7 +32,7 @@ public class Router {
     private Route computeBusRoute(RouteConfig routeConfig) throws IOException, SQLException, NoRouteFoundException {
         Logger.info("Computing bus route");
 
-        double radius = 0.01; // Adjust radius as needed
+        double radius = Utils.kilometersToDegrees(10); // TODO Add to Config
 
         List<Stop> startStops = data.getStopsNearLocation(
                 routeConfig.from.getCoordinate().getLatitude(),
@@ -55,8 +57,8 @@ public class Router {
         int batchSize = 1000;
 
         while (moreData) {
-            List<BusConnection> connections = data.getConnectionsBatch(
-                    offset, batchSize, startStops, endStops);
+            List<BusConnection> connections = data.getConnectionsBatch(offset, batchSize, startStops, endStops,
+                    Time.valueOf(routeConfig.startTime));
             if (connections.isEmpty()) {
                 moreData = false;
             } else {
@@ -76,16 +78,24 @@ public class Router {
     }
 
     private boolean canImproveArrival(BusConnection connection, Map<String, ArrivalTime> arrivals) {
-        ArrivalTime currentArrival = arrivals.getOrDefault(connection.getStopId(),
-                new ArrivalTime(Integer.MAX_VALUE, null));
-        return connection.getArrivalTime().toLocalTime().toSecondOfDay() < currentArrival.getTime();
+        ArrivalTime departureArrival = arrivals.get(connection.getDepartureStopId());
+        if (departureArrival == null) {
+            return false;
+        }
+
+        int currentArrivalTime = arrivals.getOrDefault(connection.getArrivalStopId(),
+                new ArrivalTime(Integer.MAX_VALUE, null)).getTime();
+
+        int newArrivalTime = connection.getArrivalTime().toLocalTime().toSecondOfDay();
+        return newArrivalTime < currentArrivalTime &&
+                departureArrival.getTime() <= connection.getDepartureTime().toLocalTime().toSecondOfDay();
     }
 
     private void updateArrival(BusConnection connection, Map<String, ArrivalTime> arrivals) {
-        ArrivalTime departureArrival = arrivals.get(connection.getStopId());
+        ArrivalTime departureArrival = arrivals.get(connection.getDepartureStopId());
         if (departureArrival != null
                 && departureArrival.getTime() <= connection.getDepartureTime().toLocalTime().toSecondOfDay()) {
-            arrivals.put(connection.getStopId(),
+            arrivals.put(connection.getArrivalStopId(),
                     new ArrivalTime(connection.getArrivalTime().toLocalTime().toSecondOfDay(), connection));
         }
     }
@@ -93,6 +103,8 @@ public class Router {
     private Route buildRouteFromArrivals(Map<String, ArrivalTime> arrivals, RouteConfig routeConfig)
             throws NoRouteFoundException {
         LinkedList<Path> paths = new LinkedList<>();
+
+        Logger.info("Attempting to build route from arrivals...");
         ArrivalTime arrival = arrivals.get(routeConfig.to.getPostalCode());
         while (arrival != null && arrival.getConnection() != null) {
             BusConnection connection = arrival.getConnection();
@@ -102,7 +114,7 @@ public class Router {
                     arrival.getTime(), connection.getShapeDistTraveled(), routeConfig.transportType,
                     routeConfig.from.getPostalCode(), routeConfig.to.getPostalCode());
             paths.addFirst(path);
-            arrival = arrivals.get(connection.getStopId());
+            arrival = arrivals.get(connection.getDepartureStopId());
         }
 
         if (paths.isEmpty()) {

@@ -4,7 +4,8 @@ import java.sql.Time;
 
 public class BusConnection {
     private final int tripId;
-    private final String stopId;
+    private final String departureStopId;
+    private final String arrivalStopId;
     private final Time arrivalTime;
     private final Time departureTime;
     private final double stopLat;
@@ -13,11 +14,12 @@ public class BusConnection {
     private final double shapePtLon;
     private final double shapeDistTraveled;
 
-    public BusConnection(int tripId, String stopId, Time arrivalTime, Time departureTime,
+    public BusConnection(int tripId, String departureStopId, String arrivalStopId, Time arrivalTime, Time departureTime,
             double stopLat, double stopLon, double shapePtLat, double shapePtLon,
             double shapeDistTraveled) {
         this.tripId = tripId;
-        this.stopId = stopId;
+        this.departureStopId = departureStopId;
+        this.arrivalStopId = arrivalStopId;
         this.arrivalTime = arrivalTime;
         this.departureTime = departureTime;
         this.stopLat = stopLat;
@@ -32,8 +34,12 @@ public class BusConnection {
         return tripId;
     }
 
-    public String getStopId() {
-        return stopId;
+    public String getDepartureStopId() {
+        return departureStopId;
+    }
+
+    public String getArrivalStopId() {
+        return arrivalStopId;
     }
 
     public Time getArrivalTime() {
