@@ -11,8 +11,6 @@ import net.group6.transitor.backend.database.DataFacade;
 import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.routing.*;
 import net.group6.transitor.utils.Logger;
-import net.group6.transitor.utils.Utils;
-import net.group6.transitor.backend.models.bus.Stop;
 
 public class Router {
     protected DataFacade data;
@@ -32,7 +30,7 @@ public class Router {
     private Route computeBusRoute(RouteConfig routeConfig) throws IOException, SQLException, NoRouteFoundException {
         Logger.info("Computing bus route");
 
-        int maxRadius = 4000; // radius in meters
+        int maxRadius = 1500; // radius in meters
 
         Map<String, ArrivalTime> earliestArrivals = new HashMap<>();
         earliestArrivals.put(routeConfig.from.getPostalCode(),
