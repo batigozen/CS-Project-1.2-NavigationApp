@@ -17,7 +17,7 @@ public class Config {
     public int loggingLevel;
     public Environment dev;
     public Environment prod;
-    public Calculator calculator;
+    public Calculator   calculator;
     public RateLimit rateLimit;
     public ConnectionTimeout connectionTimeout;
     public Datasets datasets;
@@ -62,7 +62,7 @@ public class Config {
 
     public static class Calculator {
         public String algorithm;
-        public String heuristics;
+        public String heuristic;
         public double walkingSpeed;
         public double cyclingSpeed;
         public double busSpeed;

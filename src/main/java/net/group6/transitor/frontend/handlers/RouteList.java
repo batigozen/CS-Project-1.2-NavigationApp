@@ -82,16 +82,16 @@ public class RouteList {
      * @param route The route to add
      */
     private void addCard(Route route) {
-        // FOR TEST PURPOSES ONLY - TODO REMOVE
-        LinkedList<Coordinate> list = new LinkedList<>();
-        Coordinate fakecoord = new Coordinate(50.85105369536339, 5.695968756893518);
-        Coordinate fakecoord2 = new Coordinate(50.85326973847749, 5.696636333606062);
-        list.add(fakecoord);
-        list.add(fakecoord2);
-        BusRoute busRoute= new BusRoute(90796, "ARR", "12", "Maastricht Boschpoort - Villapark", "",3, "007446", "ffffff", "");
-        BusPath fakepath = new BusPath(list, 100.0, 200.0, TransportType.BUS, "Maastricht Station", "Maastricht Station", busRoute);
-        route.add(fakepath);
-        // FOR TEST PURPOSES ONLY - TODO REMOVE
+        // // FOR TEST PURPOSES ONLY - TODO REMOVE
+        // LinkedList<Coordinate> list = new LinkedList<>();
+        // Coordinate fakecoord = new Coordinate(50.85105369536339, 5.695968756893518);
+        // Coordinate fakecoord2 = new Coordinate(50.85326973847749, 5.696636333606062);
+        // list.add(fakecoord);
+        // list.add(fakecoord2);
+        // BusRoute busRoute= new BusRoute(90796, "ARR", "12", "Maastricht Boschpoort - Villapark", "",3, "007446", "ffffff", "");
+        // BusPath fakepath = new BusPath(list, 100.0, 200.0, TransportType.BUS, "Maastricht Station", "Maastricht Station", busRoute);
+        // route.add(fakepath);
+        // // FOR TEST PURPOSES ONLY - TODO REMOVE
 
         RouteCard card = new RouteCard(route);
         double yCoord = listLength + 240;
