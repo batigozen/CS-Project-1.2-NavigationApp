@@ -1136,8 +1136,9 @@ public class SQLInterface {
      * @param dataSource The data source connection pool
      * @return Returns the list of connections
      */
-    public static List<BusConnection> getConnectionsBatch(HikariDataSource dataSource, int offset, int batchSize)
-            throws SQLException {
+    public static List<BusConnection> getConnectionsBatch(HikariDataSource dataSource, int offset, int batchSize,
+            Coordinate from, Coordinate to,
+            double radius) throws SQLException {
         List<BusConnection> connections = new ArrayList<>();
         String sql = "SELECT st.trip_id, st.arrival_time, st.departure_time, s.stop_id, s.stop_lat, s.stop_lon, " +
                 "sp.shape_pt_lat, sp.shape_pt_lon, sp.shape_dist_traveled " +
@@ -1145,6 +1146,8 @@ public class SQLInterface {
                 "JOIN stops s ON st.stop_id = s.stop_id " +
                 "JOIN trips t ON st.trip_id = t.trip_id " +
                 "JOIN shape_points sp ON t.shape_id = sp.shape_id " +
+                "WHERE s.stop_lat BETWEEN ? AND ? AND s.stop_lon BETWEEN ? AND ? " +
+                "AND s.stop_lat BETWEEN ? AND ? AND s.stop_lon BETWEEN ? AND ? " +
                 "ORDER BY st.departure_time ASC " +
                 "LIMIT ? OFFSET ?";
 
@@ -1155,8 +1158,28 @@ public class SQLInterface {
                         ResultSet.CONCUR_READ_ONLY)) {
 
             Logger.debug("Fetching connections from the database...");
-            pstmt.setInt(1, batchSize);
-            pstmt.setInt(2, offset);
+            double startLatMin = from.getLatitude() - radius;
+            double startLatMax = from.getLatitude() + radius;
+            double startLonMin = from.getLongitude() - radius;
+            double startLonMax = from.getLongitude() + radius;
+
+            double endLatMin = to.getLatitude() - radius;
+            double endLatMax = to.getLatitude() + radius;
+            double endLonMin = to.getLongitude() - radius;
+            double endLonMax = to.getLongitude() + radius;
+
+            pstmt.setDouble(1, startLatMin);
+            pstmt.setDouble(2, startLatMax);
+            pstmt.setDouble(3, startLonMin);
+            pstmt.setDouble(4, startLonMax);
+
+            pstmt.setDouble(5, endLatMin);
+            pstmt.setDouble(6, endLatMax);
+            pstmt.setDouble(7, endLonMin);
+            pstmt.setDouble(8, endLonMax);
+
+            pstmt.setInt(9, batchSize);
+            pstmt.setInt(10, offset);
             pstmt.setFetchSize(batchSize); // Adjust fetch size as needed
             ResultSet rs = pstmt.executeQuery();
 

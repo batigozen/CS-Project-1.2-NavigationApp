@@ -36,9 +36,14 @@ public class Router {
         boolean moreData = true;
         int offset = 0;
         int batchSize = 1000;
+        double radius = 0.01; // Adjust radius as needed
 
         while (moreData) {
-            List<BusConnection> connections = data.getConnectionsBatch(offset, batchSize);
+            List<BusConnection> connections = data.getConnectionsBatch(
+                    offset, batchSize,
+                    routeConfig.from.getCoordinate(),
+                    routeConfig.to.getCoordinate(),
+                    radius);
             if (connections.isEmpty()) {
                 moreData = false;
             } else {
