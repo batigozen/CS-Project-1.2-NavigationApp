@@ -10,6 +10,7 @@ import net.group6.transitor.backend.database.DataFacade;
 import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.routing.*;
 import net.group6.transitor.utils.Logger;
+import net.group6.transitor.backend.models.bus.Stop;
 
 public class Router {
     protected DataFacade data;
@@ -29,6 +30,22 @@ public class Router {
     private Route computeBusRoute(RouteConfig routeConfig) throws IOException, SQLException, NoRouteFoundException {
         Logger.info("Computing bus route");
 
+        double radius = 0.01; // Adjust radius as needed
+
+        List<Stop> startStops = data.getStopsNearLocation(
+                routeConfig.from.getCoordinate().getLatitude(),
+                routeConfig.from.getCoordinate().getLongitude(),
+                radius);
+
+        List<Stop> endStops = data.getStopsNearLocation(
+                routeConfig.to.getCoordinate().getLatitude(),
+                routeConfig.to.getCoordinate().getLongitude(),
+                radius);
+
+        if (startStops.isEmpty() || endStops.isEmpty()) {
+            throw new NoRouteFoundException("No stops found near the provided coordinates.");
+        }
+
         Map<String, ArrivalTime> earliestArrivals = new HashMap<>();
         earliestArrivals.put(routeConfig.from.getPostalCode(),
                 new ArrivalTime(routeConfig.startTime.toSecondOfDay(), null));
@@ -36,14 +53,10 @@ public class Router {
         boolean moreData = true;
         int offset = 0;
         int batchSize = 1000;
-        double radius = 0.01; // Adjust radius as needed
 
         while (moreData) {
             List<BusConnection> connections = data.getConnectionsBatch(
-                    offset, batchSize,
-                    routeConfig.from.getCoordinate(),
-                    routeConfig.to.getCoordinate(),
-                    radius);
+                    offset, batchSize, startStops, endStops);
             if (connections.isEmpty()) {
                 moreData = false;
             } else {

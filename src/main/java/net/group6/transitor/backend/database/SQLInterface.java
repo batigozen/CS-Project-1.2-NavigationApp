@@ -1130,15 +1130,45 @@ public class SQLInterface {
         }
     }
 
-    /**
-     * Load the connections from the database
-     * 
-     * @param dataSource The data source connection pool
-     * @return Returns the list of connections
-     */
+    public static List<Stop> getStopsNearLocation(HikariDataSource dataSource, double lat, double lon, double radius)
+            throws SQLException {
+        List<Stop> stops = new ArrayList<>();
+        String sql = "SELECT stop_id, stop_code, stop_name, stop_lat, stop_lon, location_type, parent_station, stop_timezone, wheelchair_boarding, platform_code, zone_id "
+                +
+                "FROM stops WHERE stop_lat BETWEEN ? AND ? AND stop_lon BETWEEN ? AND ?";
+
+        try (Connection conn = dataSource.getConnection();
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setDouble(1, lat - radius);
+            pstmt.setDouble(2, lat + radius);
+            pstmt.setDouble(3, lon - radius);
+            pstmt.setDouble(4, lon + radius);
+
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                Stop stop = new Stop(
+                        rs.getString("stop_id"),
+                        rs.getInt("stop_code"),
+                        rs.getString("stop_name"),
+                        rs.getDouble("stop_lat"),
+                        rs.getDouble("stop_lon"),
+                        rs.getInt("location_type"),
+                        rs.getString("parent_station"),
+                        rs.getString("stop_timezone"),
+                        rs.getInt("wheelchair_boarding"),
+                        rs.getString("platform_code"),
+                        rs.getString("zone_id"));
+                stops.add(stop);
+            }
+        }
+
+        return stops;
+    }
+
     public static List<BusConnection> getConnectionsBatch(HikariDataSource dataSource, int offset, int batchSize,
-            Coordinate from, Coordinate to,
-            double radius) throws SQLException {
+            List<Stop> startStops,
+            List<Stop> endStops) throws SQLException {
         List<BusConnection> connections = new ArrayList<>();
         String sql = "SELECT st.trip_id, st.arrival_time, st.departure_time, s.stop_id, s.stop_lat, s.stop_lon, " +
                 "sp.shape_pt_lat, sp.shape_pt_lon, sp.shape_dist_traveled " +
@@ -1146,8 +1176,7 @@ public class SQLInterface {
                 "JOIN stops s ON st.stop_id = s.stop_id " +
                 "JOIN trips t ON st.trip_id = t.trip_id " +
                 "JOIN shape_points sp ON t.shape_id = sp.shape_id " +
-                "WHERE s.stop_lat BETWEEN ? AND ? AND s.stop_lon BETWEEN ? AND ? " +
-                "AND s.stop_lat BETWEEN ? AND ? AND s.stop_lon BETWEEN ? AND ? " +
+                "WHERE s.stop_id IN (?) AND s.stop_id IN (?) " +
                 "ORDER BY st.departure_time ASC " +
                 "LIMIT ? OFFSET ?";
 
@@ -1158,31 +1187,14 @@ public class SQLInterface {
                         ResultSet.CONCUR_READ_ONLY)) {
 
             Logger.debug("Fetching connections from the database...");
-            double startLatMin = from.getLatitude() - radius;
-            double startLatMax = from.getLatitude() + radius;
-            double startLonMin = from.getLongitude() - radius;
-            double startLonMax = from.getLongitude() + radius;
 
-            double endLatMin = to.getLatitude() - radius;
-            double endLatMax = to.getLatitude() + radius;
-            double endLonMin = to.getLongitude() - radius;
-            double endLonMax = to.getLongitude() + radius;
-
-            pstmt.setDouble(1, startLatMin);
-            pstmt.setDouble(2, startLatMax);
-            pstmt.setDouble(3, startLonMin);
-            pstmt.setDouble(4, startLonMax);
-
-            pstmt.setDouble(5, endLatMin);
-            pstmt.setDouble(6, endLatMax);
-            pstmt.setDouble(7, endLonMin);
-            pstmt.setDouble(8, endLonMax);
-
-            pstmt.setInt(9, batchSize);
-            pstmt.setInt(10, offset);
+            pstmt.setString(1, String.join(",", startStops.stream().map(Stop::getStopId).toArray(String[]::new)));
+            pstmt.setString(2, String.join(",", endStops.stream().map(Stop::getStopId).toArray(String[]::new)));
+            pstmt.setInt(3, batchSize);
+            pstmt.setInt(4, offset);
             pstmt.setFetchSize(batchSize); // Adjust fetch size as needed
-            ResultSet rs = pstmt.executeQuery();
 
+            ResultSet rs = pstmt.executeQuery();
             while (rs.next()) {
                 int tripId = rs.getInt("trip_id");
                 String arrivalTimeString = rs.getString("arrival_time");
