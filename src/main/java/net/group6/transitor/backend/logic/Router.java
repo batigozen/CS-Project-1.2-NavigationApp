@@ -153,22 +153,57 @@ public class Router {
             while (arrival != null && arrival.getConnection() != null) {
                 Logger.debug("Current arrival: " + arrival);
                 BusConnection connection = arrival.getConnection();
+
+                double duration = connection.getArrivalTime().toLocalTime().toSecondOfDay()
+                        - connection.getDepartureTime().toLocalTime().toSecondOfDay();
+                double distance = connection.getShapeDistTraveled();
+
+                Coordinate from = new Coordinate(connection.getShapePtLat(), connection.getShapePtLon());
+                Coordinate to = new Coordinate(endStop.getStopLat(), endStop.getStopLon());
+
+                // Get actual bus route coordinates
+                List<Coordinate> busRouteCoordinates = getBusRouteCoordinates(connection);
+                LinkedList<Coordinate> coords = new LinkedList<>(busRouteCoordinates);
+                coords.addFirst(from);
+                coords.addLast(to);
+
+                // Get bus station names
+                String departureStationName = getBusStationName(connection.getDepartureStopId());
+                String arrivalStationName = getBusStationName(connection.getArrivalStopId());
+
                 Path path = new Path(
-                        new LinkedList<>(
-                                Arrays.asList(new Coordinate(connection.getShapePtLat(), connection.getShapePtLon()))),
-                        arrival.getTime(), connection.getShapeDistTraveled(), routeConfig.transportType,
-                        connection.getDepartureStopId(), connection.getArrivalStopId());
+                        coords,
+                        duration, distance, routeConfig.transportType,
+                        departureStationName, arrivalStationName);
                 paths.addFirst(path);
                 arrival = arrivals.get(connection.getDepartureStopId());
             }
 
             if (!paths.isEmpty()) {
+                // // Calculate walk paths between bus routes using computeOtherRoute
+                // List<Path> walkPaths =
+                // computeOtherRoute(paths.getFirst().getCoordinates().getFirst(),
+                // routeConfig.to.getCoordinate());
+                // paths.addAll(0, walkPaths);
+
                 Logger.info("Built bus route");
                 return new Route(paths, routeConfig);
             }
         }
 
         throw new NoRouteFoundException("No route could be found using the provided criteria.");
+    }
+
+    // Placeholder method to get actual bus route coordinates
+    private List<Coordinate> getBusRouteCoordinates(BusConnection connection) {
+        // Implement logic to fetch bus route coordinates
+        return new ArrayList<>();
+    }
+
+    // Placeholder method to get bus station names
+    private String getBusStationName(String stopId) {
+        // Implement logic to fetch bus station name by stopId
+        return "Station " + stopId;
     }
 
     private Route computeOtherRoute(RouteConfig routeConfig) throws NoRouteFoundException {

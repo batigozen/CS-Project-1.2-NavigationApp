@@ -30,4 +30,12 @@ public class ArrivalTime {
     public void setConnection(BusConnection connection) {
         this.connection = connection;
     }
+
+    @Override
+    public String toString() {
+        return "ArrivalTime{" +
+                "time=" + time +
+                ", connection=" + connection +
+                '}';
+    }
 }
