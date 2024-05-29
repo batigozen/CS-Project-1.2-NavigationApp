@@ -82,17 +82,6 @@ public class AStarAlgorithm extends RoutingAlgorithm {
     }
 
     /**
-     * Calculates the Euclidean distance between a given node and the target node.
-     *
-     * @param v The node for which the distance to the target node is to be calculated.
-     * @return The Euclidean distance between the node `v` and the target node.
-     */
-    private double euclideanHeuristic(int v) {
-        return Math.sqrt(Math.pow(2, graph.getNodeAccess().getLon(v) - graph.getNodeAccess().getLon(target)) 
-                + Math.pow(2, graph.getNodeAccess().getLat(v)) - graph.getNodeAccess().getLat(target));
-    }
-
-    /**
      * Executes bidirectional A* from the specified source and target nodes.
      * 
      * To use it, basically change the calls to the findRoute with

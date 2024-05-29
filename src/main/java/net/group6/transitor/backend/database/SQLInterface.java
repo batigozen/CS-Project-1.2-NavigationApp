@@ -8,14 +8,13 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Time;
 import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
+import java.util.stream.Collectors;
 import com.zaxxer.hikari.HikariDataSource;
 
 import net.group6.transitor.backend.errors.PostcodeNotFoundException;
@@ -1129,76 +1128,75 @@ public class SQLInterface {
         }
     }
 
-    public static List<Stop> getStopsNearLocation(HikariDataSource dataSource, double lat, double lon, double radius)
-            throws SQLException {
-        List<Stop> stops = new ArrayList<>();
-        String sql = "SELECT stop_id, stop_code, stop_name, stop_lat, stop_lon, location_type, parent_station, stop_timezone, wheelchair_boarding, platform_code, zone_id "
-                +
-                "FROM stops WHERE stop_lat BETWEEN ? AND ? AND stop_lon BETWEEN ? AND ?";
+    public static List<BusConnection> getConnectionsBatch(int offset, int batchSize, Time startTime,
+            List<Stop> startStops,
+            List<Stop> endStops, HikariDataSource dataSource) throws SQLException {
+        List<BusConnection> connections = new ArrayList<>();
 
-        try (Connection conn = dataSource.getConnection();
-                PreparedStatement pstmt = conn.prepareStatement(sql)) {
-
-            pstmt.setDouble(1, lat - radius);
-            pstmt.setDouble(2, lat + radius);
-            pstmt.setDouble(3, lon - radius);
-            pstmt.setDouble(4, lon + radius);
-
-            ResultSet rs = pstmt.executeQuery();
-            while (rs.next()) {
-                Stop stop = new Stop(
-                        rs.getString("stop_id"),
-                        rs.getInt("stop_code"),
-                        rs.getString("stop_name"),
-                        rs.getDouble("stop_lat"),
-                        rs.getDouble("stop_lon"),
-                        rs.getInt("location_type"),
-                        rs.getString("parent_station"),
-                        rs.getString("stop_timezone"),
-                        rs.getInt("wheelchair_boarding"),
-                        rs.getString("platform_code"),
-                        rs.getString("zone_id"));
-                stops.add(stop);
-            }
+        List<String> startStopIds = new ArrayList<>();
+        List<String> endStopIds = new ArrayList<>();
+        for (Stop stop : startStops) {
+            startStopIds.add("'" + stop.getStopId() + "'");
+        }
+        for (Stop stop : endStops) {
+            endStopIds.add("'" + stop.getStopId() + "'");
         }
 
-        return stops;
+        // Convert java.sql.Time to LocalTime
+        LocalTime localTime = startTime.toLocalTime();
+
+        // Calculate the broader time range using LocalTime
+        LocalTime startLocalTime = localTime.minusHours(0); // 1 hour before
+        LocalTime endLocalTime = localTime.plusHours(1); // Up to 1 hour after
+
+        // Check if the end time crosses to the next day
+        if (endLocalTime.isBefore(localTime)) {
+            // Perform two separate queries for times on the same day and times on the next
+            // day
+            connections.addAll(executeQuery(dataSource, startStopIds, endStopIds, startLocalTime, LocalTime.MAX, offset,
+                    batchSize, true));
+            connections.addAll(executeQuery(dataSource, startStopIds, endStopIds, LocalTime.MIN, endLocalTime, offset,
+                    batchSize, false));
+        } else {
+            // Perform a single query for times on the same day
+            connections.addAll(executeQuery(dataSource, startStopIds, endStopIds, startLocalTime, endLocalTime, offset,
+                    batchSize, true));
+        }
+
+        return connections;
     }
 
-    public static List<BusConnection> getConnectionsBatch(HikariDataSource dataSource, int offset, int batchSize,
-            List<Stop> startStops, List<Stop> endStops,
-            Time startTime) throws SQLException {
+    private static List<BusConnection> executeQuery(HikariDataSource dataSource, List<String> startStopIds,
+            List<String> endStopIds,
+            LocalTime startLocalTime, LocalTime endLocalTime, int offset, int batchSize, boolean isFirstQuery)
+            throws SQLException {
         List<BusConnection> connections = new ArrayList<>();
-        String sql = "SELECT st1.trip_id, st1.departure_time, st2.arrival_time, st1.stop_id as departure_stop_id, st2.stop_id as arrival_stop_id, "
-                + "s.stop_lat, s.stop_lon, sp.shape_pt_lat, sp.shape_pt_lon, sp.shape_dist_traveled "
+
+        String sql = "SELECT st1.trip_id, st1.departure_time, st2.arrival_time, st1.stop_id as departure_stop_id, "
+                + "st2.stop_id as arrival_stop_id, s.stop_lat, s.stop_lon, sp.shape_pt_lat, sp.shape_pt_lon, sp.shape_dist_traveled "
                 + "FROM stoptimes st1 "
                 + "JOIN stoptimes st2 ON st1.trip_id = st2.trip_id AND st1.stop_sequence = st2.stop_sequence - 1 "
                 + "JOIN stops s ON st2.stop_id = s.stop_id "
                 + "JOIN trips t ON st1.trip_id = t.trip_id "
                 + "JOIN shape_points sp ON t.shape_id = sp.shape_id "
-                + "WHERE st1.stop_id IN (?) AND st2.stop_id IN (?) "
-                + "AND st1.departure_time BETWEEN ? AND ? "
-                + "ORDER BY st1.departure_time ASC "
+                + "WHERE st1.stop_id IN (" + String.join(", ", startStopIds) + ") "
+                + "AND st2.stop_id IN (" + String.join(", ", endStopIds) + ") "
+                + "AND TIME(st1.departure_time) BETWEEN TIME(?) AND TIME(?) "
+                + "ORDER BY TIME(st1.departure_time) ASC "
                 + "LIMIT ? OFFSET ?";
-
-        DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 
         try (Connection conn = dataSource.getConnection();
                 PreparedStatement pstmt = conn.prepareStatement(sql, ResultSet.TYPE_FORWARD_ONLY,
                         ResultSet.CONCUR_READ_ONLY)) {
 
-            Logger.debug("Fetching connections from the database...");
+            // Convert LocalTime to String for SQL TIME comparison
+            String newStartTime = startLocalTime.toString();
+            String newEndTime = endLocalTime.toString();
 
-            // Calculate the time range
-            LocalTime start = startTime.toLocalTime().minusMinutes(15);
-            LocalTime end = startTime.toLocalTime().plusMinutes(15);
-
-            pstmt.setString(1, String.join(",", startStops.stream().map(Stop::getStopId).toArray(String[]::new)));
-            pstmt.setString(2, String.join(",", endStops.stream().map(Stop::getStopId).toArray(String[]::new)));
-            pstmt.setTime(3, Time.valueOf(start));
-            pstmt.setTime(4, Time.valueOf(end));
-            pstmt.setInt(5, batchSize);
-            pstmt.setInt(6, offset);
+            pstmt.setString(1, newStartTime);
+            pstmt.setString(2, newEndTime);
+            pstmt.setInt(3, batchSize);
+            pstmt.setInt(4, offset);
             pstmt.setFetchSize(batchSize); // Adjust fetch size as needed
 
             ResultSet rs = pstmt.executeQuery();
@@ -1207,8 +1205,8 @@ public class SQLInterface {
                 String arrivalTimeString = rs.getString("arrival_time");
                 String departureTimeString = rs.getString("departure_time");
 
-                LocalTime arrivalTime = LocalTime.parse(arrivalTimeString, timeFormatter);
-                LocalTime departureTime = LocalTime.parse(departureTimeString, timeFormatter);
+                LocalTime arrivalTime = LocalTime.parse(arrivalTimeString);
+                LocalTime departureTime = LocalTime.parse(departureTimeString);
 
                 String departureStopId = rs.getString("departure_stop_id");
                 String arrivalStopId = rs.getString("arrival_stop_id");
@@ -1218,14 +1216,80 @@ public class SQLInterface {
                 double shapePtLon = rs.getDouble("shape_pt_lon");
                 double shapeDistTraveled = rs.getDouble("shape_dist_traveled");
 
-                BusConnection connection = new BusConnection(
-                        tripId, departureStopId, arrivalStopId, Time.valueOf(arrivalTime), Time.valueOf(departureTime),
-                        stopLat, stopLon, shapePtLat, shapePtLon, shapeDistTraveled);
+                BusConnection connection = new BusConnection(tripId, departureStopId, arrivalStopId,
+                        Time.valueOf(arrivalTime), Time.valueOf(departureTime), stopLat, stopLon, shapePtLat,
+                        shapePtLon, shapeDistTraveled);
                 connections.add(connection);
             }
+
+            Logger.debug("Found " + connections.size() + " connections in this query with parameters: "
+                    + startLocalTime + " to " + endLocalTime + " and offset " + offset + " with batch size " + batchSize
+                    + " and isFirstQuery " + isFirstQuery + " and startStopIds " + startStopIds.size()
+                    + " and endStopIds " + endStopIds.size());
         }
 
         return connections;
+    }
+
+    /**
+     * Get all the bus stops within the specified radius.
+     *
+     * @param dataSource the data source
+     * @param from       the starting coordinate
+     * @param radius     the radius in kilometers
+     *
+     * @return a List of bus stops within the specified radius
+     */
+    public static List<Stop> getStopsWithinRadius(HikariDataSource dataSource, Coordinate from, int radius)
+            throws SQLException {
+        List<Stop> stops = new ArrayList<>();
+
+        // Convert the radius from meters to degrees
+        double radiusInKm = radius / 1000.0;
+
+        String sql = "SELECT stop_id, stop_code, stop_name, stop_lat, stop_lon, location_type, parent_station, stop_timezone, wheelchair_boarding, platform_code, zone_id, "
+                + "(6371 * acos(cos(radians(?)) * cos(radians(stop_lat)) * cos(radians(stop_lon) - radians(?)) + sin(radians(?)) * sin(radians(stop_lat)))) AS distance "
+                + "FROM stops "
+                + "WHERE (6371 * acos(cos(radians(?)) * cos(radians(stop_lat)) * cos(radians(stop_lon) - radians(?)) + sin(radians(?)) * sin(radians(stop_lat)))) < ? "
+                + "ORDER BY distance";
+
+        try (Connection conn = dataSource.getConnection();
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            // Set the parameters for the prepared statement
+            pstmt.setDouble(1, from.getLatitude());
+            pstmt.setDouble(2, from.getLongitude());
+            pstmt.setDouble(3, from.getLatitude());
+            pstmt.setDouble(4, from.getLatitude());
+            pstmt.setDouble(5, from.getLongitude());
+            pstmt.setDouble(6, from.getLatitude());
+            pstmt.setDouble(7, radiusInKm); // Use kilometers directly for distance comparison
+
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    String stopId = rs.getString("stop_id");
+                    Integer stopCode = rs.getInt("stop_code");
+                    String stopName = rs.getString("stop_name");
+                    double stopLat = rs.getDouble("stop_lat");
+                    double stopLon = rs.getDouble("stop_lon");
+                    Integer locationType = rs.getInt("location_type");
+                    String parentStation = rs.getString("parent_station");
+                    String stopTimezone = rs.getString("stop_timezone");
+                    Integer wheelchairBoarding = rs.getInt("wheelchair_boarding");
+                    String platformCode = rs.getString("platform_code");
+                    String zoneId = rs.getString("zone_id");
+
+                    Stop stop = new Stop(
+                            stopId, stopCode, stopName, stopLat, stopLon, locationType,
+                            parentStation, stopTimezone, wheelchairBoarding, platformCode, zoneId);
+                    stops.add(stop);
+                }
+            }
+        } catch (SQLException e) {
+            throw e;
+        }
+
+        return stops;
     }
 
 }
