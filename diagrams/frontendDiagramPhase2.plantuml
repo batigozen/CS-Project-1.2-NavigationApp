@@ -1,0 +1,30 @@
+@startuml frontendDiagramPhase2
+
+package frontend {
+    class Controller
+
+    package handlers {
+        class CoordinateTranslator
+        class EventHandler
+        class RouteColor
+        class RouteList
+        class StyleHandler
+    }
+
+    package uielements {
+        class MapView
+        
+        package RouteCard {
+            class RouteCard
+            class RouteCardInfo
+            class RouteCardMiniView
+        }
+
+        package RouteLine {
+            class RouteLine
+            class RouteLineLabel
+        }
+    }
+}
+
+@enduml

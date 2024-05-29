@@ -1,0 +1,61 @@
+@startuml
+    package models {
+        
+        package bus {
+            class Agency
+            class BusRoute
+            class Shape
+            class Stop
+            class StopTime
+            class Transfer
+            class Trip
+        }
+
+        package postcode {
+            class District
+            class Neighbourhood
+            class PostCode
+            PostCode "1" --> "1" Coordinate
+        }
+
+        package routing {
+            class ArrivalTime
+            class BusConnection
+            class BusPath
+            class Coordinate
+            class Path
+            class Route
+            class RouteConfig
+            ArrivalTime "1" --> "1" BusConnection
+            BusPath --|> Path 
+            BusPath "1" --> "1" BusRoute
+            BusPath "1" --> "*" Coordinate
+            BusPath "1" --> "1" TransportType
+            Path "1" --> "1" TransportType
+            Route "1" --> "1" RouteConfig
+            RouteConfig "1" --> "*" PostCode
+            RouteConfig "1" --> TransportType
+            RouteConfig "1" --> DistanceType
+            RouteConfig "1" --> RouteType
+            RouteConfig "1" --> LocalTime
+        }
+    }
+
+
+    package routing {
+        class ActualCalculator
+        class AerialCalculator
+        class AStarAlgorithm
+        class DijkstraAlgorithm
+        class DistanceCalculator
+        class Experiments
+        class RoutingAlgorithm
+        DistanceCalculator <|-- AerialCalculator
+        DistanceCalculator <|-- ActualCalculator
+        RoutingAlgorithm <|-- AStarAlgorithm
+        RoutingAlgorithm <|-- DijkstraAlgorithm
+        DistanceCalculator "1" --> "1" RouteConfig
+    }
+
+
+@enduml

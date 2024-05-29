@@ -1,0 +1,36 @@
+    package logic {
+        class ConfigController
+        class HopperController
+        class RateLimitController
+        class Router
+        RateLimitController "1" --> "1" RateLimiter
+        Router "1" --> "1" DataFacade
+    }
+
+    package database {
+        class BatchFileReader
+        class CSVInterface
+        class DataFacade
+        class DataSourceFactory
+        class SQLInterface
+        DataFacade "1" --> "1" Config
+        DataFacade "1" --> "1" ExternalApiInterface
+        DataFacade "1" --> "1" DataSourceFactory
+        DataFacade "1" --> "1" HikariDataSource
+        DataSourceFactory "1" --> "*" HikariDataSource
+    }
+
+    
+    package errors {
+        class InvalidPostCodeException
+        class NoRouteFoundException
+        class PostCodeNotFoundException
+        class ServiceDownException
+    }
+
+    package api {
+        class ExternalApiInterface
+        class RateLimiter
+        class RateLimitController
+        ExternalApiInterface "1" --> "1" RateLimitController : api
+    }

@@ -1,0 +1,12 @@
+@startuml
+
+class Main
+
+package utils {
+    class Config
+    class Logger
+    class DataParser
+    class Utils
+}
+
+@enduml

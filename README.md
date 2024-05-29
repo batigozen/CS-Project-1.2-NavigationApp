@@ -4,14 +4,14 @@ This JavaFX application calculates and renders the distance between two postal c
 
 ## TODOs
 
-- [ ] Implement different heuristic functions for A\*
+- [X] Implement different heuristic functions for A\*
 - [ ] Implement bus routes
   - [x] Implement models for bus routes
   - [x] Update CSVInterface to read from Bus route text files
   - [x] Update SQLInterface to read/write to bus routes schemas
   - [x] Refactor Route model
 - [x] Implement Java multi-threads
-- [ ] Begin Report draft
+- [X] Begin Report draft
   - [ ] Think about algorithm complexity
   - [ ] Compare time and space complexities for different algorithms, heuristics
   - [ ] Propose research question to Tutor
