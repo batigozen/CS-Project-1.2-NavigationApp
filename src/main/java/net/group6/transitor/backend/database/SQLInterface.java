@@ -1128,92 +1128,48 @@ public class SQLInterface {
         }
     }
 
-    public static List<Stop> getStopsNearLocation(HikariDataSource dataSource, double lat, double lon, double radius)
-            throws SQLException {
-        List<Stop> stops = new ArrayList<>();
-        String sql = "SELECT stop_id, stop_code, stop_name, stop_lat, stop_lon, location_type, parent_station, stop_timezone, wheelchair_boarding, platform_code, zone_id "
-                +
-                "FROM stops WHERE stop_lat BETWEEN ? AND ? AND stop_lon BETWEEN ? AND ?";
+    public static List<BusConnection> getConnectionsBatch(int offset, int batchSize, Time startTime,
+            List<Stop> startStops,
+            List<Stop> endStops, HikariDataSource dataSource) throws SQLException {
+        List<BusConnection> connections = new ArrayList<>();
 
-        try (Connection conn = dataSource.getConnection();
-                PreparedStatement pstmt = conn.prepareStatement(sql)) {
-
-            pstmt.setDouble(1, lat - radius);
-            pstmt.setDouble(2, lat + radius);
-            pstmt.setDouble(3, lon - radius);
-            pstmt.setDouble(4, lon + radius);
-
-            ResultSet rs = pstmt.executeQuery();
-            while (rs.next()) {
-                Stop stop = new Stop(
-                        rs.getString("stop_id"),
-                        rs.getInt("stop_code"),
-                        rs.getString("stop_name"),
-                        rs.getDouble("stop_lat"),
-                        rs.getDouble("stop_lon"),
-                        rs.getInt("location_type"),
-                        rs.getString("parent_station"),
-                        rs.getString("stop_timezone"),
-                        rs.getInt("wheelchair_boarding"),
-                        rs.getString("platform_code"),
-                        rs.getString("zone_id"));
-                stops.add(stop);
-            }
+        List<String> startStopIds = new ArrayList<>();
+        List<String> endStopIds = new ArrayList<>();
+        for (Stop stop : startStops) {
+            startStopIds.add("'" + stop.getStopId() + "'");
+        }
+        for (Stop stop : endStops) {
+            endStopIds.add("'" + stop.getStopId() + "'");
         }
 
-        return stops;
-    }
+        // Convert java.sql.Time to LocalTime
+        LocalTime localTime = startTime.toLocalTime();
 
-    public static List<BusConnection> getConnectionsBatch(HikariDataSource dataSource, int offset, int batchSize,
-            Time startTime, Coordinate from, int maxRadius) throws SQLException {
-        List<BusConnection> connections = new ArrayList<>();
-        int radius = 400; // Start with 400 meters
+        // Calculate the broader time range using LocalTime
+        LocalTime startLocalTime = localTime.minusHours(0); // 1 hour before
+        LocalTime endLocalTime = localTime.plusHours(1); // Up to 1 hour after
 
-        while (connections.isEmpty() && radius <= maxRadius) { // Increase radius up to 2km if no connections found
-            List<Stop> startStopIds = getStopsWithinRadius(dataSource, from, radius);
-            List<Stop> endStopIds = getStopsWithinRadius(dataSource, from, radius);
-            Logger.warning("Found " + startStopIds.size() + " start stops and " + endStopIds.size()
-                    + " end stops with radius " + radius + " meters.");
-            if (startStopIds.isEmpty() || endStopIds.isEmpty()) {
-                radius += 200; // Increase radius by 200 meters if no stops found
-                continue;
-            }
-
-            // Convert java.sql.Time to LocalTime
-            LocalTime localTime = startTime.toLocalTime();
-
-            // Calculate the broader time range using LocalTime
-            LocalTime startLocalTime = localTime.minusHours(0); // 1 hour before
-            LocalTime endLocalTime = localTime.plusHours(1); // Up to 1 hours after
-
-            // Check if the end time crosses to the next day
-            if (endLocalTime.isBefore(localTime)) {
-                // Perform two separate queries for times on the same day and times on the next
-                // day
-                connections.addAll(executeQuery(dataSource, startStopIds, endStopIds, startLocalTime, LocalTime.MAX,
-                        offset, batchSize, radius, true));
-                connections.addAll(executeQuery(dataSource, startStopIds, endStopIds, LocalTime.MIN, endLocalTime,
-                        offset, batchSize, radius, false));
-            } else {
-                // Perform a single query for times on the same day
-                connections.addAll(executeQuery(dataSource, startStopIds, endStopIds, startLocalTime, endLocalTime,
-                        offset, batchSize, radius, true));
-            }
-
-            if (connections.isEmpty()) {
-                radius += 200; // Increase radius by 200 meters if no connections found
-            } else {
-                break;
-            }
+        // Check if the end time crosses to the next day
+        if (endLocalTime.isBefore(localTime)) {
+            // Perform two separate queries for times on the same day and times on the next
+            // day
+            connections.addAll(executeQuery(dataSource, startStopIds, endStopIds, startLocalTime, LocalTime.MAX, offset,
+                    batchSize, true));
+            connections.addAll(executeQuery(dataSource, startStopIds, endStopIds, LocalTime.MIN, endLocalTime, offset,
+                    batchSize, false));
+        } else {
+            // Perform a single query for times on the same day
+            connections.addAll(executeQuery(dataSource, startStopIds, endStopIds, startLocalTime, endLocalTime, offset,
+                    batchSize, true));
         }
 
         return connections;
     }
 
-    private static List<BusConnection> executeQuery(HikariDataSource dataSource, List<Stop> startStopIds,
-            List<Stop> endStopIds,
-            LocalTime startLocalTime, LocalTime endLocalTime, int offset, int batchSize, int radius,
-            boolean isFirstQuery) throws SQLException {
+    private static List<BusConnection> executeQuery(HikariDataSource dataSource, List<String> startStopIds,
+            List<String> endStopIds,
+            LocalTime startLocalTime, LocalTime endLocalTime, int offset, int batchSize, boolean isFirstQuery)
+            throws SQLException {
         List<BusConnection> connections = new ArrayList<>();
 
         String sql = "SELECT st1.trip_id, st1.departure_time, st2.arrival_time, st1.stop_id as departure_stop_id, "
@@ -1223,14 +1179,8 @@ public class SQLInterface {
                 + "JOIN stops s ON st2.stop_id = s.stop_id "
                 + "JOIN trips t ON st1.trip_id = t.trip_id "
                 + "JOIN shape_points sp ON t.shape_id = sp.shape_id "
-                + "WHERE st1.stop_id IN (" + startStopIds.stream()
-                        .map(stop -> "'" + stop.getStopId() + "'")
-                        .collect(Collectors.joining(", "))
-                + ") "
-                + "AND st2.stop_id IN (" + endStopIds.stream()
-                        .map(stop -> "'" + stop.getStopId() + "'")
-                        .collect(Collectors.joining(", "))
-                + ") "
+                + "WHERE st1.stop_id IN (" + String.join(", ", startStopIds) + ") "
+                + "AND st2.stop_id IN (" + String.join(", ", endStopIds) + ") "
                 + "AND TIME(st1.departure_time) BETWEEN TIME(?) AND TIME(?) "
                 + "ORDER BY TIME(st1.departure_time) ASC "
                 + "LIMIT ? OFFSET ?";
@@ -1243,18 +1193,11 @@ public class SQLInterface {
             String newStartTime = startLocalTime.toString();
             String newEndTime = endLocalTime.toString();
 
-            Logger.warning("Executing query with radius " + radius + " meters. Query part: "
-                    + (isFirstQuery ? "First" : "Second"));
-            Logger.warning("Start time: " + newStartTime);
-            Logger.warning("End time: " + newEndTime);
-
             pstmt.setString(1, newStartTime);
             pstmt.setString(2, newEndTime);
             pstmt.setInt(3, batchSize);
             pstmt.setInt(4, offset);
             pstmt.setFetchSize(batchSize); // Adjust fetch size as needed
-
-            Logger.info("Query: " + pstmt.toString());
 
             ResultSet rs = pstmt.executeQuery();
             while (rs.next()) {
@@ -1273,14 +1216,16 @@ public class SQLInterface {
                 double shapePtLon = rs.getDouble("shape_pt_lon");
                 double shapeDistTraveled = rs.getDouble("shape_dist_traveled");
 
-                BusConnection connection = new BusConnection(
-                        tripId, departureStopId, arrivalStopId, Time.valueOf(arrivalTime),
-                        Time.valueOf(departureTime),
-                        stopLat, stopLon, shapePtLat, shapePtLon, shapeDistTraveled);
+                BusConnection connection = new BusConnection(tripId, departureStopId, arrivalStopId,
+                        Time.valueOf(arrivalTime), Time.valueOf(departureTime), stopLat, stopLon, shapePtLat,
+                        shapePtLon, shapeDistTraveled);
                 connections.add(connection);
             }
 
-            Logger.info("Found " + connections.size() + " connections in this part.");
+            Logger.debug("Found " + connections.size() + " connections in this query with parameters: "
+                    + startLocalTime + " to " + endLocalTime + " and offset " + offset + " with batch size " + batchSize
+                    + " and isFirstQuery " + isFirstQuery + " and startStopIds " + startStopIds.size()
+                    + " and endStopIds " + endStopIds.size());
         }
 
         return connections;
@@ -1295,7 +1240,7 @@ public class SQLInterface {
      *
      * @return a List of bus stops within the specified radius
      */
-    private static List<Stop> getStopsWithinRadius(HikariDataSource dataSource, Coordinate from, int radius)
+    public static List<Stop> getStopsWithinRadius(HikariDataSource dataSource, Coordinate from, int radius)
             throws SQLException {
         List<Stop> stops = new ArrayList<>();
 

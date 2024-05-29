@@ -242,11 +242,6 @@ public class DataFacade {
         return postcode;
     }
 
-    public List<Stop> getStopsNearLocation(double lat, double lon, double radius)
-            throws SQLException {
-        return SQLInterface.getStopsNearLocation(postcodesDataSource, lat, lon, radius);
-    }
-
     /**
      * Get all connections from the database
      * 
@@ -254,7 +249,13 @@ public class DataFacade {
      * @throws SQLException Throws an exception if the SQL query fails
      */
     public List<BusConnection> getConnectionsBatch(int offset, int batchSize, Time startTime,
-            Coordinate from, int maxRadius) throws SQLException {
-        return SQLInterface.getConnectionsBatch(postcodesDataSource, offset, batchSize, startTime, from, maxRadius);
+            List<Stop> startStops,
+            List<Stop> endStops) throws SQLException {
+        return SQLInterface.getConnectionsBatch(offset, batchSize, startTime, startStops, endStops,
+                postcodesDataSource);
+    }
+
+    public List<Stop> getStopsWithinRadius(Coordinate from, int maxRadius) throws SQLException {
+        return SQLInterface.getStopsWithinRadius(postcodesDataSource, from, maxRadius);
     }
 }

@@ -69,4 +69,15 @@ public class BusConnection {
     public double getShapeDistTraveled() {
         return shapeDistTraveled;
     }
+
+    @Override
+    public String toString() {
+        return "BusConnection{" +
+                "tripId=" + tripId +
+                ", departureStopId='" + departureStopId + '\'' +
+                ", arrivalStopId='" + arrivalStopId + '\'' +
+                ", arrivalTime=" + arrivalTime +
+                ", departureTime=" + departureTime +
+                '}';
+    }
 }
