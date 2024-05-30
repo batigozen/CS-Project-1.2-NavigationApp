@@ -1,5 +1,7 @@
 package net.group6.transitor.frontend.uielements.RouteLine;
 
+import java.util.ArrayList;
+
 import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.shape.Circle;
@@ -72,6 +74,7 @@ public class RouteLine extends Group {
         // Define route line labels
         startLabel = new RouteLineLabel(from.getPostalCode());
         endLabel = new RouteLineLabel(to.getPostalCode());
+        ArrayList<Group> intermediateDots = new ArrayList<>();
 
         // Draw out each path in the route
         for (Path path : route) {
@@ -95,6 +98,7 @@ public class RouteLine extends Group {
                 // TODO Step label? Maybe indicating bus stop name?
                 // RouteLineLabel stepLabel = new RouteLineLabel(path.getTo().getPostalCode());
                 Group stepDot = createIntermediateDot(trans.getXPosition(endPath), trans.getYPosition(endPath));
+                intermediateDots.add(stepDot);
                 this.getChildren().add(stepDot);
 
             }
@@ -103,6 +107,10 @@ public class RouteLine extends Group {
         // Define and draw starting and ending dots
         Group startDot = createDot(trans.getXPosition(start), trans.getYPosition(start), startLabel);
         Group endDot = createDot(trans.getXPosition(end), trans.getYPosition(end), endLabel);
+
+        for (Group dot : intermediateDots) {
+           dot.toFront();
+        }
         this.getChildren().addAll(startDot, endDot);
 
     }

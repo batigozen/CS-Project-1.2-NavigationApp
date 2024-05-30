@@ -1231,6 +1231,81 @@ public class SQLInterface {
         return connections;
     }
 
+    public static List<BusConnection> getDirectConnections(HikariDataSource dataSource, List<Stop> startStops, List<Stop> endStops, LocalTime startTime) throws SQLException {
+        List<BusConnection> connections = new ArrayList<>();
+
+        List<String> startStopIds = new ArrayList<>();
+        List<String> endStopIds = new ArrayList<>();
+        for (Stop stop : startStops) {
+            startStopIds.add("'" + stop.getStopId() + "'");
+        }
+        for (Stop stop : endStops) {
+            endStopIds.add("'" + stop.getStopId() + "'");
+        }
+
+        String sql = "SELECT st1.trip_id, st1.departure_time, st2.arrival_time, st1.stop_id as departure_stop_id, "
+                   + "st2.stop_id as arrival_stop_id, s.stop_lat, s.stop_lon, sp.shape_pt_lat, sp.shape_pt_lon, sp.shape_dist_traveled "
+                   + "FROM stoptimes st1 "
+                   + "JOIN stoptimes st2 ON st1.trip_id = st2.trip_id AND st1.stop_sequence < st2.stop_sequence "
+                   + "JOIN stops s ON st2.stop_id = s.stop_id "
+                   + "JOIN trips t ON st1.trip_id = t.trip_id "
+                   + "JOIN shape_points sp ON t.shape_id = sp.shape_id "
+                   + "WHERE st1.stop_id IN (" + String.join(", ", startStopIds) + ") "
+                   + "AND st2.stop_id IN (" + String.join(", ", endStopIds) + ") "
+                   + "AND TIME(st1.departure_time) >= TIME(?) "
+                   + "ORDER BY TIME(st1.departure_time) ASC";
+
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, startTime.toString());
+
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                int tripId = rs.getInt("trip_id");
+                String departureTimeString = rs.getString("departure_time");
+                String arrivalTimeString = rs.getString("arrival_time");
+
+                // Fix time formatting issue
+                LocalTime departureTime = parseTimeString(departureTimeString);
+                LocalTime arrivalTime = parseTimeString(arrivalTimeString);
+
+                String departureStopId = rs.getString("departure_stop_id");
+                String arrivalStopId = rs.getString("arrival_stop_id");
+                double stopLat = rs.getDouble("stop_lat");
+                double stopLon = rs.getDouble("stop_lon");
+                double shapePtLat = rs.getDouble("shape_pt_lat");
+                double shapePtLon = rs.getDouble("shape_pt_lon");
+                double shapeDistTraveled = rs.getDouble("shape_dist_traveled");
+
+                BusConnection connection = new BusConnection(tripId, departureStopId, arrivalStopId, Time.valueOf(arrivalTime), Time.valueOf(departureTime), stopLat, stopLon, shapePtLat, shapePtLon, shapeDistTraveled);
+                connections.add(connection);
+            }
+        }
+
+        return connections;
+    }
+
+    private static LocalTime parseTimeString(String timeString) {
+        // Split time string into hours, minutes, and seconds
+        String[] parts = timeString.split(":");
+        int hours = Integer.parseInt(parts[0]);
+        int minutes = Integer.parseInt(parts[1]);
+        int seconds = Integer.parseInt(parts[2]);
+    
+        // Handle special case when hour is 24
+        if (hours == 24) {
+            // Adjust the hour to 0 and return the time
+            return LocalTime.of(0, minutes, seconds);
+        } else {
+            // Otherwise, construct and return the LocalTime object
+            return LocalTime.of(hours, minutes, seconds);
+        }
+    }
+    
+
+    
+    
+
     /**
      * Get all the bus stops within the specified radius.
      *

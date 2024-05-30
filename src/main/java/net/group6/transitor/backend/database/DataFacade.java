@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 import java.sql.SQLException;
 import java.sql.Time;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -254,6 +255,11 @@ public class DataFacade {
         return SQLInterface.getConnectionsBatch(offset, batchSize, startTime, startStops, endStops,
                 postcodesDataSource);
     }
+
+    public List<BusConnection> getDirectConnections(List<Stop> startStops, List<Stop> endStops, LocalTime startTime) throws SQLException {
+    return SQLInterface.getDirectConnections(postcodesDataSource, startStops, endStops, startTime);
+    }
+
 
     public List<Stop> getStopsWithinRadius(Coordinate from, int maxRadius) throws SQLException {
         return SQLInterface.getStopsWithinRadius(postcodesDataSource, from, maxRadius);
