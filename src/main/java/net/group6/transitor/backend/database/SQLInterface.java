@@ -15,7 +15,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 import com.zaxxer.hikari.HikariDataSource;
 
 import net.group6.transitor.backend.errors.PostcodeNotFoundException;
@@ -48,171 +47,159 @@ public class SQLInterface {
      * @param conn the database connection
      */
     public static void createTables(HikariDataSource datasource) throws SQLException {
-        String createDistrictTable = "CREATE TABLE IF NOT EXISTS district (" +
-                "key INTEGER PRIMARY KEY," +
-                "name TEXT);";
 
-        String createDistrictPostcodesTable = "CREATE TABLE IF NOT EXISTS district_postalcodes (" +
-                "district_key INTEGER," +
-                "postalcode INTEGER CHECK (postalcode >= 1000 AND postalcode <= 9999)," +
-                "PRIMARY KEY (district_key, postalcode)," +
-                "FOREIGN KEY (district_key) REFERENCES district(key));";
+        String createDistrictTable = "CREATE TABLE IF NOT EXISTS district ("
+                + "key INTEGER PRIMARY KEY, "
+                + "name TEXT);";
 
-        String createPostcodesTable = "CREATE TABLE IF NOT EXISTS postcodes (" +
-                "key TEXT PRIMARY KEY," +
-                "number INTEGER," +
-                "longitude REAL," +
-                "latitude REAL);";
+        String createDistrictPostalcodesTable = "CREATE TABLE IF NOT EXISTS district_postalcodes ("
+                + "district_key INTEGER, "
+                + "postalcode INTEGER CHECK (postalcode >= 1000 AND postalcode <= 9999), "
+                + "PRIMARY KEY (district_key, postalcode), "
+                + "FOREIGN KEY (district_key) REFERENCES district(key));";
 
-        String createNeighborhoodTable = "CREATE TABLE IF NOT EXISTS neighborhood (" +
-                "key TEXT PRIMARY KEY," +
-                "name TEXT," +
-                "district_key INTEGER," +
-                "start_postcode TEXT," +
-                "end_postcode TEXT," +
-                "FOREIGN KEY (district_key) REFERENCES district(key)," +
-                "FOREIGN KEY (start_postcode) REFERENCES postcodes(key)," +
-                "FOREIGN KEY (end_postcode) REFERENCES postcodes(key));";
+        String createPostcodesTable = "CREATE TABLE IF NOT EXISTS postcodes ("
+                + "key TEXT PRIMARY KEY, "
+                + "number INTEGER, "
+                + "longitude REAL, "
+                + "latitude REAL);";
 
-        String createAgenciesTable = "CREATE TABLE IF NOT EXISTS agencies (" +
-                "agency_id TEXT PRIMARY KEY," +
-                "agency_name TEXT NOT NULL," +
-                "agency_url TEXT NOT NULL," +
-                "agency_timezone TEXT NOT NULL," +
-                "agency_phone TEXT);";
+        String createNeighborhoodTable = "CREATE TABLE IF NOT EXISTS neighborhood ("
+                + "key TEXT PRIMARY KEY, "
+                + "name TEXT, "
+                + "district_key INTEGER, "
+                + "start_postcode TEXT, "
+                + "end_postcode TEXT, "
+                + "FOREIGN KEY (district_key) REFERENCES district(key), "
+                + "FOREIGN KEY (start_postcode) REFERENCES postcodes(key), "
+                + "FOREIGN KEY (end_postcode) REFERENCES postcodes(key));";
 
-        String createBusroutesTable = "CREATE TABLE IF NOT EXISTS busroutes (" +
-                "route_id INTEGER PRIMARY KEY," +
-                "agency_id TEXT NOT NULL," +
-                "route_short_name TEXT," +
-                "route_long_name TEXT," +
-                "route_desc TEXT," +
-                "route_type INTEGER," +
-                "route_color TEXT," +
-                "route_text_color TEXT," +
-                "route_url TEXT," +
-                "FOREIGN KEY (agency_id) REFERENCES agencies(agency_id));";
+        String createAgenciesTable = "CREATE TABLE IF NOT EXISTS agencies ("
+                + "agency_id TEXT PRIMARY KEY, "
+                + "agency_name TEXT NOT NULL, "
+                + "agency_url TEXT NOT NULL, "
+                + "agency_timezone TEXT NOT NULL, "
+                + "agency_phone TEXT);";
 
-        String createShapesTable = "CREATE TABLE IF NOT EXISTS shapes (" +
-                "shape_id INTEGER PRIMARY KEY);";
+        String createBusRoutesTable = "CREATE TABLE IF NOT EXISTS busroutes ("
+                + "route_id INTEGER PRIMARY KEY, "
+                + "agency_id TEXT NOT NULL, "
+                + "route_short_name TEXT, "
+                + "route_long_name TEXT, "
+                + "route_desc TEXT, "
+                + "route_type INTEGER, "
+                + "route_color TEXT, "
+                + "route_text_color TEXT, "
+                + "route_url TEXT, "
+                + "FOREIGN KEY (agency_id) REFERENCES agencies(agency_id));";
 
-        String createShapePointsTable = "CREATE TABLE IF NOT EXISTS shape_points (" +
-                "shape_id INTEGER," +
-                "shape_pt_sequence INTEGER," +
-                "shape_pt_lat REAL," +
-                "shape_pt_lon REAL," +
-                "shape_dist_traveled REAL," +
-                "PRIMARY KEY (shape_id, shape_pt_sequence)," +
-                "FOREIGN KEY (shape_id) REFERENCES shapes(shape_id));";
+        String createShapesTable = "CREATE TABLE IF NOT EXISTS shapes ("
+                + "shape_id INTEGER PRIMARY KEY);";
 
-        String createStopsTable = "CREATE TABLE IF NOT EXISTS stops (" +
-                "stop_id TEXT PRIMARY KEY," +
-                "stop_code INTEGER," +
-                "stop_name TEXT NOT NULL," +
-                "stop_lat REAL," +
-                "stop_lon REAL," +
-                "location_type INTEGER," +
-                "parent_station TEXT," +
-                "stop_timezone TEXT," +
-                "wheelchair_boarding INTEGER," +
-                "platform_code TEXT," +
-                "zone_id TEXT);";
+        String createShapePointsTable = "CREATE TABLE IF NOT EXISTS shape_points ("
+                + "shape_id INTEGER, "
+                + "shape_pt_sequence INTEGER, "
+                + "shape_pt_lat REAL, "
+                + "shape_pt_lon REAL, "
+                + "shape_dist_traveled REAL, "
+                + "PRIMARY KEY (shape_id, shape_pt_sequence), "
+                + "FOREIGN KEY (shape_id) REFERENCES shapes(shape_id));";
 
-        String createStoptimesTable = "CREATE TABLE IF NOT EXISTS stoptimes (" +
-                "trip_id INTEGER," +
-                "stop_sequence INTEGER," +
-                "stop_id TEXT," +
-                "stop_headsign TEXT," +
-                "arrival_time TEXT," +
-                "departure_time TEXT," +
-                "pickup_type INTEGER," +
-                "drop_off_type INTEGER," +
-                "timepoint INTEGER," +
-                "shape_dist_traveled REAL," +
-                "fare_units_traveled REAL," +
-                "PRIMARY KEY (trip_id, stop_id, stop_sequence)," +
-                "FOREIGN KEY (trip_id) REFERENCES trips(trip_id) DEFERRABLE INITIALLY DEFERRED," +
-                "FOREIGN KEY (stop_id) REFERENCES stops(stop_id) DEFERRABLE INITIALLY DEFERRED);";
+        String createStopsTable = "CREATE TABLE IF NOT EXISTS stops ("
+                + "stop_id TEXT PRIMARY KEY, "
+                + "stop_code INTEGER, "
+                + "stop_name TEXT NOT NULL, "
+                + "stop_lat REAL, "
+                + "stop_lon REAL, "
+                + "location_type INTEGER, "
+                + "parent_station TEXT, "
+                + "stop_timezone TEXT, "
+                + "wheelchair_boarding INTEGER, "
+                + "platform_code TEXT, "
+                + "zone_id TEXT);";
 
-        String createTransfersTable = "CREATE TABLE IF NOT EXISTS transfers (" +
-                "from_stop_id TEXT," +
-                "to_stop_id TEXT," +
-                "from_route_id INTEGER," +
-                "to_route_id INTEGER," +
-                "from_trip_id INTEGER," +
-                "to_trip_id INTEGER," +
-                "transfer_type INTEGER," +
-                "PRIMARY KEY (from_stop_id, to_stop_id, from_trip_id, to_trip_id)," +
-                "FOREIGN KEY (from_stop_id) REFERENCES stops(stop_id)," +
-                "FOREIGN KEY (to_stop_id) REFERENCES stops(stop_id)," +
-                "FOREIGN KEY (from_route_id) REFERENCES busroutes(route_id)," +
-                "FOREIGN KEY (to_route_id) REFERENCES busroutes(route_id)," +
-                "FOREIGN KEY (from_trip_id) REFERENCES trips(trip_id)," +
-                "FOREIGN KEY (to_trip_id) REFERENCES trips(trip_id));";
+        String createStopTimesTable = "CREATE TABLE IF NOT EXISTS stoptimes ("
+                + "trip_id INTEGER, "
+                + "stop_sequence INTEGER, "
+                + "stop_id TEXT, "
+                + "stop_headsign TEXT, "
+                + "arrival_time TEXT, "
+                + "departure_time TEXT, "
+                + "pickup_type INTEGER, "
+                + "drop_off_type INTEGER, "
+                + "timepoint INTEGER, "
+                + "shape_dist_traveled REAL, "
+                + "fare_units_traveled REAL, "
+                + "PRIMARY KEY (trip_id, stop_id, stop_sequence), "
+                + "FOREIGN KEY (trip_id) REFERENCES trips(trip_id) DEFERRABLE INITIALLY DEFERRED, "
+                + "FOREIGN KEY (stop_id) REFERENCES stops(stop_id) DEFERRABLE INITIALLY DEFERRED);";
 
-        String createTripsTable = "CREATE TABLE IF NOT EXISTS trips (" +
-                "trip_id INTEGER PRIMARY KEY," +
-                "route_id INTEGER NOT NULL," +
-                "service_id INTEGER," +
-                "realtime_trip_id TEXT," +
-                "trip_headsign TEXT," +
-                "trip_short_name TEXT," +
-                "trip_long_name TEXT," +
-                "direction_id INTEGER," +
-                "block_id TEXT," +
-                "shape_id INTEGER," +
-                "wheelchair_accessible INTEGER," +
-                "bikes_allowed INTEGER," +
-                "FOREIGN KEY (route_id) REFERENCES busroutes(route_id)," +
-                "FOREIGN KEY (shape_id) REFERENCES shapes(shape_id) DEFERRABLE INITIALLY DEFERRED);";
+        String createTransfersTable = "CREATE TABLE IF NOT EXISTS transfers ("
+                + "from_stop_id TEXT, "
+                + "to_stop_id TEXT, "
+                + "from_route_id INTEGER, "
+                + "to_route_id INTEGER, "
+                + "from_trip_id INTEGER, "
+                + "to_trip_id INTEGER, "
+                + "transfer_type INTEGER, "
+                + "PRIMARY KEY (from_stop_id, to_stop_id, from_trip_id, to_trip_id), "
+                + "FOREIGN KEY (from_stop_id) REFERENCES stops(stop_id), "
+                + "FOREIGN KEY (to_stop_id) REFERENCES stops(stop_id), "
+                + "FOREIGN KEY (from_route_id) REFERENCES busroutes(route_id), "
+                + "FOREIGN KEY (to_route_id) REFERENCES busroutes(route_id), "
+                + "FOREIGN KEY (from_trip_id) REFERENCES trips(trip_id), "
+                + "FOREIGN KEY (to_trip_id) REFERENCES trips(trip_id));";
 
-        // Indexes for 'stops', 'busroutes', 'stoptimes', 'transfers', and 'trips'
-        String createIndexesForStopsAndRoutes = "CREATE INDEX IF NOT EXISTS idx_stops_lat_lon ON stops(stop_lat, stop_lon);"
-                +
-                "CREATE INDEX IF NOT EXISTS idx_busroutes_agency_id ON busroutes(agency_id);";
+        String createTripsTable = "CREATE TABLE IF NOT EXISTS trips ("
+                + "trip_id INTEGER PRIMARY KEY, "
+                + "route_id INTEGER NOT NULL, "
+                + "service_id INTEGER, "
+                + "realtime_trip_id TEXT, "
+                + "trip_headsign TEXT, "
+                + "trip_short_name TEXT, "
+                + "trip_long_name TEXT, "
+                + "direction_id INTEGER, "
+                + "block_id TEXT, "
+                + "shape_id INTEGER, "
+                + "wheelchair_accessible INTEGER, "
+                + "bikes_allowed INTEGER, "
+                + "FOREIGN KEY (route_id) REFERENCES busroutes(route_id), "
+                + "FOREIGN KEY (shape_id) REFERENCES shapes(shape_id) DEFERRABLE INITIALLY DEFERRED);";
 
-        String createIndexesForStoptimes = "CREATE INDEX IF NOT EXISTS idx_stoptimes_trip_id ON stoptimes(trip_id);" +
-                "CREATE INDEX IF NOT EXISTS idx_stoptimes_stop_id ON stoptimes(stop_id);";
-
-        String createIndexesForTransfers = "CREATE INDEX IF NOT EXISTS idx_transfers_from_stop_id ON transfers(from_stop_id);"
-                +
-                "CREATE INDEX IF NOT EXISTS idx_transfers_to_stop_id ON transfers(to_stop_id);" +
-                "CREATE INDEX IF NOT EXISTS idx_transfers_from_route_id ON transfers(from_route_id);" +
-                "CREATE INDEX IF NOT EXISTS idx_transfers_to_route_id ON transfers(to_route_id);" +
-                "CREATE INDEX IF NOT EXISTS idx_transfers_from_trip_id ON transfers(from_trip_id);" +
-                "CREATE INDEX IF NOT EXISTS idx_transfers_to_trip_id ON transfers(to_trip_id);";
-
-        String createIndexesForTrips = "CREATE INDEX IF NOT EXISTS idx_trips_route_id ON trips(route_id);" +
-                "CREATE INDEX IF NOT EXISTS idx_trips_shape_id ON trips(shape_id);";
-
-        String createIndexesForBusRoutes = "CREATE INDEX IF NOT EXISTS idx_stoptimes_departure_time ON stoptimes(departure_time); "
-                +
-                "CREATE INDEX IF NOT EXISTS idx_stops_stop_id ON stops(stop_id); " +
-                "CREATE INDEX IF NOT EXISTS idx_trips_trip_id ON trips(trip_id); " +
-                "CREATE INDEX IF NOT EXISTS idx_shape_points_shape_id ON shape_points(shape_id);";
+        String createIndexes = "CREATE INDEX IF NOT EXISTS idx_stops_lat_lon ON stops(stop_lat, stop_lon);"
+                + "CREATE INDEX IF NOT EXISTS idx_busroutes_agency_id ON busroutes(agency_id);"
+                + "CREATE INDEX IF NOT EXISTS idx_stoptimes_trip_id ON stoptimes(trip_id);"
+                + "CREATE INDEX IF NOT EXISTS idx_stoptimes_stop_id ON stoptimes(stop_id);"
+                + "CREATE INDEX IF NOT EXISTS idx_stoptimes_stop_id_departure_time ON stoptimes(stop_id, departure_time);"
+                + "CREATE INDEX IF NOT EXISTS idx_transfers_from_stop_id ON transfers(from_stop_id);"
+                + "CREATE INDEX IF NOT EXISTS idx_transfers_to_stop_id ON transfers(to_stop_id);"
+                + "CREATE INDEX IF NOT EXISTS idx_transfers_from_route_id ON transfers(from_route_id);"
+                + "CREATE INDEX IF NOT EXISTS idx_transfers_to_route_id ON transfers(to_route_id);"
+                + "CREATE INDEX IF NOT EXISTS idx_transfers_from_trip_id ON transfers(from_trip_id);"
+                + "CREATE INDEX IF NOT EXISTS idx_transfers_to_trip_id ON transfers(to_trip_id);"
+                + "CREATE INDEX IF NOT EXISTS idx_trips_route_id ON trips(route_id);"
+                + "CREATE INDEX IF NOT EXISTS idx_trips_shape_id ON trips(shape_id);"
+                + "CREATE INDEX IF NOT EXISTS idx_shape_points_shape_id ON shape_points(shape_id);"
+                + "CREATE INDEX IF NOT EXISTS idx_stops_stop_id ON stops(stop_id);";
 
         try (Connection connection = datasource.getConnection()) {
             // Use the connection for your operation
             Statement stmt = connection.createStatement();
             // Create tables
             stmt.execute(createDistrictTable);
-            stmt.execute(createDistrictPostcodesTable);
+            stmt.execute(createDistrictPostalcodesTable);
             stmt.execute(createPostcodesTable);
             stmt.execute(createNeighborhoodTable);
             stmt.execute(createAgenciesTable);
-            stmt.execute(createBusroutesTable);
+            stmt.execute(createBusRoutesTable);
             stmt.execute(createShapesTable);
             stmt.execute(createShapePointsTable);
             stmt.execute(createStopsTable);
-            stmt.execute(createStoptimesTable);
+            stmt.execute(createStopTimesTable);
             stmt.execute(createTransfersTable);
             stmt.execute(createTripsTable);
-            // Create indexes
-            stmt.execute(createIndexesForStopsAndRoutes);
-            stmt.execute(createIndexesForStoptimes);
-            stmt.execute(createIndexesForTransfers);
-            stmt.execute(createIndexesForTrips);
-            stmt.execute(createIndexesForBusRoutes);
+            stmt.execute(createIndexes);
+
             // Close the statement
             stmt.close();
             // Log the successful creation of tables
@@ -1339,14 +1326,20 @@ public class SQLInterface {
             List<Stop> endStops, LocalTime startTime) throws SQLException {
         List<BusConnection> connections = new ArrayList<>();
 
+        // Prepare list of stop IDs for the SQL query
         List<String> startStopIds = new ArrayList<>();
         List<String> endStopIds = new ArrayList<>();
         for (Stop stop : startStops) {
-            startStopIds.add("'" + stop.getStopId() + "'");
+            startStopIds.add(stop.getStopId());
         }
         for (Stop stop : endStops) {
-            endStopIds.add("'" + stop.getStopId() + "'");
+            endStopIds.add(stop.getStopId());
         }
+
+        // Split IDs into smaller batches
+        final int batchSize = 1000; // Adjust batch size as necessary
+        List<List<String>> startStopIdBatches = getBatches(startStopIds, batchSize);
+        List<List<String>> endStopIdBatches = getBatches(endStopIds, batchSize);
 
         String sql = "SELECT st1.trip_id, st1.departure_time, st2.arrival_time, "
                 + "st1.stop_id AS departure_stop_id, st2.stop_id AS arrival_stop_id, "
@@ -1362,72 +1355,90 @@ public class SQLInterface {
                 + "JOIN trips t ON st1.trip_id = t.trip_id "
                 + "JOIN busroutes br ON t.route_id = br.route_id "
                 + "JOIN shape_points sp ON t.shape_id = sp.shape_id "
-                + "WHERE st1.stop_id IN (" + String.join(", ", startStopIds) + ") "
-                + "AND st2.stop_id IN (" + String.join(", ", endStopIds) + ") "
+                + "WHERE st1.stop_id IN (%s) "
+                + "AND st2.stop_id IN (%s) "
                 + "AND TIME(st1.departure_time) >= TIME(?) "
                 + "ORDER BY TIME(st1.departure_time) ASC";
 
-        try (Connection conn = dataSource.getConnection();
-                PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setString(1, startTime.toString());
+        try (Connection conn = dataSource.getConnection()) {
+            for (List<String> startBatch : startStopIdBatches) {
+                for (List<String> endBatch : endStopIdBatches) {
+                    String formattedSql = String.format(sql, String.join(", ", startBatch),
+                            String.join(", ", endBatch));
+                    try (PreparedStatement pstmt = conn.prepareStatement(formattedSql)) {
+                        pstmt.setString(1, startTime.toString());
 
-            ResultSet rs = pstmt.executeQuery();
-            while (rs.next()) {
-                int tripId = rs.getInt("trip_id");
-                String departureTimeString = rs.getString("departure_time");
-                String arrivalTimeString = rs.getString("arrival_time");
+                        ResultSet rs = pstmt.executeQuery();
+                        while (rs.next()) {
+                            int tripId = rs.getInt("trip_id");
+                            String departureTimeString = rs.getString("departure_time");
+                            String arrivalTimeString = rs.getString("arrival_time");
 
-                // Fix time formatting issue
-                LocalTime departureTime = parseTimeString(departureTimeString);
-                LocalTime arrivalTime = parseTimeString(arrivalTimeString);
+                            // Fix time formatting issue
+                            LocalTime departureTime = parseTimeString(departureTimeString);
+                            LocalTime arrivalTime = parseTimeString(arrivalTimeString);
 
-                String departureStopId = rs.getString("departure_stop_id");
-                String arrivalStopId = rs.getString("arrival_stop_id");
+                            String departureStopId = rs.getString("departure_stop_id");
+                            String arrivalStopId = rs.getString("arrival_stop_id");
 
-                // Departure stop details
-                String departureStopName = rs.getString("departure_stop_name");
-                double departureStopLat = rs.getDouble("departure_stop_lat");
-                double departureStopLon = rs.getDouble("departure_stop_lon");
+                            // Departure stop details
+                            String departureStopName = rs.getString("departure_stop_name");
+                            double departureStopLat = rs.getDouble("departure_stop_lat");
+                            double departureStopLon = rs.getDouble("departure_stop_lon");
 
-                Stop departureStop = new Stop(departureStopId, null, departureStopName, departureStopLat,
-                        departureStopLon, null, null, null, null, null, null);
+                            Stop departureStop = new Stop(departureStopId, null, departureStopName, departureStopLat,
+                                    departureStopLon, null, null, null, null, null, null);
 
-                // Arrival stop details
-                String arrivalStopName = rs.getString("arrival_stop_name");
-                double arrivalStopLat = rs.getDouble("arrival_stop_lat");
-                double arrivalStopLon = rs.getDouble("arrival_stop_lon");
+                            // Arrival stop details
+                            String arrivalStopName = rs.getString("arrival_stop_name");
+                            double arrivalStopLat = rs.getDouble("arrival_stop_lat");
+                            double arrivalStopLon = rs.getDouble("arrival_stop_lon");
 
-                Stop arrivalStop = new Stop(arrivalStopId, null, arrivalStopName, arrivalStopLat, arrivalStopLon, null,
-                        null, null, null, null, null);
+                            Stop arrivalStop = new Stop(arrivalStopId, null, arrivalStopName, arrivalStopLat,
+                                    arrivalStopLon, null,
+                                    null, null, null, null, null);
 
-                // Shape details
-                double shapePtLat = rs.getDouble("shape_pt_lat");
-                double shapePtLon = rs.getDouble("shape_pt_lon");
-                double shapeDistTraveled = rs.getDouble("shape_dist_traveled");
+                            // Shape details
+                            double shapePtLat = rs.getDouble("shape_pt_lat");
+                            double shapePtLon = rs.getDouble("shape_pt_lon");
+                            double shapeDistTraveled = rs.getDouble("shape_dist_traveled");
 
-                // BusRoute details
-                int routeId = rs.getInt("route_id");
-                String agencyId = rs.getString("agency_id");
-                String routeShortName = rs.getString("route_short_name");
-                String routeLongName = rs.getString("route_long_name");
-                String routeDesc = rs.getString("route_desc");
-                int routeType = rs.getInt("route_type");
-                String routeColor = rs.getString("route_color");
-                String routeTextColor = rs.getString("route_text_color");
-                String routeUrl = rs.getString("route_url");
+                            // BusRoute details
+                            int routeId = rs.getInt("route_id");
+                            String agencyId = rs.getString("agency_id");
+                            String routeShortName = rs.getString("route_short_name");
+                            String routeLongName = rs.getString("route_long_name");
+                            String routeDesc = rs.getString("route_desc");
+                            int routeType = rs.getInt("route_type");
+                            String routeColor = rs.getString("route_color");
+                            String routeTextColor = rs.getString("route_text_color");
+                            String routeUrl = rs.getString("route_url");
 
-                BusRoute route = new BusRoute(routeId, agencyId, routeShortName, routeLongName, routeDesc, routeType,
-                        routeColor, routeTextColor, routeUrl);
+                            BusRoute route = new BusRoute(routeId, agencyId, routeShortName, routeLongName, routeDesc,
+                                    routeType,
+                                    routeColor, routeTextColor, routeUrl);
 
-                BusConnection connection = new BusConnection(tripId, departureStopId, arrivalStopId,
-                        Time.valueOf(arrivalTime), Time.valueOf(departureTime), arrivalStopLat, arrivalStopLon,
-                        shapePtLat,
-                        shapePtLon, shapeDistTraveled, departureStop, arrivalStop, route);
-                connections.add(connection);
+                            BusConnection connection = new BusConnection(tripId, departureStopId, arrivalStopId,
+                                    Time.valueOf(arrivalTime), Time.valueOf(departureTime), arrivalStopLat,
+                                    arrivalStopLon,
+                                    shapePtLat, shapePtLon, shapeDistTraveled, departureStop, arrivalStop, route);
+                            connections.add(connection);
+                        }
+                    }
+                }
             }
         }
 
         return connections;
+    }
+
+    private static List<List<String>> getBatches(List<String> items, int batchSize) {
+        List<List<String>> batches = new ArrayList<>();
+        for (int i = 0; i < items.size(); i += batchSize) {
+            int end = Math.min(items.size(), i + batchSize);
+            batches.add(items.subList(i, end));
+        }
+        return batches;
     }
 
     private static LocalTime parseTimeString(String timeString) {

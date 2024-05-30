@@ -51,7 +51,7 @@ Transitor is a JavaFX application designed to calculate the distance between two
 
 ![SQL Schema](out/diagrams/sqlSchemaDiagram/sqlSchemaDiagram.png "SQL Schema")
 
-#### Postal Codes Schema
+#### Schema Code
 
 ```sql
 -- Creating the district table
@@ -87,11 +87,7 @@ CREATE TABLE IF NOT EXISTS neighborhood (
     FOREIGN KEY (start_postcode) REFERENCES postcodes(key),
     FOREIGN KEY (end_postcode) REFERENCES postcodes(key)
 );
-```
 
-#### Bus routes Schema
-
-```sql
 -- Create the 'agencies' table
 CREATE TABLE IF NOT EXISTS agencies (
     agency_id TEXT PRIMARY KEY,
@@ -102,7 +98,7 @@ CREATE TABLE IF NOT EXISTS agencies (
 );
 
 -- Create the 'busroutes' table
-CREATE TABLE IF NOT EXISTS  busroutes (
+CREATE TABLE IF NOT EXISTS busroutes (
     route_id INTEGER PRIMARY KEY,
     agency_id TEXT NOT NULL,
     route_short_name TEXT,
@@ -117,10 +113,10 @@ CREATE TABLE IF NOT EXISTS  busroutes (
 
 -- Create the 'shapes' table
 CREATE TABLE IF NOT EXISTS shapes (
-    shape_id INTEGER PRIMARY KEY,
+    shape_id INTEGER PRIMARY KEY
 );
 
--- Create the 'shappe_points' table
+-- Create the 'shape_points' table
 CREATE TABLE IF NOT EXISTS shape_points (
     shape_id INTEGER,
     shape_pt_sequence INTEGER,
@@ -132,7 +128,7 @@ CREATE TABLE IF NOT EXISTS shape_points (
 );
 
 -- Create the 'stops' table
-CREATE TABLE  IF NOT EXISTS stops (
+CREATE TABLE IF NOT EXISTS stops (
     stop_id TEXT PRIMARY KEY,
     stop_code INTEGER,
     stop_name TEXT NOT NULL,
@@ -147,7 +143,7 @@ CREATE TABLE  IF NOT EXISTS stops (
 );
 
 -- Create the 'stoptimes' table
-CREATE TABLE  IF NOT EXISTS stoptimes (
+CREATE TABLE IF NOT EXISTS stoptimes (
     trip_id INTEGER,
     stop_sequence INTEGER,
     stop_id TEXT,
@@ -164,9 +160,8 @@ CREATE TABLE  IF NOT EXISTS stoptimes (
     FOREIGN KEY (stop_id) REFERENCES stops(stop_id) DEFERRABLE INITIALLY DEFERRED
 );
 
--- from_stop_id,to_stop_id,from_route_id,to_route_id,from_trip_id,to_trip_id,transfer_type
 -- Create the 'transfers' table
-CREATE TABLE  IF NOT EXISTS transfers (
+CREATE TABLE IF NOT EXISTS transfers (
     from_stop_id TEXT,
     to_stop_id TEXT,
     from_route_id INTEGER,
@@ -184,7 +179,7 @@ CREATE TABLE  IF NOT EXISTS transfers (
 );
 
 -- Create the 'trips' table
-CREATE TABLE  IF NOT EXISTS trips (
+CREATE TABLE IF NOT EXISTS trips (
     trip_id INTEGER PRIMARY KEY,
     route_id INTEGER NOT NULL,
     service_id INTEGER,
@@ -210,6 +205,7 @@ CREATE INDEX IF NOT EXISTS idx_busroutes_agency_id ON busroutes(agency_id);
 -- Indexes on foreign keys in 'stoptimes' to improve join performance with 'trips' and 'stops'
 CREATE INDEX IF NOT EXISTS idx_stoptimes_trip_id ON stoptimes(trip_id);
 CREATE INDEX IF NOT EXISTS idx_stoptimes_stop_id ON stoptimes(stop_id);
+CREATE INDEX IF NOT EXISTS idx_stoptimes_stop_id_departure_time ON stoptimes(stop_id, departure_time);
 
 -- Indexes on foreign keys in 'transfers' for quick look-up of stop and route connections
 CREATE INDEX IF NOT EXISTS idx_transfers_from_stop_id ON transfers(from_stop_id);
@@ -223,11 +219,11 @@ CREATE INDEX IF NOT EXISTS idx_transfers_to_trip_id ON transfers(to_trip_id);
 CREATE INDEX IF NOT EXISTS idx_trips_route_id ON trips(route_id);
 CREATE INDEX IF NOT EXISTS idx_trips_shape_id ON trips(shape_id);
 
--- More indexes for bus routes
-CREATE INDEX IF NOT EXISTS idx_stoptimes_departure_time ON stoptimes(departure_time);
-CREATE INDEX IF NOT EXISTS idx_stops_stop_id ON stops(stop_id);
-CREATE INDEX IF NOT EXISTS idx_trips_trip_id ON trips(trip_id);
+-- Indexes on 'shape_points' to improve joins
 CREATE INDEX IF NOT EXISTS idx_shape_points_shape_id ON shape_points(shape_id);
+
+-- Additional indexes for 'stops' table
+CREATE INDEX IF NOT EXISTS idx_stops_stop_id ON stops(stop_id);
 ```
 
 ## Routing Algorithms
