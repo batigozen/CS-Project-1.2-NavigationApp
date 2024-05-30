@@ -11,10 +11,12 @@ import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 import net.group6.transitor.backend.database.DataFacade;
 import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.routing.*;
+import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
 
 public class Router {
     protected DataFacade data;
+    protected Config config = ConfigController.getConfig();
 
     public Router(DataFacade data) {
         this.data = data;
@@ -232,7 +234,7 @@ public class Router {
     private Route computeBusRoute(RouteConfig routeConfig) throws IOException, SQLException, NoRouteFoundException {
         Logger.error("COMPUTING BUS ROUTE");
 
-        int maxRadius = 1000; // Maximum radius in meters
+        int maxRadius = (int)(config.calculator.busStopRadius * 1000); // Maximum radius in meters
         int radiusIncrement = 200; // Radius increment in meters
 
         List<Stop> startStops;
