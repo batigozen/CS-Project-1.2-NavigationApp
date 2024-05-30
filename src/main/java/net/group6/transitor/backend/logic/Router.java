@@ -287,14 +287,14 @@ public class Router {
         double duration = connection.getArrivalTime().toLocalTime().toSecondOfDay()
                 - connection.getDepartureTime().toLocalTime().toSecondOfDay();
 
-        Coordinate from = connection.getDepartureCoord();
-        Coordinate to = connection.getArrivalCoord();
+        Coordinate firstStopCoordinate = connection.getDepartureCoord();
+        Coordinate lastStopCoordinate = connection.getArrivalCoord();
 
         // Get actual bus route coordinates
         LinkedList<Coordinate> busRouteCoordinates = data.getBusRouteCoordinates(connection);
 
         // Calculate distance of the bus route
-        double distance = calculateDistance(busRouteCoordinates);
+        double busDistance = calculateDistance(busRouteCoordinates);
 
         // Get bus station names
         Stop departureStop = data.getStop(connection.getDepartureStopId());
@@ -309,31 +309,23 @@ public class Router {
         BusRoute route = data.getBusRoute(connection.getTripId());
 
         BusPath busPath = new BusPath(
-                busRouteCoordinates, duration, distance, routeConfig.transportType, departureStationName,
+                busRouteCoordinates, duration, busDistance, routeConfig.transportType, departureStationName,
                 arrivalStationName, route);
 
         // Calculate walk paths to and from bus route using the RouteConfig
-        PostCode fromPostCode = new PostCode("", 0, from);
-        PostCode toPostCode = new PostCode("", 0, to);
+        DistanceCalculator calculator = new ActualCalculator(routeConfig);
+        Path fromWalk = computeOtherPath(calculator, routeConfig.from.getCoordinate(), firstStopCoordinate,
+                RouteConfig.TransportType.WALK, routeConfig.from.getPostalCode(), departureStationName);
 
-        RouteConfig walkConfigFrom = new RouteConfig(routeConfig.from, fromPostCode, RouteConfig.TransportType.WALK,
-                RouteConfig.DistanceType.ACTUAL, RouteConfig.RouteType.DIRECT, routeConfig.startTime);
-        RouteConfig walkConfigTo = new RouteConfig(toPostCode, routeConfig.to, RouteConfig.TransportType.WALK,
-                RouteConfig.DistanceType.ACTUAL, RouteConfig.RouteType.DIRECT,
-                routeConfig.startTime.plusMinutes((long) (duration / 60))); // Adjust start time
+        Path toWalk = computeOtherPath(calculator, lastStopCoordinate, routeConfig.to.getCoordinate(),
+                RouteConfig.TransportType.WALK, arrivalStationName, routeConfig.to.getPostalCode());
 
-        List<Path> walkPathsFrom = computeOtherRoute(walkConfigFrom);
-        List<Path> walkPathsTo = computeOtherRoute(walkConfigTo);
-
-        // Add info about departure bus stop
-        Path walkPathFrom = walkPathsFrom.get(0);
-        walkPathFrom.setTo(departureStationName);
-        Path walkPathTo = walkPathsTo.get(0);
-
-        paths.add(walkPathFrom);
+        // Add all the paths
+        paths.addFirst(fromWalk);
         paths.add(busPath);
-        paths.add(walkPathTo);
+        paths.addLast(toWalk);
 
+        // Build the route
         Route completeRoute = new Route(paths, routeConfig);
         Logger.info("Built direct bus route: " + completeRoute);
         return completeRoute;
@@ -379,22 +371,31 @@ public class Router {
                 throw new IllegalArgumentException("Invalid distance type");
         }
 
-        LinkedList<Coordinate> coords = calculator.getRoute(routeConfig.from.getCoordinate(),
-                routeConfig.to.getCoordinate());
+        Path path = computeOtherPath(calculator, routeConfig.from.getCoordinate(), routeConfig.to.getCoordinate(),
+                routeConfig.transportType, routeConfig.from.getPostalCode(), routeConfig.to.getPostalCode());
 
-        if (coords == null) {
-            throw new NoRouteFoundException("Invalid coordinates or no path found.");
-        }
-
-        double distance = calculator.getDistance(coords);
-        double duration = calculateDuration(calculator, distance, routeConfig.transportType);
-
-        Path path = new Path(coords, duration, distance, routeConfig.transportType, routeConfig.from.getPostalCode(),
-                routeConfig.to.getPostalCode());
+        // Turn into linkedList
         LinkedList<Path> paths = new LinkedList<>();
         paths.add(path);
 
         return new Route(paths, routeConfig);
+    }
+
+    private Path computeOtherPath(DistanceCalculator calculator, Coordinate from, Coordinate to,
+            RouteConfig.TransportType transportType, String fromName, String toName) throws NoRouteFoundException {
+        LinkedList<Coordinate> coords = calculator.getRoute(from, to);
+
+        if (coords == null || coords.isEmpty()) {
+            throw new NoRouteFoundException("Invalid coordinates or no path found.");
+        }
+
+        double distance = calculator.getDistance(coords);
+        double duration = calculateDuration(calculator, distance, transportType);
+
+        Path path = new Path(coords, duration, distance, transportType, fromName,
+                toName);
+
+        return path;
     }
 
     /**

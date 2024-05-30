@@ -12,14 +12,15 @@ public class BusConnection {
     private Coordinate departureCoord;
 
     public BusConnection(int tripId, String departureStopId, String arrivalStopId, Time arrivalTime, Time departureTime,
-            Coordinate arrivalCoord, Coordinate departureCoord) {
+            Coordinate departureCoord, Coordinate arrivalCoord) {
         this.tripId = tripId;
         this.departureStopId = departureStopId;
         this.arrivalStopId = arrivalStopId;
         this.arrivalTime = arrivalTime;
         this.departureTime = departureTime;
-        this.arrivalCoord = arrivalCoord;
         this.departureCoord = departureCoord;
+        this.arrivalCoord = arrivalCoord;
+
     }
 
     // Getters

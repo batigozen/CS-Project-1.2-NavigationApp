@@ -3,7 +3,6 @@ package net.group6.transitor.backend.database;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.sql.SQLException;
-import java.sql.Time;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.LinkedList;
