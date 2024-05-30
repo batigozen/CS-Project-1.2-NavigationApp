@@ -12,12 +12,13 @@ javafx {
 
 test {
     useJUnitPlatform()
+    jvmArgs = ['-Xms2g', '-Xmx8g']
 }
 
 run {
     standardOutput = System.out
     errorOutput = System.err
-    jvmArgs '-ea'
+    jvmArgs = ['-ea', '-Xms2g', '-Xmx8g']
 }
 
 tasks.test {
