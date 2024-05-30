@@ -29,11 +29,11 @@ import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
  * @see Group
  */
 public class RouteLine extends Group {
-    private static final double LINE_WIDTH = 6;
-    private static final double DOT_RADIUS = 7;
-    private static final double DOT_RADIUS_SMALL = 4;
+    private static final double LINE_WIDTH = 4;
+    private static final double DOT_RADIUS = 6;
+    private static final double DOT_RADIUS_SMALL = 3;
 
-    private static final double DOT_STROKE_WIDTH = 3;
+    private static final double DOT_STROKE_WIDTH = 2.5;
     private static final double LABEL_OFFSET_X = -57;
     private static final double LABEL_OFFSET_Y = -9;
 
