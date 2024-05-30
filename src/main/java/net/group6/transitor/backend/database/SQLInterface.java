@@ -1157,43 +1157,48 @@ public class SQLInterface {
      * @param service    the service
      * @throws SQLException if an SQL exception occurs
      */
-    public static List<BusConnection> getConnectionsBatch(int offset, int batchSize, Time startTime,
-            List<Stop> startStops,
-            List<Stop> endStops, HikariDataSource dataSource) throws SQLException {
-        List<BusConnection> connections = new ArrayList<>();
+    // public static List<BusConnection> getConnectionsBatch(int offset, int
+    // batchSize, Time startTime,
+    // List<Stop> startStops,
+    // List<Stop> endStops, HikariDataSource dataSource) throws SQLException {
+    // List<BusConnection> connections = new ArrayList<>();
 
-        List<String> startStopIds = new ArrayList<>();
-        List<String> endStopIds = new ArrayList<>();
-        for (Stop stop : startStops) {
-            startStopIds.add("'" + stop.getStopId() + "'");
-        }
-        for (Stop stop : endStops) {
-            endStopIds.add("'" + stop.getStopId() + "'");
-        }
+    // List<String> startStopIds = new ArrayList<>();
+    // List<String> endStopIds = new ArrayList<>();
+    // for (Stop stop : startStops) {
+    // startStopIds.add("'" + stop.getStopId() + "'");
+    // }
+    // for (Stop stop : endStops) {
+    // endStopIds.add("'" + stop.getStopId() + "'");
+    // }
 
-        // Convert java.sql.Time to LocalTime
-        LocalTime localTime = startTime.toLocalTime();
+    // // Convert java.sql.Time to LocalTime
+    // LocalTime localTime = startTime.toLocalTime();
 
-        // Calculate the broader time range using LocalTime
-        LocalTime startLocalTime = localTime.minusHours(0); // 1 hour before
-        LocalTime endLocalTime = localTime.plusHours(1); // Up to 1 hour after
+    // // Calculate the broader time range using LocalTime
+    // LocalTime startLocalTime = localTime.minusHours(0); // 1 hour before
+    // LocalTime endLocalTime = localTime.plusHours(1); // Up to 1 hour after
 
-        // Check if the end time crosses to the next day
-        if (endLocalTime.isBefore(localTime)) {
-            // Perform two separate queries for times on the same day and times on the next
-            // day
-            connections.addAll(executeQuery(dataSource, startStopIds, endStopIds, startLocalTime, LocalTime.MAX, offset,
-                    batchSize, true));
-            connections.addAll(executeQuery(dataSource, startStopIds, endStopIds, LocalTime.MIN, endLocalTime, offset,
-                    batchSize, false));
-        } else {
-            // Perform a single query for times on the same day
-            connections.addAll(executeQuery(dataSource, startStopIds, endStopIds, startLocalTime, endLocalTime, offset,
-                    batchSize, true));
-        }
+    // // Check if the end time crosses to the next day
+    // if (endLocalTime.isBefore(localTime)) {
+    // // Perform two separate queries for times on the same day and times on the
+    // next
+    // // day
+    // connections.addAll(executeQuery(dataSource, startStopIds, endStopIds,
+    // startLocalTime, LocalTime.MAX, offset,
+    // batchSize, true));
+    // connections.addAll(executeQuery(dataSource, startStopIds, endStopIds,
+    // LocalTime.MIN, endLocalTime, offset,
+    // batchSize, false));
+    // } else {
+    // // Perform a single query for times on the same day
+    // connections.addAll(executeQuery(dataSource, startStopIds, endStopIds,
+    // startLocalTime, endLocalTime, offset,
+    // batchSize, true));
+    // }
 
-        return connections;
-    }
+    // return connections;
+    // }
 
     /**
      * Executes a query to find bus connections between two stops within a specified
@@ -1210,108 +1215,123 @@ public class SQLInterface {
      * @return a list of bus connections
      * @throws SQLException if an SQL exception occurs
      */
-    private static List<BusConnection> executeQuery(HikariDataSource dataSource, List<String> startStopIds,
-            List<String> endStopIds,
-            LocalTime startLocalTime, LocalTime endLocalTime, int offset, int batchSize, boolean isFirstQuery)
-            throws SQLException {
-        List<BusConnection> connections = new ArrayList<>();
+    // private static List<BusConnection> executeQuery(HikariDataSource dataSource,
+    // List<String> startStopIds,
+    // List<String> endStopIds,
+    // LocalTime startLocalTime, LocalTime endLocalTime, int offset, int batchSize,
+    // boolean isFirstQuery)
+    // throws SQLException {
+    // List<BusConnection> connections = new ArrayList<>();
 
-        String sql = "SELECT st1.trip_id, st1.departure_time, st2.arrival_time, "
-                + "st1.stop_id AS departure_stop_id, st2.stop_id AS arrival_stop_id, "
-                + "s1.stop_name AS departure_stop_name, s1.stop_lat AS departure_stop_lat, s1.stop_lon AS departure_stop_lon, "
-                + "s2.stop_name AS arrival_stop_name, s2.stop_lat AS arrival_stop_lat, s2.stop_lon AS arrival_stop_lon, "
-                + "sp.shape_pt_lat, sp.shape_pt_lon, sp.shape_dist_traveled, "
-                + "br.route_id, br.agency_id, br.route_short_name, br.route_long_name, br.route_desc, "
-                + "br.route_type, br.route_color, br.route_text_color, br.route_url "
-                + "FROM stoptimes st1 "
-                + "JOIN stoptimes st2 ON st1.trip_id = st2.trip_id AND st1.stop_sequence = st2.stop_sequence - 1 "
-                + "JOIN stops s1 ON st1.stop_id = s1.stop_id "
-                + "JOIN stops s2 ON st2.stop_id = s2.stop_id "
-                + "JOIN trips t ON st1.trip_id = t.trip_id "
-                + "JOIN busroutes br ON t.route_id = br.route_id "
-                + "JOIN shape_points sp ON t.shape_id = sp.shape_id "
-                + "WHERE st1.stop_id IN (" + String.join(", ", startStopIds) + ") "
-                + "AND st2.stop_id IN (" + String.join(", ", endStopIds) + ") "
-                + "AND TIME(st1.departure_time) BETWEEN TIME(?) AND TIME(?) "
-                + "ORDER BY TIME(st1.departure_time) ASC "
-                + "LIMIT ? OFFSET ?";
+    // String sql = "SELECT st1.trip_id, st1.departure_time, st2.arrival_time, "
+    // + "st1.stop_id AS departure_stop_id, st2.stop_id AS arrival_stop_id, "
+    // + "s1.stop_name AS departure_stop_name, s1.stop_lat AS departure_stop_lat,
+    // s1.stop_lon AS departure_stop_lon, "
+    // + "s2.stop_name AS arrival_stop_name, s2.stop_lat AS arrival_stop_lat,
+    // s2.stop_lon AS arrival_stop_lon, "
+    // + "sp.shape_pt_lat, sp.shape_pt_lon, sp.shape_dist_traveled, "
+    // + "br.route_id, br.agency_id, br.route_short_name, br.route_long_name,
+    // br.route_desc, "
+    // + "br.route_type, br.route_color, br.route_text_color, br.route_url "
+    // + "FROM stoptimes st1 "
+    // + "JOIN stoptimes st2 ON st1.trip_id = st2.trip_id AND st1.stop_sequence =
+    // st2.stop_sequence - 1 "
+    // + "JOIN stops s1 ON st1.stop_id = s1.stop_id "
+    // + "JOIN stops s2 ON st2.stop_id = s2.stop_id "
+    // + "JOIN trips t ON st1.trip_id = t.trip_id "
+    // + "JOIN busroutes br ON t.route_id = br.route_id "
+    // + "JOIN shape_points sp ON t.shape_id = sp.shape_id "
+    // + "WHERE st1.stop_id IN (" + String.join(", ", startStopIds) + ") "
+    // + "AND st2.stop_id IN (" + String.join(", ", endStopIds) + ") "
+    // + "AND TIME(st1.departure_time) BETWEEN TIME(?) AND TIME(?) "
+    // + "ORDER BY TIME(st1.departure_time) ASC "
+    // + "LIMIT ? OFFSET ?";
 
-        try (Connection conn = dataSource.getConnection();
-                PreparedStatement pstmt = conn.prepareStatement(sql, ResultSet.TYPE_FORWARD_ONLY,
-                        ResultSet.CONCUR_READ_ONLY)) {
+    // try (Connection conn = dataSource.getConnection();
+    // PreparedStatement pstmt = conn.prepareStatement(sql,
+    // ResultSet.TYPE_FORWARD_ONLY,
+    // ResultSet.CONCUR_READ_ONLY)) {
 
-            // Convert LocalTime to String for SQL TIME comparison
-            String newStartTime = startLocalTime.toString();
-            String newEndTime = endLocalTime.toString();
+    // // Convert LocalTime to String for SQL TIME comparison
+    // String newStartTime = startLocalTime.toString();
+    // String newEndTime = endLocalTime.toString();
 
-            pstmt.setString(1, newStartTime);
-            pstmt.setString(2, newEndTime);
-            pstmt.setInt(3, batchSize);
-            pstmt.setInt(4, offset);
-            pstmt.setFetchSize(batchSize); // Adjust fetch size as needed
+    // pstmt.setString(1, newStartTime);
+    // pstmt.setString(2, newEndTime);
+    // pstmt.setInt(3, batchSize);
+    // pstmt.setInt(4, offset);
+    // pstmt.setFetchSize(batchSize); // Adjust fetch size as needed
 
-            ResultSet rs = pstmt.executeQuery();
-            while (rs.next()) {
-                int tripId = rs.getInt("trip_id");
-                String arrivalTimeString = rs.getString("arrival_time");
-                String departureTimeString = rs.getString("departure_time");
+    // ResultSet rs = pstmt.executeQuery();
+    // while (rs.next()) {
+    // int tripId = rs.getInt("trip_id");
+    // String arrivalTimeString = rs.getString("arrival_time");
+    // String departureTimeString = rs.getString("departure_time");
 
-                LocalTime arrivalTime = LocalTime.parse(arrivalTimeString);
-                LocalTime departureTime = LocalTime.parse(departureTimeString);
+    // LocalTime arrivalTime = LocalTime.parse(arrivalTimeString);
+    // LocalTime departureTime = LocalTime.parse(departureTimeString);
 
-                String departureStopId = rs.getString("departure_stop_id");
-                String arrivalStopId = rs.getString("arrival_stop_id");
+    // String departureStopId = rs.getString("departure_stop_id");
+    // String arrivalStopId = rs.getString("arrival_stop_id");
 
-                // Departure stop details
-                String departureStopName = rs.getString("departure_stop_name");
-                double departureStopLat = rs.getDouble("departure_stop_lat");
-                double departureStopLon = rs.getDouble("departure_stop_lon");
+    // // Departure stop details
+    // String departureStopName = rs.getString("departure_stop_name");
+    // double departureStopLat = rs.getDouble("departure_stop_lat");
+    // double departureStopLon = rs.getDouble("departure_stop_lon");
 
-                Stop departureStop = new Stop(departureStopId, null, departureStopName, departureStopLat,
-                        departureStopLon, null, null, null, null, null, null);
+    // Stop departureStop = new Stop(departureStopId, null, departureStopName,
+    // departureStopLat,
+    // departureStopLon, null, null, null, null, null, null);
 
-                // Arrival stop details
-                String arrivalStopName = rs.getString("arrival_stop_name");
-                double arrivalStopLat = rs.getDouble("arrival_stop_lat");
-                double arrivalStopLon = rs.getDouble("arrival_stop_lon");
+    // // Arrival stop details
+    // String arrivalStopName = rs.getString("arrival_stop_name");
+    // double arrivalStopLat = rs.getDouble("arrival_stop_lat");
+    // double arrivalStopLon = rs.getDouble("arrival_stop_lon");
 
-                Stop arrivalStop = new Stop(arrivalStopId, null, arrivalStopName, arrivalStopLat, arrivalStopLon, null,
-                        null, null, null, null, null);
+    // Stop arrivalStop = new Stop(arrivalStopId, null, arrivalStopName,
+    // arrivalStopLat, arrivalStopLon, null,
+    // null, null, null, null, null);
 
-                // Shape details
-                double shapePtLat = rs.getDouble("shape_pt_lat");
-                double shapePtLon = rs.getDouble("shape_pt_lon");
-                double shapeDistTraveled = rs.getDouble("shape_dist_traveled");
+    // // Shape details
+    // double shapePtLat = rs.getDouble("shape_pt_lat");
+    // double shapePtLon = rs.getDouble("shape_pt_lon");
+    // double shapeDistTraveled = rs.getDouble("shape_dist_traveled");
 
-                // BusRoute details
-                int routeId = rs.getInt("route_id");
-                String agencyId = rs.getString("agency_id");
-                String routeShortName = rs.getString("route_short_name");
-                String routeLongName = rs.getString("route_long_name");
-                String routeDesc = rs.getString("route_desc");
-                int routeType = rs.getInt("route_type");
-                String routeColor = rs.getString("route_color");
-                String routeTextColor = rs.getString("route_text_color");
-                String routeUrl = rs.getString("route_url");
+    // // BusRoute details
+    // int routeId = rs.getInt("route_id");
+    // String agencyId = rs.getString("agency_id");
+    // String routeShortName = rs.getString("route_short_name");
+    // String routeLongName = rs.getString("route_long_name");
+    // String routeDesc = rs.getString("route_desc");
+    // int routeType = rs.getInt("route_type");
+    // String routeColor = rs.getString("route_color");
+    // String routeTextColor = rs.getString("route_text_color");
+    // String routeUrl = rs.getString("route_url");
 
-                BusRoute route = new BusRoute(routeId, agencyId, routeShortName, routeLongName, routeDesc, routeType,
-                        routeColor, routeTextColor, routeUrl);
+    // BusRoute route = new BusRoute(routeId, agencyId, routeShortName,
+    // routeLongName, routeDesc, routeType,
+    // routeColor, routeTextColor, routeUrl);
 
-                BusConnection connection = new BusConnection(tripId, departureStopId, arrivalStopId,
-                        Time.valueOf(arrivalTime), Time.valueOf(departureTime), arrivalStopLat, arrivalStopLon,
-                        shapePtLat,
-                        shapePtLon, shapeDistTraveled, departureStop, arrivalStop, route);
-                connections.add(connection);
-            }
+    // BusConnection connection = new BusConnection(tripId, departureStopId,
+    // arrivalStopId,
+    // Time.valueOf(arrivalTime), Time.valueOf(departureTime), arrivalStopLat,
+    // arrivalStopLon,
+    // shapePtLat,
+    // shapePtLon, shapeDistTraveled, departureStop, arrivalStop, route);
+    // connections.add(connection);
+    // }
 
-            Logger.debug("Found " + connections.size() + " connections in this query with parameters: "
-                    + startLocalTime + " to " + endLocalTime + " and offset " + offset + " with batch size " + batchSize
-                    + " and isFirstQuery " + isFirstQuery + " and startStopIds " + startStopIds.size()
-                    + " and endStopIds " + endStopIds.size());
-        }
+    // Logger.debug("Found " + connections.size() + " connections in this query with
+    // parameters: "
+    // + startLocalTime + " to " + endLocalTime + " and offset " + offset + " with
+    // batch size " + batchSize
+    // + " and isFirstQuery " + isFirstQuery + " and startStopIds " +
+    // startStopIds.size()
+    // + " and endStopIds " + endStopIds.size());
+    // }
 
-        return connections;
-    }
+    // return connections;
+    // }
 
     /**
      * Get all the bus stops within the specified radius.
@@ -1330,31 +1350,25 @@ public class SQLInterface {
         List<String> startStopIds = new ArrayList<>();
         List<String> endStopIds = new ArrayList<>();
         for (Stop stop : startStops) {
-            startStopIds.add(stop.getStopId());
+            startStopIds.add("'" + stop.getStopId() + "'");
         }
         for (Stop stop : endStops) {
-            endStopIds.add(stop.getStopId());
+            endStopIds.add("'" + stop.getStopId() + "'");
         }
 
         // Split IDs into smaller batches
-        final int batchSize = 1000; // Adjust batch size as necessary
+        final int batchSize = 100; // Adjust batch size as necessary
         List<List<String>> startStopIdBatches = getBatches(startStopIds, batchSize);
         List<List<String>> endStopIdBatches = getBatches(endStopIds, batchSize);
 
         String sql = "SELECT st1.trip_id, st1.departure_time, st2.arrival_time, "
                 + "st1.stop_id AS departure_stop_id, st2.stop_id AS arrival_stop_id, "
-                + "s1.stop_name AS departure_stop_name, s1.stop_lat AS departure_stop_lat, s1.stop_lon AS departure_stop_lon, "
-                + "s2.stop_name AS arrival_stop_name, s2.stop_lat AS arrival_stop_lat, s2.stop_lon AS arrival_stop_lon, "
-                + "sp.shape_pt_lat, sp.shape_pt_lon, sp.shape_dist_traveled, "
-                + "br.route_id, br.agency_id, br.route_short_name, br.route_long_name, br.route_desc, "
-                + "br.route_type, br.route_color, br.route_text_color, br.route_url "
+                + "s1.stop_lat AS departure_stop_lat, s1.stop_lon AS departure_stop_lon, "
+                + "s2.stop_lat AS arrival_stop_lat, s2.stop_lon AS arrival_stop_lon "
                 + "FROM stoptimes st1 "
                 + "JOIN stoptimes st2 ON st1.trip_id = st2.trip_id AND st1.stop_sequence < st2.stop_sequence "
                 + "JOIN stops s1 ON st1.stop_id = s1.stop_id "
                 + "JOIN stops s2 ON st2.stop_id = s2.stop_id "
-                + "JOIN trips t ON st1.trip_id = t.trip_id "
-                + "JOIN busroutes br ON t.route_id = br.route_id "
-                + "JOIN shape_points sp ON t.shape_id = sp.shape_id "
                 + "WHERE st1.stop_id IN (%s) "
                 + "AND st2.stop_id IN (%s) "
                 + "AND TIME(st1.departure_time) >= TIME(?) "
@@ -1365,70 +1379,42 @@ public class SQLInterface {
                 for (List<String> endBatch : endStopIdBatches) {
                     String formattedSql = String.format(sql, String.join(", ", startBatch),
                             String.join(", ", endBatch));
+                    System.out.println("Executing SQL: " + formattedSql); // Debugging statement
+
                     try (PreparedStatement pstmt = conn.prepareStatement(formattedSql)) {
                         pstmt.setString(1, startTime.toString());
 
-                        ResultSet rs = pstmt.executeQuery();
-                        while (rs.next()) {
-                            int tripId = rs.getInt("trip_id");
-                            String departureTimeString = rs.getString("departure_time");
-                            String arrivalTimeString = rs.getString("arrival_time");
+                        try (ResultSet rs = pstmt.executeQuery()) {
+                            while (rs.next()) {
+                                int tripId = rs.getInt("trip_id");
+                                String departureTimeString = rs.getString("departure_time");
+                                String arrivalTimeString = rs.getString("arrival_time");
 
-                            // Fix time formatting issue
-                            LocalTime departureTime = parseTimeString(departureTimeString);
-                            LocalTime arrivalTime = parseTimeString(arrivalTimeString);
+                                LocalTime departureTime = parseTimeString(departureTimeString);
+                                LocalTime arrivalTime = parseTimeString(arrivalTimeString);
 
-                            String departureStopId = rs.getString("departure_stop_id");
-                            String arrivalStopId = rs.getString("arrival_stop_id");
+                                String departureStopId = rs.getString("departure_stop_id");
+                                String arrivalStopId = rs.getString("arrival_stop_id");
 
-                            // Departure stop details
-                            String departureStopName = rs.getString("departure_stop_name");
-                            double departureStopLat = rs.getDouble("departure_stop_lat");
-                            double departureStopLon = rs.getDouble("departure_stop_lon");
+                                double departureStopLat = rs.getDouble("departure_stop_lat");
+                                double departureStopLon = rs.getDouble("departure_stop_lon");
+                                Coordinate departureCoord = new Coordinate(departureStopLat, departureStopLon);
+                                double arrivalStopLat = rs.getDouble("arrival_stop_lat");
+                                double arrivalStopLon = rs.getDouble("arrival_stop_lon");
+                                Coordinate arrivalCoord = new Coordinate(arrivalStopLat, arrivalStopLon);
 
-                            Stop departureStop = new Stop(departureStopId, null, departureStopName, departureStopLat,
-                                    departureStopLon, null, null, null, null, null, null);
-
-                            // Arrival stop details
-                            String arrivalStopName = rs.getString("arrival_stop_name");
-                            double arrivalStopLat = rs.getDouble("arrival_stop_lat");
-                            double arrivalStopLon = rs.getDouble("arrival_stop_lon");
-
-                            Stop arrivalStop = new Stop(arrivalStopId, null, arrivalStopName, arrivalStopLat,
-                                    arrivalStopLon, null,
-                                    null, null, null, null, null);
-
-                            // Shape details
-                            double shapePtLat = rs.getDouble("shape_pt_lat");
-                            double shapePtLon = rs.getDouble("shape_pt_lon");
-                            double shapeDistTraveled = rs.getDouble("shape_dist_traveled");
-
-                            // BusRoute details
-                            int routeId = rs.getInt("route_id");
-                            String agencyId = rs.getString("agency_id");
-                            String routeShortName = rs.getString("route_short_name");
-                            String routeLongName = rs.getString("route_long_name");
-                            String routeDesc = rs.getString("route_desc");
-                            int routeType = rs.getInt("route_type");
-                            String routeColor = rs.getString("route_color");
-                            String routeTextColor = rs.getString("route_text_color");
-                            String routeUrl = rs.getString("route_url");
-
-                            BusRoute route = new BusRoute(routeId, agencyId, routeShortName, routeLongName, routeDesc,
-                                    routeType,
-                                    routeColor, routeTextColor, routeUrl);
-
-                            BusConnection connection = new BusConnection(tripId, departureStopId, arrivalStopId,
-                                    Time.valueOf(arrivalTime), Time.valueOf(departureTime), arrivalStopLat,
-                                    arrivalStopLon,
-                                    shapePtLat, shapePtLon, shapeDistTraveled, departureStop, arrivalStop, route);
-                            connections.add(connection);
+                                BusConnection connection = new BusConnection(tripId, departureStopId, arrivalStopId,
+                                        Time.valueOf(arrivalTime), Time.valueOf(departureTime),
+                                        departureCoord, arrivalCoord);
+                                connections.add(connection);
+                            }
                         }
                     }
                 }
             }
         }
 
+        System.out.println("Found connections: " + connections.size()); // Debugging statement
         return connections;
     }
 
@@ -1436,7 +1422,7 @@ public class SQLInterface {
         List<List<String>> batches = new ArrayList<>();
         for (int i = 0; i < items.size(); i += batchSize) {
             int end = Math.min(items.size(), i + batchSize);
-            batches.add(items.subList(i, end));
+            batches.add(new ArrayList<>(items.subList(i, end))); // Use new ArrayList to avoid sublist issues
         }
         return batches;
     }
@@ -1456,6 +1442,78 @@ public class SQLInterface {
             // Otherwise, construct and return the LocalTime object
             return LocalTime.of(hours, minutes, seconds);
         }
+    }
+
+    public static BusRoute getBusRoute(HikariDataSource dataSource, int tripId) throws SQLException {
+        String sqlRouteId = "SELECT route_id FROM trips WHERE trip_id = ?";
+        String sqlBusRoute = "SELECT route_id, agency_id, route_short_name, route_long_name, route_desc, "
+                + "route_type, route_color, route_text_color, route_url "
+                + "FROM busroutes WHERE route_id = ?";
+
+        int routeId;
+
+        try (Connection conn = dataSource.getConnection();
+                PreparedStatement pstmtRouteId = conn.prepareStatement(sqlRouteId)) {
+            // Fetch the route_id using trip_id
+            pstmtRouteId.setInt(1, tripId);
+            ResultSet rsRouteId = pstmtRouteId.executeQuery();
+
+            if (rsRouteId.next()) {
+                routeId = rsRouteId.getInt("route_id");
+            } else {
+                throw new SQLException("No route found for trip_id: " + tripId);
+            }
+        }
+
+        // Fetch the BusRoute details using the route_id
+        try (Connection conn = dataSource.getConnection();
+                PreparedStatement pstmtBusRoute = conn.prepareStatement(sqlBusRoute)) {
+            pstmtBusRoute.setInt(1, routeId);
+            ResultSet rsBusRoute = pstmtBusRoute.executeQuery();
+
+            if (rsBusRoute.next()) {
+                return new BusRoute(
+                        rsBusRoute.getInt("route_id"),
+                        rsBusRoute.getString("agency_id"),
+                        rsBusRoute.getString("route_short_name"),
+                        rsBusRoute.getString("route_long_name"),
+                        rsBusRoute.getString("route_desc"),
+                        rsBusRoute.getInt("route_type"),
+                        rsBusRoute.getString("route_color"),
+                        rsBusRoute.getString("route_text_color"),
+                        rsBusRoute.getString("route_url"));
+            } else {
+                throw new SQLException("No bus route found for route_id: " + routeId);
+            }
+        }
+    }
+
+    public static Stop getStop(HikariDataSource dataSource, String stopId) throws SQLException {
+        String sql = "SELECT stop_id, stop_code, stop_name, stop_lat, stop_lon, location_type, "
+                + "parent_station, stop_timezone, wheelchair_boarding, platform_code, zone_id "
+                + "FROM stops WHERE stop_id = ?";
+
+        try (Connection conn = dataSource.getConnection();
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, stopId);
+            ResultSet rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                return new Stop(
+                        rs.getString("stop_id"),
+                        rs.getInt("stop_code"),
+                        rs.getString("stop_name"),
+                        rs.getDouble("stop_lat"),
+                        rs.getDouble("stop_lon"),
+                        rs.getInt("location_type"),
+                        rs.getString("parent_station"),
+                        rs.getString("stop_timezone"),
+                        rs.getInt("wheelchair_boarding"),
+                        rs.getString("platform_code"),
+                        rs.getString("zone_id"));
+            }
+        }
+        return null;
     }
 
     /**

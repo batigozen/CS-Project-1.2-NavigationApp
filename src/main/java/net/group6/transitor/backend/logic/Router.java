@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.*;
 
+import net.group6.transitor.backend.models.bus.BusRoute;
 import net.group6.transitor.backend.models.bus.Stop;
 import net.group6.transitor.backend.models.postcode.PostCode;
 import net.group6.transitor.backend.models.routing.*;
@@ -285,25 +286,31 @@ public class Router {
 
         double duration = connection.getArrivalTime().toLocalTime().toSecondOfDay()
                 - connection.getDepartureTime().toLocalTime().toSecondOfDay();
-        double distance = connection.getShapeDistTraveled();
 
-        Coordinate from = new Coordinate(connection.getShapePtLat(), connection.getShapePtLon());
-        Coordinate to = new Coordinate(connection.getStopLat(), connection.getStopLon());
+        Coordinate from = connection.getDepartureCoord();
+        Coordinate to = connection.getArrivalCoord();
 
         // Get actual bus route coordinates
         LinkedList<Coordinate> busRouteCoordinates = data.getBusRouteCoordinates(connection);
-        // LinkedList<Coordinate> coords = new LinkedList<>(busRouteCoordinates);
-        // coords.addFirst(from);
-        // coords.addLast(to);
+
+        // Calculate distance of the bus route
+        double distance = calculateDistance(busRouteCoordinates);
 
         // Get bus station names
-        String departureStationName = connection.getDepartureStop().getStopName();
-        Logger.warning("Departure station: " + connection.getDepartureStop());
-        String arrivalStationName = connection.getArrivalStop().getStopName();
+        Stop departureStop = data.getStop(connection.getDepartureStopId());
+        String departureStationName = departureStop.getStopName();
+        Logger.warning("Departure station: " + departureStop);
+
+        Stop arrivalStation = data.getStop(connection.getArrivalStopId());
+        String arrivalStationName = arrivalStation.getStopName();
+        Logger.warning("Arrival station: " + arrivalStation);
+
+        // Get Route Information
+        BusRoute route = data.getBusRoute(connection.getTripId());
 
         BusPath busPath = new BusPath(
                 busRouteCoordinates, duration, distance, routeConfig.transportType, departureStationName,
-                arrivalStationName, connection.getRoute());
+                arrivalStationName, route);
 
         // Calculate walk paths to and from bus route using the RouteConfig
         PostCode fromPostCode = new PostCode("", 0, from);
@@ -329,6 +336,26 @@ public class Router {
 
         Logger.info("Built direct bus route");
         return new Route(paths, routeConfig);
+    }
+
+    private double calculateDistance(LinkedList<Coordinate> busRouteCoordinates) {
+        if (busRouteCoordinates == null || busRouteCoordinates.size() < 2) {
+            return 0.0; // No distance to calculate if less than 2 points
+        }
+
+        double totalDistance = 0.0;
+        Coordinate previousCoordinate = busRouteCoordinates.getFirst();
+
+        for (int i = 1; i < busRouteCoordinates.size(); i++) {
+            Coordinate currentCoordinate = busRouteCoordinates.get(i);
+            double distance = DistanceCalculator.haversine(
+                    previousCoordinate.getLatitude(), previousCoordinate.getLongitude(),
+                    currentCoordinate.getLatitude(), currentCoordinate.getLongitude());
+            totalDistance += distance;
+            previousCoordinate = currentCoordinate;
+        }
+
+        return totalDistance;
     }
 
     /**

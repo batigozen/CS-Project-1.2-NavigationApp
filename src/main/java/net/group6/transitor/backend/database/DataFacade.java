@@ -255,12 +255,14 @@ public class DataFacade {
      * @return Returns a list of bus connections
      * @throws SQLException Throws an exception if the SQL query fails
      */
-    public List<BusConnection> getConnectionsBatch(int offset, int batchSize, Time startTime,
-            List<Stop> startStops,
-            List<Stop> endStops) throws SQLException {
-        return SQLInterface.getConnectionsBatch(offset, batchSize, startTime, startStops, endStops,
-                postcodesDataSource);
-    }
+    // public List<BusConnection> getConnectionsBatch(int offset, int batchSize,
+    // Time startTime,
+    // List<Stop> startStops,
+    // List<Stop> endStops) throws SQLException {
+    // return SQLInterface.getConnectionsBatch(offset, batchSize, startTime,
+    // startStops, endStops,
+    // postcodesDataSource);
+    // }
 
     /**
      * Get all bus direct connections from database
@@ -299,5 +301,25 @@ public class DataFacade {
     public LinkedList<Coordinate> getBusRouteCoordinates(BusConnection connection)
             throws SQLException {
         return SQLInterface.getBusCoordinates(postcodesDataSource, connection);
+    }
+
+    /**
+     * Get information about a Bus Route
+     * 
+     * @param routeId The route ID
+     * @return Returns the Bus Route
+     */
+    public BusRoute getBusRoute(int tripId) throws SQLException {
+        return SQLInterface.getBusRoute(postcodesDataSource, tripId);
+    }
+
+    /**
+     * Get information about a Stop
+     * 
+     * @param stopId The stop ID
+     * @return Returns the Stop
+     */
+    public Stop getStop(String stopId) throws SQLException {
+        return SQLInterface.getStop(postcodesDataSource, stopId);
     }
 }

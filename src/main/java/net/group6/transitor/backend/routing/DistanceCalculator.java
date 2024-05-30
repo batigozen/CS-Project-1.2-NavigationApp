@@ -56,7 +56,7 @@ public abstract class DistanceCalculator {
      * @param lon2 Longitude of the second point
      * @return Distance in kilometers
      */
-    public double haversine(double lat1, double lon1, double lat2, double lon2) {
+    public static double haversine(double lat1, double lon1, double lat2, double lon2) {
         final double R = 6371.0; // Radius of the Earth in kilometers
         double latDistance = Math.toRadians(lat2 - lat1);
         double lonDistance = Math.toRadians(lon2 - lon1);
