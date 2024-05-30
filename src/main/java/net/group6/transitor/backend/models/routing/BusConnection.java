@@ -2,12 +2,18 @@ package net.group6.transitor.backend.models.routing;
 
 import java.sql.Time;
 
+import net.group6.transitor.backend.models.bus.BusRoute;
+import net.group6.transitor.backend.models.bus.Stop;
+
 public class BusConnection {
     private final int tripId;
     private final String departureStopId;
     private final String arrivalStopId;
     private final Time arrivalTime;
     private final Time departureTime;
+    private final BusRoute route;
+    private final Stop departureStop;
+    private final Stop arrivalStop;
     private final double stopLat;
     private final double stopLon;
     private final double shapePtLat;
@@ -16,7 +22,7 @@ public class BusConnection {
 
     public BusConnection(int tripId, String departureStopId, String arrivalStopId, Time arrivalTime, Time departureTime,
             double stopLat, double stopLon, double shapePtLat, double shapePtLon,
-            double shapeDistTraveled) {
+            double shapeDistTraveled, Stop departureStop, Stop arrivalStop, BusRoute route) {
         this.tripId = tripId;
         this.departureStopId = departureStopId;
         this.arrivalStopId = arrivalStopId;
@@ -27,6 +33,9 @@ public class BusConnection {
         this.shapePtLat = shapePtLat;
         this.shapePtLon = shapePtLon;
         this.shapeDistTraveled = shapeDistTraveled;
+        this.departureStop = departureStop;
+        this.arrivalStop = arrivalStop;
+        this.route = route;
     }
 
     // Getters
@@ -68,6 +77,18 @@ public class BusConnection {
 
     public double getShapeDistTraveled() {
         return shapeDistTraveled;
+    }
+
+    public Stop getDepartureStop() {
+        return departureStop;
+    }
+
+    public Stop getArrivalStop() {
+        return arrivalStop;
+    }
+
+    public BusRoute getRoute() {
+        return route;
     }
 
     @Override

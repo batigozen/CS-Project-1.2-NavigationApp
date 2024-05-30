@@ -11,6 +11,7 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -1013,6 +1014,13 @@ public class SQLInterface {
         }
     }
 
+    /**
+     * Prepare and execute the insert statement for a stop time.
+     *
+     * @param stmt     The prepared statement to execute the insert operation.
+     * @param stopTime The stop time object containing the data to be inserted.
+     * @throws SQLException If there is any issue executing the insert operation.
+     */
     private static void prepareAndExecuteStopTimeInsert(PreparedStatement stmt, StopTime stopTime) throws SQLException {
         stmt.setInt(1, stopTime.getTripId());
         stmt.setInt(2, stopTime.getStopSequence());
@@ -1068,6 +1076,15 @@ public class SQLInterface {
         }
     }
 
+    /**
+     * Inserts multiple new trips into the database with transaction management.
+     *
+     * @param dataSource The data source connection pool.
+     * @param trips      The list of trip objects containing the data to be
+     *                   inserted.
+     * @throws SQLException If there is any issue executing the insert operation or
+     *                      if the transaction fails.
+     */
     public static void insertTrips(HikariDataSource dataSource, List<Trip> trips) throws SQLException {
         String insertTripSql = "INSERT OR IGNORE INTO trips (trip_id, route_id, service_id, realtime_trip_id, trip_headsign, trip_short_name, trip_long_name, direction_id, block_id, shape_id, wheelchair_accessible, bikes_allowed) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
         String checkShapeIdSql = "SELECT EXISTS (SELECT 1 FROM shapes WHERE shape_id = ?);";
@@ -1104,6 +1121,15 @@ public class SQLInterface {
         }
     }
 
+    /**
+     * Prepare and execute the insert statement for a trip.
+     *
+     * @param dataSource The data source connection pool.
+     * @param services   The list of service objects containing the data to be
+     *                   inserted.
+     * @throws SQLException If there is any issue executing the insert operation or
+     *                      if the transaction fails.
+     */
     private static void prepareAndExecuteTripInsert(PreparedStatement insertTripStmt, Trip trip) throws SQLException {
         insertTripStmt.setInt(1, trip.getTripId());
         setNullableInt(insertTripStmt, 2, trip.getRouteId());
@@ -1120,6 +1146,15 @@ public class SQLInterface {
         insertTripStmt.addBatch();
     }
 
+    /**
+     * Util method to set a nullable integer value in a prepared statement.
+     *
+     * @param dataSource The data source connection pool.
+     * @param services   The list of service objects containing the data to be
+     *                   inserted.
+     * @throws SQLException If there is any issue executing the insert operation or
+     *                      if the transaction fails.
+     */
     private static void setNullableInt(PreparedStatement stmt, int index, Integer value) throws SQLException {
         if (value == null) {
             stmt.setNull(index, java.sql.Types.INTEGER);
@@ -1128,6 +1163,13 @@ public class SQLInterface {
         }
     }
 
+    /**
+     * Load a batch of bus connection with Connection Scan Algorithm
+     *
+     * @param dataSource the data source
+     * @param service    the service
+     * @throws SQLException if an SQL exception occurs
+     */
     public static List<BusConnection> getConnectionsBatch(int offset, int batchSize, Time startTime,
             List<Stop> startStops,
             List<Stop> endStops, HikariDataSource dataSource) throws SQLException {
@@ -1166,18 +1208,40 @@ public class SQLInterface {
         return connections;
     }
 
+    /**
+     * Executes a query to find bus connections between two stops within a specified
+     * time range.
+     *
+     * @param dataSource     the data source
+     * @param startStopIds   the list of start stop IDs
+     * @param endStopIds     the list of end stop IDs
+     * @param startLocalTime the start time
+     * @param endLocalTime   the end time
+     * @param offset         the offset
+     * @param batchSize      the batch size
+     * @param isFirstQuery   whether this is the first query
+     * @return a list of bus connections
+     * @throws SQLException if an SQL exception occurs
+     */
     private static List<BusConnection> executeQuery(HikariDataSource dataSource, List<String> startStopIds,
             List<String> endStopIds,
             LocalTime startLocalTime, LocalTime endLocalTime, int offset, int batchSize, boolean isFirstQuery)
             throws SQLException {
         List<BusConnection> connections = new ArrayList<>();
 
-        String sql = "SELECT st1.trip_id, st1.departure_time, st2.arrival_time, st1.stop_id as departure_stop_id, "
-                + "st2.stop_id as arrival_stop_id, s.stop_lat, s.stop_lon, sp.shape_pt_lat, sp.shape_pt_lon, sp.shape_dist_traveled "
+        String sql = "SELECT st1.trip_id, st1.departure_time, st2.arrival_time, "
+                + "st1.stop_id AS departure_stop_id, st2.stop_id AS arrival_stop_id, "
+                + "s1.stop_name AS departure_stop_name, s1.stop_lat AS departure_stop_lat, s1.stop_lon AS departure_stop_lon, "
+                + "s2.stop_name AS arrival_stop_name, s2.stop_lat AS arrival_stop_lat, s2.stop_lon AS arrival_stop_lon, "
+                + "sp.shape_pt_lat, sp.shape_pt_lon, sp.shape_dist_traveled, "
+                + "br.route_id, br.agency_id, br.route_short_name, br.route_long_name, br.route_desc, "
+                + "br.route_type, br.route_color, br.route_text_color, br.route_url "
                 + "FROM stoptimes st1 "
                 + "JOIN stoptimes st2 ON st1.trip_id = st2.trip_id AND st1.stop_sequence = st2.stop_sequence - 1 "
-                + "JOIN stops s ON st2.stop_id = s.stop_id "
+                + "JOIN stops s1 ON st1.stop_id = s1.stop_id "
+                + "JOIN stops s2 ON st2.stop_id = s2.stop_id "
                 + "JOIN trips t ON st1.trip_id = t.trip_id "
+                + "JOIN busroutes br ON t.route_id = br.route_id "
                 + "JOIN shape_points sp ON t.shape_id = sp.shape_id "
                 + "WHERE st1.stop_id IN (" + String.join(", ", startStopIds) + ") "
                 + "AND st2.stop_id IN (" + String.join(", ", endStopIds) + ") "
@@ -1210,15 +1274,46 @@ public class SQLInterface {
 
                 String departureStopId = rs.getString("departure_stop_id");
                 String arrivalStopId = rs.getString("arrival_stop_id");
-                double stopLat = rs.getDouble("stop_lat");
-                double stopLon = rs.getDouble("stop_lon");
+
+                // Departure stop details
+                String departureStopName = rs.getString("departure_stop_name");
+                double departureStopLat = rs.getDouble("departure_stop_lat");
+                double departureStopLon = rs.getDouble("departure_stop_lon");
+
+                Stop departureStop = new Stop(departureStopId, null, departureStopName, departureStopLat,
+                        departureStopLon, null, null, null, null, null, null);
+
+                // Arrival stop details
+                String arrivalStopName = rs.getString("arrival_stop_name");
+                double arrivalStopLat = rs.getDouble("arrival_stop_lat");
+                double arrivalStopLon = rs.getDouble("arrival_stop_lon");
+
+                Stop arrivalStop = new Stop(arrivalStopId, null, arrivalStopName, arrivalStopLat, arrivalStopLon, null,
+                        null, null, null, null, null);
+
+                // Shape details
                 double shapePtLat = rs.getDouble("shape_pt_lat");
                 double shapePtLon = rs.getDouble("shape_pt_lon");
                 double shapeDistTraveled = rs.getDouble("shape_dist_traveled");
 
+                // BusRoute details
+                int routeId = rs.getInt("route_id");
+                String agencyId = rs.getString("agency_id");
+                String routeShortName = rs.getString("route_short_name");
+                String routeLongName = rs.getString("route_long_name");
+                String routeDesc = rs.getString("route_desc");
+                int routeType = rs.getInt("route_type");
+                String routeColor = rs.getString("route_color");
+                String routeTextColor = rs.getString("route_text_color");
+                String routeUrl = rs.getString("route_url");
+
+                BusRoute route = new BusRoute(routeId, agencyId, routeShortName, routeLongName, routeDesc, routeType,
+                        routeColor, routeTextColor, routeUrl);
+
                 BusConnection connection = new BusConnection(tripId, departureStopId, arrivalStopId,
-                        Time.valueOf(arrivalTime), Time.valueOf(departureTime), stopLat, stopLon, shapePtLat,
-                        shapePtLon, shapeDistTraveled);
+                        Time.valueOf(arrivalTime), Time.valueOf(departureTime), arrivalStopLat, arrivalStopLon,
+                        shapePtLat,
+                        shapePtLon, shapeDistTraveled, departureStop, arrivalStop, route);
                 connections.add(connection);
             }
 
@@ -1231,7 +1326,17 @@ public class SQLInterface {
         return connections;
     }
 
-    public static List<BusConnection> getDirectConnections(HikariDataSource dataSource, List<Stop> startStops, List<Stop> endStops, LocalTime startTime) throws SQLException {
+    /**
+     * Get all the bus stops within the specified radius.
+     *
+     * @param dataSource the data source
+     * @param from       the starting coordinate
+     * @param radius     the radius in kilometers
+     *
+     * @return a List of bus stops within the specified radius
+     */
+    public static List<BusConnection> getDirectConnections(HikariDataSource dataSource, List<Stop> startStops,
+            List<Stop> endStops, LocalTime startTime) throws SQLException {
         List<BusConnection> connections = new ArrayList<>();
 
         List<String> startStopIds = new ArrayList<>();
@@ -1243,20 +1348,27 @@ public class SQLInterface {
             endStopIds.add("'" + stop.getStopId() + "'");
         }
 
-        String sql = "SELECT st1.trip_id, st1.departure_time, st2.arrival_time, st1.stop_id as departure_stop_id, "
-                   + "st2.stop_id as arrival_stop_id, s.stop_lat, s.stop_lon, sp.shape_pt_lat, sp.shape_pt_lon, sp.shape_dist_traveled "
-                   + "FROM stoptimes st1 "
-                   + "JOIN stoptimes st2 ON st1.trip_id = st2.trip_id AND st1.stop_sequence < st2.stop_sequence "
-                   + "JOIN stops s ON st2.stop_id = s.stop_id "
-                   + "JOIN trips t ON st1.trip_id = t.trip_id "
-                   + "JOIN shape_points sp ON t.shape_id = sp.shape_id "
-                   + "WHERE st1.stop_id IN (" + String.join(", ", startStopIds) + ") "
-                   + "AND st2.stop_id IN (" + String.join(", ", endStopIds) + ") "
-                   + "AND TIME(st1.departure_time) >= TIME(?) "
-                   + "ORDER BY TIME(st1.departure_time) ASC";
+        String sql = "SELECT st1.trip_id, st1.departure_time, st2.arrival_time, "
+                + "st1.stop_id AS departure_stop_id, st2.stop_id AS arrival_stop_id, "
+                + "s1.stop_name AS departure_stop_name, s1.stop_lat AS departure_stop_lat, s1.stop_lon AS departure_stop_lon, "
+                + "s2.stop_name AS arrival_stop_name, s2.stop_lat AS arrival_stop_lat, s2.stop_lon AS arrival_stop_lon, "
+                + "sp.shape_pt_lat, sp.shape_pt_lon, sp.shape_dist_traveled, "
+                + "br.route_id, br.agency_id, br.route_short_name, br.route_long_name, br.route_desc, "
+                + "br.route_type, br.route_color, br.route_text_color, br.route_url "
+                + "FROM stoptimes st1 "
+                + "JOIN stoptimes st2 ON st1.trip_id = st2.trip_id AND st1.stop_sequence < st2.stop_sequence "
+                + "JOIN stops s1 ON st1.stop_id = s1.stop_id "
+                + "JOIN stops s2 ON st2.stop_id = s2.stop_id "
+                + "JOIN trips t ON st1.trip_id = t.trip_id "
+                + "JOIN busroutes br ON t.route_id = br.route_id "
+                + "JOIN shape_points sp ON t.shape_id = sp.shape_id "
+                + "WHERE st1.stop_id IN (" + String.join(", ", startStopIds) + ") "
+                + "AND st2.stop_id IN (" + String.join(", ", endStopIds) + ") "
+                + "AND TIME(st1.departure_time) >= TIME(?) "
+                + "ORDER BY TIME(st1.departure_time) ASC";
 
         try (Connection conn = dataSource.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, startTime.toString());
 
             ResultSet rs = pstmt.executeQuery();
@@ -1271,13 +1383,46 @@ public class SQLInterface {
 
                 String departureStopId = rs.getString("departure_stop_id");
                 String arrivalStopId = rs.getString("arrival_stop_id");
-                double stopLat = rs.getDouble("stop_lat");
-                double stopLon = rs.getDouble("stop_lon");
+
+                // Departure stop details
+                String departureStopName = rs.getString("departure_stop_name");
+                double departureStopLat = rs.getDouble("departure_stop_lat");
+                double departureStopLon = rs.getDouble("departure_stop_lon");
+
+                Stop departureStop = new Stop(departureStopId, null, departureStopName, departureStopLat,
+                        departureStopLon, null, null, null, null, null, null);
+
+                // Arrival stop details
+                String arrivalStopName = rs.getString("arrival_stop_name");
+                double arrivalStopLat = rs.getDouble("arrival_stop_lat");
+                double arrivalStopLon = rs.getDouble("arrival_stop_lon");
+
+                Stop arrivalStop = new Stop(arrivalStopId, null, arrivalStopName, arrivalStopLat, arrivalStopLon, null,
+                        null, null, null, null, null);
+
+                // Shape details
                 double shapePtLat = rs.getDouble("shape_pt_lat");
                 double shapePtLon = rs.getDouble("shape_pt_lon");
                 double shapeDistTraveled = rs.getDouble("shape_dist_traveled");
 
-                BusConnection connection = new BusConnection(tripId, departureStopId, arrivalStopId, Time.valueOf(arrivalTime), Time.valueOf(departureTime), stopLat, stopLon, shapePtLat, shapePtLon, shapeDistTraveled);
+                // BusRoute details
+                int routeId = rs.getInt("route_id");
+                String agencyId = rs.getString("agency_id");
+                String routeShortName = rs.getString("route_short_name");
+                String routeLongName = rs.getString("route_long_name");
+                String routeDesc = rs.getString("route_desc");
+                int routeType = rs.getInt("route_type");
+                String routeColor = rs.getString("route_color");
+                String routeTextColor = rs.getString("route_text_color");
+                String routeUrl = rs.getString("route_url");
+
+                BusRoute route = new BusRoute(routeId, agencyId, routeShortName, routeLongName, routeDesc, routeType,
+                        routeColor, routeTextColor, routeUrl);
+
+                BusConnection connection = new BusConnection(tripId, departureStopId, arrivalStopId,
+                        Time.valueOf(arrivalTime), Time.valueOf(departureTime), arrivalStopLat, arrivalStopLon,
+                        shapePtLat,
+                        shapePtLon, shapeDistTraveled, departureStop, arrivalStop, route);
                 connections.add(connection);
             }
         }
@@ -1291,7 +1436,7 @@ public class SQLInterface {
         int hours = Integer.parseInt(parts[0]);
         int minutes = Integer.parseInt(parts[1]);
         int seconds = Integer.parseInt(parts[2]);
-    
+
         // Handle special case when hour is 24
         if (hours == 24) {
             // Adjust the hour to 0 and return the time
@@ -1301,10 +1446,6 @@ public class SQLInterface {
             return LocalTime.of(hours, minutes, seconds);
         }
     }
-    
-
-    
-    
 
     /**
      * Get all the bus stops within the specified radius.
@@ -1364,7 +1505,39 @@ public class SQLInterface {
             throw e;
         }
 
+        Logger.info("Found " + stops.size() + " stops within " + radius + " meters of " + from.toString() + ".");
         return stops;
+    }
+
+    public static LinkedList<Coordinate> getBusCoordinates(HikariDataSource dataSource, BusConnection connection)
+            throws SQLException {
+        LinkedList<Coordinate> coordinates = new LinkedList<>();
+
+        String sql = "SELECT sp.shape_pt_lat, sp.shape_pt_lon "
+                + "FROM shape_points sp "
+                + "JOIN trips t ON sp.shape_id = t.shape_id "
+                + "JOIN stoptimes st1 ON t.trip_id = st1.trip_id "
+                + "JOIN stoptimes st2 ON t.trip_id = st2.trip_id "
+                + "WHERE t.trip_id = ? "
+                + "AND st1.stop_id = ? AND st2.stop_id = ? "
+                + "AND sp.shape_dist_traveled BETWEEN st1.shape_dist_traveled AND st2.shape_dist_traveled "
+                + "ORDER BY sp.shape_pt_sequence ASC";
+
+        try (Connection conn = dataSource.getConnection();
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, connection.getTripId());
+            pstmt.setString(2, connection.getDepartureStopId());
+            pstmt.setString(3, connection.getArrivalStopId());
+
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                double latitude = rs.getDouble("shape_pt_lat");
+                double longitude = rs.getDouble("shape_pt_lon");
+                coordinates.add(new Coordinate(latitude, longitude));
+            }
+        }
+
+        return coordinates;
     }
 
 }
