@@ -6,6 +6,7 @@ import java.sql.SQLException;
 import java.sql.Time;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 
 import com.zaxxer.hikari.HikariDataSource;
@@ -244,9 +245,14 @@ public class DataFacade {
     }
 
     /**
-     * Get all connections from the database
+     * Get all bus connections from database in batches
      * 
-     * @return List of connections
+     * @param offset     The offset of the batch
+     * @param batchSize  The size of the batch
+     * @param startTime  The start time of the connection
+     * @param startStops The start stops of the connection
+     * @param endStops   The end stops of the connection
+     * @return Returns a list of bus connections
      * @throws SQLException Throws an exception if the SQL query fails
      */
     public List<BusConnection> getConnectionsBatch(int offset, int batchSize, Time startTime,
@@ -256,12 +262,42 @@ public class DataFacade {
                 postcodesDataSource);
     }
 
-    public List<BusConnection> getDirectConnections(List<Stop> startStops, List<Stop> endStops, LocalTime startTime) throws SQLException {
-    return SQLInterface.getDirectConnections(postcodesDataSource, startStops, endStops, startTime);
+    /**
+     * Get all bus direct connections from database
+     * 
+     * @param startTime  The start time of the connection
+     * @param startStops The start stops of the connection
+     * @param endStops   The end stops of the connection
+     * @return Returns a list of bus connections
+     * @throws SQLException Throws an exception if the SQL query fails
+     */
+    public List<BusConnection> getDirectConnections(List<Stop> startStops, List<Stop> endStops, LocalTime startTime)
+            throws SQLException {
+        return SQLInterface.getDirectConnections(postcodesDataSource, startStops, endStops, startTime);
     }
 
-
+    /**
+     * Get all bus stops within a certain radius
+     * 
+     * @param from      The coordinate of the starting point
+     * @param maxRadius The maximum radius
+     * @return Returns a list of stops within the radius
+     * @throws SQLException Throws an exception if the SQL query fails
+     */
     public List<Stop> getStopsWithinRadius(Coordinate from, int maxRadius) throws SQLException {
         return SQLInterface.getStopsWithinRadius(postcodesDataSource, from, maxRadius);
+    }
+
+    /**
+     * Get all bus stops within a certain radius
+     * 
+     * @param from      The coordinate of the starting point
+     * @param maxRadius The maximum radius
+     * @return Returns a list of stops within the radius
+     * @throws SQLException Throws an exception if the SQL query fails
+     */
+    public LinkedList<Coordinate> getBusRouteCoordinates(BusConnection connection)
+            throws SQLException {
+        return SQLInterface.getBusCoordinates(postcodesDataSource, connection);
     }
 }

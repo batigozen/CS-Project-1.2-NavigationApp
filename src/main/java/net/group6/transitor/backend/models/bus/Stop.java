@@ -22,7 +22,7 @@ public class Stop {
         if (stopLon > 180.0 || stopLon < -180.0) {
             throw new IllegalArgumentException("longitude must be between -180 and 180 degrees");
         }
-        
+
         this.stopId = stopId;
         this.stopCode = stopCode;
         this.stopName = stopName;
@@ -133,6 +133,18 @@ public class Stop {
 
     @Override
     public String toString() {
-        return "Stop{" + "stopId=" + stopId + "}";
+        return "Stop{" +
+                "stopId='" + stopId + '\'' +
+                ", stopCode=" + stopCode +
+                ", stopName='" + stopName + '\'' +
+                ", stopLat=" + stopLat +
+                ", stopLon=" + stopLon +
+                ", locationType=" + locationType +
+                ", parentStation='" + parentStation + '\'' +
+                ", stopTimezone='" + stopTimezone + '\'' +
+                ", wheelchairBoarding=" + wheelchairBoarding +
+                ", platformCode='" + platformCode + '\'' +
+                ", zoneId='" + zoneId + '\'' +
+                '}';
     }
 }
