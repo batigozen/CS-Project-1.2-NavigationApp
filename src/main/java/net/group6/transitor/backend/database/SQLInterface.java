@@ -22,6 +22,7 @@ import net.group6.transitor.backend.models.bus.*;
 import net.group6.transitor.backend.models.postcode.*;
 import net.group6.transitor.backend.models.routing.*;
 import net.group6.transitor.utils.Logger;
+import net.group6.transitor.utils.Utils;
 
 /**
  * The SQLInterface interface provides methods for interacting with an SQL
@@ -1472,16 +1473,37 @@ public class SQLInterface {
             ResultSet rsBusRoute = pstmtBusRoute.executeQuery();
 
             if (rsBusRoute.next()) {
+                String routeDesc = rsBusRoute.getString("route_desc");
+                if (routeDesc == null || routeDesc.isEmpty()) {
+                    routeDesc = "No description available";
+                }
+
+                String routeColor = rsBusRoute.getString("route_color");
+                if (routeColor == null || routeColor.isEmpty()) {
+
+                    routeColor = Utils.getRandomColor();
+                }
+
+                String routeTextColor = rsBusRoute.getString("route_text_color");
+                if (routeTextColor == null || routeTextColor.isEmpty()) {
+                    routeTextColor = Utils.getRandomColor();
+                }
+
+                String routeUrl = rsBusRoute.getString("route_url");
+                if (routeUrl == null || routeUrl.isEmpty()) {
+                    routeUrl = "No URL available";
+                }
+
                 return new BusRoute(
                         rsBusRoute.getInt("route_id"),
                         rsBusRoute.getString("agency_id"),
                         rsBusRoute.getString("route_short_name"),
                         rsBusRoute.getString("route_long_name"),
-                        rsBusRoute.getString("route_desc"),
+                        routeDesc,
                         rsBusRoute.getInt("route_type"),
-                        rsBusRoute.getString("route_color"),
-                        rsBusRoute.getString("route_text_color"),
-                        rsBusRoute.getString("route_url"));
+                        routeColor,
+                        routeTextColor,
+                        routeUrl);
             } else {
                 throw new SQLException("No bus route found for route_id: " + routeId);
             }

@@ -394,8 +394,11 @@ public class Controller implements Initializable {
         routeCalculationTask.setOnSucceeded(event -> {
             Route route = routeCalculationTask.getValue();
             if (route != null) {
-                routeList.add(route);
+                routeList.addRoute(route);
                 RoutesPane.setVisible(true);
+            } else {
+                showError("No route found");
+                Logger.error("No route found. Route info: " + route);
             }
             // disableControls(false);
         });

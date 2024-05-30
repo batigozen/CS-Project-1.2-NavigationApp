@@ -81,4 +81,10 @@ public class Route extends LinkedList<Path> {
         return routeConfig;
     }
 
+    @Override
+    public String toString() {
+        return "Route{" + "duration=" + duration + ", distance=" + distance + ", routeId=" + routeId + ", routeConfig="
+                + routeConfig + ", numPaths=" + this.size() + '}';
+    }
+
 }

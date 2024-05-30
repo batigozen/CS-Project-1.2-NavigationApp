@@ -25,13 +25,13 @@ import net.group6.transitor.frontend.uielements.RouteLine.RouteLine;
  * @attribute map The map to display the route lines
  */
 public class RouteList {
-    private LinkedList<Route> routeList = new LinkedList<>();
+    private LinkedList<Route> storedRoutes = new LinkedList<>();
     private LinkedList<RouteCard> routeCards = new LinkedList<>();
     private LinkedList<RouteLine> routeLines = new LinkedList<>();
     private Pane routePane;
     private MapView map;
     private double listLength = 0;
-    
+
     /**
      * Create a new RouteList instance
      * 
@@ -48,11 +48,11 @@ public class RouteList {
      * 
      * @param route The route to add
      */
-    public void add(Route route) {
-        if (routeList.contains(route))
+    public void addRoute(Route route) {
+        if (storedRoutes.contains(route))
             return;
 
-        routeList.add(route);
+        this.storedRoutes.add(route);
         addCard(route);
         addLine(route);
     }
@@ -69,7 +69,7 @@ public class RouteList {
             map.getChildren().remove(node);
         }
 
-        routeList.clear();
+        storedRoutes.clear();
         routeCards.clear();
         routeLines.clear();
 
@@ -82,17 +82,6 @@ public class RouteList {
      * @param route The route to add
      */
     private void addCard(Route route) {
-        // // FOR TEST PURPOSES ONLY - TODO REMOVE
-        // LinkedList<Coordinate> list = new LinkedList<>();
-        // Coordinate fakecoord = new Coordinate(50.85105369536339, 5.695968756893518);
-        // Coordinate fakecoord2 = new Coordinate(50.85326973847749, 5.696636333606062);
-        // list.add(fakecoord);
-        // list.add(fakecoord2);
-        // BusRoute busRoute= new BusRoute(90796, "ARR", "12", "Maastricht Boschpoort - Villapark", "",3, "007446", "ffffff", "");
-        // BusPath fakepath = new BusPath(list, 100.0, 200.0, TransportType.BUS, "Maastricht Station", "Maastricht Station", busRoute);
-        // route.add(fakepath);
-        // // FOR TEST PURPOSES ONLY - TODO REMOVE
-
         RouteCard card = new RouteCard(route);
         double yCoord = listLength + 240;
         card.setLayoutY(yCoord);
@@ -122,7 +111,7 @@ public class RouteList {
      * @return The list of routes
      */
     public LinkedList<Route> getRouteList() {
-        return routeList;
+        return storedRoutes;
     }
 
     public LinkedList<RouteLine> getLineList() {
@@ -232,6 +221,6 @@ public class RouteList {
             routeLines.remove(lineToRemove);
         }
 
-        routeList.remove(route);
+        storedRoutes.remove(route);
     }
 }

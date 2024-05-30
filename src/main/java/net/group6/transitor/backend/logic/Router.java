@@ -235,7 +235,7 @@ public class Router {
     private Route computeBusRoute(RouteConfig routeConfig) throws IOException, SQLException, NoRouteFoundException {
         Logger.error("COMPUTING BUS ROUTE");
 
-        int maxRadius = (int)(config.calculator.busStopRadius * 1000); // Maximum radius in meters
+        int maxRadius = (int) (config.calculator.busStopRadius * 1000); // Maximum radius in meters
         int radiusIncrement = 200; // Radius increment in meters
 
         List<Stop> startStops;
@@ -334,8 +334,9 @@ public class Router {
         paths.add(busPath);
         paths.add(walkPathTo);
 
-        Logger.info("Built direct bus route");
-        return new Route(paths, routeConfig);
+        Route completeRoute = new Route(paths, routeConfig);
+        Logger.info("Built direct bus route: " + completeRoute);
+        return completeRoute;
     }
 
     private double calculateDistance(LinkedList<Coordinate> busRouteCoordinates) {

@@ -1,5 +1,7 @@
 package net.group6.transitor.utils;
 
+import java.util.Random;
+
 /**
  * Utils
  * 
@@ -60,5 +62,18 @@ public class Utils {
      */
     public static double kilometersToDegrees(double kilometers) {
         return kilometers / 111.0;
+    }
+
+    /**
+     * Get a random color
+     * 
+     * @return Return a random color (HEX format, without the #)
+     */
+    public static String getRandomColor() {
+        Random random = new Random();
+        int r = random.nextInt(256);
+        int g = random.nextInt(256);
+        int b = random.nextInt(256);
+        return String.format("%02x%02x%02x", r, g, b);
     }
 }

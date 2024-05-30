@@ -67,6 +67,7 @@ public class RouteColor {
      * @return the color of the route as a string
      */
     public static String getColorByID(int id) {
-        return allColors[id % allColors.length];
+        String color = allColors[id % allColors.length];
+        return color;
     }
 }
