@@ -321,6 +321,7 @@ public class Router {
 
         // Add info about departure bus stop
         Path walkPathFrom = walkPathsFrom.get(0);
+        walkPathFrom.setTo(departureStationName);
         Path walkPathTo = walkPathsTo.get(0);
 
         paths.add(walkPathFrom);
@@ -330,10 +331,6 @@ public class Router {
         Logger.info("Built direct bus route");
         return new Route(paths, routeConfig);
     }
-
-    // private Path computerOtherPath() {
-
-    // }
 
     /**
      * Computes the route using the given route configuration.
