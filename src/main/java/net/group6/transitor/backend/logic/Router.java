@@ -2,10 +2,7 @@ package net.group6.transitor.backend.logic;
 
 import java.io.IOException;
 import java.sql.SQLException;
-import java.sql.Time;
 import java.util.*;
-
-import com.zaxxer.hikari.HikariDataSource;
 
 import net.group6.transitor.backend.models.bus.Stop;
 import net.group6.transitor.backend.models.postcode.PostCode;
