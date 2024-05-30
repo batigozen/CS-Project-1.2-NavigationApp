@@ -10,7 +10,9 @@ import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.shape.StrokeType;
 import net.group6.transitor.frontend.handlers.CoordinateTranslator;
 import net.group6.transitor.frontend.handlers.RouteColor;
+import net.group6.transitor.backend.models.bus.BusRoute;
 import net.group6.transitor.backend.models.postcode.PostCode;
+import net.group6.transitor.backend.models.routing.BusPath;
 import net.group6.transitor.backend.models.routing.Coordinate;
 import net.group6.transitor.backend.models.routing.Path;
 import net.group6.transitor.backend.models.routing.Route;
@@ -86,7 +88,7 @@ public class RouteLine extends Group {
                         trans.getYPosition(
                                 pathStart),
                         trans.getXPosition(coordinate),
-                        trans.getYPosition(coordinate));
+                        trans.getYPosition(coordinate), path);
                 this.getChildren().add(line);
                 pathStart = coordinate;
             }
@@ -124,7 +126,7 @@ public class RouteLine extends Group {
      * @param endY   The y position of the end point
      * @return The line
      */
-    private Line createLine(double startX, double startY, double endX, double endY) {
+    private Line createLine(double startX, double startY, double endX, double endY, Path path) {
         // Define line
         Line line = new Line(startX, startY, endX, endY);
 
@@ -132,7 +134,12 @@ public class RouteLine extends Group {
         line.setStrokeWidth(LINE_WIDTH);
 
         // Set line color
-        line.setStroke(javafx.scene.paint.Color.web(RouteColor.getColorByID(route.getRouteId())));
+        if(path instanceof BusPath){
+            BusRoute bRoute = ((BusPath) path).getBusRoute();
+            line.setStroke(javafx.scene.paint.Color.web(bRoute.getRouteColor()));
+        } else {
+            line.setStroke(javafx.scene.paint.Color.web(RouteColor.getColorByID(route.getRouteId())));
+        }
         line.setStrokeType(StrokeType.CENTERED);
         line.setStrokeLineCap(StrokeLineCap.ROUND);
 
