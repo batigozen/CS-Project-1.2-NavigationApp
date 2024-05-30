@@ -608,7 +608,7 @@ public class Controller implements Initializable {
         String logLevels[] = { "0", "1", "2", "3", "4", "5" };
         String envs[] = { "prod", "dev" };
         String algorithms[] = { "dijkstra", "astar" };
-        String heuristics[] = { "basic", "chebyshev" };
+        String heuristics[] = { "manhattan", "chebyshev", "euclidean" };
 
         LoggingLevelSetting.setItems(FXCollections.observableArrayList(logLevels));
         EnvironmentSetting.setItems(FXCollections.observableArrayList(envs));

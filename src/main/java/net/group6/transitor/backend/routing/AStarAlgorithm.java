@@ -3,6 +3,10 @@ package net.group6.transitor.backend.routing;
 import com.graphhopper.util.EdgeIterator;
 import com.graphhopper.util.EdgeIteratorState;
 
+import net.group6.transitor.backend.logic.ConfigController;
+import net.group6.transitor.utils.Config;
+import net.group6.transitor.utils.Logger;
+
 import java.util.LinkedList;
 import java.util.List;
 import java.util.PriorityQueue;
@@ -31,6 +35,7 @@ public class AStarAlgorithm extends RoutingAlgorithm {
     protected double[] distToTarget;
     protected EdgeIteratorState[] edgeToTarget;
     protected PriorityQueue<Vertex> pqTarget;
+    protected Config config = ConfigController.getConfig();
 
     /**
      * Initializes a new instance of the AStarAlgorithm.
@@ -65,6 +70,21 @@ public class AStarAlgorithm extends RoutingAlgorithm {
         // TODO change his to Harvesine formula
         return Math.abs(graph.getNodeAccess().getLat(v) - graph.getNodeAccess().getLat(target))
                 + Math.abs(graph.getNodeAccess().getLon(v) - graph.getNodeAccess().getLon(target));
+    }
+
+    /**
+     * Estimates the heuristic cost from a vertex to the target using Euclidean
+     * distance.
+     *
+     * @param v The vertex index for which to estimate the heuristic.
+     * @return The estimated cost to reach the target from vertex v using Euclidean
+     *         distance.
+     */
+
+    private double euclideanHeuristic(int v) {
+        double dx = graph.getNodeAccess().getLon(v) - graph.getNodeAccess().getLon(target);
+        double dy = graph.getNodeAccess().getLat(v) - graph.getNodeAccess().getLat(target);
+        return Math.sqrt(dx * dx + dy * dy);
     }
 
     /**
@@ -212,7 +232,25 @@ public class AStarAlgorithm extends RoutingAlgorithm {
         this.source = source;
         this.target = target;
         distTo[source] = 0.0;
-        pq.add(new Vertex(source, chebyshevHeuristic(source)));
+
+        switch (config.calculator.algorithm) {
+            case "manhattan":
+                Logger.info("Using Manhattan heuristic for route calculation.");
+                pq.add(new Vertex(source, basicHeuristic(source)));
+                break;
+            case "chebyshev":
+                Logger.info("Using Chebyshev heuristic for route calculation.");
+                pq.add(new Vertex(source, chebyshevHeuristic(source)));
+                break;
+            case "euclidean":
+                Logger.info("Using Euclidean heuristic for route calculation.");
+                pq.add(new Vertex(source, euclideanHeuristic(source)));
+                break;
+            default:
+                Logger.info("Using Chebyshev heuristic for route calculation.");
+                pq.add(new Vertex(source, basicHeuristic(source)));
+                break;
+        }
 
         while (!pq.isEmpty()) {
             Vertex current = pq.poll();
