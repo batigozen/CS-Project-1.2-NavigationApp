@@ -142,6 +142,7 @@ public class RouteCardInfo extends Pane{
         Label stoplabel = new Label(text);
         stoplabel.setTextFill(Color.BLACK);
         stoplabel.setFont(new Font("Frutiger Bold", 14.0));
+        stoplabel.setMaxWidth(220);
         stoplabel.setLayoutX(86);
         stoplabel.setLayoutY(7);
 
