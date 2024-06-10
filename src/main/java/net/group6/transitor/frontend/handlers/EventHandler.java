@@ -1,7 +1,7 @@
 package net.group6.transitor.frontend.handlers;
-
 import net.group6.transitor.frontend.uielements.RouteCard.RouteCard;
 import net.group6.transitor.frontend.uielements.RouteLine.RouteLine;
+import net.group6.transitor.frontend.uielements.SocioArea.SocioAreaDot;
 
 public class EventHandler {
     private static double dragDeltaX;
@@ -44,6 +44,20 @@ public class EventHandler {
 
         line.setOnMousePressed(event -> {
             list.setOpacity(line, 0, true);
+        });
+    }
+
+    public static void initAreaDotEvent(SocioAreaDot dot) {
+        dot.setOnMouseEntered(event -> {
+            dot.showDetailPane();
+        });
+
+        dot.setOnMouseExited(event -> {
+            dot.hideDetailPane();
+        });
+
+        dot.setOnMouseClicked(event -> {
+            dot.showDetailPane();
         });
     }
 

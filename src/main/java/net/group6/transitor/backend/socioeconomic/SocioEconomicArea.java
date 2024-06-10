@@ -5,13 +5,11 @@ import net.group6.transitor.backend.models.routing.Coordinate;
 
 public class SocioEconomicArea {
     private PostCode postCode;
-    private Coordinate coordinate;
     private double score;
     private double rank;
 
-    public SocioEconomicArea(PostCode postCode, Coordinate coordinate, double score, double rank) {
+    public SocioEconomicArea(PostCode postCode, double score, double rank) {
         this.postCode = postCode;
-        this.coordinate = coordinate;
         this.score = score;
         this.rank = rank;
     }
@@ -19,11 +17,7 @@ public class SocioEconomicArea {
     public PostCode getPostCode() {
         return postCode;
     }
-
-    public Coordinate getCoordinate() {
-        return coordinate;
-    }
-
+    
     public double getScore() {
         return score;
     }

@@ -12,6 +12,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
+import javafx.scene.chart.PieChart.Data;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
@@ -38,6 +39,7 @@ import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
 import net.group6.transitor.backend.models.general.PanelType;
 import net.group6.transitor.backend.models.postcode.PostCode;
+import net.group6.transitor.backend.models.routing.Coordinate;
 import net.group6.transitor.backend.models.routing.Route;
 import net.group6.transitor.backend.models.routing.RouteConfig;
 import net.group6.transitor.backend.models.routing.RouteConfig.DistanceType;
@@ -45,6 +47,7 @@ import net.group6.transitor.backend.models.routing.RouteConfig.RouteType;
 import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 // import net.group6.transitor.backend.routing.Experiments;
 import net.group6.transitor.backend.socioeconomic.CalculationType;
+import net.group6.transitor.backend.socioeconomic.SocioEconomicArea;
 
 /**
  * Controller
@@ -536,23 +539,34 @@ public class Controller implements Initializable {
 
         // disableControls(true);
 
-        Task<Void> socioCalculationTask = new Task<Void>() {
+        Task<SocioEconomicArea> socioCalculationTask = new Task<SocioEconomicArea>() {
             @Override
-            protected Void call() throws Exception {
+            protected SocioEconomicArea call() throws Exception {
                 PostCode postcode = handlePostcodeRetrieval(SocioField);
 
                 if (postcode == null) {
                     return null;
                 }
 
+                //DUMMY DATA
+                SocioEconomicArea socio = new SocioEconomicArea(postcode, 0.5, 0.5);
+                
+
                 // Calculate Socio Economic Measure
                 
 
-                return null;
+                return socio;
             }
         };
 
         socioCalculationTask.setOnSucceeded(event -> {
+            SocioEconomicArea socio = socioCalculationTask.getValue();
+            if (socio != null) {
+                socioList.add(socio);
+            } else {
+                showError("No socio economic measure found");
+                Logger.error("No socio economic measure found. Postcode info: " + socio);
+            }
             // disableControls(false);
         });
 
