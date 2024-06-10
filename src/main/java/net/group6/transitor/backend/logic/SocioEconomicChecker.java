@@ -53,6 +53,12 @@ public class SocioEconomicChecker {
         return countFeatures("src/main/java/net/group6/transitor/backend/logic/JsonFiles/tourism.geojson");
     }
 
+    /*
+     * public int getScore() {
+     * 
+     * }
+     */
+
     /**
      * Helper method to count features from a GeoJSON file.
      *
@@ -86,7 +92,7 @@ public class SocioEconomicChecker {
 
     // For test purposes:
     public static void main(String[] args) {
-        SocioEconomicChecker sc = new SocioEconomicChecker("6224GP", 1.0);
+        SocioEconomicChecker sc = new SocioEconomicChecker("6224", 1.0);
 
         System.out.println("Total Shop In The Current Radius: " + sc.getShopCount());
         System.out.println("Total Tourism In The Current Radius: " + sc.getTourismCount());
