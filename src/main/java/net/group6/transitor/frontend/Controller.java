@@ -31,10 +31,12 @@ import net.group6.transitor.backend.logic.ConfigController;
 import net.group6.transitor.backend.logic.HopperController;
 import net.group6.transitor.backend.logic.Router;
 import net.group6.transitor.frontend.handlers.RouteList;
+import net.group6.transitor.frontend.handlers.SocioList;
 import net.group6.transitor.frontend.handlers.StyleHandler;
 import net.group6.transitor.frontend.uielements.MapView;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
+import net.group6.transitor.backend.models.general.PanelType;
 import net.group6.transitor.backend.models.postcode.PostCode;
 import net.group6.transitor.backend.models.routing.Route;
 import net.group6.transitor.backend.models.routing.RouteConfig;
@@ -42,6 +44,7 @@ import net.group6.transitor.backend.models.routing.RouteConfig.DistanceType;
 import net.group6.transitor.backend.models.routing.RouteConfig.RouteType;
 import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 // import net.group6.transitor.backend.routing.Experiments;
+import net.group6.transitor.backend.socioeconomic.CalculationType;
 
 /**
  * Controller
@@ -51,7 +54,8 @@ import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
  * @attribute TransportationType Enum to check which button is selected
  * @attribute DistType Enum to check which button is selected
  * @attribute database The database object
- * @attribute map The map object
+ * @attribute RoutesMap The RoutesMap object
+ * @attribute SocioMap The SocioMap object
  * @attribute routeList The route list object
  */
 public class Controller implements Initializable {
@@ -59,13 +63,44 @@ public class Controller implements Initializable {
     // ========================================================================================================================
     private TransportType selectedTransportationType = TransportType.BIKE;
     private DistanceType selectedDistanceType = DistanceType.AERIAL;
+    private PanelType selectedPanelType = PanelType.ROUTING;
+    private CalculationType selectedCalculationType = CalculationType.SINGLE;
     private DataFacade database;
 
-    MapView map;
+    MapView RoutesMap;
+    MapView SocioMap;
     RouteList routeList;
+    SocioList socioList;
 
     // UI Elements
     // ===========================================================================================================================
+    
+    // Genreal UI Elements
+    @FXML
+    private Button RoutePlanningButton;
+
+    @FXML
+    private Button SocioEconomicMeasureButton;
+
+    @FXML
+    private Pane UIPane;
+
+    @FXML
+    private Pane ErrorPopUp;
+
+    @FXML
+    private Pane InfoPopUp;
+
+    @FXML
+    private Pane SettingsPane;
+
+    @FXML
+    private Label ErrorLabel;
+
+    @FXML
+    private Label InfoLabel;
+
+    //Router UI Elements
     @FXML
     private Button AerialDistanceButton;
 
@@ -94,31 +129,29 @@ public class Controller implements Initializable {
     private TextField ToTextField;
 
     @FXML
-    private Pane UIPane;
-
-    @FXML
     private Pane RoutesPane;
 
     @FXML
     private Pane ControlPane;
 
     @FXML
-    private Pane ErrorPopUp;
-
-    @FXML
-    private Pane InfoPopUp;
-
-    @FXML
-    private Pane SettingsPane;
-
-    @FXML
     private SVGPath WarningSymbol;
 
+    //Socio UI Elements
     @FXML
-    private Label ErrorLabel;
+    private Pane SocioControlPane;
 
     @FXML
-    private Label InfoLabel;
+    private TextField SocioField;
+
+    @FXML
+    private Button SingleButton;
+
+    @FXML
+    private Button AllButton;
+
+    @FXML
+    private Button SocioGoButton;
 
     // Settings UI Elements
     @FXML
@@ -221,11 +254,14 @@ public class Controller implements Initializable {
             return;
         }
 
-        // Initialize Map
-        showInfo("Initializing map...");
-        map = new MapView(config.map.img);
-        routeList = new RouteList(map, RoutesPane);
-        UIPane.getChildren().add(map);
+        // Initialize RoutesMap
+        showInfo("Initializing RoutesMap...");
+        RoutesMap = new MapView(config.map.img);
+        SocioMap = new MapView(config.map.img);
+        routeList = new RouteList(RoutesMap, RoutesPane);
+        socioList = new SocioList(SocioMap);
+        UIPane.getChildren().addAll(SocioMap,RoutesMap);
+        SocioMap.setVisible(false);
 
         disableControls(true);
 
@@ -257,7 +293,7 @@ public class Controller implements Initializable {
         try {
             HopperController.getHopper(config);
         } catch (Exception e) {
-            showError("Error in starting map engine.");
+            showError("Error in starting RoutesMap engine.");
             Logger.printStackTrace(e);
         }
 
@@ -272,6 +308,72 @@ public class Controller implements Initializable {
     // Buttons
 
     /**
+     * Handle the route planning button click
+     */
+    @FXML
+    private void RoutePlanningButtonClick() {
+        if (selectedPanelType == PanelType.ROUTING) {
+            return;
+        }
+        selectedPanelType = PanelType.ROUTING;
+        updateButtonStyle();
+        ControlPane.setVisible(true);
+        SocioControlPane.setVisible(false);
+        SocioMap.setVisible(false);
+        RoutesMap.setVisible(true);
+        RoutesMap.setTranslateX(SocioMap.getTranslateX());
+        RoutesMap.setTranslateY(SocioMap.getTranslateY());
+        RoutesMap.setScaleX(SocioMap.getScaleX());
+        RoutesMap.setScaleY(SocioMap.getScaleY());
+        if (routeList.getRouteList().size() > 0) {
+            RoutesPane.setVisible(true);
+        } else {
+            RoutesPane.setVisible(false);
+        }
+    }
+
+    /**
+     * Handle the socio economic measure button click
+     */
+    @FXML
+    private void SocioEconomicMeasureButtonClick() {
+        if (selectedPanelType == PanelType.SOCIOECONOMIC) {
+            return;
+        }
+        selectedPanelType = PanelType.SOCIOECONOMIC;
+        updateButtonStyle();
+        ControlPane.setVisible(false);
+        RoutesPane.setVisible(false);
+        SocioControlPane.setVisible(true);
+        SocioMap.setVisible(true);
+        RoutesMap.setVisible(false);
+        SocioMap.setTranslateX(RoutesMap.getTranslateX());
+        SocioMap.setTranslateY(RoutesMap.getTranslateY());
+        SocioMap.setScaleX(RoutesMap.getScaleX());
+        SocioMap.setScaleY(RoutesMap.getScaleY());
+    }
+
+    /**
+     * Handle the single button click
+     */
+    @FXML
+    private void SingleButtonClick() {
+        selectedCalculationType = CalculationType.SINGLE;
+        SocioField.setDisable(false);
+        updateButtonStyle();
+    }
+
+    /**
+     * Handle the all button click
+     */
+    @FXML
+    private void AllButtonClick() {
+        selectedCalculationType = CalculationType.ALL;
+        SocioField.setDisable(true);
+        updateButtonStyle();
+    }
+
+    /**
      * Handle the bike button click
      * 
      * @param event The event of the button click
@@ -279,7 +381,7 @@ public class Controller implements Initializable {
     @FXML
     private void BikeButtonClick(ActionEvent event) {
         selectedTransportationType = TransportType.BIKE;
-        updateButtondStyle();
+        updateButtonStyle();
     }
 
     /**
@@ -290,7 +392,7 @@ public class Controller implements Initializable {
     @FXML
     private void WalkButtonClick(ActionEvent event) {
         selectedTransportationType = TransportType.WALK;
-        updateButtondStyle();
+        updateButtonStyle();
     }
 
     /**
@@ -301,7 +403,7 @@ public class Controller implements Initializable {
     @FXML
     private void BusButtonClick(ActionEvent event) {
         selectedTransportationType = TransportType.BUS;
-        updateButtondStyle();
+        updateButtonStyle();
     }
 
     /**
@@ -312,7 +414,7 @@ public class Controller implements Initializable {
     @FXML
     private void AerialDistanceButtonClick(ActionEvent event) {
         selectedDistanceType = DistanceType.AERIAL;
-        updateButtondStyle();
+        updateButtonStyle();
     }
 
     /**
@@ -323,7 +425,7 @@ public class Controller implements Initializable {
     @FXML
     private void RoutedDistanceButtonClick(ActionEvent event) {
         selectedDistanceType = DistanceType.ACTUAL;
-        updateButtondStyle();
+        updateButtonStyle();
     }
 
     /**
@@ -346,12 +448,16 @@ public class Controller implements Initializable {
     /**
      * Update the button style
      */
-    private void updateButtondStyle() {
+    private void updateButtonStyle() {
         StyleHandler.ChangeButtonSelection(BikeButton, selectedTransportationType == TransportType.BIKE);
         StyleHandler.ChangeButtonSelection(WalkButton, selectedTransportationType == TransportType.WALK);
         StyleHandler.ChangeButtonSelection(BusButton, selectedTransportationType == TransportType.BUS);
         StyleHandler.ChangeButtonSelection(AerialDistanceButton, selectedDistanceType == DistanceType.AERIAL);
         StyleHandler.ChangeButtonSelection(RoutedDistanceButton, selectedDistanceType == DistanceType.ACTUAL);
+        StyleHandler.ChangeButtonSelection(RoutePlanningButton, selectedPanelType == PanelType.ROUTING);
+        StyleHandler.ChangeButtonSelection(SocioEconomicMeasureButton, selectedPanelType == PanelType.SOCIOECONOMIC);
+        StyleHandler.ChangeButtonSelection(SingleButton, selectedCalculationType == CalculationType.SINGLE);
+        StyleHandler.ChangeButtonSelection(AllButton, selectedCalculationType == CalculationType.ALL);
     }
 
     /**
@@ -421,7 +527,54 @@ public class Controller implements Initializable {
         new Thread(routeCalculationTask).start();
     }
 
+    /**
+     * Handle the socio economic measure button click and start the calculation
+     */
+    @FXML
+    private void SocioGoButtonClick() {
+        // WarningSymbol.setVisible(false);
+
+        // disableControls(true);
+
+        Task<Void> socioCalculationTask = new Task<Void>() {
+            @Override
+            protected Void call() throws Exception {
+                PostCode postcode = handlePostcodeRetrieval(SocioField);
+
+                if (postcode == null) {
+                    return null;
+                }
+
+                // Calculate Socio Economic Measure
+                
+
+                return null;
+            }
+        };
+
+        socioCalculationTask.setOnSucceeded(event -> {
+            // disableControls(false);
+        });
+
+        socioCalculationTask.setOnFailed(event -> {
+            Platform.runLater(() -> {
+                Throwable e = socioCalculationTask.getException();
+                Logger.printStackTrace(e);
+                showError("Error when calculating socio economic measure.");
+                // disableControls(false);
+            });
+        });
+
+        new Thread(socioCalculationTask).start();
+    }
+
     // TextFields
+
+    @FXML
+    private void TextFieldSocioChanged(KeyEvent event) {
+        StyleHandler.DiplayTextFieldError(SocioField, false);
+        EnterPressed(event);
+    }
 
     /**
      * Handle the from textfield change
@@ -445,8 +598,10 @@ public class Controller implements Initializable {
      * Start routing when the enter key is pressed in the text field
      */
     private void EnterPressed(KeyEvent event) {
-        if (event.getCode() == KeyCode.ENTER) {
+        if (event.getCode() == KeyCode.ENTER && selectedPanelType == PanelType.ROUTING) {
             GoButtonClick();
+        } else if (event.getCode() == KeyCode.ENTER && selectedPanelType == PanelType.SOCIOECONOMIC) {
+            SocioGoButtonClick();
         }
     }
 
@@ -591,6 +746,12 @@ public class Controller implements Initializable {
      */
     private void disableControls(boolean enabled) {
 
+        for (Node node : SocioControlPane.getChildren()) {
+            if (!(node instanceof Label)) {
+                node.setDisable(enabled);
+            }
+        }
+
         for (Node node : ControlPane.getChildren()) {
             if (!(node instanceof Label)) {
                 node.setDisable(enabled);
@@ -599,9 +760,14 @@ public class Controller implements Initializable {
 
         if (enabled) {
             GoButton.setText("...");
+            SocioGoButton.setText("...");
         } else {
             GoButton.setText("Go");
+            SocioGoButton.setText("Go");
         }
+
+        RoutePlanningButton.setDisable(enabled);
+        SocioEconomicMeasureButton.setDisable(enabled);
     }
 
     /**
