@@ -53,11 +53,21 @@ public class SocioEconomicChecker {
         return countFeatures("src/main/java/net/group6/transitor/backend/logic/JsonFiles/tourism.geojson");
     }
 
-    /*
-     * public int getScore() {
-     * 
-     * }
-     */
+    public double getScore(int amenityCount, int shopCount, int tourismCount) {
+
+        final double averageAmenity = 135.250;
+        final double averageShop = 92.926;
+        final double averageTourism = 27.602;
+
+        double amenityRate = amenityCount / averageAmenity;
+        double shopRate = shopCount / averageShop;
+        double tourismRate = tourismCount / averageTourism;
+
+        double lastRate = ((amenityRate + shopRate + tourismRate) / 3) * 100;
+
+        return lastRate;
+
+    }
 
     /**
      * Helper method to count features from a GeoJSON file.
@@ -92,10 +102,16 @@ public class SocioEconomicChecker {
 
     // For test purposes:
     public static void main(String[] args) {
-        SocioEconomicChecker sc = new SocioEconomicChecker("6224", 1.0);
+        SocioEconomicChecker sc = new SocioEconomicChecker("6229GT", 1.0);
 
-        System.out.println("Total Shop In The Current Radius: " + sc.getShopCount());
-        System.out.println("Total Tourism In The Current Radius: " + sc.getTourismCount());
-        System.out.println("Total Amenity In The Current Radius: " + sc.getAmenityCount());
+        int amenityCount = sc.getAmenityCount();
+        int shopCount = sc.getShopCount();
+        int tourismCount = sc.getTourismCount();
+
+        System.out.println("Total Shop In The Current Radius: " + shopCount);
+        System.out.println("Total Tourism In The Current Radius: " + tourismCount);
+        System.out.println("Total Amenity In The Current Radius: " + amenityCount);
+
+        System.out.println("Overall Rate: " + Math.floor(sc.getScore(amenityCount, shopCount, tourismCount)) + "/100");
     }
 }
