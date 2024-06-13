@@ -4,6 +4,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;
 
+import net.group6.transitor.backend.logic.Tests.SocioEconomicTesting;
+
 import java.io.FileInputStream;
 import java.io.InputStream;
 
@@ -55,9 +57,13 @@ public class SocioEconomicChecker {
 
     public double getScore(int amenityCount, int shopCount, int tourismCount) {
 
-        final double averageAmenity = 135.250;
-        final double averageShop = 92.926;
-        final double averageTourism = 27.602;
+        SocioEconomicTesting scTest = new SocioEconomicTesting(this.radius);
+
+        double[] averages = scTest.getAverageValues();
+
+        final double averageAmenity = averages[0];
+        final double averageShop = averages[1];
+        final double averageTourism = averages[2];
 
         double amenityRate = amenityCount / averageAmenity;
         double shopRate = shopCount / averageShop;
