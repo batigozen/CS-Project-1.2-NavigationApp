@@ -34,6 +34,17 @@ public class SocioList {
         map.getChildren().addAll(dot);
     }
 
+    public void addShow(SocioEconomicArea socio) {
+        socioList.add(socio);
+        PostCode postCode = socio.getPostCode();
+        Coordinate coord = postCode.getCoordinate();
+        DetailPane pane = new DetailPane(Double.toString(socio.getScore()), Double.toString(socio.getRank()));
+        SocioAreaDot dot = new SocioAreaDot(translator.getXPosition(coord), translator.getYPosition(coord), pane);
+        map.getChildren().addAll(dot);
+        pane.setVisible(true);
+        map.zoomInToCoordinate(coord, 2);
+    }
+
     public void clear() {
         socioList.clear();
         map.getChildren().clear();

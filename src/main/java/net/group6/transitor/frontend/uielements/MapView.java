@@ -6,6 +6,8 @@ import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import net.group6.transitor.backend.models.routing.Coordinate;
+import net.group6.transitor.frontend.handlers.CoordinateTranslator;
 import net.group6.transitor.frontend.uielements.RouteLine.RouteLine;
 
 /**
@@ -32,6 +34,7 @@ import net.group6.transitor.frontend.uielements.RouteLine.RouteLine;
 public class MapView extends Group {
     private ImageView mapView;
     private Image map;
+    private CoordinateTranslator translator;
     public static double width = 1360;
     public static double height = 800;
     private double scaledWidth;
@@ -60,6 +63,7 @@ public class MapView extends Group {
         mapView = new ImageView();
         setMap(path);
         this.getChildren().add(mapView);
+        translator = new CoordinateTranslator(this);
     }
 
     /**
@@ -210,4 +214,54 @@ public class MapView extends Group {
     public double getRealHeight(){
         return realHeight;
     }
+
+
+    public void zoomInToCoordinate(Coordinate coordinate, double targetScale) {
+    // Ensure the scale stays within the defined range
+    targetScale = Math.min(Math.max(targetScale, MIN_SCALE), MAX_SCALE);
+
+    // Convert the coordinate to pixel values
+    double pixelX = translator.getXPosition(coordinate);
+    double pixelY = translator.getYPosition(coordinate);
+
+    // Calculate the scaling factor
+    double scaleFactor = targetScale / this.getScaleX();
+
+    // Calculate the new translation to center the coordinate
+    double newCenterX = pixelX * scaleFactor;
+    double newCenterY = pixelY * scaleFactor;
+    
+    // Get the current center of the view
+    double currentCenterX = width / 2 - this.getTranslateX();
+    double currentCenterY = height / 2 - this.getTranslateY();
+
+    // Calculate the translation needed to move the new center to the screen center
+    double translateX = this.getTranslateX() + (currentCenterX - newCenterX);
+    double translateY = this.getTranslateY() + (currentCenterY - newCenterY);
+
+    // Apply the new scale
+    this.setScaleX(targetScale);
+    this.setScaleY(targetScale);
+
+    // Calculate the scaled dimensions of the map
+    calculateScaled();
+
+    // Ensure the map does not move out of the frame
+    double minX = width / 2 - scaledWidth / 2;
+    double maxX = width / 2 + scaledWidth / 2 - width;
+    double minY = height / 2 - scaledHeight / 2;
+    double maxY = height / 2 + scaledHeight / 2 - height;
+
+    // Adjust translation to stay within bounds
+    translateX = Math.min(Math.max(translateX, minX), maxX);
+    translateY = Math.min(Math.max(translateY, minY), maxY);
+
+    // Apply the adjusted translation
+    this.setTranslateX(translateX);
+    this.setTranslateY(translateY);
+}
+
+    
+    
+    
 }

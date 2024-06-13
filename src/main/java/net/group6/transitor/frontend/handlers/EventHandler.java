@@ -53,7 +53,7 @@ public class EventHandler {
         });
 
         dot.setOnMouseExited(event -> {
-            dot.hideDetailPane();
+            //dot.hideDetailPane();
         });
 
         dot.setOnMouseClicked(event -> {

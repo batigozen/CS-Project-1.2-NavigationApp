@@ -562,7 +562,7 @@ public class Controller implements Initializable {
         socioCalculationTask.setOnSucceeded(event -> {
             SocioEconomicArea socio = socioCalculationTask.getValue();
             if (socio != null) {
-                socioList.add(socio);
+                socioList.addShow(socio);
             } else {
                 showError("No socio economic measure found");
                 Logger.error("No socio economic measure found. Postcode info: " + socio);
