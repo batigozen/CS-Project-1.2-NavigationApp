@@ -5,9 +5,11 @@ import org.json.JSONObject;
 import org.json.JSONTokener;
 
 import net.group6.transitor.backend.logic.Tests.SocioEconomicTesting;
+// import net.group6.transitor.utils.Config.Map; // Remove this line
 
-import java.io.FileInputStream;
-import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Map;
+import java.io.*;
 
 /**
  * SocioEconomicChecker
@@ -16,6 +18,7 @@ public class SocioEconomicChecker {
 
     private double radius;
     private String postCode;
+    private Map<Double, Double[]> averagesMap = new HashMap<>();
 
     /**
      * Constructs a SocioEconomicChecker with a specified postal code and radius.
@@ -25,7 +28,40 @@ public class SocioEconomicChecker {
      */
     public SocioEconomicChecker(String postCode, double radius) {
         this.postCode = postCode;
-        this.radius = radius;
+        initializeRadius(radius);
+        loadAverages();
+    }
+
+    private void initializeRadius(double radius) {
+        double[] list = { 0.25, 0.50, 0.75, 1.0, 2.0, 3.0, 4.0, 5.0 };
+        for (double num : list) {
+            if (radius == num) {
+                this.radius = radius;
+                return;
+            }
+        }
+        this.radius = 1.0; // Default Value if not matched
+    }
+
+    private void loadAverages() {
+        try (BufferedReader reader = new BufferedReader(
+                new FileReader("src/main/java/net/group6/transitor/backend/logic/Tests/average_values.txt"))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split(",");
+                if (parts.length == 4) {
+                    double key = Double.parseDouble(parts[0].trim());
+                    Double[] values = new Double[] {
+                            Double.parseDouble(parts[1].trim()),
+                            Double.parseDouble(parts[2].trim()),
+                            Double.parseDouble(parts[3].trim())
+                    };
+                    averagesMap.put(key, values);
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -57,13 +93,10 @@ public class SocioEconomicChecker {
 
     public double getScore(int amenityCount, int shopCount, int tourismCount) {
 
-        SocioEconomicTesting scTest = new SocioEconomicTesting(this.radius);
-
-        double[] averages = scTest.getAverageValues();
-
-        final double averageAmenity = averages[0];
-        final double averageShop = averages[1];
-        final double averageTourism = averages[2];
+        Double[] averages = averagesMap.getOrDefault(radius, new Double[] { 1.0, 1.0, 1.0 });
+        double averageAmenity = averages[0];
+        double averageShop = averages[1];
+        double averageTourism = averages[2];
 
         double amenityRate = amenityCount / averageAmenity;
         double shopRate = shopCount / averageShop;
