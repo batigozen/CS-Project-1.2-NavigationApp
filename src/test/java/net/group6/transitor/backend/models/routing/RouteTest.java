@@ -2,6 +2,8 @@ package net.group6.transitor.backend.models.routing;
 import net.group6.transitor.backend.models.postcode.PostCode;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.time.LocalTime;
 import java.util.LinkedList;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -13,9 +15,10 @@ public class RouteTest {
     @BeforeEach
     public void setUp() {
         // Initialize paths and routeConfig
+        LocalTime localTime = LocalTime.now();
         paths = new LinkedList<>();
         routeConfig = new RouteConfig(new PostCode("12345", 12345, null), new PostCode("67890", 67890, null),
-                RouteConfig.TransportType.BUS, RouteConfig.DistanceType.ACTUAL, RouteConfig.RouteType.DIRECT);
+                RouteConfig.TransportType.BUS, RouteConfig.DistanceType.ACTUAL, RouteConfig.RouteType.DIRECT, localTime);
 
         // Add paths to the list
         paths.add(new Path(new LinkedList<>(), 10.0, 20.0, RouteConfig.TransportType.BUS, "A", "B"));
@@ -31,13 +34,13 @@ public class RouteTest {
 
     @Test
     public void testGetDistance() {
-        double expectedDistance = 45.0; // Total distance is the sum of path distances (20 + 25)
+        double expectedDistance = 45.0;
         assertEquals(expectedDistance, route.getDistance());
     }
 
     @Test
     public void testGetDuration() {
-        double expectedDuration = 25.0; // Total duration is the sum of path durations (10 + 15)
+        double expectedDuration = 25.0;
         assertEquals(expectedDuration, route.getDuration());
     }
 
@@ -49,7 +52,7 @@ public class RouteTest {
 
     @Test
     public void testGetTransportType() {
-        assertEquals(RouteConfig.TransportType.BUS, route.getTransportType()); // Ensure correct transport type
+        assertEquals(RouteConfig.TransportType.BUS, route.getTransportType()); 
     }
 
     @Test
@@ -64,7 +67,7 @@ public class RouteTest {
 
     @Test
     public void testGetRouteConfig() {
-        assertEquals(routeConfig, route.getRouteConfig()); // Ensure correct route configuration
+        assertEquals(routeConfig, route.getRouteConfig()); 
     }
 
     @Test
@@ -72,6 +75,6 @@ public class RouteTest {
         // Create an identical route for comparison
         Route anotherRoute = new Route(paths, routeConfig);
 
-        assertTrue(route.equals(anotherRoute)); // Routes should be equal if configurations and paths match
+        assertTrue(route.equals(anotherRoute)); 
     }
 }
