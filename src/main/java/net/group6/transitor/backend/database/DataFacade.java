@@ -321,4 +321,8 @@ public class DataFacade {
     public Stop getStop(String stopId) throws SQLException {
         return SQLInterface.getStop(postcodesDataSource, stopId);
     }
+
+    public List<PostCode> getAllPostCodes() throws IOException {
+        return CSVInterface.readPostcodes(config.datasets.postcodes.postcodes);
+    }
 }
