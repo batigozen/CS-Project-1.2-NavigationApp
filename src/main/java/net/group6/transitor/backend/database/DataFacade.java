@@ -10,6 +10,7 @@ import java.util.List;
 
 import com.zaxxer.hikari.HikariDataSource;
 
+import lombok.Getter;
 import net.group6.transitor.backend.api.ExternalApiInterface;
 import net.group6.transitor.backend.errors.InvalidPostCodeException;
 import net.group6.transitor.backend.errors.PostcodeNotFoundException;
@@ -44,6 +45,8 @@ public class DataFacade {
 
     // Database datafactory and datasource
     private final DataSourceFactory dataSourceFactory;
+
+    @Getter
     private final HikariDataSource postcodesDataSource;
 
     /**

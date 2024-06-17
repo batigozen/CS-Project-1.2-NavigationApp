@@ -64,6 +64,9 @@ dependencies {
     implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.17.0'
     implementation 'org.apache.commons:commons-csv:1.10.0'
     implementation 'org.json:json:20210307'
+    implementation 'org.jgrapht:jgrapht-core:1.5.2'
+    implementation 'com.github.tomnelson:jungrapht-visualization:1.4'
+
     testImplementation 'junit:junit:4.13.2'
 
 
