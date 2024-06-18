@@ -22,6 +22,7 @@ import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.models.bus.*;
 import net.group6.transitor.backend.models.postcode.*;
 import net.group6.transitor.backend.models.routing.*;
+import net.group6.transitor.backend.socioeconomic.Demographic;
 import net.group6.transitor.utils.Logger;
 import net.group6.transitor.utils.Utils;
 
@@ -172,6 +173,7 @@ public class SQLInterface {
 
         String createDemographicsTable = "CREATE TABLE IF NOT EXISTS demographics ("
                 + "key INTEGER PRIMARY KEY, "
+                + "total INTEGER, "
                 + "up_to_15 INTEGER, "
                 + "\"15_to_25\" INTEGER, "
                 + "\"25_to_45\" INTEGER, "
@@ -211,6 +213,7 @@ public class SQLInterface {
             stmt.execute(createStopTimesTable);
             stmt.execute(createTransfersTable);
             stmt.execute(createTripsTable);
+            stmt.execute(createDemographicsTable);
             stmt.execute(createIndexes);
 
             // Close the statement
@@ -502,6 +505,23 @@ public class SQLInterface {
             pstmt.setInt(2, postcode.getPostalCodeNumber());
             pstmt.setDouble(3, postcode.getCoordinate().getLongitude());
             pstmt.setDouble(4, postcode.getCoordinate().getLatitude());
+            pstmt.executeUpdate();
+        }
+    }
+
+    public static void insertDemographic(HikariDataSource datasource, Demographic demographic)
+            throws SQLException {
+        String sql = "INSERT OR IGNORE INTO demographic( key, total, up_to_15, 15_to_25, 25_to_45, 45_to_65, 65_and_older) VALUES(?, ?, ?, ?, ?, ?, ?);";
+
+        try (Connection connection = datasource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, demographic.getPostCode());
+            pstmt.setInt(2, demographic.getTotal());
+            pstmt.setInt(3, demographic.getUpTo15());
+            pstmt.setDouble(4, demographic.getFrom15To25());
+            pstmt.setDouble(5, demographic.getFrom25To45());
+            pstmt.setDouble(6, demographic.getFrom45To65());
+            pstmt.setDouble(7, demographic.getOlderThan65());
             pstmt.executeUpdate();
         }
     }
