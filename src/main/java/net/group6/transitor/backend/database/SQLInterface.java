@@ -167,6 +167,15 @@ public class SQLInterface {
                 + "FOREIGN KEY (route_id) REFERENCES busroutes(route_id), "
                 + "FOREIGN KEY (shape_id) REFERENCES shapes(shape_id) DEFERRABLE INITIALLY DEFERRED);";
 
+        String createDemographicsTable = "CREATE TABLE IF NOT EXISTS demographics ("
+                + "key INTEGER PRIMARY KEY, "
+                + "up_to_15 INTEGER, "
+                + "\"15_to_25\" INTEGER, "
+                + "\"25_to_45\" INTEGER, "
+                + "\"45_to_65\" INTEGER, "
+                + "\"65_and_older\" INTEGER, "
+                + "FOREIGN KEY (key) REFERENCES postcodes(key));";
+
         String createIndexes = "CREATE INDEX IF NOT EXISTS idx_stops_lat_lon ON stops(stop_lat, stop_lon);"
                 + "CREATE INDEX IF NOT EXISTS idx_busroutes_agency_id ON busroutes(agency_id);"
                 + "CREATE INDEX IF NOT EXISTS idx_stoptimes_trip_id ON stoptimes(trip_id);"
