@@ -1,7 +1,6 @@
 package net.group6.transitor.backend.socioeconomic;
 
 import net.group6.transitor.backend.models.postcode.PostCode;
-import net.group6.transitor.backend.models.routing.Coordinate;
 
 public class SocioEconomicArea {
     private PostCode postCode;
@@ -17,7 +16,7 @@ public class SocioEconomicArea {
     public PostCode getPostCode() {
         return postCode;
     }
-    
+
     public double getScore() {
         return score;
     }
