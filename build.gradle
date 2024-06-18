@@ -10,6 +10,12 @@ javafx {
     modules = [ 'javafx.controls', 'javafx.fxml', 'javafx.swing']
 }
 
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17) // replace 17 with your desired JDK version
+    }
+}
+
 test {
     useJUnitPlatform()
     jvmArgs = ['-Xms2g', '-Xmx8g']
