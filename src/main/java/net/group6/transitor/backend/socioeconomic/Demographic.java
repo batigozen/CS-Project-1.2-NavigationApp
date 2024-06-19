@@ -13,6 +13,7 @@ public class Demographic {
     
     public Demographic(String postCode,int total, int upTo15, int from15To25, int from25To45, int from45To65, int olderThan65) {
         this.postCode = postCode;
+        this.total = total;
         this.upTo15 = upTo15;
         this.from15To25 = from15To25;
         this.from25To45 = from25To45;

@@ -15,7 +15,13 @@ import net.group6.transitor.utils.Utils;
 public class CSVInterface {
     private final static int REMOVE_HEADER_1 = 1;
     private final static int REMOVE_HEADER_3 = 3;
-
+    
+    /**
+     * Read the demographics from the CSV file
+     * 
+     * @param filePath Path to the file that contains demographics
+     * @return Return the list of demographics
+     */
     public static List<Demographic> readDemographics(String filePath) throws IOException {
         List<Demographic> demographics = new ArrayList<>();
         String[][] data = openAndReadCSV(filePath, REMOVE_HEADER_3);
@@ -34,7 +40,6 @@ public class CSVInterface {
 
         return demographics;
     }
-
     /**
      * Read the postal codes from the CSV file
      * 

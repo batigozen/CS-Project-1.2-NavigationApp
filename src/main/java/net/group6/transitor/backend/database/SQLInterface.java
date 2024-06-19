@@ -171,7 +171,7 @@ public class SQLInterface {
                 + "FOREIGN KEY (route_id) REFERENCES busroutes(route_id), "
                 + "FOREIGN KEY (shape_id) REFERENCES shapes(shape_id) DEFERRABLE INITIALLY DEFERRED);";
 
-        String createDemographicsTable = "CREATE TABLE IF NOT EXISTS demographics ("
+        String createDemographicsTable = "CREATE TABLE IF NOT EXISTS demographic ("
                 + "key INTEGER PRIMARY KEY, "
                 + "total INTEGER, "
                 + "up_to_15 INTEGER, "
@@ -323,6 +323,11 @@ public class SQLInterface {
      */
     public static int getPostCodeCount(HikariDataSource dataSource) throws SQLException {
         String sql = "SELECT COUNT(*) FROM postcodes;";
+        return getCount(dataSource, sql);
+    }
+
+    public static int getDemographicCount(HikariDataSource dataSource) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM demographic;";
         return getCount(dataSource, sql);
     }
 
@@ -511,17 +516,17 @@ public class SQLInterface {
 
     public static void insertDemographic(HikariDataSource datasource, Demographic demographic)
             throws SQLException {
-        String sql = "INSERT OR IGNORE INTO demographic( key, total, up_to_15, 15_to_25, 25_to_45, 45_to_65, 65_and_older) VALUES(?, ?, ?, ?, ?, ?, ?);";
+        String sql = "INSERT OR IGNORE INTO demographic(key, total, up_to_15, \"15_to_25\", \"25_to_45\", \"45_to_65\", \"65_and_older\") VALUES(?, ?, ?, ?, ?, ?, ?);";
 
         try (Connection connection = datasource.getConnection();
                 PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setString(1, demographic.getPostCode());
             pstmt.setInt(2, demographic.getTotal());
             pstmt.setInt(3, demographic.getUpTo15());
-            pstmt.setDouble(4, demographic.getFrom15To25());
-            pstmt.setDouble(5, demographic.getFrom25To45());
-            pstmt.setDouble(6, demographic.getFrom45To65());
-            pstmt.setDouble(7, demographic.getOlderThan65());
+            pstmt.setInt(4, demographic.getFrom15To25());
+            pstmt.setInt(5, demographic.getFrom25To45());
+            pstmt.setInt(6, demographic.getFrom45To65());
+            pstmt.setInt(7, demographic.getOlderThan65());
             pstmt.executeUpdate();
         }
     }
