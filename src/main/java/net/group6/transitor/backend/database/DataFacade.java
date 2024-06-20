@@ -280,6 +280,10 @@ public class DataFacade {
         return SQLInterface.getDirectConnections(postcodesDataSource, startStops, endStops, startTime);
     }
 
+    // public List<BusConnection> getIndirectConnections(List<Stop> startStops, List<Stop> endStops, LocalTime startTime) {
+
+    // }
+
     /**
      * Get all bus stops within a certain radius
      * 

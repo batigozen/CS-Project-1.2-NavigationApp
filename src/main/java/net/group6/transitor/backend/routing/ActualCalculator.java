@@ -11,7 +11,6 @@ import com.graphhopper.util.shapes.GHPoint;
 import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.logic.HopperController;
 import net.group6.transitor.backend.models.routing.Coordinate;
-import net.group6.transitor.backend.models.routing.RouteConfig;
 import net.group6.transitor.utils.Logger;
 
 import java.util.ArrayList;
@@ -26,8 +25,8 @@ import java.util.List;
  */
 public class ActualCalculator extends DistanceCalculator {
 
-    public ActualCalculator(RouteConfig routeConfig) {
-        super(routeConfig);
+    public ActualCalculator() {
+        super();
     }
 
     /**

@@ -36,7 +36,7 @@ import net.group6.transitor.backend.errors.ServiceDownException;
 import net.group6.transitor.backend.logic.ConfigController;
 import net.group6.transitor.backend.logic.HopperController;
 import net.group6.transitor.backend.logic.Router;
-import net.group6.transitor.backend.logic.bus_connections.BusNetworkGraph;
+import net.group6.transitor.backend.logic.bus_connections.BusNetworkManager;
 import net.group6.transitor.frontend.handlers.RouteList;
 import net.group6.transitor.frontend.handlers.SocioList;
 import net.group6.transitor.frontend.handlers.StyleHandler;
@@ -405,7 +405,7 @@ public class Controller implements Initializable {
 
         HikariDataSource source = database.getPostcodesDataSource();
 
-        BusNetworkGraph busNetworkGraph = new BusNetworkGraph(source);
+        BusNetworkManager busNetworkGraph = new BusNetworkManager(source);
         if(busNetworkGraph.isCached()) {
             busNetworkGraph.load();
         } else {
@@ -419,12 +419,13 @@ public class Controller implements Initializable {
             }
         }
 
-        try {
-            busNetworkGraph.exportGraphToPNG("nice");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        // try {
+        //     busNetworkGraph.exportGraphToPNG("nice");
+        // } catch (IOException e) {
+        //     e.printStackTrace();
+        // }
             
+        busNetworkGraph.demo(database);
     }
 
     /**
@@ -519,7 +520,7 @@ public class Controller implements Initializable {
                 LocalTime startTime = LocalTime.now();
 
                 RouteConfig routeConfig = new RouteConfig(from, to, selectedTransportationType, selectedDistanceType,
-                        RouteType.DIRECT, startTime);
+                        RouteType.INDIRECT, startTime);
 
                 // Calculate Route
                 Router router = new Router(database);

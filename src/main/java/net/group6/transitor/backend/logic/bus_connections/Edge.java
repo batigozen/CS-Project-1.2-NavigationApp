@@ -32,6 +32,10 @@ public class Edge {
         this.routeIds.add(routeId);
     }
 
+    public boolean isByBus() {
+        return routeIds != null;
+    }
+
     @Override
     public String toString() {
         return "Edge{" +
