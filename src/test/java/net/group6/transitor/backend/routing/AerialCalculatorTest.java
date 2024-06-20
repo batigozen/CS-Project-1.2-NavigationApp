@@ -2,6 +2,7 @@ package net.group6.transitor.backend.routing;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThrows;
 
+import java.time.LocalTime;
 import java.util.LinkedList;
 
 import org.junit.Before;
@@ -17,7 +18,6 @@ import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 public class AerialCalculatorTest {
 
     private AerialCalculator calculator;
-    private RouteConfig routeConfig;
 
     @Before
     public void setUp() {
@@ -27,10 +27,9 @@ public class AerialCalculatorTest {
         PostCode to = new PostCode("6229HS",6229,coordinateTo);    
         TransportType transportType = TransportType.WALK;  
         DistanceType distanceType = DistanceType.AERIAL;   
-        RouteType routeType = RouteType.DIRECT;            
-
-        routeConfig = new RouteConfig(from, to, transportType, distanceType, routeType);
-        calculator = new AerialCalculator(routeConfig);
+        RouteType routeType = RouteType.DIRECT;        
+        LocalTime startTime = LocalTime.now();    
+        calculator = new AerialCalculator();
     }
 
     @Test

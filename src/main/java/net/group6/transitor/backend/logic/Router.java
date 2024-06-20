@@ -7,6 +7,7 @@ import java.util.*;
 import net.group6.transitor.backend.models.bus.BusRoute;
 import net.group6.transitor.backend.models.bus.Stop;
 import net.group6.transitor.backend.models.routing.*;
+import net.group6.transitor.backend.models.routing.RouteConfig.RouteType;
 import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 import net.group6.transitor.backend.database.DataFacade;
 import net.group6.transitor.backend.errors.NoRouteFoundException;
@@ -24,11 +25,61 @@ public class Router {
 
     public Route computeRoute(RouteConfig routeConfig) throws NoRouteFoundException, IOException, SQLException {
         if (routeConfig.transportType == TransportType.BUS) {
-            return computeBusRoute(routeConfig);
+            if(routeConfig.routeType == RouteType.DIRECT)
+                return computeBusRoute(routeConfig);
+            else return computeIndirectBusRoute(routeConfig);
         } else {
             return computeOtherRoute(routeConfig);
         }
     }
+
+
+
+    private Route computeIndirectBusRoute(RouteConfig routeConfig) throws IOException, SQLException, NoRouteFoundException {
+        return null;
+        // Logger.error("COMPUTING INDIRECT BUS ROUTE");
+
+        // int maxRadius = (int) (config.calculator.busStopRadius * 1000); // Maximum radius in meters
+        // int radiusIncrement = 200; // Radius increment in meters
+
+        // List<Stop> startStops;
+        // List<Stop> endStops;
+
+        // int currentRadius = maxRadius;
+
+        // while (currentRadius <= maxRadius) {
+        //     Logger.info("Finding stops within radius: " + currentRadius + " meters");
+
+        //     // Find nearby start and end stops within the current radius
+        //     startStops = data.getStopsWithinRadius(routeConfig.from.getCoordinate(), currentRadius);
+        //     endStops = data.getStopsWithinRadius(routeConfig.to.getCoordinate(), currentRadius);
+
+        //     if (!startStops.isEmpty() && !endStops.isEmpty()) {
+        //         // Fetch direct connections
+        //         List<BusConnection> connections = data.getIndirectConnections(startStops, endStops,
+        //                 routeConfig.startTime);
+
+        //         if (!connections.isEmpty()) {
+        //             // Sort connections by departure time to find the earliest one
+        //             connections.sort(Comparator.comparing(BusConnection::getDepartureTime));
+
+        //             BusConnection bestConnection = connections.get(0);
+
+        //             return buildDirectRoute(bestConnection, routeConfig);
+        //         }
+        //     }
+
+        //     // Increase the radius and try again if no valid route has been found
+        //     currentRadius += radiusIncrement;
+        // }
+
+        // throw new NoRouteFoundException("No direct bus routes found within the maximum radius.");
+    }
+
+
+    // private Route computeBusTransfersRoute(RouteConfig routeConfig) throws IOException, SQLException, NoRouteFoundException {
+
+    // }
 
     /**
      * Computes the bus route using direct connections between start and end stops.
@@ -120,7 +171,7 @@ public class Router {
                 arrivalStationName, route);
 
         // Calculate walk paths to and from bus route using the RouteConfig
-        DistanceCalculator calculator = new ActualCalculator(routeConfig);
+        DistanceCalculator calculator = new ActualCalculator();
         Path fromWalk = computeOtherPath(calculator, routeConfig.from.getCoordinate(), firstStopCoordinate,
                 RouteConfig.TransportType.WALK, routeConfig.from.getPostalCode(), departureStationName);
 
@@ -176,10 +227,10 @@ public class Router {
         DistanceCalculator calculator;
         switch (routeConfig.distanceType) {
             case AERIAL:
-                calculator = new AerialCalculator(routeConfig);
+                calculator = new AerialCalculator();
                 break;
             case ACTUAL:
-                calculator = new ActualCalculator(routeConfig);
+                calculator = new ActualCalculator();
                 break;
             default:
                 throw new IllegalArgumentException("Invalid distance type");

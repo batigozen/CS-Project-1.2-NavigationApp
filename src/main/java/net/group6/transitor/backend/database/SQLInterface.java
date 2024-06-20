@@ -8,19 +8,16 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Time;
 import java.time.LocalTime;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
+
 import com.zaxxer.hikari.HikariDataSource;
 
 import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.models.bus.*;
 import net.group6.transitor.backend.models.postcode.*;
 import net.group6.transitor.backend.models.routing.*;
+import net.group6.transitor.backend.socioeconomic.Demographic;
 import net.group6.transitor.utils.Logger;
 import net.group6.transitor.utils.Utils;
 
@@ -29,6 +26,8 @@ import net.group6.transitor.utils.Utils;
  * database.
  */
 public class SQLInterface {
+
+    public static final double MAX_LAT = 100, MIN_LAT = 1, MAX_LON = 100, MIN_LON = 1;
 
     /**
      * Creates the necessary directory for the database file.
@@ -167,6 +166,16 @@ public class SQLInterface {
                 + "FOREIGN KEY (route_id) REFERENCES busroutes(route_id), "
                 + "FOREIGN KEY (shape_id) REFERENCES shapes(shape_id) DEFERRABLE INITIALLY DEFERRED);";
 
+        String createDemographicsTable = "CREATE TABLE IF NOT EXISTS demographic ("
+                + "key TEXT PRIMARY KEY, "
+                + "total INTEGER, "
+                + "up_to_15 INTEGER, "
+                + "\"15_to_25\" INTEGER, "
+                + "\"25_to_45\" INTEGER, "
+                + "\"45_to_65\" INTEGER, "
+                + "\"65_and_older\" INTEGER, "
+                + "FOREIGN KEY (key) REFERENCES postcodes(key));";
+
         String createIndexes = "CREATE INDEX IF NOT EXISTS idx_stops_lat_lon ON stops(stop_lat, stop_lon);"
                 + "CREATE INDEX IF NOT EXISTS idx_busroutes_agency_id ON busroutes(agency_id);"
                 + "CREATE INDEX IF NOT EXISTS idx_stoptimes_trip_id ON stoptimes(trip_id);"
@@ -199,6 +208,7 @@ public class SQLInterface {
             stmt.execute(createStopTimesTable);
             stmt.execute(createTransfersTable);
             stmt.execute(createTripsTable);
+            stmt.execute(createDemographicsTable);
             stmt.execute(createIndexes);
 
             // Close the statement
@@ -308,6 +318,18 @@ public class SQLInterface {
      */
     public static int getPostCodeCount(HikariDataSource dataSource) throws SQLException {
         String sql = "SELECT COUNT(*) FROM postcodes;";
+        return getCount(dataSource, sql);
+    }
+
+    /**
+     * return the number of postcodes for which demographics data exists
+     *
+     * @param dataSource the data source
+     * @return the count
+     * @throws SQLException if an SQL exception occurs
+     */
+    public static int getDemographicCount(HikariDataSource dataSource) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM demographic;";
         return getCount(dataSource, sql);
     }
 
@@ -494,6 +516,23 @@ public class SQLInterface {
         }
     }
 
+    public static void insertDemographic(HikariDataSource datasource, Demographic demographic)
+            throws SQLException {
+        String sql = "INSERT OR IGNORE INTO demographic(key, total, up_to_15, \"15_to_25\", \"25_to_45\", \"45_to_65\", \"65_and_older\") VALUES(?, ?, ?, ?, ?, ?, ?);";
+
+        try (Connection connection = datasource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, demographic.getPostCode());
+            pstmt.setInt(2, demographic.getTotal());
+            pstmt.setInt(3, demographic.getUpTo15());
+            pstmt.setInt(4, demographic.getFrom15To25());
+            pstmt.setInt(5, demographic.getFrom25To45());
+            pstmt.setInt(6, demographic.getFrom45To65());
+            pstmt.setInt(7, demographic.getOlderThan65());
+            pstmt.executeUpdate();
+        }
+    }
+
     /**
      * Inserts a neighborhood into the database.
      *
@@ -641,6 +680,189 @@ public class SQLInterface {
             }
         }
         return postcodes;
+    }
+
+    // Method to retrieve the next available stop time from existing stop times
+    public static StopTime getNextStopTime(Map<Integer, StopTime> stopTimes, String stopId, Set<Integer> routeIds, String currentTime, boolean isDeparture) {
+        String timeColumn = isDeparture ? "departureTime" : "arrivalTime";
+
+        // Filter stop times based on the provided stopId, routeIds, and currentTime
+        List<StopTime> filteredStopTimes = stopTimes.values().stream()
+                .filter(st -> st.getStopId().equals(stopId) && 
+                              (routeIds == null || routeIds.contains(st.getTripId())) && 
+                              isTimeAfter(st, currentTime, isDeparture))
+                .sorted(Comparator.comparing(st -> isDeparture ? st.getDepartureTime() : st.getArrivalTime()))
+                .collect(Collectors.toList());
+
+        // Return the first filtered stop time or null if not found
+        return filteredStopTimes.isEmpty() ? null : filteredStopTimes.get(0);
+    }
+
+    // Helper method to check if the stop time is after the current time
+    private static boolean isTimeAfter(StopTime stopTime, String currentTime, boolean isDeparture) {
+        String time = isDeparture ? stopTime.getDepartureTime() : stopTime.getArrivalTime();
+        return time.compareTo(currentTime) > 0;
+    }
+
+    public static Map<Integer, Trip> readTrips(HikariDataSource dataSource) throws SQLException {
+        Map<Integer, Trip> trips = new HashMap<>();
+        String sql = "SELECT t.* FROM stoptimes s JOIN stops s2 ON s.stop_id = s2.stop_id " +
+                "JOIN trips t ON t.trip_id = s.trip_id  WHERE s2.stop_name LIKE \"Maastricht%\"";
+
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(sql);
+                ResultSet rs = pstmt.executeQuery()) {
+            while (rs.next()) {
+                Trip trip = new Trip(
+                        rs.getInt("route_id"),
+                        rs.getInt("service_id"),
+                        rs.getInt("trip_id"),
+                        rs.getString("realtime_trip_id"),
+                        rs.getString("trip_headsign"),
+                        rs.getString("trip_short_name"),
+                        rs.getString("trip_long_name"),
+                        rs.getInt("direction_id"),
+                        rs.getString("block_id"),
+                        rs.getInt("shape_id"),
+                        rs.getInt("wheelchair_accessible"),
+                        rs.getInt("bikes_allowed"));
+                trips.put(trip.getTripId(), trip);
+            }
+        }
+        return trips;
+    }
+
+    public static Map<String, Stop> readStops(HikariDataSource dataSource) throws SQLException {
+        Map<String, Stop> stops = new HashMap<>();
+        String sql = "SELECT * FROM stops s WHERE " +
+                "s.stop_name LIKE \"Maastricht%\"";
+        // "stop_lat <= " + MAX_LAT + " AND stop_lat >= " + MIN_LAT + " AND stop_lon <=
+        // " + MAX_LON + " AND stop_lon >= " + MIN_LON + ";";
+
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(sql);
+                ResultSet rs = pstmt.executeQuery()) {
+            while (rs.next()) {
+                Stop stop = new Stop(
+                        rs.getString("stop_id"),
+                        rs.getInt("stop_code"),
+                        rs.getString("stop_name"),
+                        rs.getDouble("stop_lat"),
+                        rs.getDouble("stop_lon"),
+                        rs.getInt("location_type"),
+                        rs.getString("parent_station"),
+                        rs.getString("stop_timezone"),
+                        rs.getInt("wheelchair_boarding"),
+                        rs.getString("platform_code"),
+                        rs.getString("zone_id"));
+                stops.put(stop.getStopId(), stop);
+            }
+        }
+        return stops;
+    }
+
+    public static Map<Integer, StopTime> readStopTimes(HikariDataSource dataSource) throws SQLException {
+        Map<Integer, StopTime> stopTimes = new HashMap<>();
+        String sql = "SELECT s.* FROM stoptimes s JOIN stops s2 ON s.stop_id = s2.stop_id " +
+                "WHERE s2.stop_name LIKE \"Maastricht%\"";
+        // "WHERE stop_lat <= " + MAX_LAT + " AND stop_lat >= " + MIN_LAT + " AND
+        // stop_lon <= " + MAX_LON + " AND stop_lon >= " + MIN_LON + ";";
+
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(sql);
+                ResultSet rs = pstmt.executeQuery()) {
+            while (rs.next()) {
+                StopTime stopTime = new StopTime(
+                        rs.getInt("trip_id"),
+                        rs.getInt("stop_sequence"),
+                        rs.getString("stop_id"),
+                        rs.getString("stop_headsign"),
+                        rs.getString("arrival_time"),
+                        rs.getString("departure_time"),
+                        rs.getInt("pickup_type"),
+                        rs.getInt("drop_off_type"),
+                        rs.getInt("timepoint"),
+                        rs.getDouble("shape_dist_traveled"),
+                        rs.getDouble("fare_units_traveled"));
+
+                int compositeKey = Objects.hash(stopTime.getTripId(), stopTime.getStopSequence());
+                stopTimes.put(compositeKey, stopTime);
+
+            }
+        }
+        return stopTimes;
+    }
+
+    public static Map<Integer, BusRoute> readBusRoutes(HikariDataSource dataSource) throws SQLException {
+        Map<Integer, BusRoute> busRoutes = new HashMap<>();
+        String sql = "SELECT * FROM busroutes;";
+
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(sql);
+                ResultSet rs = pstmt.executeQuery()) {
+            while (rs.next()) {
+                BusRoute busRoute = new BusRoute(
+                        rs.getInt("route_id"),
+                        rs.getString("agency_id"),
+                        rs.getString("route_short_name"),
+                        rs.getString("route_long_name"),
+                        rs.getString("route_desc"),
+                        rs.getInt("route_type"),
+                        rs.getString("route_color"),
+                        rs.getString("route_text_color"),
+                        rs.getString("route_url"));
+                busRoutes.put(busRoute.getRouteId(), busRoute);
+            }
+        }
+        return busRoutes;
+    }
+
+    public static BusRoute getBusRouteById(HikariDataSource dataSource, int routeId) throws SQLException {
+        String sqlBusRoute = "SELECT route_id, agency_id, route_short_name, route_long_name, route_desc, "
+                + "route_type, route_color, route_text_color, route_url "
+                + "FROM busroutes WHERE route_id = ?";
+
+        // Fetch the BusRoute details using the route_id
+        try (Connection conn = dataSource.getConnection();
+                PreparedStatement pstmtBusRoute = conn.prepareStatement(sqlBusRoute)) {
+            pstmtBusRoute.setInt(1, routeId);
+            ResultSet rsBusRoute = pstmtBusRoute.executeQuery();
+
+            if (rsBusRoute.next()) {
+                String routeDesc = rsBusRoute.getString("route_desc");
+                if (routeDesc == null || routeDesc.isEmpty()) {
+                    routeDesc = "No description available";
+                }
+
+                String routeColor = rsBusRoute.getString("route_color");
+                if (routeColor == null || routeColor.isEmpty()) {
+                    routeColor = Utils.getRandomColor();
+                }
+
+                String routeTextColor = rsBusRoute.getString("route_text_color");
+                if (routeTextColor == null || routeTextColor.isEmpty()) {
+                    routeTextColor = Utils.getRandomColor();
+                }
+
+                String routeUrl = rsBusRoute.getString("route_url");
+                if (routeUrl == null || routeUrl.isEmpty()) {
+                    routeUrl = "No URL available";
+                }
+
+                return new BusRoute(
+                        rsBusRoute.getInt("route_id"),
+                        rsBusRoute.getString("agency_id"),
+                        rsBusRoute.getString("route_short_name"),
+                        rsBusRoute.getString("route_long_name"),
+                        routeDesc,
+                        rsBusRoute.getInt("route_type"),
+                        routeColor,
+                        routeTextColor,
+                        routeUrl);
+            } else {
+                throw new SQLException("No bus route found for route_id: " + routeId);
+            }
+        }
     }
 
     /**

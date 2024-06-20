@@ -7,28 +7,31 @@ import net.group6.transitor.backend.logic.SocioEconomicChecker;
 import net.group6.transitor.backend.models.postcode.PostCode;
 
 public class SocioEconomicTesting {
-    private static DataFacade dataFacade;
+    private DataFacade dataFacade;
+    private double radius;
 
-    static {
+    public SocioEconomicTesting(double radius) {
+        this.radius = radius;
+    }
+
+    public double[] getAverageValues() {
+
         try {
             dataFacade = new DataFacade(); // Ensure DataFacade is initialized
         } catch (Exception e) {
-            e.printStackTrace();
+            System.err.println("Data Facade Couldn't Initialized");
         }
-    }
 
-    public static void main(String[] args) {
+        double[] averageList = new double[3];
+
         double amenityCount = 0;
         double shopCount = 0;
         double tourismCount = 0;
 
         try {
-            List<PostCode> postCodes = dataFacade.getAllPostCodes(); // This method needs to be implemented in
-                                                                     // DataFacade
+            List<PostCode> postCodes = dataFacade.getAllPostCodes();
             for (PostCode postCode : postCodes) {
-                SocioEconomicChecker checker = new SocioEconomicChecker(postCode.getPostalCode(), 1.0); // Assume radius
-                                                                                                        // is 1.0
-                // km
+                SocioEconomicChecker checker = new SocioEconomicChecker(postCode.getPostalCode(), this.radius);
 
                 amenityCount += checker.getAmenityCount();
                 shopCount += checker.getShopCount();
@@ -41,11 +44,16 @@ public class SocioEconomicTesting {
             double averageShop = shopCount / size;
             double averageTourism = tourismCount / size;
 
-            System.out.println("Average Amenity: " + averageAmenity + "\nAverage Shop: " + averageShop
-                    + "\nAverage Tourism: " + averageTourism);
+            averageList[0] = averageAmenity;
+            averageList[1] = averageShop;
+            averageList[2] = averageTourism;
 
         } catch (Exception e) {
             e.printStackTrace();
         }
+
+        return averageList;
     }
+
+
 }

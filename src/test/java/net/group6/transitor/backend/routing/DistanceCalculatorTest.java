@@ -46,6 +46,7 @@ package net.group6.transitor.backend.routing;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.time.LocalTime;
 import java.util.LinkedList;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -54,6 +55,8 @@ import org.junit.jupiter.api.Test;
 import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.models.postcode.PostCode;
 import net.group6.transitor.backend.models.routing.Coordinate;
+import net.group6.transitor.backend.models.routing.Path;
+import net.group6.transitor.backend.models.routing.Route;
 import net.group6.transitor.backend.models.routing.RouteConfig;
 import net.group6.transitor.backend.models.routing.RouteConfig.DistanceType;
 import net.group6.transitor.backend.models.routing.RouteConfig.RouteType;
@@ -63,6 +66,12 @@ class DistanceCalculatorTest {
 
     private RouteConfig routeConfig;
     private DistanceCalculator distanceCalculator;
+
+    public class RouteTest {
+    private Route route;
+    private LinkedList<Path> paths;
+    private RouteConfig routeConfig;
+    private LocalTime startTime;
 
     @BeforeEach
     public void setUp() {
@@ -75,8 +84,18 @@ class DistanceCalculatorTest {
         DistanceType distanceType = DistanceType.ACTUAL;
         RouteType routeType = RouteType.DIRECT;
 
-        routeConfig = new RouteConfig(from,to,TransportType.WALK,DistanceType.ACTUAL,RouteType.DIRECT,null);
-        distanceCalculator = new DistanceCalculator(routeConfig) {
+        LocalTime starTime = LocalTime.now();
+        paths = new LinkedList<>();
+
+        routeConfig = new RouteConfig(new PostCode("12345", 12345, null), new PostCode("67890", 67890, null),
+                RouteConfig.TransportType.BUS, RouteConfig.DistanceType.ACTUAL, RouteConfig.RouteType.DIRECT, startTime);
+
+        paths.add(new Path(new LinkedList<>(), 10.0, 20.0, RouteConfig.TransportType.BUS, "A", "B"));
+        paths.add(new Path(new LinkedList<>(), 15.0, 25.0, RouteConfig.TransportType.BUS, "A", "B"));
+
+        route = new Route(paths, routeConfig);
+
+        distanceCalculator = new DistanceCalculator() {
             @Override
             public double getDistance(LinkedList<Coordinate> coordinates) {
                 return 0;
@@ -106,7 +125,6 @@ class DistanceCalculatorTest {
     void testGetRoute() {
         Coordinate coord1 = new Coordinate(0, 0);
         Coordinate coord2 = new Coordinate(1, 1);
-        DistanceCalculator distanceCalculator = new DistanceCalculator(null);
         assertThrows(NoRouteFoundException.class, () -> {
             distanceCalculator.getRoute(coord1, coord2);
         });
@@ -119,7 +137,6 @@ class DistanceCalculatorTest {
         double lat2 = 1;
         double lon2 = 1;
         double expectedDistance = 157.225; // Expected distance in km
-        DistanceCalculator distanceCalculator = new DistanceCalculatorImpl(null);
         double actualDistance = distanceCalculator.haversine(lat1, lon1, lat2, lon2);
         assertEquals(expectedDistance, actualDistance, 0.001);
     }
@@ -128,7 +145,6 @@ class DistanceCalculatorTest {
     void testCalcWalkingTime() {
         double distance = 10.0;
         double expectedTime = 7200.0; // Expected time in seconds
-        DistanceCalculator distanceCalculator = new DistanceCalculatorImpl(null);
         double actualTime = distanceCalculator.calcWalkingTime(distance);
         assertEquals(expectedTime, actualTime, 0.001);
     }
@@ -137,7 +153,6 @@ class DistanceCalculatorTest {
     void testCalcCyclingTime() {
         double distance = 10.0;
         double expectedTime = 1636.3636363636363; // Expected time in seconds
-        DistanceCalculator distanceCalculator = new DistanceCalculatorImpl(null);
         double actualTime = distanceCalculator.calcCyclingTime(distance);
         assertEquals(expectedTime, actualTime, 0.001);
     }
@@ -146,7 +161,6 @@ class DistanceCalculatorTest {
     void testCalcBusTime() {
         double distance = 10.0;
         double expectedTime = 1636.3636363636363; // Expected time in seconds
-        DistanceCalculator distanceCalculator = new DistanceCalculatorImpl(null);
         double actualTime = distanceCalculator.calcBusTime(distance);
         assertEquals(expectedTime, actualTime, 0.001);
     }
@@ -158,4 +172,5 @@ class DistanceCalculatorTest {
         String actualTime = DistanceCalculator.convertTimeSeconds(time);
         assertEquals(expectedTime, actualTime);
     }
-}
+}}
+

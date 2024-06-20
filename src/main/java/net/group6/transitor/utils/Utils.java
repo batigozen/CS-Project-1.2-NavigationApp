@@ -19,7 +19,7 @@ public class Utils {
      * @return Return the Postal Number
      */
     public static int getPostalCodeNumber(String postcode) {
-        return Integer.parseInt(postcode.substring(0, 4));
+        return Integer.valueOf(postcode.substring(0, 4));
     }
 
     /**

@@ -1,8 +1,12 @@
 package net.group6.transitor.frontend;
 
+import java.io.IOException;
 import java.net.URL;
+import java.sql.SQLException;
 import java.time.LocalTime;
 import java.util.ResourceBundle;
+
+import com.zaxxer.hikari.HikariDataSource;
 
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
@@ -23,6 +27,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.shape.SVGPath;
 import javafx.util.Duration;
 import net.group6.transitor.backend.database.DataFacade;
+import net.group6.transitor.backend.database.SQLInterface;
 import net.group6.transitor.backend.errors.InvalidPostCodeException;
 import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.errors.PostcodeNotFoundException;
@@ -31,6 +36,7 @@ import net.group6.transitor.backend.errors.ServiceDownException;
 import net.group6.transitor.backend.logic.ConfigController;
 import net.group6.transitor.backend.logic.HopperController;
 import net.group6.transitor.backend.logic.Router;
+import net.group6.transitor.backend.logic.bus_connections.BusNetworkManager;
 import net.group6.transitor.frontend.handlers.RouteList;
 import net.group6.transitor.frontend.handlers.SocioList;
 import net.group6.transitor.frontend.handlers.StyleHandler;
@@ -396,6 +402,30 @@ public class Controller implements Initializable {
     private void WalkButtonClick(ActionEvent event) {
         selectedTransportationType = TransportType.WALK;
         updateButtonStyle();
+
+        HikariDataSource source = database.getPostcodesDataSource();
+
+        BusNetworkManager busNetworkGraph = new BusNetworkManager(source);
+        if(busNetworkGraph.isCached()) {
+            busNetworkGraph.load();
+        } else {
+            try {
+                busNetworkGraph.init(SQLInterface.readTrips(source), 
+                SQLInterface.readStopTimes(source),
+                SQLInterface.readStops(source),
+                SQLInterface.readBusRoutes(source));
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+
+        // try {
+        //     busNetworkGraph.exportGraphToPNG("nice");
+        // } catch (IOException e) {
+        //     e.printStackTrace();
+        // }
+            
+        busNetworkGraph.demo(database);
     }
 
     /**
@@ -490,7 +520,7 @@ public class Controller implements Initializable {
                 LocalTime startTime = LocalTime.now();
 
                 RouteConfig routeConfig = new RouteConfig(from, to, selectedTransportationType, selectedDistanceType,
-                        RouteType.DIRECT, startTime);
+                        RouteType.INDIRECT, startTime);
 
                 // Calculate Route
                 Router router = new Router(database);

@@ -23,11 +23,9 @@ import net.group6.transitor.utils.Config;
  *      Bus Speed</a>
  */
 public abstract class DistanceCalculator {
-    protected RouteConfig routeConfig;
     protected Config config = ConfigController.getConfig();
 
-    public DistanceCalculator(RouteConfig routeConfig) {
-        this.routeConfig = routeConfig;
+    public DistanceCalculator() {
     }
 
     /**
