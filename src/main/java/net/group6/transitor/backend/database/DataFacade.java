@@ -20,6 +20,7 @@ import net.group6.transitor.backend.logic.ConfigController;
 import net.group6.transitor.backend.models.postcode.*;
 import net.group6.transitor.backend.models.routing.BusConnection;
 import net.group6.transitor.backend.models.routing.Coordinate;
+import net.group6.transitor.backend.socioeconomic.Demographic;
 import net.group6.transitor.backend.models.bus.*;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
@@ -72,6 +73,7 @@ public class DataFacade {
         SQLInterface.createTables(postcodesDataSource);
 
         // Check if dataset has already been loaded into the database
+        int demographicCount = SQLInterface.getDemographicCount(postcodesDataSource);
         int codesCount = SQLInterface.getPostCodeCount(postcodesDataSource);
         int neighborhoodsCount = SQLInterface.getNeighborhoodCount(postcodesDataSource);
         int districtCount = SQLInterface.getDistrictCount(postcodesDataSource);
@@ -89,7 +91,7 @@ public class DataFacade {
 
         // Check if postcode dataset has been loaded
         // TODO Beware of magin numbers!
-        if (codesCount < 2780 || districtCount < 7 || neighborhoodsCount < 44) {
+        if (codesCount < 2780 || districtCount < 7 || neighborhoodsCount < 44 || demographicCount < 2780) {
             // Load dataset
             loadCSVDataset();
         }
@@ -109,6 +111,13 @@ public class DataFacade {
      * Should run only once.
      */
     public void loadCSVDataset() throws IOException, SQLException {
+        //Load Demographics
+        List<Demographic> demographics = CSVInterface.readDemographics(config.datasets.demographics);
+
+        for (Demographic demographic : demographics) {
+            SQLInterface.insertDemographic(postcodesDataSource, demographic);
+        }
+
         // Load Postcodes
         List<PostCode> postcodes = CSVInterface.readPostcodes(config.datasets.postcodes.postcodes);
 
@@ -130,6 +139,10 @@ public class DataFacade {
         }
 
         // Dump to database
+        // for (Demographic demographic : demographics) {
+        //     SQLInterface.insertDemographic(postcodesDataSource, demographic);
+        // }
+
         for (District district : districts) {
             SQLInterface.insertDistrict(postcodesDataSource, district);
         }

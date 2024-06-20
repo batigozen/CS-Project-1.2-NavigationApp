@@ -4,9 +4,6 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;
 
-import net.group6.transitor.backend.logic.Tests.SocioEconomicTesting;
-// import net.group6.transitor.utils.Config.Map; // Remove this line
-
 import java.util.HashMap;
 import java.util.Map;
 import java.io.*;
@@ -108,6 +105,84 @@ public class SocioEconomicChecker {
 
     }
 
+    public double getScoreTwo(int amenityCount, int shopCount, int tourismCount, int ageAverage) {
+        double amenityWeight;
+        double shopWeight;
+        double tourismWeight;
+
+        if (ageAverage >= 0 && ageAverage <= 18) {
+            amenityWeight = 0.6;
+            shopWeight = 0.3;
+            tourismWeight = 0.1;
+        } else if (ageAverage > 18 && ageAverage <= 30) {
+            amenityWeight = 0.4;
+            shopWeight = 0.3;
+            tourismWeight = 0.3;
+        } else if (ageAverage > 30 && ageAverage <= 50) {
+            amenityWeight = 0.2;
+            shopWeight = 0.4;
+            tourismWeight = 0.4;
+        } else {
+            amenityWeight = 0.1;
+            shopWeight = 0.5;
+            tourismWeight = 0.4;
+        }
+
+        return (amenityCount * amenityWeight + shopCount * shopWeight + tourismCount * tourismWeight);
+    }
+
+    /*
+     * public double getRankTwo(double score) {
+     * // Calculate the average score for all post codes, then divide the current
+     * score
+     * return score / getAverageScore();
+     * }
+     */
+
+    /*
+     * private double getAverageScore() {
+     * double total = 0;
+     * 
+     * }
+     */
+
+    private int getAgeAverage() {
+        String csvFile = "datasets/demographics/CBS_2021_Maastricht_PostalCode_demographics.csv";
+        String line;
+        String cvsSplitBy = ";";
+
+        try (BufferedReader br = new BufferedReader(new FileReader(csvFile))) {
+            while ((line = br.readLine()) != null) {
+                String[] values = line.split(cvsSplitBy);
+                if (values[0].equals(this.postCode)) {
+                    // Parse the number of people in each age group
+                    int upTo15 = Integer.parseInt(values[4]);
+                    int from15To25 = Integer.parseInt(values[5]);
+                    int from25To45 = Integer.parseInt(values[6]);
+                    int from45To65 = Integer.parseInt(values[7]);
+                    int above65 = Integer.parseInt(values[8]);
+
+                    // Calculate the total population for this postal code
+                    int total = upTo15 + from15To25 + from25To45 + from45To65 + above65;
+
+                    // Following if statement is to avoid any errors
+                    if (total == 0) {
+                        return 0;
+                    }
+
+                    // Calculate the weighted average age
+                    double averageAge = (upTo15 * 7.5 + from15To25 * 20 + from25To45 * 35 + from45To65 * 55
+                            + above65 * 70) / total;
+
+                    return (int) averageAge;
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return 0;
+    }
+
     /**
      * Helper method to count features from a GeoJSON file.
      *
@@ -139,6 +214,14 @@ public class SocioEconomicChecker {
         return count;
     }
 
+    public String getPostCode() {
+        return postCode;
+    }
+
+    public void setPostCode(String postCode) {
+        this.postCode = postCode;
+    }
+
     // For test purposes:
     public static void main(String[] args) {
         SocioEconomicChecker sc = new SocioEconomicChecker("6229GT", 1.0);
@@ -147,10 +230,17 @@ public class SocioEconomicChecker {
         int shopCount = sc.getShopCount();
         int tourismCount = sc.getTourismCount();
 
+        System.out.println("Postal code: " + sc.getPostCode());
         System.out.println("Total Shop In The Current Radius: " + shopCount);
         System.out.println("Total Tourism In The Current Radius: " + tourismCount);
         System.out.println("Total Amenity In The Current Radius: " + amenityCount);
 
-        System.out.println("Overall Rate: " + Math.floor(sc.getScore(amenityCount, shopCount, tourismCount)) + "/100");
+        System.out
+                .println("\nOverall Rate: " + Math.floor(sc.getScore(amenityCount, shopCount, tourismCount)) + "/100");
+
+        System.out.println("\nScore: " + sc.getScoreTwo(amenityCount, shopCount, tourismCount, sc.getAgeAverage()));
+        // System.out.println(
+        // "Rank: " + sc.getRankTwo(sc.getScoreTwo(amenityCount, shopCount,
+        // tourismCount, sc.getAgeAverage())));
     }
 }

@@ -17,6 +17,7 @@ import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.models.bus.*;
 import net.group6.transitor.backend.models.postcode.*;
 import net.group6.transitor.backend.models.routing.*;
+import net.group6.transitor.backend.socioeconomic.Demographic;
 import net.group6.transitor.utils.Logger;
 import net.group6.transitor.utils.Utils;
 
@@ -165,6 +166,16 @@ public class SQLInterface {
                 + "FOREIGN KEY (route_id) REFERENCES busroutes(route_id), "
                 + "FOREIGN KEY (shape_id) REFERENCES shapes(shape_id) DEFERRABLE INITIALLY DEFERRED);";
 
+        String createDemographicsTable = "CREATE TABLE IF NOT EXISTS demographic ("
+                + "key TEXT PRIMARY KEY, "
+                + "total INTEGER, "
+                + "up_to_15 INTEGER, "
+                + "\"15_to_25\" INTEGER, "
+                + "\"25_to_45\" INTEGER, "
+                + "\"45_to_65\" INTEGER, "
+                + "\"65_and_older\" INTEGER, "
+                + "FOREIGN KEY (key) REFERENCES postcodes(key));";
+
         String createIndexes = "CREATE INDEX IF NOT EXISTS idx_stops_lat_lon ON stops(stop_lat, stop_lon);"
                 + "CREATE INDEX IF NOT EXISTS idx_busroutes_agency_id ON busroutes(agency_id);"
                 + "CREATE INDEX IF NOT EXISTS idx_stoptimes_trip_id ON stoptimes(trip_id);"
@@ -197,6 +208,7 @@ public class SQLInterface {
             stmt.execute(createStopTimesTable);
             stmt.execute(createTransfersTable);
             stmt.execute(createTripsTable);
+            stmt.execute(createDemographicsTable);
             stmt.execute(createIndexes);
 
             // Close the statement
@@ -306,6 +318,18 @@ public class SQLInterface {
      */
     public static int getPostCodeCount(HikariDataSource dataSource) throws SQLException {
         String sql = "SELECT COUNT(*) FROM postcodes;";
+        return getCount(dataSource, sql);
+    }
+
+    /**
+     * return the number of postcodes for which demographics data exists
+     *
+     * @param dataSource the data source
+     * @return the count
+     * @throws SQLException if an SQL exception occurs
+     */
+    public static int getDemographicCount(HikariDataSource dataSource) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM demographic;";
         return getCount(dataSource, sql);
     }
 
@@ -488,6 +512,23 @@ public class SQLInterface {
             pstmt.setInt(2, postcode.getPostalCodeNumber());
             pstmt.setDouble(3, postcode.getCoordinate().getLongitude());
             pstmt.setDouble(4, postcode.getCoordinate().getLatitude());
+            pstmt.executeUpdate();
+        }
+    }
+
+    public static void insertDemographic(HikariDataSource datasource, Demographic demographic)
+            throws SQLException {
+        String sql = "INSERT OR IGNORE INTO demographic(key, total, up_to_15, \"15_to_25\", \"25_to_45\", \"45_to_65\", \"65_and_older\") VALUES(?, ?, ?, ?, ?, ?, ?);";
+
+        try (Connection connection = datasource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, demographic.getPostCode());
+            pstmt.setInt(2, demographic.getTotal());
+            pstmt.setInt(3, demographic.getUpTo15());
+            pstmt.setInt(4, demographic.getFrom15To25());
+            pstmt.setInt(5, demographic.getFrom25To45());
+            pstmt.setInt(6, demographic.getFrom45To65());
+            pstmt.setInt(7, demographic.getOlderThan65());
             pstmt.executeUpdate();
         }
     }

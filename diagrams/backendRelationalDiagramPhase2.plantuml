@@ -33,6 +33,7 @@
             BusPath "1" --> "1" TransportType
             Path "1" --> "1" TransportType
             Route "1" --> "1" RouteConfig
+            Route "1" --> "*" Path
             RouteConfig "1" --> "*" PostCode
             RouteConfig "1" --> TransportType
             RouteConfig "1" --> DistanceType
