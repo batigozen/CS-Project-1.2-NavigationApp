@@ -1,0 +1,91 @@
+package net.group6.transitor.backend.logic.Tests;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.json.JSONTokener;
+
+import net.group6.transitor.backend.logic.AccessibilityCalculator;
+
+import java.io.FileInputStream;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class Counter {
+
+    private static String amenityFilePath = "src/main/java/net/group6/transitor/backend/logic/JsonFiles/amenity.geojson";
+    private static String shopFilePath = "src/main/java/net/group6/transitor/backend/logic/JsonFiles/shop.geojson";
+    private static String tourismFilePath = "src/main/java/net/group6/transitor/backend/logic/JsonFiles/tourism.geojson";
+
+    public double getTotalAverage() {
+        return ((double) getTotalAmenity() + (double) getTotalShop() + (double) getTotalTourism()) / 3;
+    }
+
+    public static int countFeatures(String filePath, String postCode, double radius) {
+        int count = 0;
+        try {
+            InputStream is = new FileInputStream(filePath);
+            JSONObject obj = new JSONObject(new JSONTokener(is));
+            JSONArray features = obj.getJSONArray("features");
+
+            for (int i = 0; i < features.length(); i++) {
+                JSONObject feature = features.getJSONObject(i);
+                JSONObject geometry = feature.getJSONObject("geometry");
+                JSONArray coordinates = geometry.getJSONArray("coordinates");
+
+                double longitude = coordinates.getDouble(0);
+                double latitude = coordinates.getDouble(1);
+
+                if (AccessibilityCalculator.isWithinRadius(postCode, latitude, longitude, radius)) {
+                    count++;
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return count;
+    }
+
+    public static int getTotalAmenity() {
+        return (getCount(amenityFilePath));
+    }
+
+    public static int getTotalShop() {
+        return (getCount(shopFilePath));
+    }
+
+    public static int getTotalTourism() {
+        return (getCount(tourismFilePath));
+    }
+
+    private static int getCount(String filePath) {
+        try {
+            // Read the JSON file content into a string
+            String content = new String(Files.readAllBytes(Paths.get(filePath)));
+
+            // Create a JSONObject from the string content
+            JSONObject jsonObject = new JSONObject(content);
+
+            // Get the 'features' array from the JSON object
+            JSONArray features = jsonObject.getJSONArray("features");
+
+            // The total number of amenities is the length of the 'features' array
+            int total = features.length();
+
+            return total;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return -1;
+        }
+    }
+
+    /*
+     * public static void main(String[] args) {
+     * 
+     * System.out.println(Counter.getTotalAmenity());
+     * System.out.println(Counter.getTotalShop());
+     * System.out.println(Counter.getTotalTourism());
+     * }
+     */
+}

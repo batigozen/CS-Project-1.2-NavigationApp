@@ -1,11 +1,11 @@
 package net.group6.transitor.backend.logic;
 
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.json.JSONTokener;
 
 import java.util.HashMap;
 import java.util.Map;
+
+import net.group6.transitor.backend.logic.Tests.Counter;
+
 import java.io.*;
 
 /**
@@ -67,7 +67,8 @@ public class SocioEconomicChecker {
      * @return the count of amenities within the specified radius.
      */
     public int getAmenityCount() {
-        return countFeatures("src/main/java/net/group6/transitor/backend/logic/JsonFiles/amenity.geojson");
+        return Counter.countFeatures("src/main/java/net/group6/transitor/backend/logic/JsonFiles/amenity.geojson",
+                this.postCode, this.radius);
     }
 
     /**
@@ -76,7 +77,8 @@ public class SocioEconomicChecker {
      * @return the count of shops within the specified radius.
      */
     public int getShopCount() {
-        return countFeatures("src/main/java/net/group6/transitor/backend/logic/JsonFiles/shop.geojson");
+        return Counter.countFeatures("src/main/java/net/group6/transitor/backend/logic/JsonFiles/shop.geojson",
+                this.postCode, this.radius);
     }
 
     /**
@@ -85,15 +87,20 @@ public class SocioEconomicChecker {
      * @return the count of tourism spots within the specified radius.
      */
     public int getTourismCount() {
-        return countFeatures("src/main/java/net/group6/transitor/backend/logic/JsonFiles/tourism.geojson");
+        return Counter.countFeatures("src/main/java/net/group6/transitor/backend/logic/JsonFiles/tourism.geojson",
+                this.postCode, this.radius);
     }
 
-    public double getScore(int amenityCount, int shopCount, int tourismCount) {
+    public double getScore() {
 
         Double[] averages = averagesMap.getOrDefault(radius, new Double[] { 1.0, 1.0, 1.0 });
         double averageAmenity = averages[0];
         double averageShop = averages[1];
         double averageTourism = averages[2];
+
+        double amenityCount = getAmenityCount();
+        double shopCount = getShopCount();
+        double tourismCount = getTourismCount();
 
         double amenityRate = amenityCount / averageAmenity;
         double shopRate = shopCount / averageShop;
@@ -105,10 +112,16 @@ public class SocioEconomicChecker {
 
     }
 
-    public double getScoreTwo(int amenityCount, int shopCount, int tourismCount, int ageAverage) {
+    public double getScoreTwo() {
+
+        int amenityCount = getAmenityCount();
+        int shopCount = getShopCount();
+        int tourismCount = getTourismCount();
+
         double amenityWeight;
         double shopWeight;
         double tourismWeight;
+        int ageAverage = getAgeAverage();
 
         if (ageAverage >= 0 && ageAverage <= 18) {
             amenityWeight = 0.6;
@@ -131,20 +144,11 @@ public class SocioEconomicChecker {
         return (amenityCount * amenityWeight + shopCount * shopWeight + tourismCount * tourismWeight);
     }
 
-    /*
-     * public double getRankTwo(double score) {
-     * // Calculate the average score for all post codes, then divide the current
-     * score
-     * return score / getAverageScore();
-     * }
-     */
-
-    /*
-     * private double getAverageScore() {
-     * double total = 0;
-     * 
-     * }
-     */
+    public double getRankTwo() {
+        // Calculate the average score for all post codes, then divide the current score
+        double score = getScoreTwo();
+        return score / Counter.getTotalAverage();
+    }
 
     private int getAgeAverage() {
         String csvFile = "datasets/demographics/CBS_2021_Maastricht_PostalCode_demographics.csv";
@@ -171,7 +175,8 @@ public class SocioEconomicChecker {
                     }
 
                     // Calculate the weighted average age
-                    double averageAge = (upTo15 * 7.5 + from15To25 * 20 + from25To45 * 35 + from45To65 * 55
+                    double averageAge = (upTo15 * 7.5 + from15To25 * 20 + from25To45 * 35 +
+                            from45To65 * 55
                             + above65 * 70) / total;
 
                     return (int) averageAge;
@@ -187,32 +192,9 @@ public class SocioEconomicChecker {
      * Helper method to count features from a GeoJSON file.
      *
      * @param filePath the path to the GeoJSON file containing the features.
+     * 
      * @return the count of features within the specified radius.
      */
-    private int countFeatures(String filePath) {
-        int count = 0;
-        try {
-            InputStream is = new FileInputStream(filePath);
-            JSONObject obj = new JSONObject(new JSONTokener(is));
-            JSONArray features = obj.getJSONArray("features");
-
-            for (int i = 0; i < features.length(); i++) {
-                JSONObject feature = features.getJSONObject(i);
-                JSONObject geometry = feature.getJSONObject("geometry");
-                JSONArray coordinates = geometry.getJSONArray("coordinates");
-
-                double longitude = coordinates.getDouble(0);
-                double latitude = coordinates.getDouble(1);
-
-                if (AccessibilityCalculator.isWithinRadius(this.postCode, latitude, longitude, this.radius)) {
-                    count++;
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return count;
-    }
 
     public String getPostCode() {
         return postCode;
@@ -224,7 +206,7 @@ public class SocioEconomicChecker {
 
     // For test purposes:
     public static void main(String[] args) {
-        SocioEconomicChecker sc = new SocioEconomicChecker("6229GT", 1.0);
+        SocioEconomicChecker sc = new SocioEconomicChecker("6211HD", 1.0);
 
         int amenityCount = sc.getAmenityCount();
         int shopCount = sc.getShopCount();
@@ -235,12 +217,9 @@ public class SocioEconomicChecker {
         System.out.println("Total Tourism In The Current Radius: " + tourismCount);
         System.out.println("Total Amenity In The Current Radius: " + amenityCount);
 
-        System.out
-                .println("\nOverall Rate: " + Math.floor(sc.getScore(amenityCount, shopCount, tourismCount)) + "/100");
+        System.out.println("\nOverall Rate: " + Math.floor(sc.getScore()) + "/100");
 
-        System.out.println("\nScore: " + sc.getScoreTwo(amenityCount, shopCount, tourismCount, sc.getAgeAverage()));
-        // System.out.println(
-        // "Rank: " + sc.getRankTwo(sc.getScoreTwo(amenityCount, shopCount,
-        // tourismCount, sc.getAgeAverage())));
+        System.out.println("\nScore: " + sc.getScoreTwo());
+        System.out.println("Rank: " + sc.getRankTwo());
     }
 }

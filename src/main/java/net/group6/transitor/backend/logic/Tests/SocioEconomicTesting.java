@@ -14,46 +14,84 @@ public class SocioEconomicTesting {
         this.radius = radius;
     }
 
-    public double[] getAverageValues() {
-
+    public void getBestCity() {
         try {
-            dataFacade = new DataFacade(); // Ensure DataFacade is initialized
+            dataFacade = new DataFacade();
         } catch (Exception e) {
             System.err.println("Data Facade Couldn't Initialized");
         }
 
-        double[] averageList = new double[3];
-
-        double amenityCount = 0;
-        double shopCount = 0;
-        double tourismCount = 0;
+        double maxScore = 0;
+        String maxPostCode = "";
 
         try {
             List<PostCode> postCodes = dataFacade.getAllPostCodes();
             for (PostCode postCode : postCodes) {
                 SocioEconomicChecker checker = new SocioEconomicChecker(postCode.getPostalCode(), this.radius);
-
-                amenityCount += checker.getAmenityCount();
-                shopCount += checker.getShopCount();
-                tourismCount += checker.getTourismCount();
+                if (checker.getScoreTwo() > maxScore) {
+                    maxScore = checker.getScoreTwo();
+                    maxPostCode = checker.getPostCode();
+                }
             }
 
-            int size = postCodes.size();
+            System.out.println("Max is " + maxPostCode + " with " + maxScore + " score.");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 
-            double averageAmenity = amenityCount / size;
-            double averageShop = shopCount / size;
-            double averageTourism = tourismCount / size;
+    public void getWorstCity() {
+        try {
+            dataFacade = new DataFacade();
+        } catch (Exception e) {
+            System.err.println("Data Facade Couldn't Initialized");
+        }
 
-            averageList[0] = averageAmenity;
-            averageList[1] = averageShop;
-            averageList[2] = averageTourism;
+        double minScore = Integer.MAX_VALUE;
+        String maxPostCode = "";
 
+        try {
+            List<PostCode> postCodes = dataFacade.getAllPostCodes();
+            for (PostCode postCode : postCodes) {
+                SocioEconomicChecker checker = new SocioEconomicChecker(postCode.getPostalCode(), this.radius);
+                if (checker.getScoreTwo() < minScore) {
+                    minScore = checker.getScoreTwo();
+                    maxPostCode = checker.getPostCode();
+                }
+            }
+
+            System.out.println("Min is " + maxPostCode + " with " + minScore + " score.");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void scoreForAll() {
+        try {
+            dataFacade = new DataFacade();
+        } catch (Exception e) {
+            System.err.println("Data Facade Couldn't Initialized");
+        }
+
+        try {
+            List<PostCode> postCodes = dataFacade.getAllPostCodes();
+            for (PostCode postCode : postCodes) {
+                SocioEconomicChecker checker = new SocioEconomicChecker(postCode.getPostalCode(), this.radius);
+                String curretnPostcode = checker.getPostCode();
+                double currentScore = checker.getRankTwo();
+
+                System.out.println(curretnPostcode + ": " + currentScore);
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }
 
-        return averageList;
     }
 
+    public static void main(String[] args) {
+        SocioEconomicTesting test = new SocioEconomicTesting(1);
+
+        test.getWorstCity();
+    }
 
 }

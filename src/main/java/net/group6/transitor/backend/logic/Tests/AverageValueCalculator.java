@@ -57,7 +57,30 @@ public class AverageValueCalculator {
         }
     }
 
+    public static void writeSocioMeasures() {
+        double[] list = { 0.25, 0.50, 0.75, 1.0, 2.0, 3.0, 4.0, 5.0 };
+
+        try (PrintWriter writer = new PrintWriter(new FileWriter("socio_measures.txt"))) {
+
+            List<PostCode> postCodes = dataFacade.getAllPostCodes();
+            for (PostCode postCode : postCodes) {
+                for (double radius : list) {
+                    SocioEconomicChecker checker = new SocioEconomicChecker(postCode.getPostalCode(), radius);
+
+                    int amenityCount = checker.getAmenityCount();
+                    int shopCount = checker.getShopCount();
+                    int tourismCount = checker.getTourismCount();
+
+                    writer.printf("%.2f, %s, %d, %d, %d%n", radius, postCode.getPostalCode(), amenityCount, shopCount,
+                            tourismCount);
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("Error writing to file: " + e.getMessage());
+        }
+    }
+
     public static void main(String[] args) {
-        AverageValueCalculator.writeAverageValues();
+        AverageValueCalculator.writeSocioMeasures();
     }
 }
