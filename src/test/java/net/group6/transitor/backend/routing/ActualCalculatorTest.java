@@ -27,7 +27,6 @@ import java.util.LinkedList;
 public class ActualCalculatorTest {
 
     private ActualCalculator calculator;
-    private RouteConfig routeConfig;
 
     @Before
     public void setUp() {
@@ -40,8 +39,7 @@ public class ActualCalculatorTest {
         DistanceType distanceType = DistanceType.ACTUAL;
         RouteType routeType = RouteType.DIRECT;
 
-        routeConfig = new RouteConfig(from,to,TransportType.WALK,DistanceType.ACTUAL,RouteType.DIRECT,null);
-        calculator = new ActualCalculator(routeConfig);
+        calculator = new ActualCalculator();
     }
 
     @Test

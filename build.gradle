@@ -33,7 +33,6 @@ tasks.test {
     testLogging {
         showStandardStreams = true
 
-        // More granular control: you can also configure it for specific test events
         events("passed", "skipped", "failed")
     }
 }

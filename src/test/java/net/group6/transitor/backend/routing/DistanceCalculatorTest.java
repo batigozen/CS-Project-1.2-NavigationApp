@@ -95,7 +95,7 @@ class DistanceCalculatorTest {
 
         route = new Route(paths, routeConfig);
 
-        distanceCalculator = new DistanceCalculator(routeConfig) {
+        distanceCalculator = new DistanceCalculator() {
             @Override
             public double getDistance(LinkedList<Coordinate> coordinates) {
                 return 0;

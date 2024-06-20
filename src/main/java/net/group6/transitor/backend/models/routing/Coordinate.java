@@ -15,8 +15,9 @@ public class Coordinate {
     /**
      * Create a new Coordinate instance
      * 
-     * @param longitude The longitude of the coordinate
      * @param latitude  The latitude of the coordinate
+     * @param longitude The longitude of the coordinate
+     *
      */
     public Coordinate(double latitude, double longitude) {
         this.longitude = longitude;
@@ -39,5 +40,9 @@ public class Coordinate {
      */
     public double getLatitude() {
         return latitude;
+    }
+
+    public String toString() {
+        return "lat: " + latitude + ", lon:" + longitude;
     }
 }

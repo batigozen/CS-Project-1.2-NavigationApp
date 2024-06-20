@@ -1,5 +1,7 @@
 package net.group6.transitor.backend.models.bus;
 
+import net.group6.transitor.backend.models.routing.Coordinate;
+
 public class Stop {
     private String stopId;
     private Integer stopCode;
@@ -129,6 +131,10 @@ public class Stop {
 
     public void setZoneId(String zoneId) {
         this.zoneId = zoneId;
+    }
+
+    public Coordinate getCoordinate() {
+        return new Coordinate(stopLat, stopLon);
     }
 
     @Override

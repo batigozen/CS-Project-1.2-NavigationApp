@@ -18,7 +18,6 @@ import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 public class AerialCalculatorTest {
 
     private AerialCalculator calculator;
-    private RouteConfig routeConfig;
 
     @Before
     public void setUp() {
@@ -30,9 +29,7 @@ public class AerialCalculatorTest {
         DistanceType distanceType = DistanceType.AERIAL;   
         RouteType routeType = RouteType.DIRECT;        
         LocalTime startTime = LocalTime.now();    
-
-        routeConfig = new RouteConfig(from, to, transportType, distanceType, routeType, startTime);
-        calculator = new AerialCalculator(routeConfig);
+        calculator = new AerialCalculator();
     }
 
     @Test
