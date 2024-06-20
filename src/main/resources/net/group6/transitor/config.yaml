@@ -24,6 +24,7 @@ calculator:
   walkingSpeed: 5.1
   cyclingSpeed: 22.0
   busSpeed: 27.0
+  useConnections: true
 rateLimit:
   dailyCapacity: 100
   hourlyCapacity: 40

@@ -118,38 +118,9 @@ public class MultipleFinder {
 
     private List<DynamicRoute> reconstructPath(Map<String, DynamicRoute> previousEdges, String end) {
         List<DynamicRoute> path = new ArrayList<>();
-        List<DynamicRoute> stack = new ArrayList<>();
-        Set<Integer> commonRoutes = new HashSet<>();
-
-        DynamicRoute currentRoute = previousEdges.get(end);
-        if (currentRoute != null) {
-            stack.add(currentRoute);
-            commonRoutes.addAll(currentRoute.getRouteIds());
-            end = currentRoute.getFromId();
-
-            while (previousEdges.containsKey(end)) {
-                DynamicRoute nextRoute = previousEdges.get(end);
-                commonRoutes.retainAll(nextRoute.getRouteIds());
-
-                if (commonRoutes.isEmpty()) {
-                    commonRoutes.addAll(nextRoute.getRouteIds());
-                    for (DynamicRoute route : stack) {
-                        route.setRouteIds(new HashSet<>(commonRoutes));
-                        path.add(route);
-                    }
-                    stack.clear();
-                }
-
-                stack.add(nextRoute);
-                end = nextRoute.getFromId();
-            }
-
-            for (DynamicRoute route : stack) {
-                route.setRouteIds(new HashSet<>(commonRoutes));
-                path.add(route);
-            }
+        for (DynamicRoute at = previousEdges.get(end); at != null; at = previousEdges.get(at.getFromId())) {
+            path.add(at);
         }
-
         Collections.reverse(path);
         return path;
     }

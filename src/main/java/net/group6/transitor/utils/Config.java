@@ -67,6 +67,7 @@ public class Config {
         public double walkingSpeed;
         public double cyclingSpeed;
         public double busSpeed;
+        public boolean useConnections;
     }
 
     public static class ConnectionTimeout {

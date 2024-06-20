@@ -25,7 +25,7 @@ public class Router {
 
     public Route computeRoute(RouteConfig routeConfig) throws NoRouteFoundException, IOException, SQLException {
         if (routeConfig.transportType == TransportType.BUS) {
-            if(routeConfig.routeType == RouteType.DIRECT)
+            if(config.calculator.useConnections == false)
                 return computeBusRoute(routeConfig);
             else return computeIndirectBusRoute(routeConfig);
         } else {

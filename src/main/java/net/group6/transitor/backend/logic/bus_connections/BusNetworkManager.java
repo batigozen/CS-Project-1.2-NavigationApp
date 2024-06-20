@@ -133,8 +133,8 @@ public class BusNetworkManager {
 
             
 
-            PostCode p1 = facade.retrievePostalCode("6229PB");
-            PostCode p2 = facade.retrievePostalCode("6217CD");
+            PostCode p1 = facade.retrievePostalCode("6213JX");
+            PostCode p2 = facade.retrievePostalCode("6225EE");
 
             int maxRadius = (int) (1 * 400); // Maximum radius in meters
             int radiusIncrement = 200; // Radius increment in meters
