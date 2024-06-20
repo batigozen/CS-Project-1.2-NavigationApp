@@ -172,7 +172,7 @@ public class SQLInterface {
                 + "FOREIGN KEY (shape_id) REFERENCES shapes(shape_id) DEFERRABLE INITIALLY DEFERRED);";
 
         String createDemographicsTable = "CREATE TABLE IF NOT EXISTS demographic ("
-                + "key INTEGER PRIMARY KEY, "
+                + "key TEXT PRIMARY KEY, "
                 + "total INTEGER, "
                 + "up_to_15 INTEGER, "
                 + "\"15_to_25\" INTEGER, "
@@ -326,6 +326,13 @@ public class SQLInterface {
         return getCount(dataSource, sql);
     }
 
+    /**
+     * return the number of postcodes for which demographics data exists
+     *
+     * @param dataSource the data source
+     * @return the count
+     * @throws SQLException if an SQL exception occurs
+     */
     public static int getDemographicCount(HikariDataSource dataSource) throws SQLException {
         String sql = "SELECT COUNT(*) FROM demographic;";
         return getCount(dataSource, sql);
