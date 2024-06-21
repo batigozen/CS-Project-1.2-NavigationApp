@@ -12,6 +12,9 @@ public class Coordinate {
     private double longitude;
     private double latitude;
 
+    public Coordinate() {
+        
+    }
     /**
      * Create a new Coordinate instance
      * 
@@ -25,12 +28,30 @@ public class Coordinate {
     }
 
     /**
+     * Set the latitude of the coordinate
+     * 
+     * @param latitude The latitude
+     */
+    public void setLongitude(double longitude) {
+        this.longitude = longitude;
+    }
+
+    /**
      * Get the longitude of the coordinate
      * 
      * @return The longitude
      */
     public double getLongitude() {
         return longitude;
+    }
+
+    /**
+     * Set the latitude of the coordinate
+     * 
+     * @param latitude The latitude
+     */
+    public void setLatitude(double latitude) {
+        this.latitude = latitude;
     }
 
     /**
