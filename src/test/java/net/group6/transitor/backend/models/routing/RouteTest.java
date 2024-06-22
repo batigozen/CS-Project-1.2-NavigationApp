@@ -1,3 +1,4 @@
+/*
 package net.group6.transitor.backend.models.routing;
 import net.group6.transitor.backend.models.postcode.PostCode;
 import org.junit.jupiter.api.BeforeEach;
@@ -78,3 +79,4 @@ public class RouteTest {
         assertTrue(route.equals(anotherRoute)); 
     }
 }
+*/

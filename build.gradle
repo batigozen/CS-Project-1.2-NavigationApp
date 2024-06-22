@@ -73,6 +73,11 @@ dependencies {
     implementation 'com.github.tomnelson:jungrapht-visualization:1.4'
 
     testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.1'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.1'
+    implementation 'com.graphhopper:graphhopper-core:6.2'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.1'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.1'
 
 
 }
@@ -86,4 +91,6 @@ shadowJar {
     destinationDirectory = file('build/libs')
 }
 
-mainClassName = 'net.group6.transitor.Main'
+application {
+    mainClass = 'net.group6.transitor.Main'
+}
