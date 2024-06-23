@@ -15,7 +15,7 @@ public class MultipleFinder {
     private BusGraph graph;
     private HikariDataSource ds;
     private boolean found = false;
-    private static final double LINE_CHANGE_PENALTY = 240.0;
+    private static final double LINE_CHANGE_PENALTY = 60.0;
 
     public MultipleFinder(HikariDataSource ds, BusGraph graph) {
         this.graph = graph;

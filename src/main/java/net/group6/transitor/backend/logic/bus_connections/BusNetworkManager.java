@@ -61,7 +61,8 @@ public class BusNetworkManager {
         this.ds = ds;
     }
 
-    public void init(Map<Integer, Trip> trips, Map<Integer, StopTime> stopTimes, Map<String, Stop> stops, Map<Integer, BusRoute> routes) {
+    public void init(Map<Integer, Trip> trips, Map<Integer, StopTime> stopTimes, Map<String, Stop> stops,
+            Map<Integer, BusRoute> routes) {
         this.trips = trips;
         this.stopTimes = stopTimes;
         this.stops = stops;
@@ -88,14 +89,13 @@ public class BusNetworkManager {
     private void populateGraph() {
         busGraph = new DefaultDirectedWeightedGraph<>(DynamicRoute.class);
 
-        for(String stopId: adjacencyList.keySet())
+        for (String stopId : adjacencyList.keySet())
             busGraph.addVertex(stopId);
 
         adjacencyList.forEach((source, dynamicRoutes) -> {
             dynamicRoutes.forEach(route -> busGraph.addEdge(route.getFromId(), route.getToId(), route));
         });
     }
-
 
     public List<DynamicRoute> determineRoute(DataFacade facade, PostCode p1, PostCode p2) {
         try {
@@ -108,37 +108,29 @@ public class BusNetworkManager {
                 }
             });
 
-            int maxRadius = 1000; // Maximum radius in meters
-            int radiusIncrement = 200; // Radius increment in meters
-            int currentRadius = 100;
+            int currentRadius = 800;
 
             List<Pair<List<DynamicRoute>, LocalTime>> results = new ArrayList<>();
 
-            while (currentRadius < maxRadius) {
-                Logger.info("Finding stops within radius: " + currentRadius + " meters");
+            Logger.info("Finding stops within radius: " + currentRadius + " meters");
 
-                List<Stop> startStops = facade.getStopsWithinRadius(p1.getCoordinate(), currentRadius);
-                List<Stop> endStops = facade.getStopsWithinRadius(p2.getCoordinate(), currentRadius);
+            List<Stop> startStops = facade.getStopsWithinRadius(p1.getCoordinate(), currentRadius);
+            List<Stop> endStops = facade.getStopsWithinRadius(p2.getCoordinate(), currentRadius);
 
-                
+            if (endStops.isEmpty() || startStops.isEmpty()) {
+                return null;
+            }
 
-                if (endStops.isEmpty() || startStops.isEmpty()) {
-                    currentRadius += radiusIncrement;
-                } else {
-                    for (Stop start : startStops) {
-                        for (Stop end : endStops) {
-                            MultipleFinder multipleFinder = new MultipleFinder(ds, busGraph);
-                            Pair<List<DynamicRoute>, LocalTime> connection = 
-                                multipleFinder.findOptimalRoute(start.getStopId(), end.getStopId());
+            for (Stop start : startStops) {
+                for (Stop end : endStops) {
+                    MultipleFinder multipleFinder = new MultipleFinder(ds, busGraph);
+                    Pair<List<DynamicRoute>, LocalTime> connection = multipleFinder
+                            .findOptimalRoute(start.getStopId(), end.getStopId());
 
-                            if (multipleFinder.isFound()) {
-                                results.add(connection);
-                            }
-                        }
+                    if (multipleFinder.isFound()) {
+                        results.add(connection);
                     }
-
-                    currentRadius += radiusIncrement;
-                }  
+                }
             }
 
             results.sort(new Comparator<Pair<List<DynamicRoute>, LocalTime>>() {
@@ -148,7 +140,10 @@ public class BusNetworkManager {
                 }
             });
 
-            return results.get(0).getKey();
+            for (Pair<List<DynamicRoute>, LocalTime> pair : results) {
+                if (pair.getKey().size() > 0)
+                    return pair.getKey();
+            }
         } catch (Exception ex) {
             ex.printStackTrace();
         }
@@ -160,7 +155,7 @@ public class BusNetworkManager {
     }
 
     int edgeCount = 0;
-    
+
     public void addEdge(String sourceStopId, String destinationStopId, Integer routeId, Integer tripId, StopTime time) {
         Stop sourceStop = stops.get(sourceStopId);
         Stop destinationStop = stops.get(destinationStopId);
@@ -215,7 +210,7 @@ public class BusNetworkManager {
         private final Map<Integer, List<StopTime>> tripStopTimes;
 
         public AddEdgesTask(Collection<BusRoute> routes, Map<Integer, List<Trip>> routeTrips,
-                            Map<Integer, List<StopTime>> tripStopTimes) {
+                Map<Integer, List<StopTime>> tripStopTimes) {
             this.routes = routes;
             this.routeTrips = routeTrips;
             this.tripStopTimes = tripStopTimes;
@@ -247,16 +242,16 @@ public class BusNetworkManager {
                             for (int i = 0; i < stopTimesForTrip.size() - 1; i++) {
                                 String sourceStopId = stopTimesForTrip.get(i).getStopId();
                                 String destinationStopId = stopTimesForTrip.get(i + 1).getStopId();
-                                
-                                if(!(stops.containsKey(sourceStopId) && stops.containsKey(destinationStopId)))
+
+                                if (!(stops.containsKey(sourceStopId) && stops.containsKey(destinationStopId)))
                                     continue;
 
                                 addEdge(
-                                    sourceStopId, 
-                                    destinationStopId, 
-                                    trip.getRouteId(), 
-                                    trip.getTripId(),
-                                    stopTimesForTrip.get(i));
+                                        sourceStopId,
+                                        destinationStopId,
+                                        trip.getRouteId(),
+                                        trip.getTripId(),
+                                        stopTimesForTrip.get(i));
                             }
                         }
                     });
@@ -290,12 +285,12 @@ public class BusNetworkManager {
             String line;
             while ((line = reader.readLine()) != null) {
                 String[] parts = line.split("\\?");
-                
-                if(parts.length == 1)
+
+                if (parts.length == 1)
                     adjacencyList.put(parts[0], new ArrayList<>());
 
-                else 
-                    for(String part : parts[1].split("\\*")) {
+                else
+                    for (String part : parts[1].split("\\*")) {
                         DynamicRoute route = DynamicRoute.deserialize(part, ds);
                         adjacencyList.computeIfAbsent(parts[0], k -> new ArrayList<>()).add(route);
                     }
