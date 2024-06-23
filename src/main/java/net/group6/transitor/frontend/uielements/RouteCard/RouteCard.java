@@ -278,10 +278,10 @@ public class RouteCard extends Pane {
         Label label = new Label();
         label.setTextFill(Color.BLACK);
         label.setFont(new Font("Frutiger", 11.0));
-        label.setLayoutX(268);
+        label.setLayoutX(258);
         label.setLayoutY(6);
         label.setMaxWidth(Double.MAX_VALUE);
-        label.setAlignment(Pos.CENTER_RIGHT);
+        label.setAlignment(Pos.CENTER_LEFT);
         label.setText(text);
         return label;
     }
