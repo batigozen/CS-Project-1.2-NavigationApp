@@ -13,10 +13,12 @@ import java.util.stream.Collectors;
 
 import com.zaxxer.hikari.HikariDataSource;
 
+import kotlin.jvm.Strictfp;
 import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.models.bus.*;
 import net.group6.transitor.backend.models.postcode.*;
 import net.group6.transitor.backend.models.routing.*;
+import net.group6.transitor.backend.socioeconomic.Feature;
 import net.group6.transitor.backend.socioeconomic.Demographic;
 import net.group6.transitor.utils.Logger;
 import net.group6.transitor.utils.Utils;
@@ -176,6 +178,27 @@ public class SQLInterface {
                 + "\"65_and_older\" INTEGER, "
                 + "FOREIGN KEY (key) REFERENCES postcodes(key));";
 
+        String createAmenitiesTable = "CREATE TABLE IF NOT EXISTS amenity ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "name VARCHAR(255) NOT NULL, "
+                + "postcode VARCHAR(20) NOT NULL, "
+                + "weight INTEGER, "
+                + "FOREIGN KEY (postcode) REFERENCES postcodes(key));";
+
+        String createShopsTable = "CREATE TABLE IF NOT EXISTS shop ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "name VARCHAR(255) NOT NULL, "
+                + "postcode VARCHAR(20) NOT NULL, "
+                + "weight INTEGER, "
+                + "FOREIGN KEY (postcode) REFERENCES postcodes(key));";
+
+        String createTourismTable = "CREATE TABLE IF NOT EXISTS tourism ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "name VARCHAR(255) NOT NULL, "
+                + "postcode VARCHAR(20) NOT NULL, "
+                + "weight INTEGER, "
+                + "FOREIGN KEY (postcode) REFERENCES postcodes(key));";
+
         String createIndexes = "CREATE INDEX IF NOT EXISTS idx_stops_lat_lon ON stops(stop_lat, stop_lon);"
                 + "CREATE INDEX IF NOT EXISTS idx_busroutes_agency_id ON busroutes(agency_id);"
                 + "CREATE INDEX IF NOT EXISTS idx_stoptimes_trip_id ON stoptimes(trip_id);"
@@ -196,6 +219,8 @@ public class SQLInterface {
             // Use the connection for your operation
             Statement stmt = connection.createStatement();
             // Create tables
+            stmt.execute(createShopsTable);
+            stmt.execute(createTourismTable);
             stmt.execute(createDistrictTable);
             stmt.execute(createDistrictPostalcodesTable);
             stmt.execute(createPostcodesTable);
@@ -209,6 +234,7 @@ public class SQLInterface {
             stmt.execute(createTransfersTable);
             stmt.execute(createTripsTable);
             stmt.execute(createDemographicsTable);
+            stmt.execute(createAmenitiesTable);
             stmt.execute(createIndexes);
 
             // Close the statement
@@ -330,6 +356,42 @@ public class SQLInterface {
      */
     public static int getDemographicCount(HikariDataSource dataSource) throws SQLException {
         String sql = "SELECT COUNT(*) FROM demographic;";
+        return getCount(dataSource, sql);
+    }
+
+    /**
+     * Return the number of amenity in the database.
+     * 
+     * @param dataSource the data source
+     * @return the count
+     * @throws SQLException if an SQL exception occurs
+     */
+    public static int getAmenityCount(HikariDataSource dataSource) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM amenity;";
+        return getCount(dataSource, sql);
+    }
+
+    /**
+     * Return the number of shops in the database.
+     * 
+     * @param dataSource the data source
+     * @return the count
+     * @throws SQLException if an SQL exception occurs
+     */
+    public static int getShopCount(HikariDataSource dataSource) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM shop;";
+        return getCount(dataSource, sql);
+    }
+
+    /**
+     * Return the number of tourism in the database.
+     * 
+     * @param dataSource the data source
+     * @return the count
+     * @throws SQLException if an SQL exception occurs
+     */
+    public static int getTourismCount(HikariDataSource dataSource) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM tourism;";
         return getCount(dataSource, sql);
     }
 
@@ -529,6 +591,42 @@ public class SQLInterface {
             pstmt.setInt(5, demographic.getFrom25To45());
             pstmt.setInt(6, demographic.getFrom45To65());
             pstmt.setInt(7, demographic.getOlderThan65());
+            pstmt.executeUpdate();
+        }
+    }
+
+    public static void insertAmenity(HikariDataSource datasource, Feature feature)
+            throws SQLException {
+        String sql = "INSERT OR IGNORE INTO amenity(name, postcode) VALUES(?, ?);";
+
+        try (Connection connection = datasource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, feature.getName());
+            pstmt.setString(2, feature.getPostCode());
+            pstmt.executeUpdate();
+        }
+    }
+
+    public static void insertShop(HikariDataSource datasource, Feature feature)
+            throws SQLException {
+        String sql = "INSERT OR IGNORE INTO shop(name, postcode) VALUES(?, ?);";
+
+        try (Connection connection = datasource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, feature.getName());
+            pstmt.setString(2, feature.getPostCode());
+            pstmt.executeUpdate();
+        }
+    }
+
+    public static void insertTourism(HikariDataSource datasource, Feature feature)
+            throws SQLException {
+        String sql = "INSERT OR IGNORE INTO tourism(name, postcode) VALUES(?, ?);";
+
+        try (Connection connection = datasource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, feature.getName());
+            pstmt.setString(2, feature.getPostCode());
             pstmt.executeUpdate();
         }
     }
@@ -1831,4 +1929,32 @@ public class SQLInterface {
         return coordinates;
     }
 
+    /**
+     * Get the closest postcode to a given coordinate.
+     *
+     * @param dataSource the data source
+     * @param coordinate the coordinate
+     * @return the closest postcode
+     * @throws SQLException if an SQL exception occurs
+     */
+    public static String getClosestPostcode(HikariDataSource dataSource, Coordinate coordinate) throws SQLException {
+        String sql = "SELECT key, ("
+           + "    abs((? - latitude) + (? - longitude))"
+           + ") AS distance "
+           + "FROM postcodes "
+           + "ORDER BY distance "
+           + "LIMIT 1";
+
+        try (Connection conn = dataSource.getConnection();
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setDouble(1, coordinate.getLatitude());
+            pstmt.setDouble(2, coordinate.getLongitude());
+
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                return rs.getString("key");
+            }
+        }
+        return null;
+    }
 }

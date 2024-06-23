@@ -77,9 +77,16 @@ public class Config {
 
     public static class Datasets {
         public String demographics;
+        public GeoJson geojson;
         public Gfts gtfs;
         public String mapdata;
         public Postcodes postcodes;
+    }
+
+    public static class GeoJson {
+        public String amenity;
+        public String shop;
+        public String tourism;
     }
 
     public static class Gfts {

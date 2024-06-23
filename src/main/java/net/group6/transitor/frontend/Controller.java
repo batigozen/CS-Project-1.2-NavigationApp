@@ -485,7 +485,7 @@ public class Controller implements Initializable {
     /**
      * Handle the go button click and start routing process
      * 
-     * @param event The event of the button click
+     * //@param  The event of the button click
      */
     @FXML
     private void GoButtonClick() {

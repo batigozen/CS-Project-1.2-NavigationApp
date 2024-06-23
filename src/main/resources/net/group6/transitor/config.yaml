@@ -35,6 +35,10 @@ connectionTimeout:
   readTimeout: 10000
 datasets:
   demographics: "datasets/demographics/CBS_2021_Maastricht_PostalCode_demographics.csv"
+  geojson: 
+    amenity: "datasets/geojson/amenity.geojson"
+    shop: "datasets/geojson/shop.geojson"
+    tourism: "datasets/geojson/tourism.geojson"
   gtfs:
     agency: "datasets/gtfs/agency.txt"
     calendarDates: "datasets/gtfs/calendar_dates.txt"

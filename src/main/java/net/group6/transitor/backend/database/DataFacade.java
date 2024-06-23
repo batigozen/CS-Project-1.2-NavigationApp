@@ -21,6 +21,7 @@ import net.group6.transitor.backend.models.postcode.*;
 import net.group6.transitor.backend.models.routing.BusConnection;
 import net.group6.transitor.backend.models.routing.Coordinate;
 import net.group6.transitor.backend.socioeconomic.Demographic;
+import net.group6.transitor.backend.socioeconomic.Feature;
 import net.group6.transitor.backend.models.bus.*;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
@@ -73,6 +74,9 @@ public class DataFacade {
         SQLInterface.createTables(postcodesDataSource);
 
         // Check if dataset has already been loaded into the database
+        int shopCount = SQLInterface.getShopCount(postcodesDataSource);
+        int tourismCount = SQLInterface.getTourismCount(postcodesDataSource);
+        int amenityCount = SQLInterface.getAmenityCount(postcodesDataSource);
         int demographicCount = SQLInterface.getDemographicCount(postcodesDataSource);
         int codesCount = SQLInterface.getPostCodeCount(postcodesDataSource);
         int neighborhoodsCount = SQLInterface.getNeighborhoodCount(postcodesDataSource);
@@ -96,7 +100,11 @@ public class DataFacade {
             loadCSVDataset();
         }
 
-        // Check i f bus route dataset has been loaded
+        if(amenityCount < 2346 || shopCount < 697 || tourismCount < 259) {
+            loadGEOJsonDataset();
+        }
+
+        // Check if bus route dataset has been loaded
         if (agencyCount < 36 || busRouteCount < 2645 || shapeCount < 3790606 ||
                 stopCount < 67485
                 || stopTimeCount < 12005956
@@ -106,6 +114,28 @@ public class DataFacade {
         }
     }
 
+    public void loadGEOJsonDataset() throws SQLException, IOException {
+        // Load GeoJSON dataset
+        // Load and process GeoJSON dataset
+        GeoJSONReader geo = new GeoJSONReader(postcodesDataSource);
+
+        List<Feature> amenities = geo.readGeoJSON(config.datasets.geojson.amenity);
+        List<Feature> shops = geo.readGeoJSON(config.datasets.geojson.shop);
+        List<Feature> tourism = geo.readGeoJSON(config.datasets.geojson.tourism);
+
+        for (Feature f : amenities) {
+            SQLInterface.insertAmenity(postcodesDataSource, f);
+        }
+
+        for (Feature f : shops) {
+            SQLInterface.insertShop(postcodesDataSource, f);
+        }
+
+        for (Feature f : tourism) {
+            SQLInterface.insertTourism(postcodesDataSource, f);
+        }
+    }
+    
     /**
      * Load the CSV dataset into the database.
      * Should run only once.
@@ -278,6 +308,10 @@ public class DataFacade {
     // startStops, endStops,
     // postcodesDataSource);
     // }
+
+    public String getClosestPostCode(Coordinate coordinate) throws SQLException {
+        return SQLInterface.getClosestPostcode(postcodesDataSource, coordinate);
+    }
 
     /**
      * Get all bus direct connections from database
