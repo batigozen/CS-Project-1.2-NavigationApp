@@ -4,5 +4,4 @@ build/
 .gradle/
 .idea/
 target/
-database/
 LOG.txt
