@@ -62,19 +62,19 @@ public class AlgorithmComparisonExperiment {
         RoutingAlgorithm algorithm = null;
 
         //TODO: run the algorithm with a specific heuristic.
-        switch (algoString) {
-            case "dijkstra":
-                algorithm = new DijkstraAlgorithm(graph);
-                break;
-            case "astar_manhattan":
-                algorithm = new AStarAlgorithm(graph, new ManhattanHeuristic());
-                break;
-            case "astar_euclidean":
-                algorithm = new AStarAlgorithm(graph, new EuclideanHeuristic());
-                break;
-            default:
-                throw new IllegalArgumentException("Unknown algorithm: " + algoString);
-        }
+        // switch (algoString) {
+        //     case "dijkstra":
+        //         algorithm = new DijkstraAlgorithm(graph);
+        //         break;
+        //     case "astar_manhattan":
+        //         algorithm = new AStarAlgorithm(graph, new ManhattanHeuristic());
+        //         break;
+        //     case "astar_euclidean":
+        //         algorithm = new AStarAlgorithm(graph, new EuclideanHeuristic());
+        //         break;
+        //     default:
+        //         throw new IllegalArgumentException("Unknown algorithm: " + algoString);
+        // }
 
         long startTime = System.currentTimeMillis();
 

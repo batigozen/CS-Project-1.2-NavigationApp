@@ -22,7 +22,7 @@ public class Main extends Application {
         fxmlLoader.setLocation(getClass().getResource("/net/group6/transitor/frontend.fxml"));
 
         Pane root = fxmlLoader.load();
-        Scene scene = new Scene(root, 1260, 800);
+        Scene scene = new Scene(root, 1360, 800);
         stage.getIcons().add(new Image(getClass().getResourceAsStream("icon.png")));
         
         stage.setResizable(false);

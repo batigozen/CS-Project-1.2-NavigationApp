@@ -5,8 +5,9 @@ import java.time.LocalTime;
 import java.util.*;
 
 import com.zaxxer.hikari.HikariDataSource;
+
+import javafx.util.Pair;
 import lombok.Getter;
-import net.group6.transitor.utils.Logger;
 
 @Getter
 public class MultipleFinder {
@@ -14,21 +15,21 @@ public class MultipleFinder {
     private BusGraph graph;
     private HikariDataSource ds;
     private boolean found = false;
-    private static final double LINE_CHANGE_PENALTY = 180.0;
+    private static final double LINE_CHANGE_PENALTY = 240.0;
 
     public MultipleFinder(HikariDataSource ds, BusGraph graph) {
         this.graph = graph;
         this.ds = ds;
     }
 
-    public List<DynamicRoute> findOptimalRoute(String start, String end) throws SQLException {
+    public Pair<List<DynamicRoute>, LocalTime> findOptimalRoute(String start, String end) throws SQLException {
         PriorityQueue<PathState> queue = new PriorityQueue<>();
         Map<String, Double> weights = new HashMap<>();
         Map<String, DynamicRoute> previousEdges = new HashMap<>();
         Map<String, LocalTime> arrivalTimes = new HashMap<>();
         Set<String> visited = new HashSet<>();
     
-        LocalTime initialTime = LocalTime.parse("10:00:00");
+        LocalTime initialTime = LocalTime.now();
         arrivalTimes.put(start, initialTime);
         queue.add(new PathState(start, 0, new ArrayList<>(), new HashSet<>(), initialTime));
         weights.put(start, 0.0);
@@ -45,8 +46,7 @@ public class MultipleFinder {
     
             if (currentVertex.equals(end)) {
                 found = true;
-                Logger.info(currentState.getCurrentTime().toString());
-                return reconstructPath(previousEdges, end);
+                return new Pair<>(reconstructPath(previousEdges, end), currentState.getCurrentTime());
             }
     
             for (DynamicRoute edge : graph.getEdges(currentVertex)) {

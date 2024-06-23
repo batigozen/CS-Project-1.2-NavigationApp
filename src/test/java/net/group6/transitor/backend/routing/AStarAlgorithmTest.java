@@ -14,18 +14,18 @@ public class AStarAlgorithmTest {
 
     @BeforeEach
     public void setUp() {
-        // Create a simple in-memory graph
-        graph = new GraphHopperStorage(null, null, false).create(1000);
+        // // Create a simple in-memory graph
+        // graph = new GraphHopperStorage(null, null, false).create(1000);
 
-        // Add nodes and edges to the graph
-        graph.getNodeAccess().setNode(0, 50.0, 8.0);
-        graph.getNodeAccess().setNode(1, 50.1, 8.1);
-        graph.getNodeAccess().setNode(2, 50.2, 8.2);
+        // // Add nodes and edges to the graph
+        // graph.getNodeAccess().setNode(0, 50.0, 8.0);
+        // graph.getNodeAccess().setNode(1, 50.1, 8.1);
+        // graph.getNodeAccess().setNode(2, 50.2, 8.2);
 
-        // Connect nodes with edges
-        GHUtility.setSpeed(60, 60, graph.edge(0, 1).setDistance(1.0));
-        GHUtility.setSpeed(60, 60, graph.edge(1, 2).setDistance(1.0));
-        GHUtility.setSpeed(60, 60, graph.edge(0, 2).setDistance(2.5)); // Direct but longer
+        // // Connect nodes with edges
+        // GHUtility.setSpeed(60, 60, graph.edge(0, 1).setDistance(1.0));
+        // GHUtility.setSpeed(60, 60, graph.edge(1, 2).setDistance(1.0));
+        // GHUtility.setSpeed(60, 60, graph.edge(0, 2).setDistance(2.5)); // Direct but longer
 
         aStarAlgorithm = new AStarAlgorithm(graph);
     }

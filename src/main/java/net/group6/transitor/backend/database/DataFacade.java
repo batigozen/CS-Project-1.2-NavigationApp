@@ -115,25 +115,25 @@ public class DataFacade {
     }
 
     public void loadGEOJsonDataset() throws SQLException, IOException {
-        // Load GeoJSON dataset
-        // Load and process GeoJSON dataset
-        GeoJSONReader geo = new GeoJSONReader(postcodesDataSource);
+        // // Load GeoJSON dataset
+        // // Load and process GeoJSON dataset
+        // GeoJSONReader geo = new GeoJSONReader(postcodesDataSource);
 
-        List<Feature> amenities = geo.readGeoJSON(config.datasets.geojson.amenity);
-        List<Feature> shops = geo.readGeoJSON(config.datasets.geojson.shop);
-        List<Feature> tourism = geo.readGeoJSON(config.datasets.geojson.tourism);
+        // List<Feature> amenities = geo.readGeoJSON(config.datasets.geojson.amenity);
+        // List<Feature> shops = geo.readGeoJSON(config.datasets.geojson.shop);
+        // List<Feature> tourism = geo.readGeoJSON(config.datasets.geojson.tourism);
 
-        for (Feature f : amenities) {
-            SQLInterface.insertAmenity(postcodesDataSource, f);
-        }
+        // for (Feature f : amenities) {
+        //     SQLInterface.insertAmenity(postcodesDataSource, f);
+        // }
 
-        for (Feature f : shops) {
-            SQLInterface.insertShop(postcodesDataSource, f);
-        }
+        // for (Feature f : shops) {
+        //     SQLInterface.insertShop(postcodesDataSource, f);
+        // }
 
-        for (Feature f : tourism) {
-            SQLInterface.insertTourism(postcodesDataSource, f);
-        }
+        // for (Feature f : tourism) {
+        //     SQLInterface.insertTourism(postcodesDataSource, f);
+        // }
     }
     
     /**

@@ -7,6 +7,8 @@ import net.group6.transitor.backend.models.routing.*;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.backend.database.DataFacade;
 import net.group6.transitor.backend.errors.NoRouteFoundException;
+import net.group6.transitor.backend.logic.bus_connections.BusNetworkManager;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.*;
@@ -30,10 +32,14 @@ public class RouterTest {
     @Mock
     private Config config;
 
+    @Mock
+    private BusNetworkManager bnm;
+
     @BeforeEach
     public void setUp() {
         MockitoAnnotations.openMocks(this);
         router = new Router(dataFacade);
+        bnm = new BusNetworkManager(dataFacade.getPostcodesDataSource());
     }
 
     @Test
@@ -70,7 +76,7 @@ public class RouterTest {
         when(dataFacade.getStop("2")).thenReturn(endStop);
 
         // Calculate route
-        Route route = router.computeRoute(routeConfig);
+        Route route = router.computeRoute(routeConfig, bnm);
 
         // Check route
         assertNotNull(route);

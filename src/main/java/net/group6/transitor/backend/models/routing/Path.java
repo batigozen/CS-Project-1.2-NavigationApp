@@ -2,6 +2,8 @@ package net.group6.transitor.backend.models.routing;
 
 import java.util.LinkedList;
 
+import lombok.Getter;
+import lombok.Setter;
 import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 
 /**
@@ -21,7 +23,9 @@ public class Path extends LinkedList<Coordinate> {
     private static final long serialVersionUID = 1L;
 
     private TransportType transportType;
+    @Getter @Setter
     private double duration;
+    @Setter
     private double distance;
     private String from;
     private String to;
