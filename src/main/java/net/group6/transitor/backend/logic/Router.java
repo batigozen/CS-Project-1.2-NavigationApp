@@ -2,15 +2,23 @@ package net.group6.transitor.backend.logic;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.sql.Time;
 import java.util.*;
+import java.util.stream.Collectors;
 
 import net.group6.transitor.backend.models.bus.BusRoute;
 import net.group6.transitor.backend.models.bus.Stop;
+import net.group6.transitor.backend.models.postcode.PostCode;
 import net.group6.transitor.backend.models.routing.*;
 import net.group6.transitor.backend.models.routing.RouteConfig.RouteType;
 import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 import net.group6.transitor.backend.database.DataFacade;
+import net.group6.transitor.backend.database.SQLInterface;
 import net.group6.transitor.backend.errors.NoRouteFoundException;
+import net.group6.transitor.backend.logic.bus_connections.BusNetworkManager;
+import net.group6.transitor.backend.logic.bus_connections.algo.BusGraph;
+import net.group6.transitor.backend.logic.bus_connections.algo.DynamicRoute;
+import net.group6.transitor.backend.logic.bus_connections.algo.MultipleFinder;
 import net.group6.transitor.backend.routing.*;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
@@ -25,9 +33,10 @@ public class Router {
 
     public Route computeRoute(RouteConfig routeConfig) throws NoRouteFoundException, IOException, SQLException {
         if (routeConfig.transportType == TransportType.BUS) {
-            if(config.calculator.useConnections == false)
-                return computeBusRoute(routeConfig);
-            else return computeIndirectBusRoute(routeConfig);
+            // if(config.calculator.useConnections == false)
+            //     return computeBusRoute(routeConfig);
+            // else 
+            return computeIndirectBusRoute(routeConfig);
         } else {
             return computeOtherRoute(routeConfig);
         }
@@ -36,50 +45,84 @@ public class Router {
 
 
     private Route computeIndirectBusRoute(RouteConfig routeConfig) throws IOException, SQLException, NoRouteFoundException {
-        return null;
-        // Logger.error("COMPUTING INDIRECT BUS ROUTE");
+        BusNetworkManager busNetworkManager = new BusNetworkManager(data.getPostcodesDataSource());
 
-        // int maxRadius = (int) (config.calculator.busStopRadius * 1000); // Maximum radius in meters
-        // int radiusIncrement = 200; // Radius increment in meters
+        if(busNetworkManager.isCached()) {
+            busNetworkManager.load();
+        } else {
+            try {
+                busNetworkManager.init(SQLInterface.readTrips(data.getPostcodesDataSource()), 
+                SQLInterface.readStopTimes(data.getPostcodesDataSource()),
+                SQLInterface.readStops(data.getPostcodesDataSource()),
+                SQLInterface.readBusRoutes(data.getPostcodesDataSource()));
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
 
-        // List<Stop> startStops;
-        // List<Stop> endStops;
+        List<DynamicRoute> foundRoute = busNetworkManager.determineRoute(data, routeConfig.from, routeConfig.to);
 
-        // int currentRadius = maxRadius;
+        if(foundRoute == null)
+            return null;
 
-        // while (currentRadius <= maxRadius) {
-        //     Logger.info("Finding stops within radius: " + currentRadius + " meters");
+        LinkedList<Path> paths = new LinkedList<>();
+        DistanceCalculator calculator = new ActualCalculator();
 
-        //     // Find nearby start and end stops within the current radius
-        //     startStops = data.getStopsWithinRadius(routeConfig.from.getCoordinate(), currentRadius);
-        //     endStops = data.getStopsWithinRadius(routeConfig.to.getCoordinate(), currentRadius);
+        Stop firstStop = SQLInterface.getStop(data.getPostcodesDataSource(), foundRoute.get(0).getFromId());
 
-        //     if (!startStops.isEmpty() && !endStops.isEmpty()) {
-        //         // Fetch direct connections
-        //         List<BusConnection> connections = data.getIndirectConnections(startStops, endStops,
-        //                 routeConfig.startTime);
+        Path fromWalk = computeOtherPath(calculator, routeConfig.from.getCoordinate(), firstStop.getCoordinate(),
+                RouteConfig.TransportType.WALK, routeConfig.from.getPostalCode(), firstStop.getStopName());
 
-        //         if (!connections.isEmpty()) {
-        //             // Sort connections by departure time to find the earliest one
-        //             connections.sort(Comparator.comparing(BusConnection::getDepartureTime));
+        Stop lastStop = SQLInterface.getStop(data.getPostcodesDataSource(), foundRoute.get(foundRoute.size() - 1).getFromId());
 
-        //             BusConnection bestConnection = connections.get(0);
+        Path toWalk = computeOtherPath(calculator, lastStop.getCoordinate(), routeConfig.to.getCoordinate(),
+                RouteConfig.TransportType.WALK, lastStop.getStopName(), routeConfig.to.getPostalCode());
+        
+        List<BusPath> busPaths = foundRoute
+            .stream()
+            .map(dynamicRoute -> {
+                try {
+                BusConnection connection = new BusConnection(
+                    dynamicRoute.getChosenTripId(),
+                    dynamicRoute.getFromId(), 
+                    dynamicRoute.getToId(), 
+                    Time.valueOf(dynamicRoute.getChosenStopTime()),
+                    Time.valueOf(dynamicRoute.getChosenTravelledTime()),
+                    SQLInterface.getStop(data.getPostcodesDataSource(), dynamicRoute.getFromId()).getCoordinate(),
+                    SQLInterface.getStop(data.getPostcodesDataSource(), dynamicRoute.getToId()).getCoordinate());
 
-        //             return buildDirectRoute(bestConnection, routeConfig);
-        //         }
-        //     }
+    
+                    LinkedList<Coordinate> busRouteCoordinates = data.getBusRouteCoordinates(connection);
+    
+                    // Calculate distance of the bus route
+                    double busDistance = calculateDistance(busRouteCoordinates);
+                    Stop departureStop = data.getStop(connection.getDepartureStopId());
+                    String departureStationName = departureStop.getStopName();
+    
+                    Stop arrivalStation = data.getStop(connection.getArrivalStopId());
+                    String arrivalStationName = arrivalStation.getStopName();
+    
+                    BusRoute route = data.getBusRoute(connection.getTripId());
+                    BusPath busPath = new BusPath(
+                        busRouteCoordinates, dynamicRoute.getWeight(), busDistance, routeConfig.transportType, departureStationName,
+                        arrivalStationName, route);
 
-        //     // Increase the radius and try again if no valid route has been found
-        //     currentRadius += radiusIncrement;
-        // }
+                    return busPath;
+                } catch (SQLException e) {}
+                return null;
 
-        // throw new NoRouteFoundException("No direct bus routes found within the maximum radius.");
+            }).collect(Collectors.toList());
+
+            
+        paths.addFirst(fromWalk);
+        paths.addAll(busPaths);
+        paths.addLast(toWalk);
+        
+        Route completeRoute = new Route(paths, routeConfig);
+        Logger.info("Built direct bus route: " + completeRoute);
+        return completeRoute;
     }
 
-
-    // private Route computeBusTransfersRoute(RouteConfig routeConfig) throws IOException, SQLException, NoRouteFoundException {
-
-    // }
 
     /**
      * Computes the bus route using direct connections between start and end stops.

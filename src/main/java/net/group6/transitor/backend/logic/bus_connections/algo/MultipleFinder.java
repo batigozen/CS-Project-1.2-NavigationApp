@@ -1,120 +1,96 @@
 package net.group6.transitor.backend.logic.bus_connections.algo;
 
-import java.io.IOException;
-
-import java.net.URISyntaxException;
 import java.sql.SQLException;
+import java.time.LocalTime;
 import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ForkJoinPool;
-import java.util.concurrent.RecursiveAction;
-
-import java.util.stream.Collectors;
-
-import javax.swing.JFrame;
-
-import org.jgrapht.GraphPath;
-import org.jgrapht.alg.shortestpath.DijkstraShortestPath;
-import org.jgrapht.graph.DefaultDirectedWeightedGraph;
-import org.jgrapht.graph.DefaultWeightedEdge;
-import org.jungrapht.visualization.VisualizationViewer;
 
 import com.zaxxer.hikari.HikariDataSource;
-
 import lombok.Getter;
-import lombok.Setter;
+import net.group6.transitor.utils.Logger;
 
-import java.awt.Dimension;
-
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.File;
-
-import java.io.FileReader;
-import java.io.FileWriter;
-
-import net.group6.transitor.backend.database.DataFacade;
-import net.group6.transitor.backend.database.SQLInterface;
-import net.group6.transitor.backend.errors.InvalidPostCodeException;
-import net.group6.transitor.backend.errors.PostcodeNotFoundException;
-import net.group6.transitor.backend.errors.RateLimitExcededException;
-import net.group6.transitor.backend.errors.ServiceDownException;
-//import net.group6.transitor.backend.logic.bus_connections.BusNetworkManager;
-import net.group6.transitor.backend.logic.bus_connections.Edge;
-import net.group6.transitor.backend.models.bus.*;
-import net.group6.transitor.backend.models.postcode.PostCode;
-import net.group6.transitor.backend.models.routing.Route;
-import net.group6.transitor.backend.routing.DistanceCalculator;
-import net.group6.transitor.utils.*;
-
+@Getter
 public class MultipleFinder {
 
     private BusGraph graph;
     private HikariDataSource ds;
-
-    private static final double LINE_CHANGE_PENALTY = 5.0; // Penalty for changing bus lines
-
-    @Getter
     private boolean found = false;
+    private static final double LINE_CHANGE_PENALTY = 180.0;
 
     public MultipleFinder(HikariDataSource ds, BusGraph graph) {
         this.graph = graph;
         this.ds = ds;
     }
 
-    public List<DynamicRoute> findOptimalRoute(String start, String end) {
+    public List<DynamicRoute> findOptimalRoute(String start, String end) throws SQLException {
         PriorityQueue<PathState> queue = new PriorityQueue<>();
         Map<String, Double> weights = new HashMap<>();
         Map<String, DynamicRoute> previousEdges = new HashMap<>();
+        Map<String, LocalTime> arrivalTimes = new HashMap<>();
         Set<String> visited = new HashSet<>();
-
-        queue.add(new PathState(start, 0, new ArrayList<>(), new HashSet<>()));
+    
+        LocalTime initialTime = LocalTime.parse("10:00:00");
+        arrivalTimes.put(start, initialTime);
+        queue.add(new PathState(start, 0, new ArrayList<>(), new HashSet<>(), initialTime));
         weights.put(start, 0.0);
-
+    
         while (!queue.isEmpty()) {
             PathState currentState = queue.poll();
             String currentVertex = currentState.getVertex();
-
+            LocalTime currentTime = currentState.getCurrentTime();
+    
             if (visited.contains(currentVertex)) {
                 continue;
             }
             visited.add(currentVertex);
-
+    
             if (currentVertex.equals(end)) {
                 found = true;
+                Logger.info(currentState.getCurrentTime().toString());
                 return reconstructPath(previousEdges, end);
             }
-
+    
             for (DynamicRoute edge : graph.getEdges(currentVertex)) {
                 String neighbor = edge.getToId();
                 if (visited.contains(neighbor)) {
                     continue;
                 }
-
-                double newWeight = currentState.getWeight() + edge.getWeight();
-
-                if (!currentState.getCurrentRoutes().isEmpty() && Collections.disjoint(currentState.getCurrentRoutes(), edge.getRouteIds())) {
-                    newWeight += LINE_CHANGE_PENALTY;
+    
+                Map<Integer, String> soonestStopTimes = edge.getSoonestStopTimes(currentTime);
+                for (Map.Entry<Integer, String> entry : soonestStopTimes.entrySet()) {
+                    int routeId = entry.getKey();
+                    LocalTime departureTime = LocalTime.parse(entry.getValue().split("-")[0]);
+                    int tripId = Integer.valueOf(entry.getValue().split("-")[1]);
+                
+                    LocalTime arrivalTime = departureTime.plusSeconds((long)edge.getWeight());
+                    double newWeight = currentState.getWeight() + arrivalTime.minusSeconds(currentTime.toSecondOfDay()).toSecondOfDay();
+    
+                    if (!currentState.getCurrentRoutes().isEmpty() && !currentState.getCurrentRoutes().contains(routeId)) {
+                        newWeight += LINE_CHANGE_PENALTY;
+                        arrivalTime.plusSeconds(30);
+                    }
+    
+                    if (newWeight < weights.getOrDefault(neighbor, Double.MAX_VALUE)) {
+                        weights.put(neighbor, newWeight);
+                        previousEdges.put(neighbor, edge);
+                        edge.setChosenRouteId(routeId); // Store the chosen route ID
+                        edge.setChosenStopTime(departureTime); // Store the chosen stop time
+                        edge.setChosenTravelledTime(arrivalTime);
+                        edge.setChosenTripId(tripId);
+                        List<DynamicRoute> newPath = new ArrayList<>(currentState.getPath());
+                        newPath.add(edge);
+                        Set<Integer> newCurrentRoutes = new HashSet<>(currentState.getCurrentRoutes());
+                        newCurrentRoutes.add(routeId);
+                        queue.add(new PathState(neighbor, newWeight, newPath, newCurrentRoutes, arrivalTime));
+                        arrivalTimes.put(neighbor, arrivalTime);
+                    }
                 }
-
-                if (newWeight < weights.getOrDefault(neighbor, Double.MAX_VALUE)) {
-                    weights.put(neighbor, newWeight);
-                    previousEdges.put(neighbor, edge);
-                    List<DynamicRoute> newPath = new ArrayList<>(currentState.getPath());
-                    newPath.add(edge);
-                    Set<Integer> newCurrentRoutes = new HashSet<>(currentState.getCurrentRoutes());
-                    newCurrentRoutes.retainAll(edge.getRouteIds());
-                    queue.add(new PathState(neighbor, newWeight, newPath, newCurrentRoutes.isEmpty() ? new HashSet<>(edge.getRouteIds()) : newCurrentRoutes));
-                }
-            }
-
-            if (queue.isEmpty()) {
-                found = false;
             }
         }
-
+    
+        found = false;
         return null;
     }
+    
 
     private List<DynamicRoute> reconstructPath(Map<String, DynamicRoute> previousEdges, String end) {
         List<DynamicRoute> path = new ArrayList<>();
@@ -124,5 +100,4 @@ public class MultipleFinder {
         Collections.reverse(path);
         return path;
     }
-
 }

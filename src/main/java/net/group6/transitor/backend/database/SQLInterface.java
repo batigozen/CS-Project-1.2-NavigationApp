@@ -682,28 +682,6 @@ public class SQLInterface {
         return postcodes;
     }
 
-    // Method to retrieve the next available stop time from existing stop times
-    public static StopTime getNextStopTime(Map<Integer, StopTime> stopTimes, String stopId, Set<Integer> routeIds, String currentTime, boolean isDeparture) {
-        String timeColumn = isDeparture ? "departureTime" : "arrivalTime";
-
-        // Filter stop times based on the provided stopId, routeIds, and currentTime
-        List<StopTime> filteredStopTimes = stopTimes.values().stream()
-                .filter(st -> st.getStopId().equals(stopId) && 
-                              (routeIds == null || routeIds.contains(st.getTripId())) && 
-                              isTimeAfter(st, currentTime, isDeparture))
-                .sorted(Comparator.comparing(st -> isDeparture ? st.getDepartureTime() : st.getArrivalTime()))
-                .collect(Collectors.toList());
-
-        // Return the first filtered stop time or null if not found
-        return filteredStopTimes.isEmpty() ? null : filteredStopTimes.get(0);
-    }
-
-    // Helper method to check if the stop time is after the current time
-    private static boolean isTimeAfter(StopTime stopTime, String currentTime, boolean isDeparture) {
-        String time = isDeparture ? stopTime.getDepartureTime() : stopTime.getArrivalTime();
-        return time.compareTo(currentTime) > 0;
-    }
-
     public static Map<Integer, Trip> readTrips(HikariDataSource dataSource) throws SQLException {
         Map<Integer, Trip> trips = new HashMap<>();
         String sql = "SELECT t.* FROM stoptimes s JOIN stops s2 ON s.stop_id = s2.stop_id " +

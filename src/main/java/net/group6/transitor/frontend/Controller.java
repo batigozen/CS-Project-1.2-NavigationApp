@@ -406,18 +406,7 @@ public class Controller implements Initializable {
         HikariDataSource source = database.getPostcodesDataSource();
 
         BusNetworkManager busNetworkGraph = new BusNetworkManager(source);
-        if(busNetworkGraph.isCached()) {
-            busNetworkGraph.load();
-        } else {
-            try {
-                busNetworkGraph.init(SQLInterface.readTrips(source), 
-                SQLInterface.readStopTimes(source),
-                SQLInterface.readStops(source),
-                SQLInterface.readBusRoutes(source));
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
-        }
+        
 
         // try {
         //     busNetworkGraph.exportGraphToPNG("nice");
@@ -425,7 +414,7 @@ public class Controller implements Initializable {
         //     e.printStackTrace();
         // }
             
-        busNetworkGraph.demo(database);
+        //busNetworkGraph.demo(database);
     }
 
     /**

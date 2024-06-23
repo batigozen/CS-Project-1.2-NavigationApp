@@ -1,16 +1,14 @@
 package net.group6.transitor.backend.logic.bus_connections;
 
-import java.io.IOException;
-
-import java.net.URISyntaxException;
+import java.awt.Dimension;
+import java.io.*;
 import java.sql.SQLException;
+import java.time.LocalTime;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.RecursiveAction;
-
 import java.util.stream.Collectors;
-
 import javax.swing.JFrame;
 
 import org.jgrapht.GraphPath;
@@ -23,16 +21,6 @@ import com.zaxxer.hikari.HikariDataSource;
 
 import lombok.Getter;
 import lombok.Setter;
-
-import java.awt.Dimension;
-
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.File;
-
-import java.io.FileReader;
-import java.io.FileWriter;
-
 import net.group6.transitor.backend.database.DataFacade;
 import net.group6.transitor.backend.database.SQLInterface;
 import net.group6.transitor.backend.errors.InvalidPostCodeException;
@@ -43,12 +31,11 @@ import net.group6.transitor.backend.errors.ServiceDownException;
 import net.group6.transitor.backend.logic.bus_connections.algo.BusGraph;
 import net.group6.transitor.backend.logic.bus_connections.algo.DynamicRoute;
 import net.group6.transitor.backend.logic.bus_connections.algo.MultipleFinder;
+import net.group6.transitor.backend.logic.bus_connections.algo.SimpleStopTime;
 import net.group6.transitor.backend.models.bus.*;
 import net.group6.transitor.backend.models.postcode.PostCode;
 import net.group6.transitor.backend.models.routing.Coordinate;
-import net.group6.transitor.backend.models.routing.RouteConfig;
 import net.group6.transitor.backend.routing.ActualCalculator;
-import net.group6.transitor.backend.routing.DistanceCalculator;
 import net.group6.transitor.utils.*;
 
 public class BusNetworkManager {
@@ -65,21 +52,15 @@ public class BusNetworkManager {
     private boolean cached = false;
 
     private final Map<String, List<DynamicRoute>> adjacencyList = new ConcurrentHashMap<>();
-
     private DefaultDirectedWeightedGraph<String, DynamicRoute> busGraph;
 
     public BusNetworkManager(HikariDataSource ds) {
         dataFile = new File("src/main/java/net/group6/transitor/backend/logic/bus_connections/stations_graph.txt");
-
-        if (dataFile.exists()) {
-            cached = true;
-        }
-
+        this.cached = dataFile.exists();
         this.ds = ds;
     }
 
-    public void init(Map<Integer, Trip> trips, Map<Integer, StopTime> stopTimes, Map<String, Stop> stops,
-            Map<Integer, BusRoute> routes) {
+    public void init(Map<Integer, Trip> trips, Map<Integer, StopTime> stopTimes, Map<String, Stop> stops, Map<Integer, BusRoute> routes) {
         this.trips = trips;
         this.stopTimes = stopTimes;
         this.stops = stops;
@@ -99,133 +80,74 @@ public class BusNetworkManager {
             loadGraphFromFile();
             populateGraph();
         } catch (IOException e) {
+            e.printStackTrace();
         }
-
     }
 
-    public void populateGraph() {
+    private void populateGraph() {
         busGraph = new DefaultDirectedWeightedGraph<>(DynamicRoute.class);
 
-        // Add vertices
-        adjacencyList.keySet().forEach(busGraph::addVertex);
+        for(String stopId: adjacencyList.keySet())
+            busGraph.addVertex(stopId);
 
-        // Add edges
         adjacencyList.forEach((source, dynamicRoutes) -> {
-            for (DynamicRoute route : dynamicRoutes) {
-                busGraph.addEdge(route.getFromId(), route.getToId(), route);
-            }
-
+            dynamicRoutes.forEach(route -> busGraph.addEdge(route.getFromId(), route.getToId(), route));
         });
     }
 
-    public void demo(DataFacade facade) {
-        try {
 
+    public List<DynamicRoute> determineRoute(DataFacade facade, PostCode p1, PostCode p2) {
+        try {
             BusGraph busGraph = new BusGraph();
-            
+
             adjacencyList.keySet().forEach(busGraph::addVertex);
             adjacencyList.forEach((source, dynamicRoutes) -> {
                 for (DynamicRoute route : dynamicRoutes) {
                     busGraph.addEdge(route);
                 }
-    
             });
 
-            
-
-            PostCode p1 = facade.retrievePostalCode("6213JX");
-            PostCode p2 = facade.retrievePostalCode("6225EE");
-
-            int maxRadius = (int) (1 * 400); // Maximum radius in meters
+            int maxRadius = 1000; // Maximum radius in meters
             int radiusIncrement = 200; // Radius increment in meters
-
-            List<Stop> startStops;
-            List<Stop> endStops;
-
             int currentRadius = 100;
-            
+
             MultipleFinder multipleFinder = new MultipleFinder(ds, busGraph);
 
             while (currentRadius < maxRadius) {
                 Logger.info("Finding stops within radius: " + currentRadius + " meters");
 
-                // Find nearby start and end stops within the current radius
-                startStops = facade.getStopsWithinRadius(p1.getCoordinate(), currentRadius);
-                endStops = facade.getStopsWithinRadius(p2.getCoordinate(), currentRadius);
+                List<Stop> startStops = facade.getStopsWithinRadius(p1.getCoordinate(), currentRadius);
+                List<Stop> endStops = facade.getStopsWithinRadius(p2.getCoordinate(), currentRadius);
 
-                if(endStops.isEmpty() || startStops.isEmpty()){
+                if (endStops.isEmpty() || startStops.isEmpty()) {
                     currentRadius += radiusIncrement;
                 } else {
-                    for(Stop start : startStops)
-                        for(Stop end : endStops) {
-                            
-                            List<DynamicRoute> conection = multipleFinder.findOptimalRoute(start.getStopId(), end.getStopId());
-                            if(!multipleFinder.isFound()) continue;
-
-                                Logger.info(conection.toString());
-                                Logger.info("@@@@@@@@@@@@@@@@@@@@@@@@@@@");
-                                return;
-
-                        
+                    for (Stop start : startStops) {
+                        for (Stop end : endStops) {
+                            Logger.info("From: " + start.getStopName() + " to " + end.getStopName());
+                            List<DynamicRoute> connection = multipleFinder.findOptimalRoute(start.getStopId(), end.getStopId());
+                            if (multipleFinder.isFound()) {
+                                Logger.info(connection.toString());
+                                return connection;
+                            }
                         }
-
-                            
                     }
-                } 
-
-                // List<BusConnection> connections = data.getDirectConnections(startStops,
-                // endStops,
-                // routeConfig.startTime);
-
-                // if (!connections.isEmpty()) {
-                // // Sort connections by departure time to find the earliest one
-                // connections.sort(Comparator.comparing(BusConnection::getDepartureTime));
-
-                // BusConnection bestConnection = connections.get(0);
-
-                // return buildDirectRoute(bestConnection, routeConfig);
-                // }
-                
-
-
-            // Increase the radius and try again if no valid route has been found
-            
+                    
+                }
+            }
         } catch (Exception ex) {
+            ex.printStackTrace();
         }
-
-        // } catch (RateLimitExcededException e) {
-        // // TODO Auto-generated catch block
-        // e.printStackTrace();
-        // } catch (ServiceDownException e) {
-        // // TODO Auto-generated catch block
-        // e.printStackTrace();
-        // } catch (PostcodeNotFoundException e) {
-        // // TODO Auto-generated catch block
-        // e.printStackTrace();
-        // } catch (InvalidPostCodeException e) {
-        // // TODO Auto-generated catch block
-        // e.printStackTrace();
-        // } catch (SQLException e) {
-        // // TODO Auto-generated catch block
-        // e.printStackTrace();
-        // } catch (IOException e) {
-        // // TODO Auto-generated catch block
-        // e.printStackTrace();
-        // } catch (URISyntaxException e) {
-        // // TODO Auto-generated catch block
-        // e.printStackTrace();
-        // }
+        return null;
     }
 
-    // public List<Object> route()
-
-    // Add nodes (stops) to the graph
-    public void addStop(Stop stop) {
-        adjacencyList.putIfAbsent(stop.getStopId(), Collections.synchronizedList(new ArrayList<>()));
+    public void addStop(String stopId) {
+        adjacencyList.computeIfAbsent(stopId, k -> Collections.synchronizedList(new ArrayList<>()));
     }
 
-    // Add edges between stops based on routes
-    public void addEdge(String sourceStopId, String destinationStopId, Integer routeId) {
+    int edgeCount = 0;
+    
+    public void addEdge(String sourceStopId, String destinationStopId, Integer routeId, Integer tripId, StopTime time) {
         Stop sourceStop = stops.get(sourceStopId);
         Stop destinationStop = stops.get(destinationStopId);
 
@@ -240,68 +162,46 @@ public class BusNetworkManager {
             LinkedList<Coordinate> coordinates;
 
             double distance = 1;
-
             try {
-                coordinates = calculator.getRoute(sourceStop.getCoordinate(),
-                        destinationStop.getCoordinate());
-
-                distance = calculator.getDistance(coordinates);
+                coordinates = calculator.getRoute(sourceStop.getCoordinate(), destinationStop.getCoordinate());
+                distance = calculator.calcBusTime(calculator.getDistance(coordinates));
             } catch (NoRouteFoundException e) {
-                // TODO Auto-generated catch block
-                e.printStackTrace();
+                Logger.error("Couldn't determine dist between " + sourceStopId + " and " + destinationStopId);
             }
-            
-            edge = new DynamicRoute(
-                    ds,
-                    new HashSet<>(),
-                    sourceStopId,
-                    destinationStopId,
-                    calculator.calcBusTime(distance));
+
+            edge = new DynamicRoute(ds, new HashSet<>(), sourceStopId, destinationStopId, distance);
             adjacencyList.get(sourceStopId).add(edge);
         }
 
         edge.addRouteId(routeId);
-
+        edge.addStopTimes(routeId, tripId, time);
     }
 
-    // Retrieve an edge between two stops, if it exists
     private DynamicRoute getEdge(String sourceStopId, String destinationStopId) {
-        List<DynamicRoute> edges = adjacencyList.get(sourceStopId);
-        if (edges != null) {
-            for (DynamicRoute edge : edges) {
-                if (edge.getToId().equals(destinationStopId)) {
-                    return edge;
-                }
-            }
-        }
-        return null;
+        return adjacencyList.getOrDefault(sourceStopId, Collections.emptyList()).stream()
+                .filter(edge -> edge.getToId().equals(destinationStopId))
+                .findFirst().orElse(null);
     }
 
-    // Build the graph using trips and stop times
     public void buildGraph() {
-        // Add all stops as nodes using parallel stream for efficiency
-        stops.values().parallelStream().forEach(this::addStop);
+        stops.keySet().parallelStream().forEach(this::addStop);
 
-        // Map trips to their stop sequences
         Map<Integer, List<StopTime>> tripStopTimes = stopTimes.values().parallelStream()
                 .collect(Collectors.groupingByConcurrent(StopTime::getTripId));
 
-        // Map routes to trips
         Map<Integer, List<Trip>> routeTrips = trips.values().parallelStream()
                 .collect(Collectors.groupingByConcurrent(Trip::getRouteId));
 
-        // Add edges based on routes using parallel processing
         ForkJoinPool.commonPool().invoke(new AddEdgesTask(routes.values(), routeTrips, tripStopTimes));
     }
 
-    // Recursive task to add edges concurrently
     private class AddEdgesTask extends RecursiveAction {
         private final Collection<BusRoute> routes;
         private final Map<Integer, List<Trip>> routeTrips;
         private final Map<Integer, List<StopTime>> tripStopTimes;
 
         public AddEdgesTask(Collection<BusRoute> routes, Map<Integer, List<Trip>> routeTrips,
-                Map<Integer, List<StopTime>> tripStopTimes) {
+                            Map<Integer, List<StopTime>> tripStopTimes) {
             this.routes = routes;
             this.routeTrips = routeTrips;
             this.tripStopTimes = tripStopTimes;
@@ -309,29 +209,48 @@ public class BusNetworkManager {
 
         @Override
         protected void compute() {
-            for (BusRoute route : routes) {
+            List<RecursiveAction> tasks = routes.stream()
+                    .map(AddEdgesTaskForRoute::new)
+                    .collect(Collectors.toList());
+            invokeAll(tasks);
+        }
+
+        private class AddEdgesTaskForRoute extends RecursiveAction {
+            private final BusRoute route;
+
+            public AddEdgesTaskForRoute(BusRoute route) {
+                this.route = route;
+            }
+
+            @Override
+            protected void compute() {
                 List<Trip> tripsForRoute = routeTrips.get(route.getRouteId());
                 if (tripsForRoute != null) {
-                    for (Trip trip : tripsForRoute) {
+                    tripsForRoute.forEach(trip -> {
                         List<StopTime> stopTimesForTrip = tripStopTimes.get(trip.getTripId());
                         if (stopTimesForTrip != null) {
                             stopTimesForTrip.sort(Comparator.comparingInt(StopTime::getStopSequence));
                             for (int i = 0; i < stopTimesForTrip.size() - 1; i++) {
                                 String sourceStopId = stopTimesForTrip.get(i).getStopId();
                                 String destinationStopId = stopTimesForTrip.get(i + 1).getStopId();
+                                
+                                if(!(stops.containsKey(sourceStopId) && stops.containsKey(destinationStopId)))
+                                    continue;
 
-                                addEdge(sourceStopId, destinationStopId, trip.getRouteId());
+                                addEdge(
+                                    sourceStopId, 
+                                    destinationStopId, 
+                                    trip.getRouteId(), 
+                                    trip.getTripId(),
+                                    stopTimesForTrip.get(i));
                             }
                         }
-                    }
+                    });
                 }
-
             }
         }
-
     }
 
-    // Print the graph
     public void printGraph() {
         adjacencyList.forEach((stopId, edges) -> {
             Logger.info("Stop " + stopId + ":");
@@ -342,60 +261,30 @@ public class BusNetworkManager {
     private void saveGraphToFile() throws IOException {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(dataFile))) {
             for (Map.Entry<String, List<DynamicRoute>> entry : adjacencyList.entrySet()) {
-                String source = entry.getKey();
+                writer.write(entry.getKey() + "?");
                 for (DynamicRoute edge : entry.getValue()) {
-                    StringBuilder routeIdsBuilder = new StringBuilder();
-                    for (Integer routeId : edge.getRouteIds()) {
-                        routeIdsBuilder.append(routeId).append(",");
-                    }
-                    // Remove the trailing comma
-                    if (routeIdsBuilder.length() > 0) {
-                        routeIdsBuilder.setLength(routeIdsBuilder.length() - 1);
-                    }
-                    writer.write(String.format(
-                            "%s,%s,%f,%s%n", source, edge.getToId(), edge.getWeight(),
-                            routeIdsBuilder.toString()));
+                    writer.write(edge.serialize() + "*");
                 }
+                writer.newLine();
             }
         }
     }
 
     private void loadGraphFromFile() throws IOException {
-        adjacencyList.clear(); // Clear the current adjacency list before loading from file
-
-        // Temporary map to store edges until all vertices are added
-        Map<String, List<DynamicRoute>> tempEdges = new HashMap<>();
-
+        adjacencyList.clear();
         try (BufferedReader reader = new BufferedReader(new FileReader(dataFile))) {
             String line;
             while ((line = reader.readLine()) != null) {
-                String[] parts = line.split(",", 4);
-                String source = parts[0];
-                String destination = parts[1];
-                double distance = Double.parseDouble(parts[2]);
+                String[] parts = line.split("\\?");
+                
+                if(parts.length == 1)
+                    adjacencyList.put(parts[0], new ArrayList<>());
 
-                Set<Integer> routeIds = null;
-
-                if (parts[3].split(",")[0].length() > 0) {
-                    routeIds = Arrays.stream(parts[3].split(","))
-                            .map(String::trim).map(Integer::parseInt).collect(Collectors.toSet());
-                }
-
-                DynamicRoute edge = new DynamicRoute(ds, routeIds, source, destination, distance);
-
-                tempEdges.putIfAbsent(source, new ArrayList<>());
-                tempEdges.get(source).add(edge);
-
-                // Ensure both source and destination vertices are added to the adjacency list
-                adjacencyList.putIfAbsent(source, Collections.synchronizedList(new ArrayList<>()));
-                adjacencyList.putIfAbsent(destination, Collections.synchronizedList(new ArrayList<>()));
-            }
-
-            // Now that all vertices are added, add the edges
-            for (Map.Entry<String, List<DynamicRoute>> entry : tempEdges.entrySet()) {
-                String source = entry.getKey();
-                List<DynamicRoute> edges = entry.getValue();
-                adjacencyList.get(source).addAll(edges);
+                else 
+                    for(String part : parts[1].split("\\*")) {
+                        DynamicRoute route = DynamicRoute.deserialize(part, ds);
+                        adjacencyList.computeIfAbsent(parts[0], k -> new ArrayList<>()).add(route);
+                    }
             }
         }
     }
@@ -403,7 +292,6 @@ public class BusNetworkManager {
     public void exportGraphToPNG(String filename) throws IOException {
         Logger.info("Rendering graph");
 
-        // Visualization with Jungrapht
         VisualizationViewer<String, DynamicRoute> vv = VisualizationViewer.builder(busGraph)
                 .layoutAlgorithm(new org.jungrapht.visualization.layout.algorithms.EiglspergerLayoutAlgorithm<>())
                 .viewSize(new Dimension(1920, 1080))
@@ -419,24 +307,20 @@ public class BusNetworkManager {
         });
         vv.getRenderContext().setEdgeLabelFunction(dynamicRoute -> {
             String toReturn = "";
-
             for (int busrouteId : dynamicRoute.getRouteIds()) {
                 try {
-                    toReturn = toReturn + SQLInterface.getBusRouteById(ds, busrouteId).getRouteShortName() + " | ";
+                    toReturn += SQLInterface.getBusRouteById(ds, busrouteId).getRouteShortName() + " | ";
                 } catch (SQLException e) {
                     e.printStackTrace();
                 }
             }
-
             return toReturn;
         });
 
-        // Create a JFrame for visualization
         JFrame frame = new JFrame("Bus Network Graph");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.getContentPane().add(vv.getComponent());
         frame.pack();
         frame.setVisible(true);
     }
-
 }
