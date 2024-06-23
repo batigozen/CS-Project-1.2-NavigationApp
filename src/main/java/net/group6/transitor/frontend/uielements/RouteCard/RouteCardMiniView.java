@@ -19,7 +19,11 @@ public class RouteCardMiniView extends Group{
         super();
 
         int index = 0;
+        int iconindex = 0;
          for (Path path : route) {
+            if (iconindex > 3){
+                break;
+            }
 
             if (path.getTransportType().equals(TransportType.BIKE)) {
                 Node bikeIcon = createBikeIcon();
@@ -50,7 +54,9 @@ public class RouteCardMiniView extends Group{
                 this.getChildren().add(arrow);
                 index+=15;
             }
+            iconindex++;
          }
+         
 
     }
 
