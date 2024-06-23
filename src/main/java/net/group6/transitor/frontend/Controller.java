@@ -81,9 +81,11 @@ public class Controller implements Initializable {
     RouteList routeList;
     SocioList socioList;
 
+    BusNetworkManager busNetworkManager;
+
     // UI Elements
     // ===========================================================================================================================
-    
+
     // Genreal UI Elements
     @FXML
     private Button RoutePlanningButton;
@@ -109,7 +111,7 @@ public class Controller implements Initializable {
     @FXML
     private Label InfoLabel;
 
-    //Router UI Elements
+    // Router UI Elements
     @FXML
     private Button AerialDistanceButton;
 
@@ -146,7 +148,7 @@ public class Controller implements Initializable {
     @FXML
     private SVGPath WarningSymbol;
 
-    //Socio UI Elements
+    // Socio UI Elements
     @FXML
     private Pane SocioControlPane;
 
@@ -269,7 +271,7 @@ public class Controller implements Initializable {
         SocioMap = new MapView(config.map.img);
         routeList = new RouteList(RoutesMap, RoutesPane);
         socioList = new SocioList(SocioMap);
-        UIPane.getChildren().addAll(SocioMap,RoutesMap);
+        UIPane.getChildren().addAll(SocioMap, RoutesMap);
         SocioMap.setVisible(false);
 
         disableControls(true);
@@ -285,6 +287,21 @@ public class Controller implements Initializable {
 
         initDatabase.setOnSucceeded(event -> {
             disableControls(false);
+
+            busNetworkManager = new BusNetworkManager(database.getPostcodesDataSource());
+
+            if (busNetworkManager.isCached()) {
+                busNetworkManager.load();
+            } else {
+                try {
+                    busNetworkManager.init(SQLInterface.readTrips(database.getPostcodesDataSource()),
+                            SQLInterface.readStopTimes(database.getPostcodesDataSource()),
+                            SQLInterface.readStops(database.getPostcodesDataSource()),
+                            SQLInterface.readBusRoutes(database.getPostcodesDataSource()));
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
+            }
         });
 
         initDatabase.setOnFailed(event -> {
@@ -310,6 +327,7 @@ public class Controller implements Initializable {
 
         // System.out.println(new Experiments(100, "dijkstra").runExperiment());
         // System.out.println(new Experiments(100, "astar").runExperiment());
+
     }
 
     // UI Handlers
@@ -402,19 +420,6 @@ public class Controller implements Initializable {
     private void WalkButtonClick(ActionEvent event) {
         selectedTransportationType = TransportType.WALK;
         updateButtonStyle();
-
-        HikariDataSource source = database.getPostcodesDataSource();
-
-        BusNetworkManager busNetworkGraph = new BusNetworkManager(source);
-        
-
-        // try {
-        //     busNetworkGraph.exportGraphToPNG("nice");
-        // } catch (IOException e) {
-        //     e.printStackTrace();
-        // }
-            
-        //busNetworkGraph.demo(database);
     }
 
     /**
@@ -485,7 +490,7 @@ public class Controller implements Initializable {
     /**
      * Handle the go button click and start routing process
      * 
-     * //@param  The event of the button click
+     * //@param The event of the button click
      */
     @FXML
     private void GoButtonClick() {
@@ -513,7 +518,7 @@ public class Controller implements Initializable {
 
                 // Calculate Route
                 Router router = new Router(database);
-                Route route = router.computeRoute(routeConfig);
+                Route route = router.computeRoute(routeConfig, busNetworkManager);
 
                 return route;
             }
@@ -567,12 +572,10 @@ public class Controller implements Initializable {
                     return null;
                 }
 
-                //DUMMY DATA
+                // DUMMY DATA
                 SocioEconomicArea socio = new SocioEconomicArea(postcode, 0.5, 0.5);
-                
 
                 // Calculate Socio Economic Measure
-                
 
                 return socio;
             }

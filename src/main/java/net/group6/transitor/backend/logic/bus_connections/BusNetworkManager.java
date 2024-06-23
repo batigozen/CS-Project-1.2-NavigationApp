@@ -19,6 +19,7 @@ import org.jungrapht.visualization.VisualizationViewer;
 
 import com.zaxxer.hikari.HikariDataSource;
 
+import javafx.util.Pair;
 import lombok.Getter;
 import lombok.Setter;
 import net.group6.transitor.backend.database.DataFacade;
@@ -111,7 +112,7 @@ public class BusNetworkManager {
             int radiusIncrement = 200; // Radius increment in meters
             int currentRadius = 100;
 
-            MultipleFinder multipleFinder = new MultipleFinder(ds, busGraph);
+            List<Pair<List<DynamicRoute>, LocalTime>> results = new ArrayList<>();
 
             while (currentRadius < maxRadius) {
                 Logger.info("Finding stops within radius: " + currentRadius + " meters");
@@ -119,22 +120,35 @@ public class BusNetworkManager {
                 List<Stop> startStops = facade.getStopsWithinRadius(p1.getCoordinate(), currentRadius);
                 List<Stop> endStops = facade.getStopsWithinRadius(p2.getCoordinate(), currentRadius);
 
+                
+
                 if (endStops.isEmpty() || startStops.isEmpty()) {
                     currentRadius += radiusIncrement;
                 } else {
                     for (Stop start : startStops) {
                         for (Stop end : endStops) {
-                            Logger.info("From: " + start.getStopName() + " to " + end.getStopName());
-                            List<DynamicRoute> connection = multipleFinder.findOptimalRoute(start.getStopId(), end.getStopId());
+                            MultipleFinder multipleFinder = new MultipleFinder(ds, busGraph);
+                            Pair<List<DynamicRoute>, LocalTime> connection = 
+                                multipleFinder.findOptimalRoute(start.getStopId(), end.getStopId());
+
                             if (multipleFinder.isFound()) {
-                                Logger.info(connection.toString());
-                                return connection;
+                                results.add(connection);
                             }
                         }
                     }
-                    
-                }
+
+                    currentRadius += radiusIncrement;
+                }  
             }
+
+            results.sort(new Comparator<Pair<List<DynamicRoute>, LocalTime>>() {
+                @Override
+                public int compare(Pair<List<DynamicRoute>, LocalTime> p1, Pair<List<DynamicRoute>, LocalTime> p2) {
+                    return p1.getValue().compareTo(p2.getValue());
+                }
+            });
+
+            return results.get(0).getKey();
         } catch (Exception ex) {
             ex.printStackTrace();
         }

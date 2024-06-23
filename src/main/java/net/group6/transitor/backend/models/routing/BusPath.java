@@ -2,12 +2,17 @@ package net.group6.transitor.backend.models.routing;
 
 import java.util.LinkedList;
 
+import lombok.Getter;
+import lombok.Setter;
 import net.group6.transitor.backend.models.bus.BusRoute;
+import net.group6.transitor.backend.models.bus.Stop;
 import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 
 public class BusPath extends Path {
 
     private BusRoute busRoute;
+    @Getter @Setter
+    private Stop stopFrom, stopTo;
 
     /**
      * Create a new Route instance

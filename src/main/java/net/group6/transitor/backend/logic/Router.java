@@ -31,38 +31,22 @@ public class Router {
         this.data = data;
     }
 
-    public Route computeRoute(RouteConfig routeConfig) throws NoRouteFoundException, IOException, SQLException {
+    public Route computeRoute(RouteConfig routeConfig, BusNetworkManager bnm) throws NoRouteFoundException, IOException, SQLException {
         if (routeConfig.transportType == TransportType.BUS) {
             // if(config.calculator.useConnections == false)
-            //     return computeBusRoute(routeConfig);
-            // else 
-            return computeIndirectBusRoute(routeConfig);
+            // return computeBusRoute(routeConfig);
+            // else
+            return computeIndirectBusRoute(routeConfig, bnm);
         } else {
             return computeOtherRoute(routeConfig);
         }
     }
 
-
-
-    private Route computeIndirectBusRoute(RouteConfig routeConfig) throws IOException, SQLException, NoRouteFoundException {
-        BusNetworkManager busNetworkManager = new BusNetworkManager(data.getPostcodesDataSource());
-
-        if(busNetworkManager.isCached()) {
-            busNetworkManager.load();
-        } else {
-            try {
-                busNetworkManager.init(SQLInterface.readTrips(data.getPostcodesDataSource()), 
-                SQLInterface.readStopTimes(data.getPostcodesDataSource()),
-                SQLInterface.readStops(data.getPostcodesDataSource()),
-                SQLInterface.readBusRoutes(data.getPostcodesDataSource()));
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
-        }
-
+    private Route computeIndirectBusRoute(RouteConfig routeConfig, BusNetworkManager busNetworkManager)
+            throws IOException, SQLException, NoRouteFoundException {
         List<DynamicRoute> foundRoute = busNetworkManager.determineRoute(data, routeConfig.from, routeConfig.to);
 
-        if(foundRoute == null)
+        if (foundRoute == null)
             return null;
 
         LinkedList<Path> paths = new LinkedList<>();
@@ -73,56 +57,88 @@ public class Router {
         Path fromWalk = computeOtherPath(calculator, routeConfig.from.getCoordinate(), firstStop.getCoordinate(),
                 RouteConfig.TransportType.WALK, routeConfig.from.getPostalCode(), firstStop.getStopName());
 
-        Stop lastStop = SQLInterface.getStop(data.getPostcodesDataSource(), foundRoute.get(foundRoute.size() - 1).getFromId());
+        
 
+        List<BusPath> busPaths = foundRoute
+                .stream()
+                .map(dynamicRoute -> {
+                    try {
+                        BusConnection connection = new BusConnection(
+                                dynamicRoute.getChosenTripId(),
+                                dynamicRoute.getFromId(),
+                                dynamicRoute.getToId(),
+                                Time.valueOf(dynamicRoute.getChosenStopTime()),
+                                Time.valueOf(dynamicRoute.getChosenTravelledTime()),
+                                SQLInterface.getStop(data.getPostcodesDataSource(), dynamicRoute.getFromId())
+                                        .getCoordinate(),
+                                SQLInterface.getStop(data.getPostcodesDataSource(), dynamicRoute.getToId())
+                                        .getCoordinate());
+
+                        LinkedList<Coordinate> busRouteCoordinates = data.getBusRouteCoordinates(connection);
+
+                        // Calculate distance of the bus route
+                        double busDistance = calculateDistance(busRouteCoordinates);
+                        Stop departureStop = data.getStop(connection.getDepartureStopId());
+                        String departureStationName = departureStop.getStopName();
+
+                        Stop arrivalStation = data.getStop(connection.getArrivalStopId());
+                        String arrivalStationName = arrivalStation.getStopName();
+
+                        BusRoute route = data.getBusRoute(connection.getTripId());
+                        BusPath busPath = new BusPath(
+                                busRouteCoordinates, dynamicRoute.getWeight(), busDistance, routeConfig.transportType,
+                                departureStationName,
+                                arrivalStationName, route);
+                        busPath.setStopFrom(departureStop);
+                        busPath.setStopTo(arrivalStation);
+
+                        return busPath;
+                    } catch (SQLException e) {
+                    }
+                    return null;
+
+                }).collect(Collectors.toList());
+
+
+
+        List<BusPath> mergedBusPaths = new ArrayList<>();
+        BusPath currentPath = busPaths.get(0);
+
+        for (int i = 1; i < busPaths.size(); i++) {
+            BusPath nextPath = busPaths.get(i);
+
+            // Check if the current and next paths are on the same line
+            if (currentPath.getBusRoute().getRouteId().equals(nextPath.getBusRoute().getRouteId())) {
+                // Merge the coordinates and update the arrival station name
+                currentPath.getCoordinates().addAll(nextPath.getCoordinates());
+                currentPath.setTo(nextPath.getTo());
+                currentPath.setDuration(currentPath.getDuration() + nextPath.getDuration());
+                currentPath.setDistance(currentPath.getDistance() + nextPath.getDistance());
+                currentPath.setStopTo(nextPath.getStopTo());
+            } else {
+                // Add the current path to the merged list and move to the next path
+                mergedBusPaths.add(currentPath);
+                currentPath = nextPath;
+            }
+        }
+
+        // Add the last merged path
+        mergedBusPaths.add(currentPath);
+
+        
+        Stop lastStop = mergedBusPaths.get(mergedBusPaths.size() - 1).getStopTo();
+        Logger.info(lastStop.getStopName());
         Path toWalk = computeOtherPath(calculator, lastStop.getCoordinate(), routeConfig.to.getCoordinate(),
                 RouteConfig.TransportType.WALK, lastStop.getStopName(), routeConfig.to.getPostalCode());
-        
-        List<BusPath> busPaths = foundRoute
-            .stream()
-            .map(dynamicRoute -> {
-                try {
-                BusConnection connection = new BusConnection(
-                    dynamicRoute.getChosenTripId(),
-                    dynamicRoute.getFromId(), 
-                    dynamicRoute.getToId(), 
-                    Time.valueOf(dynamicRoute.getChosenStopTime()),
-                    Time.valueOf(dynamicRoute.getChosenTravelledTime()),
-                    SQLInterface.getStop(data.getPostcodesDataSource(), dynamicRoute.getFromId()).getCoordinate(),
-                    SQLInterface.getStop(data.getPostcodesDataSource(), dynamicRoute.getToId()).getCoordinate());
 
-    
-                    LinkedList<Coordinate> busRouteCoordinates = data.getBusRouteCoordinates(connection);
-    
-                    // Calculate distance of the bus route
-                    double busDistance = calculateDistance(busRouteCoordinates);
-                    Stop departureStop = data.getStop(connection.getDepartureStopId());
-                    String departureStationName = departureStop.getStopName();
-    
-                    Stop arrivalStation = data.getStop(connection.getArrivalStopId());
-                    String arrivalStationName = arrivalStation.getStopName();
-    
-                    BusRoute route = data.getBusRoute(connection.getTripId());
-                    BusPath busPath = new BusPath(
-                        busRouteCoordinates, dynamicRoute.getWeight(), busDistance, routeConfig.transportType, departureStationName,
-                        arrivalStationName, route);
-
-                    return busPath;
-                } catch (SQLException e) {}
-                return null;
-
-            }).collect(Collectors.toList());
-
-            
         paths.addFirst(fromWalk);
-        paths.addAll(busPaths);
+        paths.addAll(mergedBusPaths);
         paths.addLast(toWalk);
-        
+
         Route completeRoute = new Route(paths, routeConfig);
-        Logger.info("Built direct bus route: " + completeRoute);
+        Logger.info("Built transferring bus route: " + completeRoute);
         return completeRoute;
     }
-
 
     /**
      * Computes the bus route using direct connections between start and end stops.
