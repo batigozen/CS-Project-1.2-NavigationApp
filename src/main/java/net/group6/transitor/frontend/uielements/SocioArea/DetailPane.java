@@ -15,7 +15,7 @@ public class DetailPane extends Pane{
 
         this.setStyle("-fx-background-color: ffffffcb; -fx-background-radius: 3px;");
         this.setPrefHeight(36);
-        this.setPrefWidth(40);
+        this.setPrefWidth(55);
 
         scoreLabel.setTextFill(Color.BLACK);
         scoreLabel.setFont(new Font("Frutiger Bold", 12.0));
