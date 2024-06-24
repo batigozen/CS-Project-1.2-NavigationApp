@@ -15,7 +15,7 @@ public class DetailPane extends Pane{
 
         this.setStyle("-fx-background-color: ffffffcb; -fx-background-radius: 3px;");
         this.setPrefHeight(36);
-        this.setPrefWidth(100);
+        this.setPrefWidth(40);
 
         scoreLabel.setTextFill(Color.BLACK);
         scoreLabel.setFont(new Font("Frutiger Bold", 12.0));
@@ -27,7 +27,7 @@ public class DetailPane extends Pane{
         rankLabel.setFont(new Font("Frutiger Bold", 12.0));
         rankLabel.setText(score);
         rankLabel.setTranslateX(3);
-        rankLabel.setTranslateY(14);
+        rankLabel.setTranslateY(21);
 
         this.getChildren().addAll(scoreLabel,rankLabel);
     }

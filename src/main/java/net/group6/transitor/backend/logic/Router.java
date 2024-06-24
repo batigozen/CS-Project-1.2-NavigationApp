@@ -31,7 +31,8 @@ public class Router {
         this.data = data;
     }
 
-    public Route computeRoute(RouteConfig routeConfig, BusNetworkManager bnm) throws NoRouteFoundException, IOException, SQLException {
+    public Route computeRoute(RouteConfig routeConfig, BusNetworkManager bnm)
+            throws NoRouteFoundException, IOException, SQLException {
         if (routeConfig.transportType == TransportType.BUS) {
             // if(config.calculator.useConnections == false)
             // return computeBusRoute(routeConfig);
@@ -56,8 +57,6 @@ public class Router {
 
         Path fromWalk = computeOtherPath(calculator, routeConfig.from.getCoordinate(), firstStop.getCoordinate(),
                 RouteConfig.TransportType.WALK, routeConfig.from.getPostalCode(), firstStop.getStopName());
-
-        
 
         List<BusPath> busPaths = foundRoute
                 .stream()
@@ -99,8 +98,6 @@ public class Router {
 
                 }).collect(Collectors.toList());
 
-
-
         List<BusPath> mergedBusPaths = new ArrayList<>();
         BusPath currentPath = busPaths.get(0);
 
@@ -110,7 +107,7 @@ public class Router {
             // Check if the current and next paths are on the same line
             if (currentPath.getBusRoute().getRouteId().equals(nextPath.getBusRoute().getRouteId())) {
                 // Merge the coordinates and update the arrival station name
-                currentPath.getCoordinates().addAll(nextPath.getCoordinates());
+                currentPath.addAll(nextPath);
                 currentPath.setTo(nextPath.getTo());
                 currentPath.setDuration(currentPath.getDuration() + nextPath.getDuration());
                 currentPath.setDistance(currentPath.getDistance() + nextPath.getDistance());
@@ -124,10 +121,9 @@ public class Router {
 
         // Add the last merged path
         mergedBusPaths.add(currentPath);
-
-        
+    
         Stop lastStop = mergedBusPaths.get(mergedBusPaths.size() - 1).getStopTo();
-        Logger.info(lastStop.getStopName());
+        
         Path toWalk = computeOtherPath(calculator, lastStop.getCoordinate(), routeConfig.to.getCoordinate(),
                 RouteConfig.TransportType.WALK, lastStop.getStopName(), routeConfig.to.getPostalCode());
 
@@ -307,7 +303,13 @@ public class Router {
 
     public Path computeOtherPath(DistanceCalculator calculator, Coordinate from, Coordinate to,
             RouteConfig.TransportType transportType, String fromName, String toName) throws NoRouteFoundException {
-        LinkedList<Coordinate> coords = calculator.getRoute(from, to);
+        LinkedList<Coordinate> coords = new LinkedList<>();
+        try {
+            coords = calculator.getRoute(from, to);
+        } catch (NoRouteFoundException e) {
+            coords.add(from);
+            coords.add(to);
+        }
 
         if (coords == null || coords.isEmpty()) {
             throw new NoRouteFoundException("Invalid coordinates or no path found.");
