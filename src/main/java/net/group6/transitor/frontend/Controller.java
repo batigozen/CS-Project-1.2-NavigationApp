@@ -40,6 +40,7 @@ import net.group6.transitor.frontend.handlers.SocioList;
 import net.group6.transitor.frontend.handlers.StyleHandler;
 import net.group6.transitor.frontend.uielements.MapView;
 import net.group6.transitor.frontend.uielements.SocioArea.SocioAreaDot;
+import net.group6.transitor.utils.CSVExporter;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
 import net.group6.transitor.utils.Sats;
@@ -54,6 +55,7 @@ import net.group6.transitor.backend.models.socioeconomic.CalculationType;
 import net.group6.transitor.backend.models.socioeconomic.Feature;
 import net.group6.transitor.backend.models.socioeconomic.SocioEconomicArea;
 import net.group6.transitor.backend.routing.bus_connections.BusNetworkManager;
+import net.group6.transitor.backend.socioeconomic.Categorizer;
 import net.group6.transitor.backend.socioeconomic.SocioEconomicCalculator;
 
 /**
@@ -317,7 +319,7 @@ public class Controller implements Initializable {
             showInfo("Initializing bus routing engine...");
             Logger.debug("Initilizing bus network manager");
 
-            
+
             if (busNetworkManager.isCached()) {
                 busNetworkManager.load();
             } else {
@@ -606,6 +608,7 @@ public class Controller implements Initializable {
     @FXML
     private void SocioGoButtonClick() {
         ResultsPane.setVisible(false);
+        Categorizer.addWeights(features);
         // WarningSymbol.setVisible(false);
 
         // disableControls(true);
@@ -695,6 +698,8 @@ public class Controller implements Initializable {
                 for (SocioEconomicArea s : socio) {
                     socioList.add(s);
                 }
+
+                CSVExporter.exportSocioEconomicAreasToCsv("socioeconomic_areas.csv", socio);
             } else {
                 showError("No socio economic measure found");
                 Logger.error("No socio economic measure found. Postcode info: " + socio);

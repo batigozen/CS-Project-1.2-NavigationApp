@@ -6,7 +6,7 @@ import net.group6.transitor.backend.models.routing.Coordinate;
 public class Feature {
     private String name;
     private PostCode postCode;
-    private double weight = 1.0;
+    private double weight = 0.5;
 
     
     public Feature(String name, PostCode postCode) {
@@ -44,7 +44,7 @@ public class Feature {
         return weight;
     }
 
-    public void setWeight(int weight) {
+    public void setWeight(double weight) {
         this.weight = weight;
     }
 }
