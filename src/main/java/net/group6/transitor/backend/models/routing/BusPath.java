@@ -13,6 +13,7 @@ public class BusPath extends Path {
     private BusRoute busRoute;
     @Getter @Setter
     private Stop stopFrom, stopTo;
+    private String from, to;
 
     /**
      * Create a new Route instance
@@ -26,10 +27,16 @@ public class BusPath extends Path {
     public BusPath(LinkedList<Coordinate> coordinates, double duration, double distance, TransportType transportType, String from, String to, BusRoute busRoute) {
         super(coordinates, duration, distance, transportType, from, to);
         this.busRoute = busRoute;
+        this.from = from;
+        this.to = to;
     }
 
     public BusRoute getBusRoute() {
         return busRoute;
+    }
+
+    public String toString() {
+        return from + " -> " + to + " on " + busRoute.getRouteShortName() + "\n";
     }
 
 }

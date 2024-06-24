@@ -107,7 +107,7 @@ public class Router {
             // Check if the current and next paths are on the same line
             if (currentPath.getBusRoute().getRouteId().equals(nextPath.getBusRoute().getRouteId())) {
                 // Merge the coordinates and update the arrival station name
-                currentPath.getCoordinates().addAll(nextPath.getCoordinates());
+                currentPath.addAll(nextPath);
                 currentPath.setTo(nextPath.getTo());
                 currentPath.setDuration(currentPath.getDuration() + nextPath.getDuration());
                 currentPath.setDistance(currentPath.getDistance() + nextPath.getDistance());
@@ -121,9 +121,9 @@ public class Router {
 
         // Add the last merged path
         mergedBusPaths.add(currentPath);
-
+    
         Stop lastStop = mergedBusPaths.get(mergedBusPaths.size() - 1).getStopTo();
-        Logger.info(lastStop.getStopName());
+        
         Path toWalk = computeOtherPath(calculator, lastStop.getCoordinate(), routeConfig.to.getCoordinate(),
                 RouteConfig.TransportType.WALK, lastStop.getStopName(), routeConfig.to.getPostalCode());
 

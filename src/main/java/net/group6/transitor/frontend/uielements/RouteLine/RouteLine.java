@@ -1,6 +1,6 @@
 package net.group6.transitor.frontend.uielements.RouteLine;
 
-import java.util.ArrayList;
+import java.util.*;
 
 import javafx.scene.Group;
 import javafx.scene.Node;
@@ -10,6 +10,8 @@ import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.shape.StrokeType;
 import net.group6.transitor.frontend.handlers.CoordinateTranslator;
 import net.group6.transitor.frontend.handlers.RouteColor;
+import net.group6.transitor.utils.Logger;
+import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.models.bus.BusRoute;
 import net.group6.transitor.backend.models.postcode.PostCode;
 import net.group6.transitor.backend.models.routing.BusPath;
@@ -17,6 +19,7 @@ import net.group6.transitor.backend.models.routing.Coordinate;
 import net.group6.transitor.backend.models.routing.Path;
 import net.group6.transitor.backend.models.routing.Route;
 import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
+import net.group6.transitor.backend.routing.ActualCalculator;
 
 /**
  * Display a route line on the map
@@ -78,9 +81,24 @@ public class RouteLine extends Group {
         endLabel = new RouteLineLabel(to.getPostalCode());
         ArrayList<Group> intermediateDots = new ArrayList<>();
 
+        // run aerial calculation for missing bus routes shapes
+        
         // Draw out each path in the route
         for (Path path : route) {
             // Draw line between the starting and ending coordinates
+
+            if(path.isEmpty()) {
+                ActualCalculator calculator = new ActualCalculator();
+                LinkedList<Coordinate> list;
+                try {
+                    list = calculator.getRoute(start, end);
+                    path.addAll(list.stream().toList());
+                } catch (NoRouteFoundException e) {
+                    e.printStackTrace();
+                }
+                
+            }
+
             Coordinate pathStart = path.getFirst();
             for (Coordinate coordinate : path) {
                 Line line = createLine(trans.getXPosition(
@@ -134,7 +152,7 @@ public class RouteLine extends Group {
         line.setStrokeWidth(LINE_WIDTH);
 
         // Set line color
-        if(path instanceof BusPath){
+        if (path instanceof BusPath) {
             BusRoute bRoute = ((BusPath) path).getBusRoute();
             line.setStroke(javafx.scene.paint.Color.web(bRoute.getRouteColor()));
         } else {
@@ -146,7 +164,7 @@ public class RouteLine extends Group {
         // Set line style (dashed / solid)
         // TODO Fix this to have it work with the new route type
         // if (dashed)
-        //     line.getStrokeDashArray().addAll(7d);
+        // line.getStrokeDashArray().addAll(7d);
 
         return line;
     }

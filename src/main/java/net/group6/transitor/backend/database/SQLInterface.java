@@ -29,7 +29,7 @@ import net.group6.transitor.utils.Utils;
  */
 public class SQLInterface {
 
-    public static final double MAX_LAT = 100, MIN_LAT = 1, MAX_LON = 100, MIN_LON = 1;
+    public static final double MAX_LAT = 51.098, MIN_LAT = 50.598, MAX_LON = 6.096, MIN_LON = 5.295;
 
     /**
      * Creates the necessary directory for the database file.
@@ -783,7 +783,9 @@ public class SQLInterface {
     public static Map<Integer, Trip> readTrips(HikariDataSource dataSource) throws SQLException {
         Map<Integer, Trip> trips = new HashMap<>();
         String sql = "SELECT t.* FROM stoptimes s JOIN stops s2 ON s.stop_id = s2.stop_id " +
-                "JOIN trips t ON t.trip_id = s.trip_id  WHERE s2.stop_name LIKE \"Maastricht%\"";
+                "JOIN trips t ON t.trip_id = s.trip_id  WHERE " +
+               // "s2.stop_name LIKE \"Maastricht%\"";
+               "s2.stop_lat <= " + MAX_LAT + " AND s2.stop_lat >= " + MIN_LAT + " AND s2.stop_lon <=" + MAX_LON + " AND s2.stop_lon >= " + MIN_LON + ";";
 
         try (Connection connection = dataSource.getConnection();
                 PreparedStatement pstmt = connection.prepareStatement(sql);
@@ -811,9 +813,8 @@ public class SQLInterface {
     public static Map<String, Stop> readStops(HikariDataSource dataSource) throws SQLException {
         Map<String, Stop> stops = new HashMap<>();
         String sql = "SELECT * FROM stops s WHERE " +
-                "s.stop_name LIKE \"Maastricht%\"";
-        // "stop_lat <= " + MAX_LAT + " AND stop_lat >= " + MIN_LAT + " AND stop_lon <=
-        // " + MAX_LON + " AND stop_lon >= " + MIN_LON + ";";
+        //        "s.stop_name LIKE \"Maastricht%\"";
+         "s.stop_lat <= " + MAX_LAT + " AND s.stop_lat >= " + MIN_LAT + " AND s.stop_lon <=" + MAX_LON + " AND s.stop_lon >= " + MIN_LON + ";";
 
         try (Connection connection = dataSource.getConnection();
                 PreparedStatement pstmt = connection.prepareStatement(sql);
@@ -840,9 +841,9 @@ public class SQLInterface {
     public static Map<Integer, StopTime> readStopTimes(HikariDataSource dataSource) throws SQLException {
         Map<Integer, StopTime> stopTimes = new HashMap<>();
         String sql = "SELECT s.* FROM stoptimes s JOIN stops s2 ON s.stop_id = s2.stop_id " +
-                "WHERE s2.stop_name LIKE \"Maastricht%\"";
-        // "WHERE stop_lat <= " + MAX_LAT + " AND stop_lat >= " + MIN_LAT + " AND
-        // stop_lon <= " + MAX_LON + " AND stop_lon >= " + MIN_LON + ";";
+                //"WHERE s2.stop_name LIKE \"Maastricht%\"";
+         "WHERE stop_lat <= " + MAX_LAT + " AND stop_lat >= " + MIN_LAT + " AND " +
+         "stop_lon <= " + MAX_LON + " AND stop_lon >= " + MIN_LON + ";";
 
         try (Connection connection = dataSource.getConnection();
                 PreparedStatement pstmt = connection.prepareStatement(sql);
