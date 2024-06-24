@@ -6,7 +6,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 
 public class DetailPane extends Pane{
-    public DetailPane(String score, String rank){
+    public DetailPane(String postalCode, String score){
         super();
 
         Label scoreLabel = new Label();
@@ -19,15 +19,15 @@ public class DetailPane extends Pane{
 
         scoreLabel.setTextFill(Color.BLACK);
         scoreLabel.setFont(new Font("Frutiger Bold", 12.0));
-        scoreLabel.setText("Score: " + score);
+        scoreLabel.setText(postalCode);
         scoreLabel.setTranslateX(3);
         scoreLabel.setTranslateY(1);
 
         rankLabel.setTextFill(Color.BLACK);
         rankLabel.setFont(new Font("Frutiger Bold", 12.0));
-        rankLabel.setText("Rank: " + rank);
+        rankLabel.setText(score);
         rankLabel.setTranslateX(3);
-        rankLabel.setTranslateY(21);
+        rankLabel.setTranslateY(14);
 
         this.getChildren().addAll(scoreLabel,rankLabel);
     }

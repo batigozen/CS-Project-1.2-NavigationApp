@@ -1,6 +1,6 @@
 ---
 environment: "dev"
-loggingLevel: 1
+loggingLevel: 0
 dev:
   api:
     url: "https://postal-code-api-phi.vercel.app"

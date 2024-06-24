@@ -15,11 +15,11 @@ import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 import net.group6.transitor.backend.database.DataFacade;
 import net.group6.transitor.backend.database.SQLInterface;
 import net.group6.transitor.backend.errors.NoRouteFoundException;
-import net.group6.transitor.backend.logic.bus_connections.BusNetworkManager;
-import net.group6.transitor.backend.logic.bus_connections.algo.BusGraph;
-import net.group6.transitor.backend.logic.bus_connections.algo.DynamicRoute;
-import net.group6.transitor.backend.logic.bus_connections.algo.MultipleFinder;
 import net.group6.transitor.backend.routing.*;
+import net.group6.transitor.backend.routing.bus_connections.BusNetworkManager;
+import net.group6.transitor.backend.routing.bus_connections.algo.BusGraph;
+import net.group6.transitor.backend.routing.bus_connections.algo.DynamicRoute;
+import net.group6.transitor.backend.routing.bus_connections.algo.MultipleFinder;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
 
@@ -305,7 +305,7 @@ public class Router {
         return new Route(paths, routeConfig);
     }
 
-    private Path computeOtherPath(DistanceCalculator calculator, Coordinate from, Coordinate to,
+    public Path computeOtherPath(DistanceCalculator calculator, Coordinate from, Coordinate to,
             RouteConfig.TransportType transportType, String fromName, String toName) throws NoRouteFoundException {
         LinkedList<Coordinate> coords = calculator.getRoute(from, to);
 

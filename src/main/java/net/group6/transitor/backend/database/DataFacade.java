@@ -10,6 +10,7 @@ import java.util.List;
 
 import com.zaxxer.hikari.HikariDataSource;
 
+import javafx.geometry.Pos;
 import lombok.Getter;
 import net.group6.transitor.backend.api.ExternalApiInterface;
 import net.group6.transitor.backend.errors.InvalidPostCodeException;
@@ -20,8 +21,8 @@ import net.group6.transitor.backend.logic.ConfigController;
 import net.group6.transitor.backend.models.postcode.*;
 import net.group6.transitor.backend.models.routing.BusConnection;
 import net.group6.transitor.backend.models.routing.Coordinate;
-import net.group6.transitor.backend.socioeconomic.Demographic;
-import net.group6.transitor.backend.socioeconomic.Feature;
+import net.group6.transitor.backend.models.socioeconomic.Demographic;
+import net.group6.transitor.backend.models.socioeconomic.Feature;
 import net.group6.transitor.backend.models.bus.*;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
@@ -44,6 +45,7 @@ import net.group6.transitor.utils.Utils;
 public class DataFacade {
     private Config config = ConfigController.getConfig();
     private ExternalApiInterface api;
+    public static DataFacade instance;
 
     // Database datafactory and datasource
     private final DataSourceFactory dataSourceFactory;
@@ -51,12 +53,18 @@ public class DataFacade {
     @Getter
     private final HikariDataSource postcodesDataSource;
 
+    public static DataFacade getInstance() throws SQLException, IOException {
+        if (instance == null) {
+            instance = new DataFacade();
+        }
+        return instance;
+    }
     /**
      * Constructor
      * 
      * @param config The configuration object
      */
-    public DataFacade() throws SQLException, IOException {
+    private DataFacade() throws SQLException, IOException {
         // Set configuration
         this.api = new ExternalApiInterface();
 
@@ -117,23 +125,23 @@ public class DataFacade {
     public void loadGEOJsonDataset() throws SQLException, IOException {
         // // Load GeoJSON dataset
         // // Load and process GeoJSON dataset
-        // GeoJSONReader geo = new GeoJSONReader(postcodesDataSource);
+        GeoJSONReader geo = new GeoJSONReader(postcodesDataSource);
 
-        // List<Feature> amenities = geo.readGeoJSON(config.datasets.geojson.amenity);
-        // List<Feature> shops = geo.readGeoJSON(config.datasets.geojson.shop);
-        // List<Feature> tourism = geo.readGeoJSON(config.datasets.geojson.tourism);
+        List<Feature> amenities = geo.readGeoJSON(config.datasets.geojson.amenity);
+        List<Feature> shops = geo.readGeoJSON(config.datasets.geojson.shop);
+        List<Feature> tourism = geo.readGeoJSON(config.datasets.geojson.tourism);
 
-        // for (Feature f : amenities) {
-        //     SQLInterface.insertAmenity(postcodesDataSource, f);
-        // }
+        for (Feature f : amenities) {
+            SQLInterface.insertAmenity(postcodesDataSource, f);
+        }
 
-        // for (Feature f : shops) {
-        //     SQLInterface.insertShop(postcodesDataSource, f);
-        // }
+        for (Feature f : shops) {
+            SQLInterface.insertShop(postcodesDataSource, f);
+        }
 
-        // for (Feature f : tourism) {
-        //     SQLInterface.insertTourism(postcodesDataSource, f);
-        // }
+        for (Feature f : tourism) {
+            SQLInterface.insertTourism(postcodesDataSource, f);
+        }
     }
     
     /**
@@ -378,5 +386,25 @@ public class DataFacade {
 
     public List<PostCode> getAllPostCodes() throws IOException {
         return CSVInterface.readPostcodes(config.datasets.postcodes.postcodes);
+    }
+
+    /**
+     * Get all features from the database
+     * 
+     * @return Returns a list of demographics
+     * @throws SQLException Throws an exception if the SQL query fails
+     */
+    public List<Feature> readFeatures() throws SQLException {
+        return SQLInterface.readFeatures(postcodesDataSource);
+    }
+
+    /**
+     * Get all demographics from the database
+     * 
+     * @return Returns a list of demographics
+     * @throws SQLException Throws an exception if the SQL query fails
+     */
+    public List<PostCode> readAllPostCodes() throws SQLException {
+        return SQLInterface.readAllPostCodes(postcodesDataSource);
     }
 }

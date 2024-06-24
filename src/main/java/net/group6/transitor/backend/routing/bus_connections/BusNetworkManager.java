@@ -1,4 +1,4 @@
-package net.group6.transitor.backend.logic.bus_connections;
+package net.group6.transitor.backend.routing.bus_connections;
 
 import java.awt.Dimension;
 import java.io.*;
@@ -29,14 +29,14 @@ import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.errors.ServiceDownException;
-import net.group6.transitor.backend.logic.bus_connections.algo.BusGraph;
-import net.group6.transitor.backend.logic.bus_connections.algo.DynamicRoute;
-import net.group6.transitor.backend.logic.bus_connections.algo.MultipleFinder;
-import net.group6.transitor.backend.logic.bus_connections.algo.SimpleStopTime;
 import net.group6.transitor.backend.models.bus.*;
 import net.group6.transitor.backend.models.postcode.PostCode;
 import net.group6.transitor.backend.models.routing.Coordinate;
 import net.group6.transitor.backend.routing.ActualCalculator;
+import net.group6.transitor.backend.routing.bus_connections.algo.BusGraph;
+import net.group6.transitor.backend.routing.bus_connections.algo.DynamicRoute;
+import net.group6.transitor.backend.routing.bus_connections.algo.MultipleFinder;
+import net.group6.transitor.backend.routing.bus_connections.algo.SimpleStopTime;
 import net.group6.transitor.utils.*;
 
 public class BusNetworkManager {

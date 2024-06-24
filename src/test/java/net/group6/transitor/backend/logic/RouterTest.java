@@ -4,10 +4,10 @@ import net.group6.transitor.backend.models.bus.BusRoute;
 import net.group6.transitor.backend.models.bus.Stop;
 import net.group6.transitor.backend.models.postcode.PostCode;
 import net.group6.transitor.backend.models.routing.*;
+import net.group6.transitor.backend.routing.bus_connections.BusNetworkManager;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.backend.database.DataFacade;
 import net.group6.transitor.backend.errors.NoRouteFoundException;
-import net.group6.transitor.backend.logic.bus_connections.BusNetworkManager;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

@@ -1,12 +1,11 @@
 package net.group6.transitor.frontend;
 
-import java.io.IOException;
 import java.net.URL;
 import java.sql.SQLException;
 import java.time.LocalTime;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.ResourceBundle;
-
-import com.zaxxer.hikari.HikariDataSource;
 
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
@@ -16,7 +15,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
-import javafx.scene.chart.PieChart.Data;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
@@ -26,6 +24,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.SVGPath;
 import javafx.util.Duration;
+import lombok.extern.java.Log;
 import net.group6.transitor.backend.database.DataFacade;
 import net.group6.transitor.backend.database.SQLInterface;
 import net.group6.transitor.backend.errors.InvalidPostCodeException;
@@ -36,24 +35,26 @@ import net.group6.transitor.backend.errors.ServiceDownException;
 import net.group6.transitor.backend.logic.ConfigController;
 import net.group6.transitor.backend.logic.HopperController;
 import net.group6.transitor.backend.logic.Router;
-import net.group6.transitor.backend.logic.bus_connections.BusNetworkManager;
 import net.group6.transitor.frontend.handlers.RouteList;
 import net.group6.transitor.frontend.handlers.SocioList;
 import net.group6.transitor.frontend.handlers.StyleHandler;
 import net.group6.transitor.frontend.uielements.MapView;
+import net.group6.transitor.frontend.uielements.SocioArea.SocioAreaDot;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
+import net.group6.transitor.utils.Sats;
 import net.group6.transitor.backend.models.general.PanelType;
 import net.group6.transitor.backend.models.postcode.PostCode;
-import net.group6.transitor.backend.models.routing.Coordinate;
 import net.group6.transitor.backend.models.routing.Route;
 import net.group6.transitor.backend.models.routing.RouteConfig;
 import net.group6.transitor.backend.models.routing.RouteConfig.DistanceType;
 import net.group6.transitor.backend.models.routing.RouteConfig.RouteType;
 import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
-// import net.group6.transitor.backend.routing.Experiments;
-import net.group6.transitor.backend.socioeconomic.CalculationType;
-import net.group6.transitor.backend.socioeconomic.SocioEconomicArea;
+import net.group6.transitor.backend.models.socioeconomic.CalculationType;
+import net.group6.transitor.backend.models.socioeconomic.Feature;
+import net.group6.transitor.backend.models.socioeconomic.SocioEconomicArea;
+import net.group6.transitor.backend.routing.bus_connections.BusNetworkManager;
+import net.group6.transitor.backend.socioeconomic.SocioEconomicCalculator;
 
 /**
  * Controller
@@ -75,6 +76,7 @@ public class Controller implements Initializable {
     private PanelType selectedPanelType = PanelType.ROUTING;
     private CalculationType selectedCalculationType = CalculationType.SINGLE;
     private DataFacade database;
+    private List<Feature> features;
 
     MapView RoutesMap;
     MapView SocioMap;
@@ -237,6 +239,28 @@ public class Controller implements Initializable {
     @FXML
     private TextField ReadTimeoutSetting;
 
+    @FXML
+    private Pane ResultsPane;
+
+    @FXML
+    private Label MaxLabel;
+
+    @FXML
+    private Label MinLabel;
+
+    @FXML
+    private Label AvgLabel;
+
+    @FXML
+    private Label SDLabel;
+
+    @FXML
+    private Label MinPostLabel;
+
+    @FXML
+    private Label MaxPostLabel;
+
+
     // Initialisation
     // ========================================================================================================================
 
@@ -280,7 +304,7 @@ public class Controller implements Initializable {
             @Override
             protected DataFacade call() throws Exception {
                 showInfo("Initializing database...");
-                database = new DataFacade();
+                database = DataFacade.getInstance();
                 return database;
             }
         };
@@ -290,6 +314,10 @@ public class Controller implements Initializable {
 
             busNetworkManager = new BusNetworkManager(database.getPostcodesDataSource());
 
+            showInfo("Initializing bus routing engine...");
+            Logger.debug("Initilizing bus network manager");
+
+            
             if (busNetworkManager.isCached()) {
                 busNetworkManager.load();
             } else {
@@ -302,6 +330,17 @@ public class Controller implements Initializable {
                     e.printStackTrace();
                 }
             }
+
+            Logger.debug("Initilizing features");
+
+            showInfo("Initializing features...");
+            try {
+                features = database.readFeatures();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+
+
         });
 
         initDatabase.setOnFailed(event -> {
@@ -352,6 +391,7 @@ public class Controller implements Initializable {
         RoutesMap.setTranslateY(SocioMap.getTranslateY());
         RoutesMap.setScaleX(SocioMap.getScaleX());
         RoutesMap.setScaleY(SocioMap.getScaleY());
+        ResultsPane.setVisible(false);
         if (routeList.getRouteList().size() > 0) {
             RoutesPane.setVisible(true);
         } else {
@@ -378,6 +418,12 @@ public class Controller implements Initializable {
         SocioMap.setTranslateY(RoutesMap.getTranslateY());
         SocioMap.setScaleX(RoutesMap.getScaleX());
         SocioMap.setScaleY(RoutesMap.getScaleY());
+        if (socioList.getSocioList().size() > 0) {
+            ResultsPane.setVisible(true);
+        } else {
+            ResultsPane.setVisible(false);
+        }
+        
     }
 
     /**
@@ -559,25 +605,25 @@ public class Controller implements Initializable {
      */
     @FXML
     private void SocioGoButtonClick() {
+        ResultsPane.setVisible(false);
         // WarningSymbol.setVisible(false);
 
         // disableControls(true);
+        //socioList.clear();
 
         Task<SocioEconomicArea> socioCalculationTask = new Task<SocioEconomicArea>() {
             @Override
             protected SocioEconomicArea call() throws Exception {
-                PostCode postcode = handlePostcodeRetrieval(SocioField);
+                SocioEconomicCalculator calculator = new SocioEconomicCalculator(database, busNetworkManager);
+                    PostCode postcode = handlePostcodeRetrieval(SocioField);
 
-                if (postcode == null) {
-                    return null;
-                }
+                    if (postcode == null) {
+                        return null;
+                    }
 
-                // DUMMY DATA
-                SocioEconomicArea socio = new SocioEconomicArea(postcode, 0.5, 0.5);
-
-                // Calculate Socio Economic Measure
-
-                return socio;
+                    double accessibility = calculator.getAccessibility(postcode, features);
+                    SocioEconomicArea socio = new SocioEconomicArea(postcode, accessibility);
+                    return socio;
             }
         };
 
@@ -601,7 +647,78 @@ public class Controller implements Initializable {
             });
         });
 
-        new Thread(socioCalculationTask).start();
+        Task<List<SocioEconomicArea>> socioCalculationAllTask = new Task<List<SocioEconomicArea>>() {
+            @Override
+            protected List<SocioEconomicArea> call() throws Exception {
+                SocioEconomicCalculator calculator = new SocioEconomicCalculator(database, busNetworkManager);
+                List<SocioEconomicArea> socioEcoList = new LinkedList<SocioEconomicArea>();
+                List<PostCode> postcodes = database.readAllPostCodes();
+                for (PostCode postcode : postcodes) {
+                    double accessibility = calculator.getAccessibility(postcode, features);
+                    SocioEconomicArea socio = new SocioEconomicArea(postcode, accessibility);
+                    socioEcoList.add(socio);
+                }
+
+                return socioEcoList;
+            }
+        };
+
+        socioCalculationAllTask.setOnSucceeded(event -> {
+            List<SocioEconomicArea> socio = socioCalculationAllTask.getValue();
+
+            if (!(socio.isEmpty())) {
+                double max = 0;
+                double min = Double.MAX_VALUE;
+                SocioEconomicArea maxArea = null;
+                SocioEconomicArea minArea = null;
+                for (SocioEconomicArea s : socio) {
+                    if (s.getScore() > max) {
+                        max = s.getScore();
+                        maxArea = s;
+                    }
+
+                    if (s.getScore() < min) {
+                        min = s.getScore();
+                        minArea = s;
+                    }
+                }
+
+                SocioAreaDot.setMaxScore(max);
+                SocioAreaDot.setMinScore(min);
+                MaxLabel.setText(Math.round(max * 1000.0) / 1000.0 + "");
+                MinLabel.setText(Math.round(min * 1000.0) / 1000.0 + "");
+                MaxPostLabel.setText(maxArea.getPostCode().getPostalCode());
+                MinPostLabel.setText(minArea.getPostCode().getPostalCode());
+                AvgLabel.setText(Math.round(Sats.calculateMean(socio) * 1000.0) / 1000.0 + "");
+                SDLabel.setText(Math.round(Sats.calculateStandardDeviation(socio) * 1000.0) / 1000.0 + "");
+                ResultsPane.setVisible(true);
+                for (SocioEconomicArea s : socio) {
+                    socioList.add(s);
+                }
+            } else {
+                showError("No socio economic measure found");
+                Logger.error("No socio economic measure found. Postcode info: " + socio);
+            }
+            // disableControls(false);
+        });
+
+        socioCalculationAllTask.setOnFailed(event -> {
+            Platform.runLater(() -> {
+                Throwable e = socioCalculationTask.getException();
+                Logger.printStackTrace(e);
+                showError("Error when calculating socio economic measure.");
+                // disableControls(false);
+            });
+        });
+
+
+
+        if (selectedCalculationType == CalculationType.SINGLE) {
+            new Thread(socioCalculationTask).start();
+        } else {
+            new Thread(socioCalculationAllTask).start();
+        }
+        
     }
 
     // TextFields

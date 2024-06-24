@@ -18,8 +18,8 @@ import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.models.bus.*;
 import net.group6.transitor.backend.models.postcode.*;
 import net.group6.transitor.backend.models.routing.*;
-import net.group6.transitor.backend.socioeconomic.Feature;
-import net.group6.transitor.backend.socioeconomic.Demographic;
+import net.group6.transitor.backend.models.socioeconomic.Demographic;
+import net.group6.transitor.backend.models.socioeconomic.Feature;
 import net.group6.transitor.utils.Logger;
 import net.group6.transitor.utils.Utils;
 
@@ -602,7 +602,7 @@ public class SQLInterface {
         try (Connection connection = datasource.getConnection();
                 PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setString(1, feature.getName());
-            pstmt.setString(2, feature.getPostCode());
+            pstmt.setString(2, feature.getPostCode().getPostalCode());
             pstmt.executeUpdate();
         }
     }
@@ -614,7 +614,7 @@ public class SQLInterface {
         try (Connection connection = datasource.getConnection();
                 PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setString(1, feature.getName());
-            pstmt.setString(2, feature.getPostCode());
+            pstmt.setString(2, feature.getPostCode().getPostalCode());
             pstmt.executeUpdate();
         }
     }
@@ -626,9 +626,84 @@ public class SQLInterface {
         try (Connection connection = datasource.getConnection();
                 PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setString(1, feature.getName());
-            pstmt.setString(2, feature.getPostCode());
+            pstmt.setString(2, feature.getPostCode().getPostalCode());
             pstmt.executeUpdate();
         }
+    }
+
+    public static List<Feature> readFeatures(HikariDataSource dataSource) throws SQLException {
+        List<Feature> features = new LinkedList<>();
+        String amenitySql = "SELECT name, postcode, longitude, latitude FROM amenity a LEFT JOIN postcodes p ON a.postcode = p.\"key\";";
+        String shopSql = "SELECT name, postcode, longitude, latitude FROM shop s LEFT JOIN postcodes p ON s.postcode = p.\"key\";";
+        String turismSql = "SELECT name, postcode, longitude, latitude FROM tourism t LEFT JOIN postcodes p ON t.postcode = p.\"key\";";
+
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(amenitySql);
+                ResultSet rs = pstmt.executeQuery()) {
+            while (rs.next()) {
+                PostCode postCode;
+                try {
+                    postCode = new PostCode(rs.getString("postcode"), 0, new Coordinate(rs.getDouble("latitude"), rs.getDouble("longitude")));
+                    Feature feature = new Feature(
+                    rs.getString("name"),
+                    postCode);
+                    features.add(feature);
+                } catch (SQLException e) {
+                }
+            }
+        }
+
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(shopSql);
+                ResultSet rs = pstmt.executeQuery()) {
+            while (rs.next()) {
+                PostCode postCode;
+                try {
+                    postCode = new PostCode(rs.getString("postcode"), 0, new Coordinate(rs.getDouble("latitude"), rs.getDouble("longitude")));
+                    Feature feature = new Feature(
+                    rs.getString("name"),
+                    postCode);
+                    features.add(feature);
+                } catch (SQLException e) {
+                }
+            }
+        }
+
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(turismSql);
+                ResultSet rs = pstmt.executeQuery()) {
+            while (rs.next()) {
+                PostCode postCode;
+                try {
+                    postCode = new PostCode(rs.getString("postcode"), 0, new Coordinate(rs.getDouble("latitude"), rs.getDouble("longitude")));
+                    Feature feature = new Feature(
+                    rs.getString("name"),
+                    postCode);
+                    features.add(feature);
+                } catch (SQLException e) {
+                }
+            }
+        }
+        return features;
+    }
+
+    public static List<PostCode> readAllPostCodes(HikariDataSource dataSource) throws SQLException {
+        List<PostCode> postcodes = new ArrayList<>();
+        String sql = "SELECT * FROM postcodes;";
+
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement pstmt = connection.prepareStatement(sql);
+                ResultSet rs = pstmt.executeQuery()) {
+            while (rs.next()) {
+                String postalCode = rs.getString("key");
+                int postalCodeNumber = rs.getInt("number");
+                double longitude = rs.getDouble("longitude");
+                double latitude = rs.getDouble("latitude");
+                Coordinate coordinate = new Coordinate(latitude, longitude);
+                postcodes.add(new PostCode(postalCode, postalCodeNumber, coordinate));
+            }
+        }
+        return postcodes;
     }
 
     /**

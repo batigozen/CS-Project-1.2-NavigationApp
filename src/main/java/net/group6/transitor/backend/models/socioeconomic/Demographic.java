@@ -1,4 +1,4 @@
-package net.group6.transitor.backend.socioeconomic;
+package net.group6.transitor.backend.models.socioeconomic;
 
 import net.group6.transitor.backend.models.postcode.PostCode;
 

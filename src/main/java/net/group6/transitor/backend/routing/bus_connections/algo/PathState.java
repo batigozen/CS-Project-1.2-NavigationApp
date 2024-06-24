@@ -1,4 +1,4 @@
-package net.group6.transitor.backend.logic.bus_connections.algo;
+package net.group6.transitor.backend.routing.bus_connections.algo;
 
 import lombok.Getter;
 
