@@ -1,82 +1,6 @@
 @startuml
 
 entity "agency" {
-    * agency_id : text <<PK>>
-    --
-    * agency_name : text
-    * agency_url : text
-    * agency_timezone : text
-    * agency_phone : text
-}
-
-entity "stops" {
-    * stop_id : integer <<PK>>
-    --
-    * stop_name : text
-    * stop_lat : real
-    * stop_lon : real
-}
-
-entity "routes" {
-    * route_id : integer <<PK>>
-    * agency_id : text <<FK>>
-    --
-    * route_short_name : text
-    * route_long_name : text
-    * route_type : integer
-}
-
-entity "trips" {
-    * trip_id : integer <<PK>>
-    * route_id : integer <<FK>>
-    --
-    * service_id : integer
-    * trip_headsign : text
-    * direction_id : integer
-    * shape_id : text <<FK>>
-}
-
-entity "stop_times" {
-    * trip_id : integer <<PK>>
-    * stop_id : integer <<PK>>
-    * stop_sequence : integer <<PK>>
-    --
-    * arrival_time : text
-    * departure_time : text
-    * pickup_type : integer
-    * drop_off_type : integer
-    * timepoint : integer
-    * shape_dist_traveled : real
-    * fare_units_traveled : real
-}
-
-entity "transfers" {
-    * from_stop_id : integer <<PK>>
-    * to_stop_id : integer <<PK>>
-    --
-    * transfer_type : integer
-    * min_transfer_time : integer
-}
-
-entity "shapes" {
-    * shape_id : text <<PK>>
-    * shape_pt_sequence : integer <<PK>>
-    --
-    * shape_pt_lat : real
-    * shape_pt_lon : real
-    * shape_dist_traveled : real
-}
-
-' Relationships
-agency ||--o{ routes : "has"
-routes ||--o{ trips : "includes"
-trips ||--o{ stop_times : "utilizes"
-stops ||--o{ stop_times : "serves"
-stops ||..|| transfers : "connects"
-transfers }o--|| stops : "leads to"
-shapes ||--o{ trips : "outlines"
-
-entity "agency" {
     * agency_id : TEXT <<PK>>
     --
     * agency_name : TEXT
@@ -85,8 +9,57 @@ entity "agency" {
     * agency_phone : TEXT
 }
 
+entity "stops" {
+    * stop_id : INTEGER <<PK>>
+    --
+    * stop_name : TEXT
+    * stop_lat : REAL
+    * stop_lon : REAL
+}
+
+entity "routes" {
+    * route_id : INTEGER <<PK>>
+    * agency_id : TEXT <<FK>>
+    --
+    * route_short_name : TEXT
+    * route_long_name : TEXT
+    * route_type : INTEGER
+}
+
+entity "trips" {
+    * trip_id : INTEGER <<PK>>
+    * route_id : INTEGER <<FK>>
+    --
+    * service_id : INTEGER
+    * trip_headsign : TEXT
+    * direction_id : INTEGER
+    * shape_id : TEXT <<FK>>
+}
+
+entity "stop_times" {
+    * trip_id : INTEGER <<PK>>
+    * stop_id : INTEGER <<PK>>
+    * stop_sequence : INTEGER <<PK>>
+    --
+    * arrival_time : TEXT
+    * departure_time : TEXT
+    * pickup_type : INTEGER
+    * drop_off_type : INTEGER
+    * timepoint : INTEGER
+    * shape_dist_traveled : REAL
+    * fare_units_traveled : REAL
+}
+
+entity "transfers" {
+    * from_stop_id : INTEGER <<PK>>
+    * to_stop_id : INTEGER <<PK>>
+    --
+    * transfer_type : INTEGER
+    * min_transfer_time : INTEGER
+}
+
 entity "shapes" {
-    * shape_id : TEXT
+    * shape_id : TEXT <<PK>>
     * shape_pt_sequence : INTEGER <<PK>>
     --
     * shape_pt_lat : REAL
@@ -124,9 +97,65 @@ entity "neighborhood" {
     * end_postcode : TEXT <<FK>>
 }
 
+entity "amenity" {
+    * id : INTEGER <<PK>> <<AUTOINCREMENT>>
+    --
+    * name : VARCHAR(255)
+    * postcode : VARCHAR(20) <<FK>>
+    * weight : INTEGER
+}
+
+entity "tourism" {
+    * id : INTEGER <<PK>> <<AUTOINCREMENT>>
+    --
+    * name : VARCHAR(255)
+    * postcode : VARCHAR(20) <<FK>>
+    * weight : INTEGER
+}
+
+entity "shop" {
+    * id : INTEGER <<PK>> <<AUTOINCREMENT>>
+    --
+    * name : VARCHAR(255)
+    * postcode : VARCHAR(20) <<FK>>
+    * weight : INTEGER
+}
+
+entity "demographic" {
+    * key : TEXT <<PK>>
+    --
+    * total : INTEGER
+    * up_to_15 : INTEGER
+    * "15_to_25" : INTEGER
+    * "25_to_45" : INTEGER
+    * "45_to_65" : INTEGER
+    * "65_and_older" : INTEGER
+}
+
+entity "shape_points" {
+    * shape_id : INTEGER <<FK>>
+    * shape_pt_sequence : INTEGER <<PK>>
+    --
+    * shape_pt_lat : REAL
+    * shape_pt_lon : REAL
+    * shape_dist_traveled : REAL
+}
+
+' Relationships
+agency ||--o{ routes : "has"
+routes ||--o{ trips : "includes"
+trips ||--o{ stop_times : "utilizes"
+stops ||--o{ stop_times : "serves"
+stops ||..|| transfers : "connects"
+transfers }o--|| stops : "leads to"
+shapes ||--o{ trips : "outlines"
+
 district_postalcodes }|--|| district : "references"
 neighborhood }|--|| district : "references"
 neighborhood }|--|| postcodes : "start_postcode"
 neighborhood }|--|| postcodes : "end_postcode"
+amenity }|--|| postcodes : "located at"
+tourism }|--|| postcodes : "located at"
+shop }|--|| postcodes : "located at"
+shape_points }|--|| shapes : "defines"
 
-@enduml

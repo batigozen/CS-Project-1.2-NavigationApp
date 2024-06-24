@@ -6,13 +6,26 @@ package "net.group6.transitor" {
       [API.java]
       [RateLimiter.java]
     }
+    package database {
+      [BatchFileReader.java]
+      [CSVInterface.java]
+      [DataFacade.java]
+      [DataSourceFactory.java]
+      [GeoJSONReader.java]
+      [SQLInterface.java]
+    }
+    package erorrs {
+      [InvalidPostalCodeException.java]
+      [NoRouteFoundException.java]
+      [PostCodeNotFoundException.java]
+      [RateLimoitExceededException.java]
+      [ServiceDownException.java]
+    }
+    package logic
     package calculators {
       [ActualCalculator.java]
       [AerialCalculator.java]
       [DistanceCalculator.java]
-    }
-    package database {
-      [Database.java]
     }
     package models {
       [Coordinate.java]
