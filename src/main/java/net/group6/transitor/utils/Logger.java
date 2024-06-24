@@ -97,12 +97,12 @@ public class Logger {
 
     // Log an informational message
     public static void info(String message) {
-        log(INFO, ANSI_BLUE, "INFO", message, true);
+        //log(INFO, ANSI_BLUE, "INFO", message, true);
     }
 
     // Log a debug message
     public static void debug(String message) {
-        log(DEBUG, ANSI_CYAN, "DEBUG", message, true);
+        //log(DEBUG, ANSI_CYAN, "DEBUG", message, true);
     }
 
     // Log a fatal message

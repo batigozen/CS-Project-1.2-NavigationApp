@@ -1,4 +1,4 @@
-package net.group6.transitor.backend.logic.bus_connections;
+package net.group6.transitor.backend.routing.bus_connections;
 
 import java.awt.Dimension;
 import java.io.*;
@@ -29,14 +29,14 @@ import net.group6.transitor.backend.errors.NoRouteFoundException;
 import net.group6.transitor.backend.errors.PostcodeNotFoundException;
 import net.group6.transitor.backend.errors.RateLimitExcededException;
 import net.group6.transitor.backend.errors.ServiceDownException;
-import net.group6.transitor.backend.logic.bus_connections.algo.BusGraph;
-import net.group6.transitor.backend.logic.bus_connections.algo.DynamicRoute;
-import net.group6.transitor.backend.logic.bus_connections.algo.MultipleFinder;
-import net.group6.transitor.backend.logic.bus_connections.algo.SimpleStopTime;
 import net.group6.transitor.backend.models.bus.*;
 import net.group6.transitor.backend.models.postcode.PostCode;
 import net.group6.transitor.backend.models.routing.Coordinate;
 import net.group6.transitor.backend.routing.ActualCalculator;
+import net.group6.transitor.backend.routing.AerialCalculator;
+import net.group6.transitor.backend.routing.bus_connections.algo.BusGraph;
+import net.group6.transitor.backend.routing.bus_connections.algo.DynamicRoute;
+import net.group6.transitor.backend.routing.bus_connections.algo.MultipleFinder;
 import net.group6.transitor.utils.*;
 
 public class BusNetworkManager {
@@ -108,11 +108,13 @@ public class BusNetworkManager {
                 }
             });
 
-            int currentRadius = 800;
+            int currentRadius = 600;
 
             List<Pair<List<DynamicRoute>, LocalTime>> results = new ArrayList<>();
 
             Logger.info("Finding stops within radius: " + currentRadius + " meters");
+
+            long millis = System.currentTimeMillis();
 
             List<Stop> startStops = facade.getStopsWithinRadius(p1.getCoordinate(), currentRadius);
             List<Stop> endStops = facade.getStopsWithinRadius(p2.getCoordinate(), currentRadius);
@@ -124,8 +126,18 @@ public class BusNetworkManager {
             for (Stop start : startStops) {
                 for (Stop end : endStops) {
                     MultipleFinder multipleFinder = new MultipleFinder(ds, busGraph);
+                    AerialCalculator calculator = new AerialCalculator();
+                    LinkedList<Coordinate> coords = new LinkedList<>();
+                    try{
+                        coords = calculator.getRoute(p1.getCoordinate(), start.getCoordinate());
+                    } catch (Exception ex) {
+                        coords.add(p1.getCoordinate());
+                        coords.add(start.getCoordinate());
+                    }
+
                     Pair<List<DynamicRoute>, LocalTime> connection = multipleFinder
-                            .findOptimalRoute(start.getStopId(), end.getStopId());
+                            .findOptimalRoute(
+                                (long)calculator.calcWalkingTime(calculator.getDistance(coords)), start.getStopId(), end.getStopId());
 
                     if (multipleFinder.isFound()) {
                         results.add(connection);
@@ -139,6 +151,9 @@ public class BusNetworkManager {
                     return p1.getValue().compareTo(p2.getValue());
                 }
             });
+
+
+            Logger.info(startStops.size() * endStops.size() + " in " + (System.currentTimeMillis() - millis));
 
             for (Pair<List<DynamicRoute>, LocalTime> pair : results) {
                 if (pair.getKey().size() > 0)

@@ -15,11 +15,11 @@ import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 import net.group6.transitor.backend.database.DataFacade;
 import net.group6.transitor.backend.database.SQLInterface;
 import net.group6.transitor.backend.errors.NoRouteFoundException;
-import net.group6.transitor.backend.logic.bus_connections.BusNetworkManager;
-import net.group6.transitor.backend.logic.bus_connections.algo.BusGraph;
-import net.group6.transitor.backend.logic.bus_connections.algo.DynamicRoute;
-import net.group6.transitor.backend.logic.bus_connections.algo.MultipleFinder;
 import net.group6.transitor.backend.routing.*;
+import net.group6.transitor.backend.routing.bus_connections.BusNetworkManager;
+import net.group6.transitor.backend.routing.bus_connections.algo.BusGraph;
+import net.group6.transitor.backend.routing.bus_connections.algo.DynamicRoute;
+import net.group6.transitor.backend.routing.bus_connections.algo.MultipleFinder;
 import net.group6.transitor.utils.Config;
 import net.group6.transitor.utils.Logger;
 
@@ -107,7 +107,7 @@ public class Router {
             // Check if the current and next paths are on the same line
             if (currentPath.getBusRoute().getRouteId().equals(nextPath.getBusRoute().getRouteId())) {
                 // Merge the coordinates and update the arrival station name
-                currentPath.getCoordinates().addAll(nextPath.getCoordinates());
+                currentPath.addAll(nextPath);
                 currentPath.setTo(nextPath.getTo());
                 currentPath.setDuration(currentPath.getDuration() + nextPath.getDuration());
                 currentPath.setDistance(currentPath.getDistance() + nextPath.getDistance());
@@ -121,9 +121,9 @@ public class Router {
 
         // Add the last merged path
         mergedBusPaths.add(currentPath);
-
+    
         Stop lastStop = mergedBusPaths.get(mergedBusPaths.size() - 1).getStopTo();
-        Logger.info(lastStop.getStopName());
+        
         Path toWalk = computeOtherPath(calculator, lastStop.getCoordinate(), routeConfig.to.getCoordinate(),
                 RouteConfig.TransportType.WALK, lastStop.getStopName(), routeConfig.to.getPostalCode());
 
@@ -301,7 +301,7 @@ public class Router {
         return new Route(paths, routeConfig);
     }
 
-    private Path computeOtherPath(DistanceCalculator calculator, Coordinate from, Coordinate to,
+    public Path computeOtherPath(DistanceCalculator calculator, Coordinate from, Coordinate to,
             RouteConfig.TransportType transportType, String fromName, String toName) throws NoRouteFoundException {
         LinkedList<Coordinate> coords = new LinkedList<>();
         try {

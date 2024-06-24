@@ -8,7 +8,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import net.group6.transitor.backend.models.routing.Coordinate;
-import net.group6.transitor.backend.socioeconomic.Demographic;
+import net.group6.transitor.backend.models.socioeconomic.Demographic;
 import net.group6.transitor.backend.models.postcode.*;
 import net.group6.transitor.utils.Utils;
 

@@ -5,7 +5,7 @@ import java.util.LinkedList;
 import javafx.scene.Group;
 import net.group6.transitor.backend.models.postcode.PostCode;
 import net.group6.transitor.backend.models.routing.Coordinate;
-import net.group6.transitor.backend.socioeconomic.SocioEconomicArea;
+import net.group6.transitor.backend.models.socioeconomic.SocioEconomicArea;
 import net.group6.transitor.frontend.uielements.MapView;
 import net.group6.transitor.frontend.uielements.SocioArea.DetailPane;
 import net.group6.transitor.frontend.uielements.SocioArea.SocioAreaDot;
@@ -29,8 +29,8 @@ public class SocioList {
         socioList.add(socio);
         PostCode postCode = socio.getPostCode();
         Coordinate coord = postCode.getCoordinate();
-        DetailPane pane = new DetailPane(Double.toString(socio.getScore()), Double.toString(socio.getRank()));
-        SocioAreaDot dot = new SocioAreaDot(translator.getXPosition(coord), translator.getYPosition(coord), pane);
+        DetailPane pane = new DetailPane(socio.getPostCode().getPostalCode(), Double.toString(Math.round(socio.getScore() * 1000.0)/1000.0));
+        SocioAreaDot dot = new SocioAreaDot(translator.getXPosition(coord), translator.getYPosition(coord), pane, socio.getScore());
         map.getChildren().addAll(dot);
     }
 
@@ -38,8 +38,8 @@ public class SocioList {
         socioList.add(socio);
         PostCode postCode = socio.getPostCode();
         Coordinate coord = postCode.getCoordinate();
-        DetailPane pane = new DetailPane(Double.toString(socio.getScore()), Double.toString(socio.getRank()));
-        SocioAreaDot dot = new SocioAreaDot(translator.getXPosition(coord), translator.getYPosition(coord), pane);
+        DetailPane pane = new DetailPane(socio.getPostCode().getPostalCode(), Double.toString(Math.round(socio.getScore() * 1000.0)/1000.0));
+        SocioAreaDot dot = new SocioAreaDot(translator.getXPosition(coord), translator.getYPosition(coord), pane, socio.getScore());
         map.getChildren().addAll(dot);
         pane.setVisible(true);
         map.zoomInToCoordinate(coord, 2);
@@ -61,6 +61,10 @@ public class SocioList {
                 break;
             }
         }
+    }
+
+    public LinkedList<SocioEconomicArea> getSocioList() {
+        return socioList;
     }
 
     

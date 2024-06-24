@@ -6,7 +6,7 @@ import com.zaxxer.hikari.HikariDataSource;
 
 import lombok.Getter;
 import net.group6.transitor.backend.models.routing.Coordinate;
-import net.group6.transitor.backend.socioeconomic.Feature;
+import net.group6.transitor.backend.models.socioeconomic.Feature;
 
 import java.io.File;
 import java.io.IOException;

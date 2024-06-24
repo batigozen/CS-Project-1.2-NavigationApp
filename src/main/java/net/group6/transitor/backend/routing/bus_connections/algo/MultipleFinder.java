@@ -1,4 +1,4 @@
-package net.group6.transitor.backend.logic.bus_connections.algo;
+package net.group6.transitor.backend.routing.bus_connections.algo;
 
 import java.sql.SQLException;
 import java.time.LocalTime;
@@ -8,6 +8,7 @@ import com.zaxxer.hikari.HikariDataSource;
 
 import javafx.util.Pair;
 import lombok.Getter;
+import net.group6.transitor.utils.Logger;
 
 @Getter
 public class MultipleFinder {
@@ -15,21 +16,21 @@ public class MultipleFinder {
     private BusGraph graph;
     private HikariDataSource ds;
     private boolean found = false;
-    private static final double LINE_CHANGE_PENALTY = 60.0;
+    private static final double LINE_CHANGE_PENALTY = 60;
 
     public MultipleFinder(HikariDataSource ds, BusGraph graph) {
         this.graph = graph;
         this.ds = ds;
     }
 
-    public Pair<List<DynamicRoute>, LocalTime> findOptimalRoute(String start, String end) throws SQLException {
+    public Pair<List<DynamicRoute>, LocalTime> findOptimalRoute(long secondsToStation, String start, String end) throws SQLException {
         PriorityQueue<PathState> queue = new PriorityQueue<>();
         Map<String, Double> weights = new HashMap<>();
         Map<String, DynamicRoute> previousEdges = new HashMap<>();
         Map<String, LocalTime> arrivalTimes = new HashMap<>();
         Set<String> visited = new HashSet<>();
     
-        LocalTime initialTime = LocalTime.now();
+        LocalTime initialTime = LocalTime.now().plusSeconds(secondsToStation);
         arrivalTimes.put(start, initialTime);
         queue.add(new PathState(start, 0, new ArrayList<>(), new HashSet<>(), initialTime));
         weights.put(start, 0.0);
@@ -64,9 +65,9 @@ public class MultipleFinder {
                     LocalTime arrivalTime = departureTime.plusSeconds((long)edge.getWeight());
                     double newWeight = currentState.getWeight() + arrivalTime.minusSeconds(currentTime.toSecondOfDay()).toSecondOfDay();
     
-                    if (!currentState.getCurrentRoutes().isEmpty() && !currentState.getCurrentRoutes().contains(routeId)) {
+                    if (!currentState.getCurrentRoutes().isEmpty() && !currentState.getCurrentRoutes().contains(edge.getChosenRouteId())) {
                         newWeight += LINE_CHANGE_PENALTY;
-                        arrivalTime.plusSeconds(30);
+                        //arrivalTime.plusSeconds((long) LINE_CHANGE_PENALTY);
                     }
     
                     if (newWeight < weights.getOrDefault(neighbor, Double.MAX_VALUE)) {
@@ -98,6 +99,8 @@ public class MultipleFinder {
             path.add(at);
         }
         Collections.reverse(path);
+
+        
         return path;
     }
 }
