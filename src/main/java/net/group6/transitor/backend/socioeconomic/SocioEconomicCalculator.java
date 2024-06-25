@@ -20,7 +20,7 @@ import net.group6.transitor.backend.routing.bus_connections.BusNetworkManager;
 public class SocioEconomicCalculator {
     private DataFacade database;
     private BusNetworkManager busNetworkManager;
-    private double beta = 0.5;
+    //private double beta = 1.397;
 
     public SocioEconomicCalculator(DataFacade database, BusNetworkManager busNetworkManager) {
         this.database = database;
@@ -32,8 +32,8 @@ public class SocioEconomicCalculator {
 
         for (Feature feature : features) {
             try {
-                double duration = getBestDuration(postCode,feature.getPostCode());
-                accessibility += feature.getWeight()*calculateImpedance(duration, beta);
+                BestDuration duration = getBestDuration(postCode,feature.getPostCode());
+                accessibility += feature.getWeight()*calculateImpedance(duration, feature);
             } catch (Exception e) {
                 e.printStackTrace();
                 continue;
@@ -44,24 +44,33 @@ public class SocioEconomicCalculator {
         return accessibility;
     }
 
-    private double calculateImpedance(double distance, double beta) {
-        return Math.pow(Math.E, -(beta*distance));
+    private double calculateImpedance(BestDuration distance, Feature feature) {
+        double beta = Categorizer.getBeta(feature.getName(), distance.getTransportType());
+        return Math.pow(Math.E, -(beta*distance.getDistance()));
     }
 
-    private double getBestDuration(PostCode postCode, PostCode destination) throws NoRouteFoundException, IOException, SQLException {
-        // double walkDuration = calculateDurartion(postCode, destination, TransportType.WALK);
+    private BestDuration getBestDuration(PostCode postCode, PostCode destination) throws NoRouteFoundException, IOException, SQLException {
+        BestDuration bestDuration;
+        double walkDuration = calculateDurartion(postCode, destination, TransportType.WALK);
         // double bikeDuration = calculateDurartion(postCode, destination, TransportType.BIKE);
         // double busDuration = calculateDurartion(postCode, destination, TransportType.BUS);
 
-        // return Math.min(walkDuration, Math.min(bikeDuration, busDuration));
+        // if (walkDuration < bikeDuration && walkDuration < busDuration) {
+        //     bestDuration = new BestDuration(walkDuration, TransportType.WALK);
+        // } else if (bikeDuration < walkDuration && bikeDuration < busDuration) {
+        //     bestDuration = new BestDuration(bikeDuration, TransportType.BIKE);
+        // } else {
+        //     bestDuration = new BestDuration(busDuration, TransportType.BUS);
+        // }
 
-        return calculateDurartion(postCode, destination, TransportType.WALK);
+        bestDuration = new BestDuration(walkDuration, TransportType.WALK);
+        return bestDuration;
     }
 
     private double calculateDurartion(PostCode postCode, PostCode destination, TransportType selectedTransportationType) throws NoRouteFoundException, IOException, SQLException {
         LocalTime startTime = LocalTime.now(); // Replace with a number of times for a better result
 
-        RouteConfig routeConfig = new RouteConfig(postCode, destination, selectedTransportationType, DistanceType.AERIAL,
+        RouteConfig routeConfig = new RouteConfig(postCode, destination, selectedTransportationType, DistanceType.AERIAL, // Change to ACTUAL for better result
                         RouteType.INDIRECT, startTime);
 
                 // Calculate Route
@@ -69,5 +78,23 @@ public class SocioEconomicCalculator {
                 Route route = router.computeRoute(routeConfig, busNetworkManager);
         
         return route.getDistance();
+    }
+
+    class BestDuration {
+        private double distance;
+        private TransportType transportType;
+
+        public BestDuration(double distance, TransportType transportType) {
+            this.distance = distance;
+            this.transportType = transportType;
+        }
+
+        public double getDistance() {
+            return distance;
+        }
+
+        public TransportType getTransportType() {
+            return transportType;
+        }
     }
 }
