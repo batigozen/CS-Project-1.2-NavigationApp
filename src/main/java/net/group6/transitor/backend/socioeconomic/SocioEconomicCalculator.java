@@ -17,6 +17,11 @@ import net.group6.transitor.backend.models.routing.RouteConfig.TransportType;
 import net.group6.transitor.backend.models.socioeconomic.Feature;
 import net.group6.transitor.backend.routing.bus_connections.BusNetworkManager;
 
+/**
+ * This class calculates the accessibility of a post code based on the features and the distance to the post code.
+ * The accessibility is calculated using the impedance formula: e^(-beta*distance)
+ * The beta value is calculated based on the feature and the transportation type.
+ */
 public class SocioEconomicCalculator {
     private DataFacade database;
     private BusNetworkManager busNetworkManager;

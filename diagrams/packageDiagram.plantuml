@@ -1,59 +1,163 @@
-@startuml PackageDiagram
+@startuml
 
-package "net.group6.transitor" {
-  package backend {
-    package api {
-      [API.java]
-      [RateLimiter.java]
-    }
-    package database {
-      [BatchFileReader.java]
-      [CSVInterface.java]
-      [DataFacade.java]
-      [DataSourceFactory.java]
-      [GeoJSONReader.java]
-      [SQLInterface.java]
-    }
-    package erorrs {
-      [InvalidPostalCodeException.java]
-      [NoRouteFoundException.java]
-      [PostCodeNotFoundException.java]
-      [RateLimoitExceededException.java]
-      [ServiceDownException.java]
-    }
-    package logic
-    package calculators {
-      [ActualCalculator.java]
-      [AerialCalculator.java]
-      [DistanceCalculator.java]
-    }
-    package models {
-      [Coordinate.java]
-      [District.java]
-      [Neighbourhood.java]
-      [PostalCodeMap.java]
-      [PostCode.java]
-      [Route.java]
-    }
-    package utils {
-      [Utils.java]
-    }
-  }
-  package frontend {
-    package handlers {
-      [CoordinateTranslator.java]
-      [RouteColor.java]
-      [RouteList.java]
-      [StyleHandler.java]
-    }
-    package uielements {
-      [MapView.java]
-      [RouteCard.java]
-      [RouteLine.java]
-      [Controller.java]
-      [Main.java]
-    }
-  }
+entity "agency" {
+    * agency_id : TEXT <<PK>>
+    --
+    * agency_name : TEXT
+    * agency_url : TEXT
+    * agency_timezone : TEXT
+    * agency_phone : TEXT
 }
+
+entity "stops" {
+    * stop_id : INTEGER <<PK>>
+    --
+    * stop_name : TEXT
+    * stop_lat : REAL
+    * stop_lon : REAL
+}
+
+entity "routes" {
+    * route_id : INTEGER <<PK>>
+    * agency_id : TEXT <<FK>>
+    --
+    * route_short_name : TEXT
+    * route_long_name : TEXT
+    * route_type : INTEGER
+}
+
+entity "trips" {
+    * trip_id : INTEGER <<PK>>
+    * route_id : INTEGER <<FK>>
+    --
+    * service_id : INTEGER
+    * trip_headsign : TEXT
+    * direction_id : INTEGER
+    * shape_id : TEXT <<FK>>
+}
+
+entity "stop_times" {
+    * trip_id : INTEGER <<PK>>
+    * stop_id : INTEGER <<PK>>
+    * stop_sequence : INTEGER <<PK>>
+    --
+    * arrival_time : TEXT
+    * departure_time : TEXT
+    * pickup_type : INTEGER
+    * drop_off_type : INTEGER
+    * timepoint : INTEGER
+    * shape_dist_traveled : REAL
+    * fare_units_traveled : REAL
+}
+
+entity "transfers" {
+    * from_stop_id : INTEGER <<PK>>
+    * to_stop_id : INTEGER <<PK>>
+    --
+    * transfer_type : INTEGER
+    * min_transfer_time : INTEGER
+}
+
+entity "shapes" {
+    * shape_id : TEXT <<PK>>
+    * shape_pt_sequence : INTEGER <<PK>>
+    --
+    * shape_pt_lat : REAL
+    * shape_pt_lon : REAL
+    * shape_dist_traveled : REAL
+}
+
+entity "district" {
+    * key : INTEGER <<PK>>
+    --
+    * name : TEXT
+}
+
+entity "district_postalcodes" {
+    * district_key : INTEGER <<PK>>
+    * postalcode : INTEGER <<PK>> {CHECK (postalcode >= 1000 AND postalcode <= 9999)}
+    --
+    * district_key : INTEGER <<FK>>
+}
+
+entity "postcodes" {
+    * key : TEXT <<PK>>
+    --
+    * number : INTEGER
+    * longitude : REAL
+    * latitude : REAL
+}
+
+entity "neighborhood" {
+    * key : TEXT <<PK>>
+    --
+    * name : TEXT
+    * district_key : INTEGER <<FK>>
+    * start_postcode : TEXT <<FK>>
+    * end_postcode : TEXT <<FK>>
+}
+
+entity "amenity" {
+    * id : INTEGER <<PK>> <<AUTOINCREMENT>>
+    --
+    * name : VARCHAR(255)
+    * postcode : VARCHAR(20) <<FK>>
+    * weight : INTEGER
+}
+
+entity "tourism" {
+    * id : INTEGER <<PK>> <<AUTOINCREMENT>>
+    --
+    * name : VARCHAR(255)
+    * postcode : VARCHAR(20) <<FK>>
+    * weight : INTEGER
+}
+
+entity "shop" {
+    * id : INTEGER <<PK>> <<AUTOINCREMENT>>
+    --
+    * name : VARCHAR(255)
+    * postcode : VARCHAR(20) <<FK>>
+    * weight : INTEGER
+}
+
+entity "demographic" {
+    * key : TEXT <<PK>>
+    --
+    * total : INTEGER
+    * up_to_15 : INTEGER
+    * "15_to_25" : INTEGER
+    * "25_to_45" : INTEGER
+    * "45_to_65" : INTEGER
+    * "65_and_older" : INTEGER
+}
+
+entity "shape_points" {
+    * shape_id : INTEGER <<FK>>
+    * shape_pt_sequence : INTEGER <<PK>>
+    --
+    * shape_pt_lat : REAL
+    * shape_pt_lon : REAL
+    * shape_dist_traveled : REAL
+}
+
+' Relationships
+agency ||--o{ routes : "has"
+routes ||--o{ trips : "includes"
+trips ||--o{ stop_times : "utilizes"
+stops ||--o{ stop_times : "serves"
+stops ||..|| transfers : "connects"
+transfers }o--|| stops : "leads to"
+shapes ||--o{ trips : "outlines"
+
+district_postalcodes }|--|| district : "references"
+neighborhood }|--|| district : "references"
+neighborhood }|--|| postcodes : "start_postcode"
+neighborhood }|--|| postcodes : "end_postcode"
+amenity }|--|| postcodes : "located at"
+tourism }|--|| postcodes : "located at"
+shop }|--|| postcodes : "located at"
+demographic }|--|| postcodes : "represents"
+shape_points }|--|| shapes : "defines"
 
 @enduml
